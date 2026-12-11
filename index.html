@@ -1409,7 +1409,7 @@ function fcaItem(i) {
     + '<span class="fca-mini" data-fca-estado="' + esc(i.cod) + '"></span>'
     + '</div>'
     + '<div class="fca-dica">Os três campos precisam de pelo menos uma frase. Fica registrado com a data e hora e '
-    + 'aparece na Reunião de resultado.</div>'
+    + 'aparece na Reunião de resultado. Os anexos ficam guardados no servidor, junto com o FCA.</div>'
 
     /* ---- anexos: envie e veja aqui mesmo ---- */
     + '<div class="fca-anx" data-fca-anx="' + esc(i.cod) + '">'
@@ -1572,8 +1572,15 @@ function fcaEnviar(cod, arquivos) {
     if (estado) estado.textContent = 'enviando ' + arq.name + '…';
 
     if (!temServidor()) {
+      /* aberto como arquivo no computador: guarda no navegador, com aviso */
+      if (estado) estado.textContent = 'sem servidor: o arquivo fica neste navegador';
       fcaGuardarLocal(cod, arq).then(function () { terminar(); });
       return;
+    }
+    /* arquivo muito pesado para o navegador guardar (base64 cresce ~33%) */
+    if (arq.size > 4 * 1048576 && !temServidor()) {
+      if (estado) estado.textContent = 'sem servidor, este arquivo é grande demais para guardar aqui';
+      return terminar();
     }
 
     var fd = new FormData();
