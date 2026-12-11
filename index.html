@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SCC Estratégia</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#070A0B;--card:#0E1517;--card2:#121B1E;--card3:#172225;
+  --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--line3:rgba(255,255,255,.24);
+  --ink:#ECF2F4;--ink2:#B4C3C9;--muted:#76888F;--muted2:#586A70;
+  --g:#37D67A;--amber:#FFB020;--red:#FF6B6B;--blue:#5B9DFF;--violet:#B58BFF;--cyan:#3ECFD6;
+  --r:12px;--pad:clamp(12px,2vw,24px);
+  --f:"Inter","Roboto","Helvetica Neue",Arial,system-ui,sans-serif;
+  --c:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow:hidden;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(900px 460px at 8% -12%,rgba(55,214,122,.07),transparent 62%),
+            radial-gradient(720px 400px at 97% -6%,rgba(91,157,255,.05),transparent 66%)}
+#app{position:relative;z-index:1;display:grid;grid-template-columns:72px 1fr;height:100dvh}
+
+.rail{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 0 18px;border-right:1px solid var(--line);background:rgba(7,10,11,.6)}
+.logo{width:31px;height:31px;border-radius:8px;display:grid;place-items:center;background:var(--g);color:#04120A;font-weight:900;font-size:13px;margin-bottom:12px}
+.nav{display:flex;flex-direction:column;gap:2px;width:100%;align-items:center;flex:1}
+.nb{position:relative;width:48px;height:44px;border:0;background:transparent;border-radius:9px;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.15s}
+.nb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nb span{position:absolute;left:54px;top:50%;transform:translateY(-50%) scale(.96);background:#172225;border:1px solid var(--line2);color:var(--ink);padding:5px 9px;border-radius:6px;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:.13s;z-index:50}
+.nb:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.nb:hover span{opacity:1;transform:translateY(-50%) scale(1)}
+.nb.on{background:rgba(55,214,122,.12);color:var(--g)}
+.nb.on::before{content:"";position:absolute;left:-15px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--g)}
+.nb.hide{display:none}
+.av{width:30px;height:30px;border-radius:50%;background:var(--card3);border:1px solid var(--line2);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--ink2);cursor:pointer}
+
+main{overflow-y:auto;overflow-x:hidden}
+main::-webkit-scrollbar{width:8px}
+main::-webkit-scrollbar-thumb{background:#1B2729;border-radius:8px;border:2px solid var(--bg)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:11px var(--pad);background:rgba(7,10,11,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0;flex:none}
+.brand b{font-family:var(--c);font-size:17px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1}
+.brand i{font-style:normal;font-size:10px;color:var(--muted);letter-spacing:.05em}
+.spacer{flex:1}
+
+.empf{display:flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px;overflow-x:auto;max-width:min(560px,52vw);scrollbar-width:none}
+.empf::-webkit-scrollbar{display:none}
+.empf button{border:0;background:transparent;color:var(--muted);font-family:var(--f);font-size:11px;font-weight:600;padding:5px 9px;border-radius:5px;cursor:pointer;transition:.13s;display:flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.empf button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.empf button.on{background:var(--card3);color:var(--ink)}
+.empf button .d{width:5px;height:5px;border-radius:50%;flex:none}
+
+.usr{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 9px 4px 4px;cursor:pointer;transition:.14s;flex:none}
+.usr:hover{border-color:var(--line2)}
+.usr .a{width:25px;height:25px;border-radius:50%;background:var(--card3);display:grid;place-items:center;font-size:9.5px;font-weight:700;color:var(--g)}
+.usr div{display:flex;flex-direction:column;line-height:1.2}
+.usr b{font-size:11px;font-weight:650}
+.usr i{font-style:normal;font-size:9px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+
+.wrap{padding:calc(var(--pad)*.7) var(--pad) 54px;max-width:1640px;margin:0 auto}
+.grid{display:grid;gap:10px}
+.card{background:linear-gradient(180deg,var(--card),#0B1113);border:1px solid var(--line);border-radius:var(--r);position:relative}
+.eyebrow{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2,h3{font-family:var(--c);margin:0;font-weight:800}
+h1{font-size:clamp(21px,2.9vw,34px);text-transform:uppercase;letter-spacing:.02em;line-height:1.04}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.sub{color:var(--muted);font-size:12px;line-height:1.55;margin:5px 0 0}
+.sect{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.sect h2{white-space:nowrap}
+.sect .rule{flex:1;height:1px;background:var(--line)}
+.sect .cnt{font-size:10px;color:var(--muted);letter-spacing:.05em;white-space:nowrap}
+
+/* meses */
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:10px;border-radius:var(--r);background:linear-gradient(180deg,var(--card),#0B1113);border:1px solid var(--line);margin-bottom:10px}
+.mo{position:relative;border:1px solid transparent;background:transparent;border-radius:7px;padding:7px 3px 8px;cursor:pointer;transition:.14s;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--f)}
+.mo:hover{background:rgba(255,255,255,.04)}
+.mo u{text-decoration:none;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mo b{font-family:var(--c);font-size:14px;font-weight:800;color:var(--ink2);line-height:1}
+.mo i{display:block;width:100%;height:2.5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.mo i em{display:block;height:100%;border-radius:3px}
+.mo.on{background:rgba(55,214,122,.1);border-color:rgba(55,214,122,.32)}
+.mo.on u{color:#7DEEAD}
+.mo.on b{color:#fff}
+.mo.fut b{color:var(--muted2)}
+
+/* hero */
+.mhero{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:10px;margin-bottom:10px}
+.mcard{padding:16px 18px}
+.mcard .ttl{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.mcard .big{font-family:var(--c);font-size:clamp(32px,4.3vw,50px);font-weight:800;line-height:.9;letter-spacing:-.02em}
+.mcard .vs{font-size:11.5px;color:var(--muted);line-height:1.4}
+.kpirow{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:1px;margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.kp{padding:0 10px;border-left:1px solid var(--line)}
+.kp:first-child{border-left:0;padding-left:0}
+.kp b{display:block;font-family:var(--c);font-size:21px;font-weight:800;line-height:1.05}
+.kp s{display:block;text-decoration:none;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.kp.bad b{color:var(--red)}.kp.warn b{color:var(--amber)}.kp.ok b{color:var(--g)}
+.chartbox{padding:14px 16px 8px}
+.chartbox .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;background:rgba(255,255,255,.015);position:sticky;top:0}
+.tbl td{padding:9px 11px;border-bottom:1px solid rgba(255,255,255,.038);vertical-align:middle}
+.tbl tbody tr{cursor:pointer;transition:.1s}
+.tbl tbody tr:hover td{background:rgba(255,255,255,.024)}
+.tbl .num{text-align:right;font-family:var(--c);font-weight:700;font-size:12.5px;white-space:nowrap}
+.badge{display:inline-block;font-size:9px;letter-spacing:.06em;padding:2.5px 6px;border-radius:4px;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.b-ok{background:rgba(55,214,122,.13);color:#63E9A1}
+.b-warn{background:rgba(255,176,32,.13);color:#FFC258}
+.b-bad{background:rgba(255,107,107,.13);color:#FF9090}
+.b-mut{background:rgba(255,255,255,.06);color:var(--ink2)}
+.emp{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.emp .d{width:5px;height:5px;border-radius:50%}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;min-width:44px}
+.bar i{display:block;height:100%;border-radius:4px}
+.who{display:flex;align-items:center;gap:6px}
+.who .ii{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:800;flex:none;background:var(--card3);color:var(--ink2);border:1px solid var(--line2)}
+.who .nm{font-size:10.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .nm small{display:block;font-size:9px;color:var(--muted);letter-spacing:.03em}
+
+/* mapa */
+.mapwrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#0C1315,#080D0E)}
+.mapscroll{min-width:1020px;padding:6px}
+
+/* admin */
+.urow{display:grid;grid-template-columns:minmax(170px,1.3fr) 1.1fr 1fr 60px;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;transition:.13s}
+.urow:first-child{border-top:0}
+.urow:hover{background:rgba(255,255,255,.024)}
+.urow .who .ii{width:28px;height:28px;font-size:9.5px}
+.urow .who .nm{font-size:12.5px;font-weight:600}
+.mini{display:flex;gap:3px;flex-wrap:wrap}
+.mpill{font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(91,157,255,.12);color:#8FBDFF;font-weight:650;letter-spacing:.03em;white-space:nowrap}
+.mpill.off{background:rgba(255,255,255,.045);color:var(--muted2)}
+.nivel{font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:2.5px 6px;border-radius:4px}
+.nv-admin{background:rgba(55,214,122,.14);color:#63E9A1}
+.nv-gestor{background:rgba(91,157,255,.14);color:#8FBDFF}
+.nv-executor{background:rgba(181,139,255,.14);color:#CBA9FF}
+
+/* drawer */
+#veil{position:fixed;inset:0;background:rgba(3,6,7,.76);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.22s;z-index:60}
+#veil.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,95vw);background:linear-gradient(180deg,#0D1517,#080D0F);border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.75,.2,1);z-index:61;display:flex;flex-direction:column}
+#drawer.on{transform:none}
+.dhead{padding:16px 18px 13px;border-bottom:1px solid var(--line);position:relative}
+.dbody{padding:16px 18px 30px;overflow-y:auto;flex:1}
+.dclose{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:6px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;font-size:13px;line-height:1}
+.dclose:hover{background:rgba(255,255,255,.06)}
+.bignum{font-family:var(--c);font-size:46px;font-weight:800;line-height:.9;letter-spacing:-.03em}
+.drow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;gap:12px}
+.drow span{color:var(--muted);flex:none}
+.drow b{font-weight:650;text-align:right}
+.empty{padding:14px;border:1px dashed var(--line2);border-radius:8px;color:var(--muted);font-size:11.5px;line-height:1.6;text-align:center}
+/* ===== FCA — fato, causa, ação ===== */
+.fca-cab{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.fca-cab .grp{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fca-cab .grp>label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fca-tab{display:flex;gap:2px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:3px;flex-wrap:wrap}
+.fca-tab button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;
+  font-weight:600;padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:.14s;display:flex;align-items:center;gap:6px}
+.fca-tab button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.fca-tab button.on{background:rgba(55,214,122,.14);color:var(--g)}
+.fca-tab button .n{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;
+  background:rgba(255,255,255,.07);color:var(--ink2);min-width:16px;text-align:center}
+.fca-tab button.rd .n{background:rgba(255,107,107,.18);color:#FF9B9B}
+.fca-tab button.am .n{background:rgba(255,176,32,.18);color:#FFC76B}
+.fca-tab button.ok .n{background:rgba(55,214,122,.18);color:#7BE8A4}
+
+/* cartão de um indicador que precisa (ou já tem) FCA */
+.fca-item{border-bottom:1px solid rgba(255,255,255,.045)}
+.fca-item:last-child{border-bottom:0}
+.fca-topo{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;transition:background .13s}
+.fca-topo:hover{background:rgba(255,255,255,.022)}
+.fca-sit{width:5px;align-self:stretch;border-radius:3px;flex:none;min-height:34px}
+.fca-nome{font-size:12.5px;font-weight:650;line-height:1.3}
+.fca-meta{display:flex;gap:9px;margin-top:3px;font-size:9.5px;color:var(--muted);flex-wrap:wrap;align-items:center}
+.fca-pct{font-family:var(--c);font-size:19px;font-weight:800;min-width:52px;text-align:right;letter-spacing:-.02em}
+.fca-seta{color:var(--muted2);flex:none;transition:transform .16s;font-size:10px}
+.fca-item.aberto .fca-seta{transform:rotate(90deg)}
+
+/* o formulário */
+.fca-form{padding:2px 14px 16px;display:none}
+.fca-item.aberto .fca-form{display:block}
+.fca-q{margin-top:11px}
+.fca-q>label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink2);font-weight:700;margin-bottom:5px}
+.fca-q>label small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);margin-left:6px}
+.fca-q textarea,.fca-q input{width:100%;background:rgba(255,255,255,.035);border:1px solid var(--line2);
+  border-radius:8px;color:var(--ink);font:inherit;font-size:12px;line-height:1.55;padding:9px 11px;resize:vertical;
+  transition:border-color .14s,background .14s}
+.fca-q textarea:focus,.fca-q input:focus{outline:0;border-color:rgba(55,214,122,.55);background:rgba(55,214,122,.04)}
+.fca-q textarea::placeholder,.fca-q input::placeholder{color:var(--muted2)}
+.fca-q textarea{min-height:58px}
+.fca-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fca-dica{font-size:9.5px;color:var(--muted2);margin-top:4px;line-height:1.5}
+.fca-acoes{display:flex;gap:8px;align-items:center;margin-top:13px;flex-wrap:wrap}
+.fca-b{border:1px solid var(--line2);background:rgba(255,255,255,.045);color:var(--ink);
+  font:inherit;font-size:11.5px;font-weight:650;padding:8px 14px;border-radius:8px;cursor:pointer;transition:.14s}
+.fca-b:hover{background:rgba(255,255,255,.09)}
+.fca-b.prim{background:var(--g);border-color:var(--g);color:#04120A}
+.fca-b.prim:hover{filter:brightness(1.08)}
+.fca-b.prim:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.fca-b.limpar{background:transparent;border-color:transparent;color:var(--muted)}
+.fca-b.limpar:hover{color:var(--red);background:rgba(255,107,107,.08)}
+.fca-salvo{font-size:10.5px;color:var(--g);display:flex;align-items:center;gap:5px}
+.fca-salvo::before{content:"✓";font-weight:900}
+.fca-num{position:sticky;top:0;z-index:2}
+
+/* barra de progresso do preenchimento */
+.fca-prog{display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:10px;
+  background:linear-gradient(90deg,rgba(55,214,122,.09),rgba(55,214,122,.02));
+  border:1px solid rgba(55,214,122,.18);margin-bottom:12px}
+.fca-prog .tr{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.fca-prog .tr i{display:block;height:100%;background:var(--g);border-radius:4px;transition:width .35s cubic-bezier(.2,.75,.2,1)}
+.fca-prog b{font-family:var(--c);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.fca-prog span{font-size:10px;color:var(--ink2);line-height:1.35}
+
+/* lista de pessoas */
+.fca-pessoa{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.045)}
+.fca-pessoa:last-child{border-bottom:0}
+.fca-av{width:26px;height:26px;border-radius:50%;background:var(--card3);border:1px solid var(--line2);
+  display:grid;place-items:center;font-size:9px;font-weight:800;color:var(--ink2);flex:none}
+.fca-pessoa .nm{font-size:12px;font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fca-mini{font-size:10px;color:var(--muted);white-space:nowrap}
+
+@media (max-width:640px){
+  .fca-2{grid-template-columns:1fr}
+  .fca-tab button{padding:6px 9px;font-size:11px}
+  .fca-pct{font-size:16px;min-width:44px}
+}
+
+
+.sec{margin-bottom:16px}
+.sec h4{margin:0 0 7px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border:1px solid var(--line);border-radius:7px;margin-bottom:4px;cursor:pointer;transition:.13s;font-size:12px}
+.tg:hover{border-color:var(--line2);background:rgba(255,255,255,.02)}
+.tg .sw{width:30px;height:17px;border-radius:9px;background:rgba(255,255,255,.1);position:relative;transition:.17s;flex:none}
+.tg .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;opacity:.55;transition:.17s}
+.tg.on{border-color:rgba(55,214,122,.32);background:rgba(55,214,122,.05)}
+.tg.on .sw{background:var(--g)}
+.tg.on .sw::after{left:15px;opacity:1}
+
+.fade{animation:fade .26s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.stat{padding:13px 15px}
+.stat b{display:block;font-family:var(--c);font-size:24px;font-weight:800;line-height:1.05}
+.stat .eyebrow{margin-top:3px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;transition:.13s;font-family:inherit}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip.on{background:rgba(55,214,122,.11);border-color:rgba(55,214,122,.36);color:#7DEEAD}
+
+@media(max-width:1050px){.mhero{grid-template-columns:1fr}}
+@media(max-width:900px){
+ #app{grid-template-columns:1fr}
+ .rail{position:fixed;bottom:0;left:0;right:0;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:0 3px;background:rgba(7,10,11,.95);backdrop-filter:blur(20px);z-index:40}
+ .logo,.av{display:none}
+ .nav{flex-direction:row;justify-content:space-around;align-items:center}
+ .nb{width:auto;flex:1;height:54px;border-radius:0}
+ .nb span{display:none}
+ .nb.on::before{left:26%;right:26%;top:0;bottom:auto;width:auto;height:2.5px;border-radius:0 0 3px 3px}
+ main{padding-bottom:58px}
+ .top{padding:8px 12px;gap:7px;flex-wrap:wrap}
+ .brand b{font-size:14px}
+ .brand i{display:none}
+ .empf{order:3;width:100%;max-width:none;justify-content:flex-start}
+ .usr div i{display:none}
+ .usr div b{font-size:10px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .wrap{padding:10px 12px 24px}
+ .months{gap:2px;padding:7px 5px;grid-template-columns:repeat(6,1fr)}
+ .mo{padding:5px 2px}
+ .mo b{font-size:12px}
+ .hideM{display:none}
+ .tbl th,.tbl td{padding:8px 8px}
+ .urow{grid-template-columns:1fr auto;gap:7px;padding:10px 11px}
+ .urow .colm{display:none}
+ .mapscroll{min-width:900px}
+ .stat b{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside class="rail">
+    <div class="logo">S</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="av" id="avTop">RA</div>
+  </aside>
+  <main id="main">
+    <header class="top">
+      <div class="brand"><b>SCC Estratégia</b><i id="brandSub">plano 2026</i></div>
+      <div class="spacer"></div>
+      <div class="empf" id="empf"></div>
+      <div class="usr" id="usrBox"><div class="a" id="usrAv">RA</div><div><b id="usrNm">Roberto</b><i id="usrRl">CEO</i></div></div>
+    </header>
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+<div id="veil"></div>
+<aside id="drawer" aria-hidden="true"></aside>
+
+<script>
+(function(){
+"use strict";
+/* ====== BASE REAL (exportada do Scopi em 11/12/2026) ====== */
+var DB = {"empresas":[{"id":"DTL","nome":"DTL Ditec Telecomunicações Ltda","curto":"Ditec","cor":"#5B9DFF"},{"id":"RCL","nome":"RCL Rádio Clube de Lages","curto":"Clube","cor":"#37D67A"},{"id":"RAL","nome":"RAL Radio Araucária","curto":"Araucária","cor":"#FFB020"},{"id":"RUL","nome":"RUL Rádio Urubici","curto":"Urubici","cor":"#B58BFF"},{"id":"RNL","nome":"RNL Rádio Nevasca","curto":"Nevasca","cor":"#3ECFD6"},{"id":"RMS","nome":"Rádio Massa 92.1","curto":"Massa","cor":"#FF8A5B"},{"id":"RGL","nome":"Rádio Gralha","curto":"Gralha","cor":"#C9D64A"}],"inds":[{"cod":"1904","n":"Faturamento Bruto R$)","obj":"RENTABILIDADE","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"MARCO, Willians Silva","pol":"up","r":[467171.35,474943.88,579319.75,544072.24,685497.46,516903.35,566550.93,493823.75,573782.44,482719.97,null,null],"m":[516026.0,546027.0,606027.0,641027.0,646027.0,686027.0,675694.0,680793.0,685974.0,701023.0,701022.0,712992.0]},{"cod":"1905","n":"Faturamento Líquido (R$)","obj":"RENTABILIDADE","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"up","r":[451992.2,431076.76,534301.32,523804.4,640856.46,491084.93,532657.97,467981.96,533516.5,446640.64,null,null],"m":[457304.0,483891.0,537063.0,568079.0,572511.0,607959.0,598801.0,603320.0,607909.0,621247.0,621246.0,631855.0]},{"cod":"1932","n":"Faturamento Bruto ( R$)","obj":"RENTABILIDADE","div":"RCL","un":"R$","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"up","r":[484525.91,400523.24,456850.94,457959.79,504720.62,498029.97,534753.56,495398.99,492697.79,476856.38,null,null],"m":[467677.0,469106.0,507188.0,522889.0,561002.0,528056.0,512087.0,531304.0,495721.0,495721.0,527555.0,527556.0]},{"cod":"1933","n":"Faturamento Liquido ( R$)","obj":"RENTABILIDADE","div":"RCL","un":"R$","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE","pol":"up","r":[466840.42,385903.76,440138.51,441243.59,486297.98,477905.91,513971.33,477188.46,474713.83,459291.95,null,null],"m":[449127.0,450500.0,487071.0,502149.0,538751.0,507112.0,491776.0,510232.0,476059.0,476059.0,506630.0,506634.0]},{"cod":"1797","n":"Faturamento Bruto ( R$)","obj":"RENTABILIDADE","div":"RAL","un":"R$","coord":"ANDREA F.","resp":"JOSE CLEBER, LAIRTO, AGOSTINHO","pol":"up","r":[224389.7,152815.2,209910.86,154832.79,210651.59,244540.16,265235.76,233141.13,170552.16,192370.69,null,null],"m":[194307.0,194048.0,240540.0,240441.0,243226.0,263261.0,244044.0,270089.0,243642.0,222226.0,215088.0,248371.0]},{"cod":"1798","n":"Faturamento Liquido ( R$)","obj":"RENTABILIDADE","div":"RAL","un":"R$","coord":"ANDREA F.","resp":"JOSE CLEBER","pol":"up","r":[216199.42,147237.36,201224.81,149181.29,202962.74,236697.73,224337.12,223293.41,164326.94,183368.99,null,null],"m":[182649.0,182405.0,226107.0,226014.0,228632.0,247466.0,229401.0,253883.0,229023.0,208892.0,202182.0,233472.0]},{"cod":"1787","n":"Faturamento Bruto ( R$)","obj":"RENTABILIDADE","div":"RUL","un":"R$","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"up","r":[140050.09,88712.95,89716.98,101533.69,106605.48,110131.95,136535.96,120566.45,122675.13,123280.26,null,null],"m":[132091.0,115723.0,121311.0,117296.0,122964.0,127879.0,125169.0,113613.0,114363.0,115004.0,120415.0,120423.0]},{"cod":"1788","n":"Faturamento Liquido ( R$)","obj":"RENTABILIDADE","div":"RUL","un":"R$","coord":"ANDREA F.","resp":"JOACIR","pol":"up","r":[134937.91,85474.68,86442.07,97827.48,102714.17,106081.92,131552.2,116165.56,118109.87,118780.31,null,null],"m":[125948.0,110342.0,115670.0,111841.0,117245.0,121932.0,119348.0,108330.0,109044.0,109656.0,114815.0,114825.0]},{"cod":"2255","n":"Controle de Estoque","obj":"RENTABILIDADE","div":"RUL","un":"%","coord":"ANDREA F.","resp":"JOACIR, LAIRTO","pol":"up","r":[82.87,null,null,89.0,null,null,75.0,null,null,null,null,null],"m":[65.0,null,null,65.0,null,null,65.0,null,null,65.0,null,null]},{"cod":"2623","n":"Faturamento Bruto ( R$)","obj":"RENTABILIDADE","div":"RNL","un":"R$","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"up","r":[169106.79,103144.39,120192.87,140506.85,139990.77,138283.5,160154.29,126168.62,114325.33,123216.78,null,null],"m":[131437.0,124219.0,139475.0,152795.0,150215.0,149025.0,154439.0,146493.0,117666.0,121270.0,132079.0,146493.0]},{"cod":"3095","n":"Faturamento Liquido (R$)","obj":"RENTABILIDADE","div":"RNL","un":"R$","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"up","r":[162759.45,99279.63,115659.22,97352.93,133850.53,133185.39,154199.43,121538.08,110127.06,118719.29,null,null],"m":[126377.0,119437.0,134105.0,146912.0,144432.0,143288.0,148493.0,140853.0,113136.0,116601.0,126994.0,140852.0]},{"cod":"2648","n":"Controle de Estoque","obj":"RENTABILIDADE","div":"RNL","un":"%","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"up","r":[null,null,null,null,null,null,62.8,null,null,null,null,null],"m":[61.96,null,null,61.96,null,null,61.96,null,null,61.96,null,null]},{"cod":"1914","n":"Despesas Gerais","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"down","r":[407146.05,466909.04,507603.94,397169.94,546448.39,490520.64,424884.04,438665.57,490871.21,469777.29,null,null],"m":[483173.0,483448.0,572870.0,541131.0,558432.0,574182.0,552102.0,556407.0,556676.0,582846.0,583810.0,609616.0]},{"cod":"2172","n":"Despesas Operacionais","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"down","r":[406856.35,466909.04,462954.25,397169.94,533944.58,405074.37,424526.46,436262.47,490871.21,411456.45,null,null],"m":[464615.0,460302.0,526447.0,499770.0,522888.0,508630.0,503324.0,507798.0,506423.0,518382.0,519825.0,524518.0]},{"cod":"1915","n":"Despesas Pessoal %","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"DTL","un":"%","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"down","r":[40.33,56.53,40.72,35.37,33.58,43.82,38.63,45.39,41.27,39.68,null,null],"m":[47.1,41.62,37.54,35.83,40.35,32.95,33.48,33.65,33.15,33.75,34.69,34.56]},{"cod":"2719","n":"Despesas Pessoal R$","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"down","r":[182274.55,243702.95,217575.29,185253.91,215200.62,215170.86,205740.32,212408.02,220185.58,177212.94,null,null],"m":[215373.47,201398.42,201614.38,203528.36,230997.4,200295.33,200474.33,203018.34,201529.33,209698.34,215537.35,218380.35]},{"cod":"1916","n":"Margem Operacional Bruta (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"DTL","un":"%","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"up","r":[13.75,-1.99,16.64,27.6,21.06,22.07,22.45,13.86,10.97,15.22,null,null],"m":[-7.0,12.71,12.65,19.21,16.54,22.62,22.34,26.38,22.95,22.81,22.61,23.18]},{"cod":"1956","n":"Total  Despesas Gerais","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RCL","un":"R$","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"down","r":[359339.3,337215.19,496971.61,356798.8,392724.71,521078.05,394061.23,350146.35,357354.71,581264.33,null,null],"m":[404167.0,393238.0,431342.0,429647.0,434380.0,450543.0,410793.0,430450.0,397092.0,399769.0,425323.0,406347.0]},{"cod":"2174","n":"Total das Despesas Operacionais (R$)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RCL","un":"R$","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"down","r":[358365.17,335925.47,370613.56,355664.41,367991.0,374384.24,392454.89,345758.59,356102.32,440793.85,null,null],"m":[363934.0,346994.0,385531.0,374456.0,372530.0,391224.0,377226.0,397538.0,365491.0,368880.0,392766.0,368747.0]},{"cod":"1957","n":"Despesas Pessoal (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RCL","un":"%","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"down","r":[43.47,48.81,45.65,43.34,41.74,41.06,44.09,41.56,42.49,51.41,null,null],"m":[43.81,44.63,41.35,41.35,37.9,38.4,42.33,41.2,43.51,43.23,40.68,41.48]},{"cod":"2463","n":"Despesas Pessoal  (R$)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RCL","un":"R$","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"down","r":[202914.19,188361.93,200913.93,191234.78,202992.93,196242.13,226616.1,198338.08,201698.11,236123.93,null,null],"m":[196770.44,201052.45,201426.41,207637.41,204193.38,194753.38,208191.42,210207.41,207119.44,205807.43,206078.41,210152.41]},{"cod":"1958","n":"Margem Operacional Bruta (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RCL","un":"%","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"up","r":[26.04,16.32,19.21,22.36,27.09,24.54,26.59,30.18,28.98,14.99,null,null],"m":[28.45,32.34,35.76,34.08,38.89,35.81,32.04,32.63,32.24,31.56,35.9,35.71]},{"cod":"2522","n":"Despesas Gerais (R$)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RAL","un":"R$","coord":"ANDREA F.","resp":"JOSE CLEBER, LAIRTO, AGOSTINHO","pol":"down","r":[186336.1,143002.57,220675.43,173902.2,166212.85,192723.12,181485.54,176004.8,158660.06,148674.72,null,null],"m":[178445.0,179805.0,204763.0,198748.0,200133.0,238998.0,206931.0,201132.0,206421.0,186362.0,184299.0,202483.0]},{"cod":"2176","n":"Total das Despesas Operacionais (R$)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RAL","un":"R$","coord":"ANDREA F.","resp":"JOSE CLEBER, LAIRTO, AGOSTINHO","pol":"down","r":[186336.1,142648.23,202965.01,173902.2,166212.85,174708.64,181485.54,176004.8,158660.06,148674.72,null,null],"m":[171314.0,173435.0,187873.0,178310.0,186390.0,220268.0,188843.0,186458.0,199009.0,179152.0,174590.0,188985.0]},{"cod":"1808","n":"Despesas Pessoal (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RAL","un":"%","coord":"ANDREA F.","resp":"JOSE CLEBER, LAIRTO, AGOSTINHO","pol":"down","r":[40.4,56.23,44.68,60.26,43.69,38.3,42.89,36.5,54.93,36.14,null,null],"m":[48.1,50.85,41.63,42.13,41.79,38.77,40.68,38.57,40.97,44.63,46.01,40.25]},{"cod":"2473","n":"Despesas Pessoal  (R$ )","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RAL","un":"R$","coord":"ANDREA F.","resp":"JOSE CLEBER, LAIRTO, AGOSTINHO","pol":"down","r":[87350.55,82785.59,89915.94,89903.4,88676.38,90662.2,96211.83,81505.72,90268.89,66272.51,null,null],"m":[87861.48,92756.51,94121.42,95213.42,95553.42,95934.39,93330.41,97916.39,93832.41,93220.45,93016.46,93967.4]},{"cod":"1809","n":"Margem Operacional Bruta (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RAL","un":"%","coord":"ANDREA F.","resp":"JOSE CLEBER, LAIRTO, AGOSTINHO","pol":"up","r":[17.44,7.25,3.24,-11.75,21.53,29.34,19.73,24.39,7.53,22.18,null,null],"m":[10.33,9.17,22.78,24.25,21.79,20.06,20.91,-0.27,22.01,17.81,17.27,25.13]},{"cod":"1795","n":"Despesas Gerais","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RUL","un":"R$","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"down","r":[91573.64,86502.62,123831.72,91961.68,101330.61,110808.67,89071.3,88475.47,98447.1,83512.44,null,null],"m":[111278.0,102732.0,106654.0,100894.0,109785.0,106733.0,109435.0,99300.0,106137.0,99064.0,99188.0,109723.0]},{"cod":"2177","n":"Total das Despesas Operacionais (R$)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RUL","un":"R$","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"down","r":[91573.64,86183.64,106990.94,91761.1,97819.1,90590.36,89071.3,88343.47,98447.1,74944.73,null,null],"m":[97848.0,93924.0,97098.0,90689.0,99136.0,91915.0,97818.0,88627.0,102725.0,93414.0,92011.0,105945.0]},{"cod":"2589","n":"Despesas Pessoal  (R$ )","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RUL","un":"R$","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"down","r":[53123.1,49360.97,57494.02,58846.35,58627.77,55941.44,51163.96,52171.55,53448.73,45646.21,null,null],"m":[50335.4,52246.47,53030.46,52835.47,54389.46,53005.43,55402.46,50055.46,50660.46,54125.49,51645.45,52712.46]},{"cod":"1912","n":"Despesas Pessoal (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RUL","un":"%","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"down","r":[39.37,57.75,66.51,60.15,57.08,52.73,38.89,44.91,45.25,38.43,null,null],"m":[39.96,47.35,45.85,47.24,46.39,43.47,46.42,46.21,46.46,49.36,44.98,45.91]},{"cod":"152","n":"Margem Operacional Bruta (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RUL","un":"%","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"up","r":[35.0,3.43,-18.63,11.64,8.69,18.1,35.25,27.01,20.05,39.64,null,null],"m":[25.58,18.88,19.64,22.35,24.21,27.79,21.53,19.35,20.59,18.69,23.46,21.86]},{"cod":"2628","n":"Despesas Gerais","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RNL","un":"R$","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"down","r":[111091.07,90604.48,138078.49,98785.04,109440.87,110926.42,104804.64,86659.39,99980.1,77563.44,null,null],"m":[114995.0,109523.0,128091.0,124045.0,128388.0,133086.0,124656.0,121424.0,114526.0,108306.0,113511.0,123726.0]},{"cod":"2625","n":"Total das Despesas Operacionais (R$)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RNL","un":"R$","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"down","r":[111091.07,90604.48,119744.36,98785.04,109440.87,94129.65,104804.64,86659.39,99980.1,77563.44,null,null],"m":[107024.0,102355.0,108358.0,109985.0,117733.0,111451.0,110086.0,109158.0,102436.0,102040.0,104495.0,106564.0]},{"cod":"2626","n":"Despesas Pessoal  (R$ )","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RNL","un":"%","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"down","r":[47473.47,46917.95,51872.82,50324.05,53967.26,50060.52,50424.9,42184.38,57327.68,39154.76,null,null],"m":[48544.38,52001.44,53678.4,57008.39,53503.37,57610.4,56701.38,56353.4,53225.47,53354.46,54287.43,54669.39]},{"cod":"2627","n":"Despesas Pessoal (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RNL","un":"%","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"down","r":[29.17,47.26,44.85,51.69,40.32,37.59,32.7,34.71,52.06,32.98,null,null],"m":[38.41,43.54,40.03,38.8,37.04,40.21,38.18,40.01,47.05,45.76,42.75,38.81]},{"cod":"2629","n":"Margem Operacional Bruta (%)","obj":"SUSTENTABILIDADE DO NEGÓCIO","div":"RNL","un":"%","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"up","r":[34.37,12.29,0.53,2.85,21.31,32.09,34.68,31.55,12.78,37.28,null,null],"m":[18.49,17.48,22.23,27.88,21.49,25.08,28.59,25.37,12.85,15.76,20.78,27.14]},{"cod":"2376","n":"Ebitida Ditec (R$)","obj":"EBITDA","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"up","r":[111971.29,40191.13,147870.83,202306.32,196559.8,166550.95,179583.86,112784.94,139947.67,133289.05,null,null],"m":[80949.0,113947.0,121775.0,170529.0,154192.0,202609.0,198612.0,198729.0,205090.0,207609.0,206165.0,212989.0]},{"cod":"1924","n":"Ebitida Ditec (%)","obj":"EBITDA","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, AGOSTINHO","pol":"up","r":[24.77,9.32,27.68,38.62,30.67,33.91,33.71,24.1,26.23,29.84,null,null],"m":[17.7,23.55,22.67,30.02,26.93,33.33,33.17,37.68,33.74,33.42,33.19,33.71]},{"cod":"1925","n":"Inadimplência Geral","obj":"EBITDA","div":"DTL","un":"R$","coord":"ANDREA F.","resp":"LAIRTO, MARCO, Willians Silva, ANDREA FABRE","pol":"down","r":[6.81,6.95,5.86,8.09,8.89,7.21,8.45,9.65,7.39,7.11,null,null],"m":[8.3,7.84,7.07,7.07,7.79,7.76,7.94,8.36,8.18,8.06,8.12,8.16]},{"cod":"2367","n":"Ebitda Rádio Clube  Ltda   (R$)","obj":"EBITDA","div":"RCL","un":"R$","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"up","r":[129246.93,68424.22,90870.59,105566.35,139992.12,125445.61,145427.86,152725.25,145997.99,74701.74,null,null],"m":[107361.0,126022.0,155653.0,152376.0,192345.0,163272.0,138257.0,147480.0,133944.0,130555.0,163503.0,162523.0]},{"cod":"1948","n":"Ebitda Rádio Clube  Ltda   (%)","obj":"EBITDA","div":"RCL","un":"%","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, AGOSTINHO","pol":"up","r":[27.69,17.73,20.65,23.92,28.79,26.25,28.29,32.01,30.75,16.26,null,null],"m":[23.9,27.97,31.96,30.34,35.7,32.2,28.11,28.9,28.14,27.42,32.27,32.08]},{"cod":"1949","n":"Inadimplência (%)","obj":"EBITDA","div":"RCL","un":"%","coord":"ANDREA F.","resp":"CELESTE BASQUEROTE, LAIRTO, ANDREA FABRE","pol":"down","r":[5.89,7.12,6.28,6.01,5.6,5.67,5.59,6.04,5.52,4.68,null,null],"m":[5.6,5.6,5.6,5.6,5.6,5.6,5.6,5.6,5.6,5.6,5.6,4.96]},{"cod":"2370","n":"Ebitda Rádio Araucaria  Ltda   (R$)","obj":"EBITDA","div":"RAL","un":"R$","coord":"ANDREA F.","resp":"JOSE CLEBER, AGOSTINHO, LAIRTO","pol":"up","r":[40078.98,12015.59,7743.85,-17253.74,46339.12,72826.97,53395.31,57927.54,17270.19,47363.1,null,null],"m":[21058.0,18426.0,55427.0,58945.0,53639.0,53482.0,51711.0,79828.0,54273.0,40237.0,37804.0,63070.0]},{"cod":"1928","n":"Ebitda Rádio Araucaria  Ltda   (%)","obj":"EBITDA","div":"RAL","un":"%","coord":"ANDREA F.","resp":"JOSE CLEBER, AGOSTINHO, LAIRTO","pol":"up","r":[18.54,8.16,3.85,-11.57,22.83,30.77,23.8,25.94,10.51,25.83,null,null],"m":[11.53,10.1,24.51,26.08,23.46,21.61,22.54,31.44,23.7,19.26,18.7,27.01]},{"cod":"1929","n":"Inadimplência (%)","obj":"EBITDA","div":"RAL","un":"%","coord":"ANDREA F.","resp":"JOSE CLEBER, AGOSTINHO, ANDREA FABRE","pol":"down","r":[3.08,3.12,2.87,3.67,3.31,3.31,3.02,3.82,4.21,3.15,null,null],"m":[4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,3.6]},{"cod":"2375","n":"Ebitda Rádio Urubici  Ltda   (R$)","obj":"EBITDA","div":"RUL","un":"R$","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"up","r":[50385.04,4404.1,-15290.12,13716.73,11164.68,21834.69,50023.37,34466.67,26492.24,50380.9,null,null],"m":[35567.0,23624.0,25605.0,27988.0,31539.0,37310.0,28723.0,28767.0,25508.0,23467.0,30295.0,28093.0]},{"cod":"1794","n":"Ebitda Rádio Urubici  Ltda   (%)","obj":"EBITDA","div":"RUL","un":"%","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, AGOSTINHO","pol":"up","r":[37.34,5.15,-17.69,14.02,10.87,20.58,38.03,29.67,22.43,42.42,null,null],"m":[28.24,21.41,22.14,25.02,26.9,30.6,24.07,21.93,23.39,21.4,26.39,24.47]},{"cod":"1793","n":"Inadimplência (%)","obj":"EBITDA","div":"RUL","un":"%","coord":"ANDREA F.","resp":"JOACIR, LAIRTO, ANDREA FABRE","pol":"down","r":[5.45,7.32,5.56,5.34,5.3,4.72,4.99,5.82,5.24,5.3,null,null],"m":[8.0,9.13,8.71,7.89,7.89,7.34,7.86,9.0,8.76,7.9,7.6,7.64]},{"cod":"2612","n":"Ebitda Rádio Nevasca Ltda   (R$)","obj":"EBITDA","div":"RNL","un":"R$","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"up","r":[62543.07,17103.61,5063.71,8440.5,34276.53,48819.15,59981.34,44361.74,19377.94,50724.26,null,null],"m":[31806.0,29220.0,38514.0,50106.0,39791.0,44885.0,51653.0,44671.0,22624.0,26616.0,34949.0,47263.0]},{"cod":"2613","n":"Ebitda Rádio Navasca  Ltda   (%)","obj":"EBITDA","div":"RNL","un":"%","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, AGOSTINHO","pol":"up","r":[38.43,17.23,4.38,8.67,25.61,36.66,38.9,36.5,17.6,42.73,null,null],"m":[25.17,24.46,28.72,34.11,27.55,31.33,34.78,31.71,20.0,22.83,27.52,33.56]},{"cod":"2614","n":"Inadimplência (%)","obj":"EBITDA","div":"RNL","un":"%","coord":"ANDREA F.","resp":"LILIANE NUNES, LAIRTO, ANDREA FABRE","pol":"down","r":[11.03,11.47,11.6,9.32,7.84,7.2,6.93,7.48,7.54,7.95,null,null],"m":[9.1,9.1,9.1,9.1,9.1,9.1,9.1,9.1,9.1,9.1,9.1,8.16]},{"cod":"2143","n":"Recorrência (Público)","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"LAIRTO, Willians Silva, MARCO","pol":"up","r":[264849.93,274505.52,366492.58,295710.42,304324.91,300177.16,342372.78,294032.4,347008.84,245277.68,null,null],"m":[264500.0,267145.0,269816.45,272514.61,275239.76,277992.16,280772.08,286387.52,292115.27,297957.58,302426.94,303939.08]},{"cod":"2146","n":"Recorrência (Privado)","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"LAIRTO, Willians Silva, MARCO","pol":"up","r":[202321.42,198218.8,274147.29,221863.86,238440.71,249117.14,219883.9,241086.8,228353.35,237541.33,null,null],"m":[212500.0,214625.0,216771.25,218938.96,221128.35,223339.64,225573.03,230084.49,234686.18,239379.91,242970.6,244805.67]},{"cod":"2148","n":"Faturamento Vendas (Público/Privado)","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"LAIRTO, Willians Silva, MARCO","pol":"up","r":[9975.0,11363.51,15934.35,55255.1,171352.14,12932.04,2190.74,2973.7,46593.56,6228.09,null,null],"m":[31026.0,44256.0,97439.0,122572.0,122660.0,152695.0,137347.0,129319.0,122171.0,123684.0,110628.0,114246.0]},{"cod":"2725","n":"Executivo Regional Litoral Sul (ÁREAS 48 E 51) - SC E RS","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"Willians Silva, LAIRTO, MARCO","pol":"up","r":[87201.51,99971.74,119272.33,105407.48,81113.23,76331.68,78980.78,83424.44,81420.99,81883.36,null,null],"m":[104978.71,111082.02,123288.23,130408.52,131425.71,139563.18,137461.07,138498.39,139552.4,142613.92,142613.72,145048.86]},{"cod":"2726","n":"Executivo Regional Litoral Norte (ÁREAS 47 E 41) SC E PR","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"Willians Silva, LAIRTO, MARCO","pol":"up","r":[135795.95,129415.42,129047.45,180426.27,302440.71,125306.43,149074.96,144560.91,193506.45,141026.15,null,null],"m":[152485.12,161350.38,179080.32,189422.78,190900.27,202720.23,199666.84,201173.59,202704.57,207151.24,207151.24,210688.36]},{"cod":"2727","n":"Executivo Regional Serras (ÁREAS 49 E 54) SC E RS","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"Willians Silva, LAIRTO, MARCO","pol":"up","r":[58772.69,65113.7,74682.51,71789.39,84487.24,64162.87,127057.14,67904.98,98405.59,75150.76,null,null],"m":[66608.47,70480.99,78225.77,82743.56,83388.96,88552.14,87218.36,87876.54,88545.3,90487.82,90487.69,92032.78]},{"cod":"3050","n":"Contas Corporativas","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"Willians Silva, LAIRTO, MARCO","pol":"up","r":[167442.91,162484.69,242820.73,195955.71,198865.44,206189.88,202149.72,197320.82,197320.83,173324.48,null,null],"m":[173503.3,183590.53,203764.31,215532.35,217213.5,230662.69,227188.43,228902.87,230644.87,235704.8,235704.46,239718.13]},{"cod":"2728","n":"Outras Regiões","obj":"AUMENTAR FATURAMENTO","div":"DTL","un":"R$","coord":"BETO","resp":"Willians Silva, LAIRTO, MARCO","pol":"up","r":[17958.33,17958.33,17958.33,18470.53,17958.23,11974.46,4708.33,4708.33,4708.33,4708.33,null,null],"m":[18450.4,19523.08,21668.37,22919.79,23098.56,24528.76,24159.3,24341.61,24526.86,25064.93,25064.89,25492.87]},{"cod":"1968","n":"VENDAS TOTAIS","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[660002.0,481077.0,723505.0,790805.0,417832.0,433312.0,381576.0,426520.36,393957.0,486926.0,647760.0,null],"m":[487916.0,652951.0,637892.0,687646.0,629512.0,464537.0,619375.0,465339.0,545811.0,618647.0,523414.0,234090.0]},{"cod":"1969","n":"VENDAS TOTAIS","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[660002.0,481077.0,723505.0,790805.0,417832.0,433312.0,381576.0,426520.36,393957.0,486926.0,647760.0,null],"m":[487916.0,652951.0,637892.0,687646.0,629512.0,464537.0,619375.0,465339.0,545811.0,618647.0,523414.0,234090.0]},{"cod":"1980","n":"DIRETOR","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[191711.0,73919.0,149372.0,250971.0,115330.0,122461.0,78456.0,46739.36,38245.0,106708.0,189910.0,null],"m":[59568.0,161358.0,134847.0,174642.0,115998.0,74802.0,86137.0,61482.0,117066.0,66357.0,82286.0,74678.0]},{"cod":"2347","n":"Vendas Diretas","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[63307.0,5623.0,68478.0,115824.0,6170.0,9777.8,5367.0,11123.0,5623.0,6767.0,15386.0,null],"m":[7496.0,64356.0,59908.0,53807.0,17894.0,10224.0,8291.0,9823.0,12895.0,6644.0,10327.0,1591.0]},{"cod":"2345","n":"Vendas Prefeituras","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[60800.0,32000.0,32000.0,70231.0,37426.0,40692.2,40350.0,1550.0,3170.0,4790.0,7269.0,null],"m":[0.0,50400.0,27300.0,62507.0,29400.0,18796.0,43785.0,32340.0,81480.0,32340.0,15225.0,30240.0]},{"cod":"1986","n":"Vendas Programas","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[1280.0,1280.0,1280.0,1280.0,1280.0,1280.0,1280.0,1280.0,1280.0,1280.0,3840.0,null],"m":[1280.0,1280.0,1280.0,1280.0,1280.0,1020.0,1280.0,1280.0,1280.0,1280.0,1280.0,1280.0]},{"cod":"1982","n":"Vendas ACAERT","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[66324.0,35016.0,47614.0,63636.0,70454.0,70711.0,31459.0,32786.36,28172.0,93871.0,163415.0,null],"m":[50792.0,45322.0,46359.0,57048.0,67424.0,44762.0,32781.0,18039.0,21411.0,26093.0,55454.0,41567.0]},{"cod":"1984","n":"Vendas ACAERT Governo","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[43146.0,21472.0,21588.0,47344.0,38163.0,33871.0,16522.0,20337.36,10444.0,83986.0,135441.0,null],"m":[32500.0,32500.0,32500.0,32500.0,32500.0,32500.0,0.0,0.0,0.0,0.0,32500.0,32500.0]},{"cod":"2348","n":"Vendas ACAERT  Importação","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"CELESTE BASQUEROTE","pol":"up","r":[23178.0,13544.0,26026.0,16292.0,32291.0,36840.0,14937.0,12449.0,17728.0,9885.0,27974.0,null],"m":[18292.0,12822.0,13859.0,24548.0,34924.0,12262.0,32781.0,18039.0,21411.0,26093.0,22954.0,9067.0]},{"cod":"1970","n":"EQUIPE COMERCIAL","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[254714.0,311040.0,429200.0,447742.0,230556.0,243937.0,237548.0,223587.0,246082.0,249996.0,247546.0,null],"m":[199350.0,338541.0,351516.0,329857.0,377941.0,271096.0,392575.0,254218.0,308840.0,306948.0,284837.0,154559.0]},{"cod":"1971","n":"Executivo Adilson Pereira","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[21150.0,0.0,62870.0,93156.0,10560.0,16800.0,7020.0,12060.0,2880.0,25020.0,2327.0,null],"m":[11836.0,41585.0,45769.0,46977.0,46977.0,26725.0,47840.0,10949.0,20385.0,16176.0,2027.0,0.0]},{"cod":"1988","n":"Executivo Adilson Silveira","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[15320.0,8113.0,7800.0,11400.0,650.0,10146.0,6360.0,19800.0,11200.0,13440.0,0.0,null],"m":[16512.0,23120.0,9226.0,5992.0,6216.0,19546.0,12096.0,21922.0,7488.0,10752.0,0.0,0.0]},{"cod":"1972","n":"Executivo Douglas Moraes","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[29012.0,49400.0,98334.0,46959.0,43950.0,55732.0,39770.0,45705.0,45432.0,23350.0,116050.0,null],"m":[46294.0,47871.0,78427.0,63014.0,69325.0,69597.0,64226.0,38900.0,63784.0,33670.0,96349.0,14280.0]},{"cod":"1975","n":"Executivo Éder Goulart","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[11430.0,75700.0,45030.0,36600.0,22890.0,780.0,5014.0,16500.0,24280.0,17400.0,1980.0,null],"m":[18277.0,40000.0,47268.0,48258.0,38860.0,12578.0,45396.0,33108.0,18253.0,38985.0,28456.0,15343.0]},{"cod":"1992","n":"Executivo José Florencio","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[9210.0,5400.0,10500.0,2400.0,0.0,8700.0,-4698.0,0.0,0.0,0.0,0.0,null],"m":[13560.0,20448.0,8571.0,13263.0,0.0,5989.0,61428.0,2839.0,18238.0,6500.0,0.0,0.0]},{"cod":"2378","n":"Executivo Pedro Arruda","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[33115.0,59528.0,166931.0,11303.0,52510.0,46715.0,49540.0,19176.0,76085.0,87674.0,58840.0,null],"m":[51817.0,67167.0,62715.0,44827.0,106876.0,38151.0,60439.0,38711.0,69151.0,99887.0,51890.0,4621.0]},{"cod":"3032","n":"Marlon Arruda","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,5340.0,34140.0,13460.0,9200.0,null],"m":[0.0,0.0,10000.0,10000.0,10000.0,10000.0,10000.0,12000.0,12000.0,13000.0,13000.0,80000.0]},{"cod":"1974","n":"Vendas Gerente Comercial","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[135477.0,112899.0,37735.0,245924.0,99996.0,105064.0,134542.0,105006.0,52065.0,69652.0,59149.0,null],"m":[41054.0,98350.0,89540.0,97526.0,99687.0,88510.0,91150.0,95789.0,99541.0,87978.0,93115.0,40315.0]},{"cod":"1976","n":"REPRESENTANTES","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[186643.0,81435.0,117839.0,68440.0,39084.0,46410.0,37770.0,115760.0,84720.0,103309.0,187336.0,null],"m":[198324.0,128430.0,128885.0,163015.0,104477.0,101037.0,125271.0,113566.0,95830.0,220103.0,133635.0,0.0]},{"cod":"1977","n":"Representante DPA","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[129849.0,37000.0,72366.0,50609.0,22520.0,25100.0,26700.0,31800.0,54140.0,38100.0,106720.0,null],"m":[164863.0,50493.0,57968.0,83911.0,52034.0,66178.0,105775.0,58464.0,39059.0,114509.0,34258.0,0.0]},{"cod":"1978","n":"Representante SE","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[56794.0,44435.0,45473.0,17831.0,16564.0,21310.0,11070.0,83960.0,30580.0,65209.0,80616.0,null],"m":[33461.0,77937.0,70917.0,79104.0,52443.0,34859.0,19496.0,55102.0,56771.0,105594.0,99377.0,0.0]},{"cod":"1990","n":"Classifone","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"R$","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[26934.0,14683.0,27094.0,23652.0,32862.0,20504.0,27802.0,40434.0,24910.0,26913.0,22968.0,null],"m":[30674.0,24622.0,22644.0,20132.0,31096.0,17602.0,15392.0,36073.0,24075.0,25239.0,22656.0,4853.0]},{"cod":"2246","n":"Contratos Cancelados","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"%","coord":"BETO","resp":"RODRIGO PENSO","pol":"down","r":[1.72,1.02,7.37,0.38,0.33,1.74,2.92,2.81,4.67,2.51,1.02,null],"m":[4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0]},{"cod":"2247","n":"Número de Visitas","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"quantidade","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[46.0,53.0,97.0,74.0,75.0,81.0,126.0,131.0,176.0,68.0,96.0,null],"m":[150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0]},{"cod":"3042","n":"Número de proposta lançadas","obj":"AUMENTAR FATURAMENTO","div":"RCL","un":"quantidade","coord":"BETO","resp":"RODRIGO PENSO","pol":"up","r":[144.0,130.0,185.0,183.0,135.0,145.0,180.0,176.0,162.0,163.0,154.0,null],"m":[100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0]},{"cod":"2091","n":"VENDAS TOTAIS","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[276254.0,152143.0,352473.0,228318.0,161559.0,258801.0,135186.0,159551.0,184065.0,189559.0,325168.0,null],"m":[249010.5,282586.5,224270.5,266259.5,257415.5,262005.5,258752.71,209840.5,208085.5,200583.5,259906.5,271428.5]},{"cod":"2092","n":"DIRETOR","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[104485.0,104142.0,223388.0,159546.0,92038.0,131594.0,74505.0,95560.0,46311.0,79999.0,168686.0,null],"m":[72535.0,87344.0,97610.0,113676.0,109904.0,127105.0,92555.0,61205.0,62599.0,62134.0,84730.0,103273.0]},{"cod":"2350","n":"Vendas Diretas","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[23245.0,5700.0,149324.0,23541.0,6085.0,11200.0,15300.0,10050.0,9300.0,5700.0,10495.0,null],"m":[3135.0,8635.0,4114.0,2750.0,24663.0,44792.0,13200.0,8635.0,5599.0,9634.0,4230.0,9000.0]},{"cod":"2355","n":"Vendas Acaert","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[34491.0,21472.0,21588.0,38603.0,35725.0,24596.0,12842.0,10141.0,15069.0,65361.0,123674.0,null],"m":[35500.0,35500.0,35500.0,35500.0,35500.0,35500.0,35500.0,0.0,0.0,0.0,35500.0,35500.0]},{"cod":"2352","n":"Vendas Prefeituras","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[24000.0,56586.0,28000.0,32000.0,32000.0,35200.0,33600.0,1600.0,1600.0,0.0,1600.0,null],"m":[24000.0,24000.0,24000.0,24000.0,24000.0,24000.0,24000.0,24000.0,24000.0,24000.0,24000.0,24000.0]},{"cod":"2094","n":"Vendas Importação","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[22749.0,20384.0,24476.0,65402.0,18228.0,60598.0,12763.0,72329.0,20342.0,8938.0,32917.0,null],"m":[9900.0,19209.0,33996.0,51426.0,25741.0,22813.0,19855.0,28570.0,33000.0,28500.0,21000.0,34773.0]},{"cod":"2865","n":"Vendas Exportação","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,1440.0,0.0,0.0,0.0,null],"m":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"cod":"2351","n":"VENDAS TOTAIS DA EQUIPE","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[83659.0,37407.0,96685.0,55717.0,57656.0,123367.0,26883.0,39943.0,133514.0,83940.0,113362.0,null],"m":[81475.5,117091.5,106351.5,107964.5,115251.5,92122.5,103293.71,101879.5,113928.5,102377.5,136803.5,113231.5]},{"cod":"3046","n":"Executiva Áurea Total","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[60473.0,40780.0,69153.0,39406.0,24255.0,85918.0,5258.0,31944.0,33391.0,16575.0,98166.0,null],"m":[59524.5,67320.5,56580.5,58193.5,65480.5,42351.5,53077.5,49608.5,61656.5,50105.5,84531.5,63459.5]},{"cod":"2098","n":"Áurea Pereira - Diretas","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[38426.0,40780.0,69153.0,39406.0,0.0,63901.0,4045.0,31944.0,33391.0,15860.0,95351.0,null],"m":[49969.0,57765.0,47025.0,48638.0,55925.0,32796.0,43522.0,40053.0,52101.0,40550.0,74976.0,53904.0]},{"cod":"2796","n":"Áurea - Importação","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[22047.0,0.0,0.0,0.0,24255.0,22017.0,1213.0,0.0,0.0,715.0,2815.0,null],"m":[9555.5,9555.5,9555.5,9555.5,9555.5,9555.5,9555.5,9555.5,9555.5,9555.5,9555.5,9555.5]},{"cod":"3047","n":"Executivo Guilherme Total","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[9956.0,-5373.0,8800.0,7011.0,11302.0,19444.0,21200.0,7999.0,26124.0,13933.0,1800.0,null],"m":[6980.0,18800.0,18800.0,18800.0,18800.0,18800.0,18800.0,18800.0,18800.0,18800.0,18800.0,18800.0]},{"cod":"2848","n":"Guilherme Melo - Diretas","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[9956.0,-5373.0,6000.0,7011.0,11302.0,19444.0,21200.0,7999.0,26124.0,13933.0,1800.0,null],"m":[5980.0,17800.0,17800.0,17800.0,17800.0,17800.0,17800.0,17800.0,17800.0,17800.0,17800.0,17800.0]},{"cod":"2988","n":"Guilherme Melo - Importação","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[0.0,0.0,2800.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0]},{"cod":"3048","n":"Executivo Fabio Total","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[13230.0,2000.0,18732.0,9300.0,22099.0,18005.0,425.0,0.0,-1477.0,0.0,0.0,null],"m":[14971.0,30971.0,30971.0,30971.0,30971.0,30971.0,31416.21,33471.0,0.0,0.0,0.0,0.0]},{"cod":"2854","n":"Fabio Augusto - Diretas","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[13230.0,2000.0,16149.0,9300.0,22099.0,7155.0,425.0,0.0,-1477.0,0.0,0.0,null],"m":[11500.0,27500.0,27500.0,27500.0,27500.0,27500.0,27945.21,30000.0,0.0,0.0,0.0,0.0]},{"cod":"2989","n":"Fabio Augusto - Importação","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[0.0,0.0,2583.0,0.0,0.0,10850.0,0.0,0.0,0.0,0.0,0.0,null],"m":[3471.0,3471.0,3471.0,3471.0,3471.0,3471.0,3471.0,3471.0,0.0,0.0,0.0,0.0]},{"cod":"3130","n":"Executivo Lucas Aguirre","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,15836.0,25085.0,3296.0,null],"m":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,16736.0,16736.0,16736.0,15486.0]},{"cod":"3132","n":"Executivo Jullyan Salmoria","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,59640.0,28347.0,10100.0,null],"m":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,16736.0,16736.0,16736.0,15486.0]},{"cod":"2353","n":"REPRESENTANTES","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[88110.0,10594.0,32400.0,13055.0,11865.0,3840.0,33798.0,24048.0,4240.0,25620.0,43120.0,null],"m":[95000.0,78151.0,20309.0,44619.0,32260.0,42778.0,62904.0,46756.0,31558.0,36072.0,38373.0,54924.0]},{"cod":"2099","n":"Representante DPA","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[72000.0,3100.0,19600.0,10680.0,4800.0,2340.0,17478.0,4500.0,-1420.0,-1980.0,17800.0,null],"m":[87000.0,31075.0,13068.0,24398.0,23760.0,36278.0,45000.0,26137.0,18238.0,26137.0,19325.0,38940.0]},{"cod":"2354","n":"Representante SE","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"R$","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[16110.0,7494.0,12800.0,2375.0,7065.0,1500.0,16320.0,19548.0,5660.0,27600.0,25320.0,null],"m":[8000.0,47076.0,7241.0,20221.0,8500.0,6500.0,17904.0,20619.0,13320.0,9935.0,19048.0,15984.0]},{"cod":"2203","n":"Número de Visitas Equipe Comercial","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"%","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[123.0,167.0,214.0,148.0,148.0,216.0,161.0,158.0,242.0,198.0,null,null],"m":[150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0,150.0]},{"cod":"3038","n":"Número de Propostas no mercado","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"%","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[90.0,116.0,110.0,119.0,85.0,116.0,91.0,88.0,103.0,115.0,null,null],"m":[115.0,115.0,115.0,115.0,115.0,115.0,115.0,115.0,115.0,115.0,115.0,115.0]},{"cod":"3039","n":"Número de Negócios Fechados","obj":"AUMENTAR FATURAMENTO","div":"RAL","un":"%","coord":"BETO","resp":"JOSE CLEBER","pol":"up","r":[41.0,27.0,34.0,39.0,30.0,45.0,28.0,49.0,55.0,49.0,null,null],"m":[42.0,42.0,42.0,42.0,42.0,42.0,42.0,42.0,42.0,42.0,42.0,42.0]},{"cod":"1907","n":"VENDAS TOTAIS","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[80978.0,163309.0,118758.0,284117.0,125315.0,192495.0,109106.0,115234.0,109383.0,108509.0,165839.0,null],"m":[81000.0,163000.0,120000.0,250000.0,140000.0,180000.0,108692.0,108692.0,108692.0,108692.0,103117.0,90080.0]},{"cod":"1910","n":"DIRETOR","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[46219.0,73010.0,56237.0,75463.0,90782.0,147349.0,81874.0,83360.0,66413.0,64936.0,111301.0,null],"m":[47587.0,71487.0,65000.0,65000.0,96487.0,76487.0,65179.0,65179.0,65179.0,65179.0,59604.0,46567.0]},{"cod":"2363","n":"Vendas Diretas","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[26880.0,63916.0,45370.0,52736.0,75512.0,132224.0,77205.0,74796.0,63852.0,29597.0,64569.0,null],"m":[27587.0,62487.0,45000.0,45000.0,86487.0,56487.0,65179.0,65179.0,65179.0,65179.0,49604.0,36567.0]},{"cod":"1908","n":"Vendas ACAERT","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[19339.0,9094.0,10867.0,22727.0,15270.0,15125.0,4669.0,8564.0,2561.0,35339.0,46732.0,null],"m":[20000.0,9000.0,20000.0,20000.0,10000.0,20000.0,0.0,0.0,0.0,0.0,10000.0,10000.0]},{"cod":"2602","n":"Vendas Totais da Equipe","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[30889.0,29049.0,59521.0,33642.0,31133.0,41646.0,22982.0,27374.0,38970.0,39823.0,48840.0,null],"m":[31000.0,29000.0,35000.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0]},{"cod":"2142","n":"Executivo Marionei Fioravante","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[19930.0,10989.0,25404.0,10800.0,14349.0,22128.0,14442.0,7334.0,14138.0,15530.0,27683.0,null],"m":[20000.0,11000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0]},{"cod":"2820","n":"Executivo Ramiris Hinckel","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[10959.0,18060.0,34117.0,22842.0,16784.0,19518.0,8540.0,20040.0,24832.0,24293.0,21157.0,null],"m":[11000.0,18000.0,15000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0,20000.0]},{"cod":"2364","n":"Vendas Prefeituras","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[0.0,61250.0,3000.0,175012.0,3400.0,3500.0,4250.0,4500.0,4000.0,3750.0,5698.0,null],"m":[1900.0,62000.0,19487.0,144487.0,3000.0,63000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0]},{"cod":"2832","n":"Vendas Prefeituras - Diretor Joacir","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[0.0,0.0,0.0,147684.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[0.0,0.0,16487.0,141487.0,0.0,60000.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"cod":"2834","n":"Vendas Prefeituras - Executivo Ramiris","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[0.0,3500.0,3000.0,27328.0,3400.0,3500.0,4250.0,4500.0,4000.0,3750.0,5698.0,null],"m":[1900.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0]},{"cod":"2833","n":"Vendas Prefeituras - Executivo Marionei","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[0.0,57750.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[0.0,59000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"cod":"1909","n":"EST - Classifone","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"R$","coord":"BETO","resp":"JOACIR","pol":"up","r":[3870.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[513.0,513.0,513.0,513.0,513.0,513.0,513.0,513.0,513.0,513.0,513.0,513.0]},{"cod":"2256","n":"Contratos Cancelados","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"%","coord":"BETO","resp":"JOACIR","pol":"down","r":[4.0,null,null,4.0,null,null,4.0,null,null,null,null,null],"m":[4.0,null,null,4.0,null,null,4.0,null,null,4.0,null,null]},{"cod":"2259","n":"Número de Visitas x Contratos Fechados","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"%","coord":"BETO","resp":"JOACIR","pol":"up","r":[80.0,80.0,85.0,80.0,85.0,80.0,80.0,75.0,75.0,75.0,null,null],"m":[75.0,75.0,75.0,75.0,75.0,75.0,75.0,75.0,75.0,75.0,75.0,75.0]},{"cod":"2258","n":"Assinaturas Digitais","obj":"AUMENTAR FATURAMENTO","div":"RUL","un":"%","coord":"BETO","resp":"JOACIR","pol":"up","r":[40.0,null,null,20.0,null,null,50.0,null,null,null,null,null],"m":[30.0,null,null,30.0,null,null,30.0,null,null,30.0,null,null]},{"cod":"2635","n":"VENDAS TOTAIS","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[139167.0,178904.0,146749.0,119291.0,119912.0,148247.0,128845.0,103495.0,114507.0,124434.0,180594.0,null],"m":[127500.0,179868.0,204579.0,162367.0,143123.0,144300.0,116600.0,118004.0,121560.0,124281.0,155881.0,161159.0]},{"cod":"2637","n":"Diretor","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[90292.0,108791.0,97824.0,87722.0,68301.0,92032.0,54435.0,35258.0,51709.0,84181.0,141028.0,null],"m":[67800.0,116368.0,139368.0,95368.0,74500.0,74600.0,45000.0,45000.0,45000.0,45000.0,74800.0,74980.0]},{"cod":"2638","n":"Vendas Diretas","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[61750.0,74967.0,78941.0,42811.0,30509.0,63949.0,36102.0,19723.0,44665.0,9050.0,44559.0,null],"m":[42000.0,42000.0,42000.0,42000.0,45000.0,45000.0,45000.0,45000.0,45000.0,45000.0,45000.0,45000.0]},{"cod":"2639","n":"Vendas Acaert","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[28542.0,31024.0,20883.0,46911.0,37792.0,28083.0,18333.0,15535.0,7044.0,75131.0,96469.0,null],"m":[25800.0,26368.0,27368.0,28368.0,29500.0,29600.0,0.0,0.0,0.0,0.0,29800.0,29980.0]},{"cod":"2819","n":"Vendas Prefeituras","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[0.0,2800.0,-2000.0,-2000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[0.0,48000.0,70000.0,25000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"cod":"2641","n":"Vendas Totais da Equipe","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[46831.0,67957.0,45925.0,29670.0,46482.0,53790.0,71992.0,64734.0,61214.0,37849.0,39191.0,null],"m":[57900.0,61500.0,63211.0,64999.0,66623.0,67700.0,69600.0,71004.0,74560.0,77281.0,79081.0,84179.0]},{"cod":"2642","n":"Executivo Adilson Alves","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[23587.0,34678.0,18378.0,15800.0,16159.0,22139.0,59099.0,32233.0,52210.0,15315.0,11286.0,null],"m":[20000.0,20500.0,21111.0,22799.0,23623.0,24100.0,24800.0,25200.0,25900.0,26200.0,26900.0,27900.0]},{"cod":"2849","n":"Executivo Luiz Agnaldo","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[23001.0,6622.0,11447.0,3120.0,29250.0,10000.0,12893.0,27600.0,8004.0,9702.0,7200.0,null],"m":[22900.0,23100.0,23800.0,23900.0,24100.0,24400.0,24900.0,25704.0,27760.0,29981.0,29981.0,32379.0]},{"cod":"2647","n":"Executivo Weslei Esquio","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[243.0,26657.0,16100.0,10750.0,1073.0,21651.0,0.0,4901.0,1000.0,12832.0,20705.0,null],"m":[15000.0,17900.0,18300.0,18300.0,18900.0,19200.0,19900.0,20100.0,20900.0,21100.0,22200.0,23900.0]},{"cod":"2862","n":"Classifone","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"R$","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[2044.0,2156.0,3000.0,1899.0,5129.0,2425.0,2418.0,3503.0,1584.0,2404.0,375.0,null],"m":[1800.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0]},{"cod":"2651","n":"Número de Visitas x Contratos Fechados","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"%","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[38.0,38.0,61.0,48.0,33.0,36.0,49.0,19.0,19.0,null,null,null],"m":[30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0]},{"cod":"2650","n":"Contratos Cancelados","obj":"AUMENTAR FATURAMENTO","div":"RNL","un":"%","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[0.0,9602.0,121.0,54508.0,0.0,25377.0,3138.0,935.0,10286.0,null,null,null],"m":[5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0]},{"cod":"2781","n":"Avaliar a satisfação através de pesquisa das Unidades de negócios","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"CLEYTON","pol":"up","r":[80.0,100.0,100.0,80.0,80.0,80.0,80.0,null,null,null,null,null],"m":[80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0]},{"cod":"2089","n":"Percentual de Disponibilidade de serviço Monitorados","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"JACQUES, MARCO, LAIRTO, Willians Silva","pol":"up","r":[99.99,99.98,99.99,99.97,99.95,99.87,99.95,99.98,99.98,99.99,99.95,null],"m":[99.95,99.95,99.95,99.95,99.95,99.95,99.95,99.95,99.95,99.95,99.95,99.95]},{"cod":"2154","n":"Percentual de Disponibilidade de Serviços Não Monitorados","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"JACQUES, MARCO, LAIRTO, Willians Silva","pol":"up","r":[99.95,99.74,99.97,99.99,99.92,98.04,99.8,99.54,99.89,99.89,99.95,null],"m":[97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0]},{"cod":"2156","n":"Percentual SLA Propostas","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"MARCO, LAIRTO, Willians Silva","pol":"up","r":[100.0,95.0,100.0,100.0,100.0,97.0,100.0,100.0,96.0,100.0,null,null],"m":[97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0,97.0]},{"cod":"2157","n":"Assertividade Orçamentos Propostos X Fechado","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"MARCO, LAIRTO, Willians Silva","pol":"up","r":[90.0,89.0,90.0,93.0,100.0,89.0,89.0,92.0,92.0,91.0,null,null],"m":[90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0]},{"cod":"2158","n":"Percentual SLA Pedido e Entrega","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"JACQUES, MARCO, LAIRTO, Willians Silva","pol":"up","r":[97.0,95.0,97.56,97.56,95.0,90.0,100.0,93.0,95.0,94.0,null,null],"m":[95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0]},{"cod":"2155","n":"Percentual de Chamados Atendidos dentro do SLA","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"JACQUES, MARCO, LAIRTO, Willians Silva","pol":"up","r":[98.0,95.0,98.0,96.5,96.0,95.5,97.5,97.0,96.5,96.0,97.0,null],"m":[95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0]},{"cod":"2402","n":"SLA Entrega equipe de gestão","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"MARCO, LAIRTO","pol":"up","r":[97.56,97.0,100.0,96.0,97.56,97.56,99.67,97.56,96.0,96.0,null,null],"m":[96.0,96.0,96.0,96.0,96.0,96.0,96.0,96.0,96.0,96.0,96.0,96.0]},{"cod":"2403","n":"Tempo de formalização contratual","obj":"ENTREGAS DE QUALIDADE","div":"DTL","un":"%","coord":"BETO","resp":"MARCO, LAIRTO, Willians Silva","pol":"up","r":[95.0,110.0,96.0,100.0,95.0,95.0,100.0,100.0,100.0,100.0,null,null],"m":[95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0,95.0]},{"cod":"2787","n":"Quantidade de Atendimento FM RCL (Inoperante)","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2369","n":"Seguidores/Utilizadores - aumentar o número em 10%","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"%","coord":"BETO","resp":"HANDERSON","pol":"up","r":[251361.0,null,null,260818.0,null,null,260749.0,null,null,null,null,null],"m":[241108.0,null,null,246988.0,null,null,252869.0,null,null,258750.0,null,null]},{"cod":"2248","n":"Curadoria Musical","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"quantidade","coord":"BETO","resp":"HANDERSON","pol":"up","r":[4.0,null,null,4.0,null,null,5.0,null,null,null,null,null],"m":[4.0,null,null,4.0,null,null,4.0,null,null,4.0,null,null]},{"cod":"2250","n":"Promoções","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"quantidade","coord":"BETO","resp":"HANDERSON","pol":"up","r":[12.0,null,null,15.0,null,null,12.0,null,null,null,null,null],"m":[4.0,null,null,4.0,null,null,4.0,null,null,4.0,null,null]},{"cod":"2251","n":"Campanhas Solidárias - Ações Sociais","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"quantidade","coord":"BETO","resp":"HANDERSON","pol":"up","r":[6.0,null,null,7.0,null,null,10.0,null,null,null,null,null],"m":[4.0,null,null,4.0,null,null,4.0,null,null,4.0,null,null]},{"cod":"2252","n":"Participação em Eventos e Ativação da Marca","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"quantidade","coord":"BETO","resp":"HANDERSON","pol":"up","r":[13.0,null,null,28.0,null,null,29.0,null,null,null,null,null],"m":[10.0,null,null,10.0,null,null,10.0,null,null,10.0,null,null]},{"cod":"2780","n":"Avaliar a satisfação através de pesquisa das Unidades de negócios","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"%","coord":"BETO","resp":"CLEYTON","pol":"up","r":[80.0,85.0,85.0,80.0,80.0,80.0,80.0,null,null,null,null,null],"m":[80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0]},{"cod":"2795","n":"Streamings (Indisponibilidade)","obj":"ENTREGAS DE QUALIDADE","div":"RCL","un":"Quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,2.0,1.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2373","n":"Seguidores/Utilizadores - aumentar o número em 10%","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"Quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[52373.0,null,null,53523.0,null,null,56012.0,null,null,56850.0,null,null],"m":[52500.0,null,null,53500.0,null,null,54950.0,null,null,56650.0,null,null]},{"cod":"2530","n":"Interação nas Redes sociais  (Soma geral)","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[42827.0,null,null,59784.0,null,null,89091.0,null,null,60650.0,null,null],"m":[12000.0,null,null,53500.0,null,null,35500.0,null,null,59000.0,null,null]},{"cod":"2800","n":"Campanhas Solidárias - Ações Sociais","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[0.0,3.0,1.0,2.0,1.0,1.0,1.0,3.0,2.0,2.0,2.0,null],"m":[0.0,1.0,1.0,1.0,1.0,1.0,0.0,2.0,2.0,2.0,2.0,0.0]},{"cod":"2207","n":"Número de Participações no Ar","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[18566.0,null,null,23250.0,null,null,19777.3,null,null,19107.0,null,null],"m":[15500.0,null,null,15000.0,null,null,14000.0,null,null,16000.0,null,null]},{"cod":"2209","n":"Participação em Eventos e Ativação da Marca","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[0.0,7.0,6.0,5.0,15.0,5.0,5.0,8.0,4.0,7.0,6.0,null],"m":[0.0,3.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,2.0]},{"cod":"2779","n":"Avaliar a satisfação através de pesquisa das Unidades de negócios","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"%","coord":"BETO","resp":"CLEYTON","pol":"up","r":[80.0,85.0,85.0,80.0,80.0,80.0,80.0,null,null,null,null,null],"m":[80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0]},{"cod":"2788","n":"Quantidade de Atendimento FM RAL (Inoperante)","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2794","n":"Streamings (Indisponibilidade)","obj":"ENTREGAS DE QUALIDADE","div":"RAL","un":"Quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[1.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2786","n":"Quantidade de Atendimento FM RUL (Inoperante)","obj":"ENTREGAS DE QUALIDADE","div":"RUL","un":"Quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2792","n":"Streamings (Indisponibilidade)","obj":"ENTREGAS DE QUALIDADE","div":"RUL","un":"Quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[2.0,1.0,2.0,0.0,0.0,1.0,1.0,0.0,2.0,0.0,0.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2603","n":"Participação em Eventos e Ativação da Marca","obj":"ENTREGAS DE QUALIDADE","div":"RUL","un":"quantidade","coord":"BETO","resp":"JOACIR","pol":"up","r":[3.0,3.0,3.0,3.0,2.0,2.0,3.0,3.0,4.0,2.0,null,null],"m":[2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0]},{"cod":"2584","n":"Seguidores/Utilizadores - aumentar o número em 10%","obj":"ENTREGAS DE QUALIDADE","div":"RUL","un":"Quantidade","coord":"BETO","resp":"JOACIR","pol":"up","r":[19672.0,null,null,21187.0,null,null,24300.0,null,null,null,null,null],"m":[17500.0,null,null,18500.0,null,null,19500.0,null,null,21000.0,null,null]},{"cod":"2777","n":"Avaliar a satisfação através de pesquisa das Unidades de negócios","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"%","coord":"BETO","resp":"CLEYTON","pol":"up","r":[80.0,100.0,100.0,82.0,82.0,81.0,81.0,null,null,null,null,null],"m":[80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0]},{"cod":"2791","n":"Streamings (Indisponibilidade)","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"Quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[2.0,0.0,0.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2790","n":"Quantidade de Atendimento FM Nevasca (Inoperante)","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"Quantidade","coord":"BETO","resp":"JACQUES","pol":"down","r":[1.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,null],"m":[3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"cod":"2618","n":"Promoções","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"quantidade","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[10.0,null,null,9.0,null,null,8.0,null,null,null,null,null],"m":[0.0,null,null,10.0,null,null,11.0,null,null,13.0,null,null]},{"cod":"2619","n":"Seguidores das Redes sociais","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"quantidade","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[300.0,null,null,463.0,null,null,null,null,null,null,null,null],"m":[0.0,null,null,1000.0,null,null,1000.0,null,null,1000.0,null,null]},{"cod":"2620","n":"Curadoria Musical","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"MInutos","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[48.0,null,null,40.0,null,null,null,null,null,null,null,null],"m":[0.0,null,null,35.0,null,null,40.0,null,null,45.0,null,null]},{"cod":"2665","n":"Número de Participações no Ar","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"quantidade","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[4934.0,null,null,8677.0,null,null,9249.0,null,null,null,null,null],"m":[0.0,null,null,1200.0,null,null,1200.0,null,null,1200.0,null,null]},{"cod":"2661","n":"Participação em Eventos e Ativação da Marca","obj":"ENTREGAS DE QUALIDADE","div":"RNL","un":"quantidade","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[1.0,null,null,1.0,null,null,1.0,null,null,null,null,null],"m":[0.0,null,null,1.0,null,null,1.0,null,null,2.0,null,null]},{"cod":"2117","n":"Produtos novos","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RCL","un":"Quantidade","coord":"BETO","resp":"HANDERSON","pol":"up","r":[0.0,null,null,1.0,null,null,0.0,null,null,null,null,null],"m":[0.0,null,null,1.0,null,null,0.0,null,null,1.0,null,null]},{"cod":"2526","n":"Produtos novos","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RAL","un":"Quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[1.0,null,null,null,null,null,2.0,null,null,null,null,null],"m":[1.0,null,null,null,null,null,1.0,null,null,null,null,null]},{"cod":"2799","n":"Promoções","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RAL","un":"Quantidade","coord":"BETO","resp":"RAFAEL VARGAS","pol":"up","r":[2.0,2.0,2.0,3.0,4.0,3.0,2.0,3.0,2.0,3.0,2.0,null],"m":[2.0,2.0,2.0,2.0,1.0,1.0,1.0,1.0,2.0,3.0,2.0,1.0]},{"cod":"1650","n":"Ações no Digital e Promoções","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RUL","un":"UNI","coord":"BETO","resp":"JOACIR","pol":"up","r":[5.0,4.0,5.0,4.0,4.0,4.0,6.0,4.0,8.0,4.0,null,null],"m":[4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0]},{"cod":"2121","n":"Produtos novos","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RUL","un":"Nº","coord":"BETO","resp":"JOACIR","pol":"up","r":[1.0,null,null,1.0,null,null,1.0,null,null,1.0,null,null],"m":[1.0,null,null,1.0,null,null,1.0,null,null,1.0,null,null]},{"cod":"2262","n":"Treinamentos Digital e jornalismo","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RUL","un":"quantidade","coord":"BETO","resp":"JOACIR","pol":"up","r":[1.0,null,null,1.0,null,null,1.0,null,null,null,null,null],"m":[1.0,null,null,1.0,null,null,1.0,null,null,1.0,null,null]},{"cod":"2663","n":"Ações no Digital","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RNL","un":"UNI","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[1.0,null,null,1.0,null,null,1.0,null,null,null,null,null],"m":[0.0,null,null,1.0,null,null,1.0,null,null,1.0,null,null]},{"cod":"2662","n":"Treinamentos Digital e jornalismo","obj":"TECNOLOGIA E SOLUÇÕES INOVADORAS","div":"RNL","un":"quantidade","coord":"BETO","resp":"LILIANE NUNES","pol":"up","r":[1.0,null,null,null,null,null,1.0,null,null,null,null,null],"m":[1.0,null,null,null,null,null,1.0,null,null,null,null,null]},{"cod":"2173","n":"Giro de Estoque","obj":"MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS","div":"DTL","un":"numero","coord":"BETO","resp":"MARCO, LAIRTO, Willians Silva","pol":"up","r":[0.15,0.16,0.2,0.19,0.23,0.17,0.18,0.16,0.18,0.19,0.27,null],"m":[0.16,0.16,0.16,0.17,0.17,0.17,0.18,0.18,0.18,0.18,0.19,0.19]},{"cod":"2264","n":"Treinamentos","obj":"DESENVOLVIMENTO DE COMPETENCIAS","div":"RUL","un":"%","coord":"LAIRTO","resp":"JOACIR","pol":"up","r":[6.0,null,null,5.0,null,null,6.0,null,null,null,null,null],"m":[5.0,null,null,5.0,null,null,5.0,null,null,5.0,null,null]},{"cod":"343","n":"ATRAIR E RETER TALENTOS","obj":"ATRAIR E RETER TALENTOS","div":"DTL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, MARCO, LAIRTO, LUCELIA, Willians Silva","pol":"down","r":[3.57,3.33,3.85,7.14,8.82,3.13,0.0,null,null,null,null,null],"m":[null,null,null,null,null,null,null,null,null,null,null,null]},{"cod":"3083","n":"Turnover Ditec","obj":"ATRAIR E RETER TALENTOS","div":"DTL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, MARCO, LAIRTO, Willians Silva","pol":"down","r":[10.75,null,null,19.15,null,null,null,null,null,null,null,null],"m":[6.9,null,null,6.9,null,null,6.9,null,null,6.9,null,null]},{"cod":"1965","n":"ATRAIR E RETER TALENTOS","obj":"ATRAIR E RETER TALENTOS","div":"RCL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, LUCELIA","pol":"down","r":[0.0,2.08,0.0,0.0,0.0,0.0,4.55,null,null,null,null,null],"m":[null,null,null,null,null,null,null,null,null,null,null,null]},{"cod":"3084","n":"Turnover Rádio Clube","obj":"ATRAIR E RETER TALENTOS","div":"RCL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, CELESTE BASQUEROTE","pol":"down","r":[2.08,null,null,0.0,null,null,null,null,null,null,null,null],"m":[4.0,null,null,4.0,null,null,4.0,null,null,4.0,null,null]},{"cod":"444","n":"ATRAIR E RETER TALENTOS","obj":"ATRAIR E RETER TALENTOS","div":"RAL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, JOSE CLEBER, LUCELIA","pol":"down","r":[5.0,0.0,0.0,5.0,0.0,0.0,12.5,null,null,null,null,null],"m":[null,null,null,null,null,null,null,null,null,null,null,null]},{"cod":"3085","n":"Turnover Rádio Araucária","obj":"ATRAIR E RETER TALENTOS","div":"RAL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, JOSE CLEBER","pol":"down","r":[5.0,null,null,5.0,null,null,null,null,null,null,null,null],"m":[12.8,null,null,12.8,null,null,12.8,null,null,12.8,null,null]},{"cod":"2596","n":"ATRAIR E RETER TALENTOS","obj":"ATRAIR E RETER TALENTOS","div":"RUL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, JOACIR, LUCELIA","pol":"down","r":[0.0,6.25,0.0,0.0,0.0,7.14,0.0,null,null,null,null,null],"m":[null,null,null,null,null,null,null,null,null,null,null,null]},{"cod":"3087","n":"Turnover Rádio Urubici","obj":"ATRAIR E RETER TALENTOS","div":"RUL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, JOACIR","pol":"down","r":[6.25,null,null,7.14,null,null,10.0,null,null,null,null,null],"m":[10.0,null,null,10.0,null,null,10.0,null,null,10.0,null,null]},{"cod":"2632","n":"ATRAIR E RETER TALENTOS","obj":"ATRAIR E RETER TALENTOS","div":"RNL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS, LUCELIA","pol":"down","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,null,null,null,null,null],"m":[null,null,null,null,null,null,null,null,null,null,null,null]},{"cod":"3088","n":"Turnover Rádio Nevasca","obj":"ATRAIR E RETER TALENTOS","div":"RNL","un":"%","coord":"LAIRTO","resp":"GESTÃO DE PESSOAS","pol":"down","r":[0.0,null,null,0.0,null,null,null,null,null,null,null,null],"m":[12.0,null,null,12.0,null,null,12.0,null,null,12.0,null,null]}],"projs":[{"st":"Não iniciado","pg":"0%","n":"Ter plano consistente de atuação da equipe comercial - Clube","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Diversificar as receitas com produtos integrados ao SCC SERRA (rádio + digital + eventos + painel LED + Portal) e projetos especiais - Clube","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RCL","coord":"RENATA","pi":"04/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Ampliar e fidelizar a carteira de anunciantes ativos, aumentando e a renovação de contratos - Clube","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RCL","coord":"RENATA","pi":"04/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Ter plano consistente de atuação da equipe comercial - Massa Lages","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"7"},{"st":"Não iniciado","pg":"0%","n":"Diversificar as receitas com produtos integrados ao SCC SERRA (rádio + digital + eventos + painel LED + Portal) e projetos especiais - Massa Lages","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Ampliar e fidelizar a carteira de anunciantes ativos, aumentando e a renovação de contratos - Massa Lages","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"9"},{"st":"Não iniciado","pg":"0%","n":"Ter plano consistente de atuação da equipe comercial - Gralha","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"8"},{"st":"Não iniciado","pg":"0%","n":"Diversificar as receitas com produtos integrados ao SCC SERRA (rádio + digital + eventos + painel LED + Portal) e projetos especiais - Gralha","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"9"},{"st":"Não iniciado","pg":"0%","n":"Ampliar e fidelizar a carteira de anunciantes ativos, aumentando e a renovação de contratos - Gralha","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"7"},{"st":"Não iniciado","pg":"0%","n":"Ter plano consistente de atuação da equipe comercial - Nevasca","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"13"},{"st":"Não iniciado","pg":"0%","n":"Diversificar as receitas com produtos integrados ao SCC SERRA (rádio + digital + eventos + painel LED + Portal) e projetos especiais - Nevasca","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"9"},{"st":"Não iniciado","pg":"0%","n":"Ampliar e fidelizar a carteira de anunciantes ativos, aumentando e a renovação de contratos - Nevasca","obj":"Crescer o faturamento anual em relação ao ano anterior","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"7"},{"st":"Não iniciado","pg":"0%","n":"Otimizar os processos chave da emissora, com apoio de inteligência artificial, reduzindo retrabalho e mantendo os custos dentro do orçamento - Clube","obj":"Otimizar processos e recursos de forma sustentável à médio e longo prazo","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Otimizar os processos chave da emissora, com apoio de inteligência artificial, reduzindo retrabalho e mantendo os custos dentro do orçamento - Massa Lages","obj":"Otimizar processos e recursos de forma sustentável à médio e longo prazo","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"8"},{"st":"Não iniciado","pg":"0%","n":"Otimizar os processos chave da emissora, com apoio de inteligência artificial, reduzindo retrabalho e mantendo os custos dentro do orçamento - Gralha","obj":"Otimizar processos e recursos de forma sustentável à médio e longo prazo","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Otimizar os processos chave da emissora, com apoio de inteligência artificial, reduzindo retrabalho e mantendo os custos dentro do orçamento - Nevasca","obj":"Otimizar processos e recursos de forma sustentável à médio e longo prazo","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"8"},{"st":"Não iniciado","pg":"0%","n":"Ampliar o alcance e o engajamento nas plataformas digitais - Clube","obj":"Ampliar a audiência e o engajament multiplataforma","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Ampliar o alcance e o engajamento nas plataformas digitais - Massa","obj":"Ampliar a audiência e o engajament multiplataforma","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"9"},{"st":"Não iniciado","pg":"0%","n":"Ampliar o alcance e o engajamento nas plataformas digitais - Gralha","obj":"Ampliar a audiência e o engajament multiplataforma","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Ampliar o alcance e o engajamento nas plataformas digitais - Nevasca","obj":"Ampliar a audiência e o engajament multiplataforma","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"4"},{"st":"Não iniciado","pg":"0%","n":"Ampliar a relevância da programação com conteúdo regional, ampliando a audiência - Clube","obj":"Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Ampliar a relevância da programação com conteúdo regional, ampliando a audiência - Massa","obj":"Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"14"},{"st":"Não iniciado","pg":"0%","n":"Ampliar a relevância da programação com conteúdo regional, ampliando a audiência - Gralha","obj":"Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Ampliar a relevância da programação com conteúdo regional, ampliando a audiência - Nevasca","obj":"Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"14"},{"st":"Não iniciado","pg":"0%","n":"Elevar o engajamento das equipes e cultura de excelência promovendo ambiente de trabalho colaborativo alinhado aos valores do grupo SCC - Clube","obj":"Fortalecer a cultura de excelência e o engajamento das equipes","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Elevar o engajamento das equipes e cultura de excelência promovendo ambiente de trabalho colaborativo alinhado aos valores do grupo SCC - Massa","obj":"Fortalecer a cultura de excelência e o engajamento das equipes","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"7"},{"st":"Não iniciado","pg":"0%","n":"Elevar o engajamento das equipes e cultura de excelência promovendo ambiente de trabalho colaborativo alinhado aos valores do grupo SCC - Gralha","obj":"Fortalecer a cultura de excelência e o engajamento das equipes","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Elevar o engajamento das equipes e cultura de excelência promovendo ambiente de trabalho colaborativo alinhado aos valores do grupo SCC - Nevasca","obj":"Fortalecer a cultura de excelência e o engajamento das equipes","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"4"},{"st":"Não iniciado","pg":"0%","n":"Desenvolver competências técnicas e comportamentais das equipes alinhadas a cultura da empresa - Clube","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Estabelecer iniciativas para atrair, desenvolver e reter os profissionais qualificados alinhados a cultura da empresa - Clube","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RCL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Desenvolver competências técnicas e comportamentais das equipes alinhadas a cultura da empresa - Massa","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Estabelecer iniciativas para atrair, desenvolver e reter os profissionais qualificados alinhados a cultura da empresa - Massa","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RMS","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"6"},{"st":"Não iniciado","pg":"0%","n":"Desenvolver competências técnicas e comportamentais das equipes alinhadas a cultura da empresa - Gralha","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Estabelecer iniciativas para atrair, desenvolver e reter os profissionais qualificados alinhados a cultura da empresa - Gralha","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RGL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Desenvolver competências técnicas e comportamentais das equipes alinhadas a cultura da empresa - Nevasca","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Não iniciado","pg":"0%","n":"Estabelecer iniciativas para atrair, desenvolver e reter os profissionais qualificados alinhados a cultura da empresa - Nevasca","obj":"Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","div":"RNL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"5"},{"st":"Andamento no prazo","pg":"0%","n":"Posicionamento de marca e MKT","obj":"Crescer com sustentabilidade","div":"DTL","coord":"RENATA","pi":"03/12/2026","ri":"03/12/2026","pf":"10/12/2027","rf":"","ac":"17"},{"st":"Não iniciado","pg":"0%","n":"Nosso cliente deve perceber valor agregado e qualidade dos nossos produtos e soluções","obj":"Crescer com sustentabilidade","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"9"},{"st":"Não iniciado","pg":"0%","n":"Ter portfólio competitivo com produto escalável e rentável","obj":"Crescer com sustentabilidade","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"9"},{"st":"Não iniciado","pg":"0%","n":"Desenvolver (manter) soluções integradas e inovadoras","obj":"Crescer com sustentabilidade","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"8"},{"st":"Não iniciado","pg":"0%","n":"Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos","obj":"Excelência na Gestão","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"59"},{"st":"Não iniciado","pg":"0%","n":"Ter estratégias para fidelização dos clientes atuais","obj":"Fidelizar e expandir a base de clientes com credibilidade e rentabilidade","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"19"},{"st":"Não iniciado","pg":"0%","n":"Ter estratégias de atração de novos clientes","obj":"Fidelizar e expandir a base de clientes com credibilidade e rentabilidade","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"7"},{"st":"Não iniciado","pg":"0%","n":"Manter e ampliar as iniciativas de sustentabilidade e responsabilidade social","obj":"Atrair, desenvolver e cuidar das pessoas","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"8"},{"st":"Não iniciado","pg":"0%","n":"Focar no desenvolvimento de competências, engajamento e retenção de talentos","obj":"Atrair, desenvolver e cuidar das pessoas","div":"DTL","coord":"RENATA","pi":"01/02/2027","ri":"","pf":"10/12/2027","rf":"","ac":"8"},{"st":"Não iniciado","pg":"0%","n":"Fortalecer cultura, pertencimento e comunicação interna","obj":"Atrair, desenvolver e cuidar das pessoas","div":"DTL","coord":"RENATA","pi":"","ri":"","pf":"","rf":"","ac":""}],"objs2026":["ATRAIR E RETER TALENTOS","AUMENTAR FATURAMENTO","DESENVOLVIMENTO DE COMPETENCIAS","EBITDA","ENTREGAS DE QUALIDADE","MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS","RENTABILIDADE","SUSTENTABILIDADE DO NEGÓCIO","TECNOLOGIA E SOLUÇÕES INOVADORAS"],"objs2027":["Ampliar a audiência e o engajament multiplataforma","Atrair, desenvolver e cuidar das pessoas","Crescer com sustentabilidade","Crescer o faturamento anual em relação ao ano anterior","Excelência na Gestão","Fidelizar e expandir a base de clientes com credibilidade e rentabilidade","Fortalecer a cultura de excelência e o engajamento das equipes","Fortalecer politicas de atração, desenvolvimento de competências e retenção de talentos","Otimizar processos e recursos de forma sustentável à médio e longo prazo","Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança"]};
+
+/* ====== util ====== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+var MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+function fmtN(v,un){
+  if(v==null)return '—';
+  if(un==='%')return v.toFixed(1).replace('.',',')+'%';
+  var n=Math.abs(v);
+  var s;
+  if(n>=1e6)s=(v/1e6).toFixed(2).replace('.',',')+' mi';
+  else if(n>=1e3)s=Math.round(v/1e3).toLocaleString('pt-BR')+' mil';
+  else s=v.toLocaleString('pt-BR',{maximumFractionDigits:0});
+  return s;
+}
+function fmtFull(v,un){
+  if(v==null)return '—';
+  if(un==='%')return v.toFixed(2).replace('.',',')+'%';
+  return 'R$ '+Math.round(v).toLocaleString('pt-BR');
+}
+function corP(p){return p==null?'#3A474C':p>=100?'#37D67A':p>=90?'#8FD64A':p>=70?'#FFB020':p>=50?'#FF9B4A':'#FF6B6B'}
+
+var EMP={};
+DB.empresas.forEach(function(e){EMP[e.id]=e});
+function empDe(id){return EMP[id]||{id:id,curto:id,nome:id,cor:'#8A9AA0'}}
+function ini(n){var p=String(n||'?').trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()}
+
+/* cálculo de atingimento: respeita polaridade */
+function pctInd(i,m){
+  var r=i.r[m],mt=i.m[m];
+  if(r==null||mt==null||mt===0||r===0)return null;
+  var v=i.pol==='down'?mt/r*100:r/mt*100;
+  if(!isFinite(v))return null;
+  return Math.round(v);
+}
+/* taxa de acerto: quantos indicadores fecharam em ou acima da meta */
+function taxaMes(inds,m){
+  var ok=0,tot=0;
+  inds.forEach(function(i){var p=pctInd(i,m);if(p==null)return;tot++;if(p>=100)ok++});
+  return tot?{ok:ok,tot:tot,pct:Math.round(ok/tot*100)}:null;
+}
+function mediana(v){
+  if(!v.length)return null;
+  var a=v.slice().sort(function(x,y){return x-y});
+  var k=Math.floor(a.length/2);
+  return a.length%2?a[k]:Math.round((a[k-1]+a[k])/2);
+}
+function acumInd(i,ateMes){
+  var sr=0,sm=0,tem=false;
+  for(var m=0;m<=ateMes&&m<12;m++){
+    if(i.r[m]!=null)sr+=i.r[m];
+    if(i.m[m]!=null)sm+=i.m[m];
+    if(i.r[m]!=null&&i.m[m]!=null)tem=true;
+  }
+  if(!tem||sm===0||sr===0)return null;
+  if(i.pol==='down')return Math.round(sm/sr*100);
+  return Math.round(sr/sm*100);
+}
+function temMes(i,m){return i.r[m]!=null&&i.m[m]!=null}
+
+/* ====== sessão ====== */
+var CFG={
+ usuarios:[
+  {id:'u1',nome:'Roberto Amaral',cargo:'CEO',nivel:'admin',emp:DB.empresas.map(function(e){return e.id}),mod:['painel','mapa','indicadores','projetos','fca','reuniao','admin']},
+  {id:'u2',nome:'Renata',cargo:'Diretoria',nivel:'admin',emp:DB.empresas.map(function(e){return e.id}),mod:['painel','mapa','indicadores','projetos','fca','reuniao','admin']},
+  {id:'u3',nome:'Lairto',cargo:'Diretor Ditec',nivel:'gestor',emp:['DTL'],mod:['painel','mapa','indicadores','projetos','reuniao']},
+  {id:'u4',nome:'Celeste Basquerote',cargo:'Gerente Clube',nivel:'gestor',emp:['RCL'],mod:['painel','mapa','indicadores','projetos','reuniao']},
+  {id:'u5',nome:'Marco',cargo:'Controladoria',nivel:'executor',emp:['DTL'],mod:['painel','indicadores']},
+  {id:'u6',nome:'Jose Cleber',cargo:'Coordenador Araucária',nivel:'executor',emp:['RAL'],mod:['painel','indicadores']},
+  {id:'u7',nome:'Joacir',cargo:'Coordenador Urubici',nivel:'executor',emp:['RUL'],mod:['painel','indicadores']}
+ ]
+};
+var SES={usuario:CFG.usuarios[0],empresa:'todas',mes:9};
+var LSK='sccest_v3';
+(function(){
+ try{var s=JSON.parse(localStorage.getItem(LSK)||'null');
+  if(s){var u=CFG.usuarios.filter(function(x){return x.id===s.u})[0];if(u)SES.usuario=u;if(s.e)SES.empresa=s.e;if(typeof s.m==='number')SES.mes=s.m}
+ }catch(e){}
+})();
+function gravar(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:SES.empresa,m:SES.mes}))}catch(e){}}
+function pode(mod){return SES.usuario.mod.indexOf(mod)>=0}
+function empPerm(){return SES.usuario.emp}
+
+function indVisivel(i){
+  if(empPerm().indexOf(i.div)<0)return false;
+  if(SES.empresa!=='todas'&&i.div!==SES.empresa)return false;
+  return true;
+}
+function indsVis(){return DB.inds.filter(indVisivel)}
+function projsVis(){
+  return DB.projs.filter(function(p){
+    return empPerm().indexOf(p.div)>=0&&(SES.empresa==='todas'||p.div===SES.empresa);
+  });
+}
+
+/* ====== nav ====== */
+var ICONS={
+ painel:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 7h6V4h-6zM4 20h6v-3H4z"/>',
+ mapa:'<circle cx="12" cy="4.5" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M12 7v4M12 11H6v4.5M12 11h6v4.5"/>',
+ indicadores:'<path d="M3 20h18M6 20V11M12 20V5M18 20v-6"/>',
+ projetos:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/>',
+ reuniao:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+ admin:'<circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0115 0"/>',
+ fca:'<path d="M12 3v10M12 17v.4"/><path d="M4.9 8.5 3 6.6M19.1 8.5 21 6.6"/><path d="M7.5 20h9"/>'
+};
+var TABS=[{id:'painel',t:'Painel'},{id:'mapa',t:'Mapa'},{id:'indicadores',t:'Indicadores'},{id:'projetos',t:'Projetos'},{id:'fca',t:'FCA'},{id:'reuniao',t:'Reunião'},{id:'admin',t:'Acessos'}];
+var VIEW='painel';
+
+function montarNav(){
+  $('#nav').innerHTML=TABS.map(function(t){
+    return '<button class="nb'+(pode(t.id)?'':' hide')+'" data-go="'+t.id+'"><svg viewBox="0 0 24 24">'+ICONS[t.id]+'</svg><span>'+t.t+'</span></button>';
+  }).join('');
+}
+function pintarNav(){$$('.nb').forEach(function(b){b.classList.toggle('on',b.dataset.go===VIEW);b.classList.toggle('hide',!pode(b.dataset.go))})}
+function ir(v){if(!pode(v))v='painel';VIEW=v;render();$('#main').scrollTop=0;pintarNav()}
+
+function montarEmpf(){
+  if(SES.empresa!=='todas'&&empPerm().indexOf(SES.empresa)<0)SES.empresa='todas';
+  var lista=[{id:'todas',curto:'Todas',cor:'#8A9AA0'}].concat(DB.empresas.filter(function(e){return empPerm().indexOf(e.id)>=0}));
+  $('#empf').innerHTML=lista.map(function(e){
+    return '<button data-emp="'+e.id+'" class="'+(SES.empresa===e.id?'on':'')+'"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</button>';
+  }).join('');
+}
+function montarUsr(){
+  var u=SES.usuario;
+  $('#usrNm').textContent=u.nome.split(' ')[0];
+  $('#usrRl').textContent=u.cargo;
+  $('#usrAv').textContent=ini(u.nome);
+  $('#avTop').textContent=ini(u.nome);
+  $('#brandSub').textContent='plano 2026 · '+u.emp.length+(u.emp.length>1?' empresas':' empresa');
+}
+
+/* ====== PAINEL ====== */
+var FILTRO={obj:null};
+function viewPainel(){
+  var M=SES.mes;
+  var inds=indsVis();
+  if(FILTRO.obj)inds=inds.filter(function(i){return i.obj===FILTRO.obj});
+  var t=taxaMes(inds,M)||{ok:0,tot:0,pct:0};
+  var sem=inds.length-t.tot;
+  var med=mediana(inds.map(function(i){return pctInd(i,M)}).filter(function(v){return v!=null}));
+  var acum={ok:0,tot:0};
+  inds.forEach(function(i){var p=acumInd(i,M);if(p==null)return;acum.tot++;if(p>=100)acum.ok++});
+  var acumPct=acum.tot?Math.round(acum.ok/acum.tot*100):0;
+
+  var h='';
+
+  /* faixa de meses = taxa de acerto */
+  h+='<div class="months">';
+  MESES.forEach(function(mm,ix){
+    var x=taxaMes(inds,ix);
+    h+='<button class="mo '+(ix===M?'on':'')+(x?'':' fut')+'" data-mes="'+ix+'"><u>'+mm+'</u><b>'+(x?x.pct:'—')+'</b><i><em style="width:'+(x?x.pct:0)+'%;background:'+corP(x?x.pct:null)+'"></em></i></button>';
+  });
+  h+='</div>';
+
+  h+='<div class="mhero">';
+  h+='<div class="card mcard"><div class="eyebrow">'+(SES.empresa==='todas'?'Grupo consolidado':esc(empDe(SES.empresa).nome))+' · '+MESL[M]+' de 2026</div>'
+   +'<div class="ttl" style="margin-top:7px"><div class="big" style="color:'+corP(t.pct)+'">'+t.pct+'<span style="font-size:20px;opacity:.5">%</span></div>'
+   +'<div class="vs"><b style="color:var(--ink2)">'+t.ok+' de '+t.tot+'</b> indicadores<br>na meta em '+MESES[M]+'</div></div>'
+   +'<div class="kpirow">'+kp(t.ok,'na meta','ok')+kp(t.tot-t.ok,'abaixo','bad')+kp(sem,'sem dado','warn')+kp(acumPct+'%','acumulado','')+'</div></div>';
+
+  var comP=inds.filter(function(i){return pctInd(i,M)!=null}).sort(function(a,b){return pctInd(b,M)-pctInd(a,M)});
+  h+='<div class="card" style="padding:14px 16px">';
+  h+='<div class="eyebrow" style="margin-bottom:10px">Destaques de '+MESES[M]+'</div>';
+  if(comP.length){
+    h+=mini(comP[0],M,'#37D67A','Melhor');
+    h+='<div style="height:11px"></div>';
+    h+=mini(comP[comP.length-1],M,'#FF6B6B','Pior');
+    h+='<div style="height:11px"></div>';
+    h+='<div style="display:flex;align-items:center;gap:10px;padding-top:9px;border-top:1px solid var(--line)">'
+     +'<div style="flex:1"><div class="eyebrow">Mediana do mês</div>'
+     +'<div style="font-size:11px;color:var(--muted);margin-top:1px">metade acima, metade abaixo</div></div>'
+     +'<div style="font-family:var(--c);font-size:19px;font-weight:800;color:'+corP(med)+'">'+(med==null?'—':med+'%')+'</div></div>';
+  }else{h+='<div class="empty">Sem leitura neste mês.</div>'}
+  h+='</div></div>';
+
+  h+='<div class="sect"><h2>Taxa de acerto em 2026</h2><div class="rule"></div><span class="cnt">% dos indicadores na meta, mês a mês</span></div>';
+  h+='<div class="card chartbox">'+grafico(inds,M)+'</div>';
+
+  /* por objetivo */
+  h+='<div class="sect"><h2>Por objetivo estratégico</h2><div class="rule"></div><span class="cnt">'+(FILTRO.obj?'filtrado':'toque para filtrar')+'</span></div>';
+  var porObj={};
+  indsVis().forEach(function(i){
+    var p=pctInd(i,M);
+    if(!porObj[i.obj])porObj[i.obj]={ok:0,tot:0,vals:[]};
+    porObj[i.obj].tot++;
+    if(p!=null){porObj[i.obj].vals.push(p);if(p>=100)porObj[i.obj].ok++}
+  });
+  var lista=Object.keys(porObj).map(function(k){
+    var o=porObj[k];
+    return {n:k,ok:o.ok,c:o.vals.length,tot:o.tot,r:o.vals.length?Math.round(o.ok/o.vals.length*100):null,med:mediana(o.vals)};
+  }).sort(function(a,b){return (a.r==null?999:a.r)-(b.r==null?999:b.r)});
+
+  h+='<div class="card" style="overflow:hidden">';
+  lista.forEach(function(o,ix){
+    var sel=FILTRO.obj===o.n;
+    h+='<div data-obj="'+esc(o.n)+'" style="display:grid;grid-template-columns:1fr 110px 60px;align-items:center;gap:12px;padding:10px 15px;'+(ix?'border-top:1px solid var(--line);':'')+(sel?'background:rgba(55,214,122,.05);':'')+'cursor:pointer">'
+     +'<div style="min-width:0"><div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'+(sel?';color:#7DEEAD':'')+'">'+esc(o.n)+'</div>'
+     +'<div style="font-size:9.5px;color:var(--muted);margin-top:2px">'+o.ok+' de '+o.c+' na meta · '+o.tot+' indicadores</div></div>'
+     +'<div class="bar" style="height:5px"><i style="width:'+(o.r||0)+'%;background:'+corP(o.r)+'"></i></div>'
+     +'<div style="font-family:var(--c);font-size:15px;font-weight:800;text-align:right;color:'+corP(o.r)+'">'+(o.r==null?'—':o.r+'%')+'</div></div>';
+  });
+  h+='</div>';
+
+  /* lacunas de cadastro */
+  var semMeta=[],parcial=[];
+  inds.forEach(function(i){
+    var temR=i.r.some(function(v){return v!=null});
+    var temM=i.m.some(function(v){return v!=null});
+    if(temR&&!temM)semMeta.push(i);
+    else if(temR&&temM){
+      var cr=i.r.filter(function(v){return v!=null}).length;
+      var cm=i.m.filter(function(v){return v!=null}).length;
+      if(cm<cr)parcial.push(i);
+    }
+  });
+  if(semMeta.length||parcial.length){
+    h+='<div class="sect"><h2>Lacunas de cadastro</h2><div class="rule"></div><span class="cnt">'+semMeta.length+' sem meta · '+parcial.length+' com meta incompleta</span></div>';
+    h+='<div class="card" style="padding:13px 15px;margin-bottom:10px"><p style="margin:0;font-size:11.5px;line-height:1.6;color:var(--ink2)">'
+     +'Estes indicadores <b style="color:#fff">têm número lançado e não têm meta</b>. Não é falha de leitura do painel: falta o alvo no cadastro, então não há como dizer se está bom ou ruim.</p></div>';
+    h+='<div class="card" style="overflow:hidden">';
+    semMeta.slice(0,12).forEach(function(i,ix){
+      var e=empDe(i.div);
+      var meses=i.r.filter(function(v){return v!=null}).length;
+      h+='<div style="display:flex;align-items:center;gap:9px;padding:9px 14px;'+(ix?'border-top:1px solid var(--line)':'')+'">'
+       +'<span class="badge b-warn" style="flex:none">sem meta</span>'
+       +'<div style="flex:1;min-width:0;font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+'</div>'
+       +'<span class="emp"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</span>'
+       +'<span style="font-size:9.5px;color:var(--muted);flex:none">'+meses+' meses</span></div>';
+    });
+    if(semMeta.length>12)h+='<div style="padding:8px 14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)">+ '+(semMeta.length-12)+' outros</div>';
+    h+='</div>';
+  }
+
+  h+='<div class="sect"><h2>Indicadores em '+MESES[M]+'</h2><div class="rule"></div><span class="cnt">'+inds.length+'</span></div>';
+  h+=tabela(inds,M);
+  return h;
+}
+function kp(v,l,mod){return '<div class="kp '+(mod||'')+'"><b>'+v+'</b><s>'+l+'</s></div>'}
+function mini(i,M,cor,rot){
+  var p=pctInd(i,M);
+  return '<div style="display:flex;align-items:center;gap:10px">'
+   +'<div style="width:32px;height:32px;border-radius:8px;background:'+cor+'18;display:grid;place-items:center;font-family:var(--c);font-size:12px;font-weight:800;color:'+cor+'">'+p+'</div>'
+   +'<div style="flex:1;min-width:0"><div class="eyebrow">'+rot+'</div>'
+   +'<div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+' <span style="color:var(--muted);font-weight:400">· '+esc(empDe(i.div).curto)+'</span></div></div>'
+   +'<div style="text-align:right;font-size:10.5px;color:var(--muted);line-height:1.35">'+fmtN(i.r[M],i.un)+'<br><span style="font-size:9.5px">meta '+fmtN(i.m[M],i.un)+'</span></div></div>';
+}
+function grafico(inds,M){
+  var W=1000,H=200,PL=34,PR=12,PT=14,PB=24;
+  var iw=W-PL-PR,ih=H-PT-PB;
+  var s=[];
+  for(var m=0;m<12;m++){
+    var x=taxaMes(inds,m);
+    s.push(x?x.pct:null);
+  }
+  var x=function(m){return PL+iw*(m/11)};
+  var y=function(v){return PT+ih-(v/100)*ih};
+  var o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">';
+  for(var g=0;g<=4;g++){
+    var gv=100*(g/4),gy=y(gv);
+    o+='<line x1="'+PL+'" y1="'+gy+'" x2="'+(W-PR)+'" y2="'+gy+'" stroke="rgba(255,255,255,.05)" stroke-width="1"/>';
+    o+='<text x="'+(PL-7)+'" y="'+(gy+3.5)+'" fill="#56686E" font-size="9" font-family="Inter,Arial" text-anchor="end">'+Math.round(gv)+'</text>';
+  }
+  var pts=[],ar=[];
+  s.forEach(function(v,m){if(v!=null){pts.push(x(m)+','+y(v));ar.push(x(m)+','+y(v))}});
+  if(ar.length){
+    o+='<polygon fill="rgba(55,214,122,.11)" points="'+PL+','+y(0)+' '+ar.join(' ')+' '+x(ar.length-1)+','+y(0)+'"/>';
+    o+='<polyline fill="none" stroke="#37D67A" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" points="'+pts.join(' ')+'"/>';
+    pts.forEach(function(p,k){
+      var c=p.split(','),em=k===pts.length-1;
+      o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(em?5:2.7)+'" fill="'+(em?'#37D67A':'#0B1113')+'" stroke="#37D67A" stroke-width="1.7"/>';
+      if(em)o+='<text x="'+c[0]+'" y="'+(c[1]-11)+'" fill="#7DEEAD" font-size="11" font-family="Roboto Condensed,Arial" font-weight="800" text-anchor="middle">'+s[pts.length-1]+'%</text>';
+    });
+  }
+  o+='<line x1="'+x(M)+'" y1="'+PT+'" x2="'+x(M)+'" y2="'+(H-PB)+'" stroke="rgba(255,255,255,.15)" stroke-width="1" stroke-dasharray="2 3"/>';
+  MESES.forEach(function(mm,m){
+    o+='<text x="'+x(m)+'" y="'+(H-7)+'" fill="'+(m===M?'#ECF2F4':'#62747A')+'" font-size="9.5" font-family="Inter,Arial" text-anchor="middle" font-weight="'+(m===M?'700':'500')+'">'+mm+'</text>';
+  });
+  return o+'</svg>';
+}
+
+/* ====== tabela ====== */
+function tabela(inds,M){
+  if(!inds.length)return '<div class="empty">Nenhum indicador com este filtro.</div>';
+  var h='<div class="card" style="overflow:auto;max-height:620px"><table class="tbl"><thead><tr>'
+   +'<th style="position:sticky;top:0">Indicador</th><th>Empresa</th><th class="hideM">Objetivo</th>'
+   +'<th class="hideM">Responsável</th><th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th></th>'
+   +'</tr></thead><tbody>';
+  inds.forEach(function(i){
+    var p=pctInd(i,M),e=empDe(i.div);
+    h+='<tr data-ind="'+i.cod+'">'
+     +'<td style="font-weight:600;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+'</td>'
+     +'<td><span class="emp"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</span></td>'
+     +'<td class="hideM" style="color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.obj)+'</td>'
+     +'<td class="hideM">'+quem(i.resp)+'</td>'
+     +'<td class="num">'+(i.r[M]==null?'<span style="color:var(--muted2)">—</span>':fmtN(i.r[M],i.un))+'</td>'
+     +'<td class="num" style="color:var(--muted)">'+fmtN(i.m[M],i.un)+'</td>'
+     +'<td class="num" style="color:'+corP(p)+'">'+(p==null?'—':p+'%')+'</td>'
+     +'<td style="width:56px"><div class="bar"><i style="width:'+Math.min(100,p||0)+'%;background:'+corP(p)+'"></i></div></td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+function quem(nome){
+  var n=String(nome||'—');
+  var curto=n.length>22?n.slice(0,20)+'…':n;
+  return '<div class="who"><div class="ii">'+esc(ini(n))+'</div><div class="nm">'+esc(curto)+'</div></div>';
+}
+
+/* ====== MAPA ====== */
+function viewMapa(){
+  /* objetivos de 2026 com indicadores, agrupados por perspectiva */
+  var GRUPOS=[
+    {id:'res',n:'Resultado',cor:'#37D67A',objs:['RENTABILIDADE','EBITDA','SUSTENTABILIDADE DO NEGÓCIO']},
+    {id:'merc',n:'Mercado',cor:'#5B9DFF',objs:['AUMENTAR FATURAMENTO']},
+    {id:'proc',n:'Processos',cor:'#FFB020',objs:['ENTREGAS DE QUALIDADE','TECNOLOGIA E SOLUÇÕES INOVADORAS','MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS']},
+    {id:'pess',n:'Pessoas',cor:'#B58BFF',objs:['ATRAIR E RETER TALENTOS','DESENVOLVIMENTO DE COMPETENCIAS']}
+  ];
+  var M=SES.mes;
+  var porObj={};
+  indsVis().forEach(function(i){
+    var p=pctInd(i,M);
+    if(!porObj[i.obj])porObj[i.obj]={ok:0,c:0,tot:0,ruim:0};
+    porObj[i.obj].tot++;
+    if(p!=null){porObj[i.obj].c++;if(p>=100)porObj[i.obj].ok++;if(p<70)porObj[i.obj].ruim++}
+  });
+  function dados(o){
+    var d=porObj[o];
+    return {n:o,m:d&&d.c?Math.round(d.ok/d.c*100):null,tot:d?d.tot:0,ruim:d?d.ruim:0,ok:d?d.ok:0,c:d?d.c:0};
+  }
+
+  var W=1060,padX=40;
+  var laneH=104,gapLane=44;
+  var nodes={},y=0,laneY={};
+  GRUPOS.forEach(function(g){
+    var objs=g.objs.filter(function(o){return porObj[o]});
+    laneY[g.id]=y;
+    var innerW=W-padX*2,G=innerW/Math.max(objs.length,1),nw=Math.min(G-16,205);
+    objs.forEach(function(o,k){
+      var cx=padX+G*k+G/2;
+      nodes[o]={x:cx-nw/2,y:y+18,w:nw,h:70,cor:g.cor,d:dados(o)};
+    });
+    y+=18+70+gapLane;
+  });
+  var H=y-gapLane+22;
+
+  /* ligações: baixo -> cima */
+  var LINKS=[
+    ['ATRAIR E RETER TALENTOS','ENTREGAS DE QUALIDADE'],
+    ['DESENVOLVIMENTO DE COMPETENCIAS','ENTREGAS DE QUALIDADE'],
+    ['ATRAIR E RETER TALENTOS','MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
+    ['TECNOLOGIA E SOLUÇÕES INOVADORAS','AUMENTAR FATURAMENTO'],
+    ['ENTREGAS DE QUALIDADE','AUMENTAR FATURAMENTO'],
+    ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS','SUSTENTABILIDADE DO NEGÓCIO'],
+    ['AUMENTAR FATURAMENTO','RENTABILIDADE'],
+    ['SUSTENTABILIDADE DO NEGÓCIO','EBITDA'],
+    ['EBITDA','RENTABILIDADE']
+  ];
+
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;min-width:1000px">';
+  s+='<defs>';
+  GRUPOS.forEach(function(g){
+    s+='<marker id="ar-'+g.id+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="'+g.cor+'" opacity=".55"/></marker>';
+  });
+  s+='</defs>';
+
+  GRUPOS.forEach(function(g){
+    var yy=laneY[g.id]-4;
+    s+='<rect x="0" y="'+yy+'" width="'+W+'" height="'+(18+70+30)+'" fill="'+g.cor+'05"/>';
+    s+='<text x="12" y="'+(yy+14)+'" fill="'+g.cor+'" font-size="8.5" font-family="Inter,Arial" letter-spacing=".16em" font-weight="700">'+g.n.toUpperCase()+'</text>';
+  });
+
+  /* setas primeiro (atrás dos nós) */
+  LINKS.forEach(function(l){
+    var a=nodes[l[0]],b=nodes[l[1]];
+    if(!a||!b)return;
+    var ax=a.x+a.w/2,ay=a.y,bx=b.x+b.w/2,by=b.y+b.h;
+    var cor=a.cor;
+    var d;
+    if(Math.abs(ax-bx)<2.5){
+      d='M'+ax+' '+ay+' L'+bx+' '+by;
+    }else{
+      var my=(ay+by)/2;
+      d='M'+ax+' '+ay+' C '+ax+' '+(ay-(ay-by)*0.45)+', '+bx+' '+(by+(ay-by)*0.45)+', '+bx+' '+by;
+    }
+    s+='<path d="'+d+'" fill="none" stroke="'+cor+'" stroke-opacity=".34" stroke-width="1.4" marker-end="url(#ar-'+GRUPOS.filter(function(g){return g.cor===cor})[0].id+')"/>';
+  });
+
+  /* nós */
+  Object.keys(nodes).forEach(function(k){
+    var n=nodes[k],c=corP(n.d.m);
+    var nome=n.d.n;
+    var l1=nome,l2='';
+    if(nome.length>26){
+      var cut=nome.lastIndexOf(' ',26);if(cut<8)cut=26;
+      l1=nome.slice(0,cut);l2=nome.slice(cut+1);
+      if(l2.length>28)l2=l2.slice(0,26)+'…';
+    }
+    if(!l2&&nome.length>26)l1=nome.slice(0,26)+'…';
+    s+='<g>'
+     +'<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="7" fill="#101A1C" stroke="'+n.cor+'38" stroke-width="1"/>'
+     +'<rect x="'+n.x+'" y="'+n.y+'" width="3" height="'+n.h+'" rx="1.5" fill="'+n.cor+'"/>'
+     +'<text x="'+(n.x+11)+'" y="'+(n.y+17)+'" fill="#D6E2E6" font-size="9.5" font-family="Inter,Arial" font-weight="650">'+esc(l1)+'</text>';
+    if(l2)s+='<text x="'+(n.x+11)+'" y="'+(n.y+29)+'" fill="#D6E2E6" font-size="9.5" font-family="Inter,Arial" font-weight="650">'+esc(l2)+'</text>';
+    if(n.d.m==null)s+='<text x="'+(n.x+11)+'" y="'+(n.y+n.h-9)+'" fill="#8A6E4A" font-size="8.5" font-family="Inter,Arial" letter-spacing=".07em">SEM META</text>';
+    else s+='<text x="'+(n.x+11)+'" y="'+(n.y+n.h-8)+'" fill="'+c+'" font-size="17" font-family="Roboto Condensed,Arial" font-weight="800">'+n.d.m+'%</text>';
+    s+='<text x="'+(n.x+n.w-10)+'" y="'+(n.y+n.h-9)+'" fill="#54666C" font-size="8" font-family="Inter,Arial" text-anchor="end">'+n.d.ok+'/'+n.d.c+' na meta</text>';
+    s+='</g>';
+  });
+  s+='</svg>';
+
+  var h='<div class="sect" style="margin-top:0"><h2>Mapa estratégico 2026</h2><div class="rule"></div><span class="cnt">'+MESL[M]+' · relação de causa</span></div>';
+  h+='<div class="mapwrap"><div class="mapscroll">'+s+'</div></div>';
+  h+='<div class="card" style="padding:13px 15px;margin-top:10px"><p style="margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)">'
+   +'<b style="color:var(--ink2)">Leitura:</b> a base sustenta o topo. Pessoas desenvolve a equipe, que melhora o processo e a entrega, que conquista mercado, que gera resultado. '
+   +'<br>O número de cada caixa é a <b style="color:var(--ink2)">taxa de acerto</b>: quantos indicadores daquele objetivo fecharam na meta em '+MESL[M]+'.</p></div>';
+
+  /* cartões por grupo */
+  h+='<div class="sect"><h2>Leitura por grupo</h2><div class="rule"></div></div>';
+  h+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">';
+  GRUPOS.forEach(function(g){
+    var objs=g.objs.filter(function(o){return porObj[o]});
+    var ok=0,c=0,tot=0,ruim=0;
+    objs.forEach(function(o){var d=porObj[o];tot+=d.tot;ruim+=d.ruim;ok+=d.ok;c+=d.c});
+    var m=c?Math.round(ok/c*100):null;
+    h+='<div class="card" style="padding:13px 15px;border-top:2px solid '+g.cor+'">'
+     +'<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="eyebrow" style="color:'+g.cor+'">'+g.n+'</div>'
+     +'<div style="font-family:var(--c);font-size:19px;font-weight:800;color:'+corP(m)+'">'+(m==null?'—':m+'%')+'</div></div>'
+     +'<div class="sub" style="margin-top:6px">'+objs.length+' objetivos · '+tot+' indicadores'+(ruim?' · '+ruim+' abaixo':'')+'</div></div>';
+  });
+  h+='</div>';
+
+  /* projetos 2027 */
+  h+='<div class="sect"><h2>Projetos 2027</h2><div class="rule"></div><span class="cnt">'+projsVis().length+' · já cadastrados</span></div>';
+  h+='<div class="card" style="padding:13px 15px;margin-bottom:10px"><p style="margin:0;font-size:11.5px;line-height:1.6;color:var(--ink2)">'
+   +'Os projetos já são do plano de <b style="color:#fff">2027</b>, com objetivos novos. Os indicadores ainda são de 2026 — é essa a virada que o app precisa mostrar.</p></div>';
+  var pg={};
+  projsVis().forEach(function(p){(pg[p.div]=pg[p.div]||[]).push(p)});
+  h+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">';
+  Object.keys(pg).forEach(function(d){
+    var arr=pg[d],e=empDe(d);
+    h+='<div class="card" style="padding:13px 15px">'
+     +'<div style="display:flex;align-items:center;gap:7px"><span class="d" style="width:6px;height:6px;border-radius:50%;background:'+e.cor+'"></span>'
+     +'<b style="font-size:12px">'+esc(e.curto)+'</b><span style="margin-left:auto;font-family:var(--c);font-size:16px;font-weight:800">'+arr.length+'</span></div>'
+     +'<div class="sub" style="margin-top:6px">'+arr.filter(function(p){return p.st.indexOf('Andamento')>=0}).length+' em andamento · '
+     +arr.reduce(function(a,p){return a+(parseInt(p.ac)||0)},0)+' ações</div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* ====== INDICADORES ====== */
+var BUSCA='';
+function viewIndicadores(){
+  var M=SES.mes;
+  var inds=indsVis();
+  if(BUSCA)inds=inds.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(BUSCA.toLowerCase())>=0});
+  var ok=0,mid=0,low=0,zero=0;
+  inds.forEach(function(i){
+    var p=acumInd(i,M);
+    if(p==null)zero++;else if(p>=100)ok++;else if(p>=70)mid++;else low++;
+  });
+  var h='<div class="sect" style="margin-top:0"><h2>Indicadores</h2><div class="rule"></div><span class="cnt">'+inds.length+' · acumulado até '+MESES[M]+'</span></div>';
+  h+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(115px,1fr));margin-bottom:10px">'
+   +st(ok,'na meta','var(--g)')+st(mid,'70 a 99%','var(--amber)')+st(low,'abaixo de 70%','var(--red)')+st(zero,'sem dado','var(--muted)')+'</div>';
+  h+='<div class="chips">';
+  MESES.forEach(function(m,ix){h+='<button class="chip '+(ix===M?'on':'')+'" data-mes="'+ix+'">'+m+'</button>'});
+  h+='</div>';
+  h+=tabela(inds,M);
+
+  /* por responsável */
+  h+='<div class="sect"><h2>Por responsável</h2><div class="rule"></div><span class="cnt">quem entrega</span></div>';
+  var porR={};
+  indsVis().forEach(function(i){
+    var p=acumInd(i,SES.mes);
+    var lista=String(i.resp||'').split(',');
+    lista.forEach(function(r){
+      r=r.trim();if(!r)return;
+      if(!porR[r])porR[r]={s:0,c:0,tot:0};
+      porR[r].tot++;
+      if(p!=null){porR[r].s+=Math.min(p,150);porR[r].c++}
+    });
+  });
+  var arr=Object.keys(porR).map(function(k){var o=porR[k];return{n:k,m:o.c?Math.round(o.s/o.c):null,tot:o.tot}}).sort(function(a,b){return (a.m==null?999:a.m)-(b.m==null?999:b.m)});
+  h+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">';
+  arr.forEach(function(o){
+    h+='<div class="card" style="padding:12px 14px">'
+     +'<div style="display:flex;align-items:center;gap:8px"><div class="ii" style="width:24px;height:24px;border-radius:50%;background:var(--card3);display:grid;place-items:center;font-size:8.5px;font-weight:800">'+esc(ini(o.n))+'</div>'
+     +'<div style="min-width:0"><div style="font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(o.n)+'</div>'
+     +'<div style="font-size:9px;color:var(--muted)">'+o.tot+' indicadores</div></div>'
+     +'<div style="margin-left:auto;font-family:var(--c);font-size:17px;font-weight:800;color:'+corP(o.m)+'">'+(o.m==null?'—':o.m+'%')+'</div></div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+function st(v,l,cor){return '<div class="card stat"><b style="color:'+cor+'">'+v+'</b><div class="eyebrow">'+l+'</div></div>'}
+
+/* ====== PROJETOS ====== */
+function viewProjetos(){
+  var ps=projsVis();
+  var ini2027=ps.filter(function(p){return p.pi.indexOf('/2027')>=0}).length;
+  var h='<div class="sect" style="margin-top:0"><h2>Projetos 2027</h2><div class="rule"></div><span class="cnt">'+ps.length+' neste filtro</span></div>';
+  h+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:10px">'
+   +st(ps.length,'projetos','var(--ink)')+st(ps.reduce(function(a,p){return a+(parseInt(p.ac)||0)},0),'ações','var(--blue)')
+   +st(ps.filter(function(p){return p.st.indexOf('Andamento')>=0}).length,'em andamento','var(--g)')
+   +st(ps.filter(function(p){return p.st.indexOf('Não iniciado')>=0}).length,'não iniciados','var(--muted)')+'</div>';
+
+  var porObj={};
+  ps.forEach(function(p){(porObj[p.obj]=porObj[p.obj]||[]).push(p)});
+  Object.keys(porObj).forEach(function(o){
+    h+='<div class="sect"><h2>'+esc(o.length>44?o.slice(0,42)+'…':o)+'</h2><div class="rule"></div><span class="cnt">'+porObj[o].length+'</span></div>';
+    h+='<div class="card" style="overflow:hidden">';
+    porObj[o].forEach(function(p,ix){
+      var e=empDe(p.div);
+      var emAnd=p.st.indexOf('Andamento')>=0;
+      h+='<div style="padding:11px 14px;'+(ix?'border-top:1px solid var(--line)':'')+'">'
+       +'<div style="display:flex;align-items:flex-start;gap:9px">'
+       +'<span class="badge '+(emAnd?'b-ok':'b-mut')+'" style="flex:none;margin-top:1px">'+esc(p.st)+'</span>'
+       +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;line-height:1.35">'+esc(p.n)+'</div>'
+       +'<div style="display:flex;gap:10px;margin-top:4px;font-size:9.5px;color:var(--muted);flex-wrap:wrap">'
+       +'<span class="emp"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</span>'
+       +'<span>'+esc(p.pg)+'</span>'
+       +'<span>'+esc(p.pi)+' → '+esc(p.pf)+'</span>'
+       +'<span>'+p.ac+' ações</span></div></div></div></div>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+
+/* ====== REUNIÃO ====== */
+function viewReuniao(){
+  var M=SES.mes,inds=indsVis();
+  var crit=[],sem=[],bom=[];
+  inds.forEach(function(i){
+    var p=acumInd(i,M);
+    if(p==null)sem.push(i);else if(p<70)crit.push([i,p]);else if(p>=100)bom.push([i,p]);
+  });
+  crit.sort(function(a,b){return a[1]-b[1]});
+  var h='<div class="sect" style="margin-top:0"><h2>Reunião de resultado</h2><div class="rule"></div><span class="cnt">acumulado até '+MESL[M]+'</span></div>';
+  h+='<div class="card" style="padding:16px 18px;margin-bottom:10px">'
+   +'<div class="eyebrow">Pauta · '+(SES.empresa==='todas'?'Grupo SCC':esc(empDe(SES.empresa).nome))+'</div>'
+   +'<h1 style="font-size:22px;margin:7px 0 3px">'+crit.length+' indicadores abaixo de 70%</h1>'
+   +'<p class="sub">Abre pelo que caiu, mostra o que não tem número e fecha no que sustenta.</p></div>';
+  h+=bloco('1 · O que caiu',crit,'#FF6B6B',true);
+  h+=bloco('2 · Sem leitura',sem.map(function(i){return [i,null]}),'#FFB020',false);
+  h+=bloco('3 · O que sustenta',bom.slice(0,8),'#37D67A',true);
+  return h;
+}
+function bloco(t,itens,cor,mostP){
+  var h='<div class="sect"><h2>'+t+'</h2><div class="rule"></div><span class="cnt">'+itens.length+'</span></div>';
+  if(!itens.length)return h+'<div class="empty">Nada neste bloco.</div>';
+  h+='<div class="card">';
+  itens.forEach(function(x,ix){
+    var i=x[0],p=x[1];
+    var _st=fcaStatus(i.cod);
+    var _fa=_st==='preenchido'?'<span class="badge b-ok" style="margin-left:5px">FCA</span>'
+      :_st==='parcial'?'<span class="badge b-warn" style="margin-left:5px">FCA parcial</span>'
+      :'<span class="badge b-rd" style="margin-left:5px">sem FCA</span>';
+    h+='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;'+(ix?'border-top:1px solid var(--line)':'')+'">'
+     +'<div style="width:6px;height:6px;border-radius:50%;background:'+cor+';flex:none"></div>'
+     +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+_fa+'</div>'
+     +'<div style="font-size:9.5px;color:var(--muted);margin-top:1px">'+esc(empDe(i.div).curto)+' · '+esc(i.resp)+'</div></div>'
+     +'<div style="font-family:var(--c);font-size:16px;font-weight:800;color:'+(p==null?'var(--muted)':corP(p))+'">'+(p==null?'—':p+'%')+'</div></div>';
+  });
+  return h+'</div>';
+}
+
+/* ====== ADMIN ====== */
+function viewAdmin(){
+  var h='<div class="sect" style="margin-top:0"><h2>Acessos e permissões</h2><div class="rule"></div><span class="cnt">'+CFG.usuarios.length+' usuários</span></div>';
+  h+='<div class="card" style="padding:13px 15px;margin-bottom:10px"><p style="margin:0;font-size:11.5px;line-height:1.6;color:var(--ink2)">'
+   +'Toque no usuário para marcar <b style="color:#fff">quais empresas</b> ele vê e <b style="color:#fff">quais telas</b> abre. '
+   +'No servidor a regra é a mesma: sem a empresa, o dado não sai na resposta.</p></div>';
+  h+='<div class="card" style="overflow:hidden">';
+  h+='<div class="urow" style="cursor:default;background:rgba(255,255,255,.02)"><div class="eyebrow">Usuário</div><div class="eyebrow colm">Empresas</div><div class="eyebrow colm">Telas</div><div></div></div>';
+  CFG.usuarios.forEach(function(u){
+    h+='<div class="urow" data-user="'+u.id+'">'
+     +'<div><div class="who"><div class="ii">'+esc(ini(u.nome))+'</div><div class="nm">'+esc(u.nome)+'<small>'+esc(u.cargo)+'</small></div></div></div>'
+     +'<div class="mini colm">'+u.emp.map(function(e){var em=empDe(e);return '<span class="mpill" style="background:'+em.cor+'1E;color:'+em.cor+'">'+esc(em.curto)+'</span>'}).join('')+'</div>'
+     +'<div class="mini colm">'+TABS.map(function(t){return '<span class="mpill '+(u.mod.indexOf(t.id)>=0?'':'off')+'">'+t.t+'</span>'}).join('')+'</div>'
+     +'<div style="text-align:right"><span class="nivel nv-'+u.nivel+'">'+u.nivel+'</span></div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* ====== drawer ====== */
+function abrirInd(cod){
+  var i=DB.inds.filter(function(x){return x.cod===cod})[0];if(!i)return;
+  var M=SES.mes,p=pctInd(i,M),ac=acumInd(i,M),e=empDe(i.div);
+  var h='<div class="dhead"><button class="dclose" data-x>✕</button>'
+   +'<div class="eyebrow" style="color:'+e.cor+'">'+esc(e.nome)+'</div>'
+   +'<h2 style="font-family:var(--c);font-size:18px;text-transform:none;letter-spacing:0;margin-top:6px;line-height:1.25;font-weight:800">'+esc(i.n)+'</h2>'
+   +'<div style="font-size:10.5px;color:var(--muted);margin-top:3px">'+esc(i.obj)+'</div></div>';
+  h+='<div class="dbody">';
+  h+='<div style="display:flex;gap:20px;align-items:flex-end">'
+   +'<div><div class="bignum" style="color:'+corP(p)+'">'+(p==null?'—':p+'<span style="font-size:18px;opacity:.5">%</span>')+'</div><div class="eyebrow" style="margin-top:4px">'+MESES[M]+'</div></div>'
+   +'<div><div class="bignum" style="color:'+corP(ac)+';font-size:30px">'+(ac==null?'—':ac+'%')+'</div><div class="eyebrow" style="margin-top:4px">acumulado</div></div></div>';
+
+  h+='<div class="sect"><h2>Série do ano</h2><div class="rule"></div></div>';
+  h+=spark(i,M);
+
+  h+='<table class="tbl" style="font-size:11px;margin-top:6px"><thead><tr><th>Mês</th><th class="num">Real</th><th class="num">Meta</th><th class="num">%</th></tr></thead><tbody>';
+  i.r.forEach(function(v,m){
+    var pp=pctInd(i,m);
+    h+='<tr style="cursor:default;'+(m===M?'background:rgba(55,214,122,.055)':'')+'">'
+     +'<td style="font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600">'+MESES[m]+'</td>'
+     +'<td class="num">'+fmtFull(v,i.un)+'</td>'
+     +'<td class="num" style="color:var(--muted)">'+fmtFull(i.m[m],i.un)+'</td>'
+     +'<td class="num" style="color:'+(pp==null?'var(--muted)':corP(pp))+'">'+(pp==null?'—':pp+'%')+'</td></tr>';
+  });
+  h+='</tbody></table>';
+
+  h+='<div class="sect"><h2>Quem responde</h2><div class="rule"></div></div>';
+  h+='<div class="drow"><span>Responsável</span><b>'+esc(i.resp||'—')+'</b></div>';
+  h+='<div class="drow"><span>Coordenador</span><b>'+esc(i.coord||'—')+'</b></div>';
+  h+='<div class="drow"><span>Polaridade</span><b>'+(i.pol==='down'?'menor é melhor':'maior é melhor')+'</b></div>';
+  h+='<div class="drow"><span>Código no Scopi</span><b>'+esc(i.cod)+'</b></div>';
+  h+='</div>';
+  abrir(h);
+}
+function spark(i,M){
+  var W=440,H=96,PL=4,PR=4,PT=8,PB=16;
+  var all=i.r.filter(function(v){return v!=null}).concat(i.m.filter(function(v){return v!=null}));
+  var max=Math.max.apply(null,all.concat([1]));
+  var x=function(m){return PL+(W-PL-PR)*(m/11)};
+  var y=function(v){return v==null?null:PT+(H-PT-PB)*(1-v/max)};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">';
+  s+='<polyline fill="none" stroke="#2E3F43" stroke-width="1.3" stroke-dasharray="3 3" points="'+i.m.map(function(v,m){return v==null?'':' '+x(m)+','+y(v)}).join('')+'"/>';
+  var pts=i.r.map(function(v,m){return v==null?null:x(m)+','+y(v)}).filter(function(v){return v!=null});
+  if(pts.length){
+    s+='<polyline fill="none" stroke="#37D67A" stroke-width="2" stroke-linejoin="round" points="'+pts.join(' ')+'"/>';
+    i.r.forEach(function(v,m){if(v==null)return;s+='<circle cx="'+x(m)+'" cy="'+y(v)+'" r="'+(m===M?4:2.2)+'" fill="'+(m===M?'#37D67A':'#0B1113')+'" stroke="#37D67A" stroke-width="1.4"/>'});
+  }
+  MESES.forEach(function(mm,m){s+='<text x="'+x(m)+'" y="'+(H-3)+'" fill="'+(m===M?'#ECF2F4':'#55676D')+'" font-size="8" font-family="Inter,Arial" text-anchor="middle">'+mm+'</text>'});
+  return s+'</svg>';
+}
+function abrirUsuario(id){
+  var u=CFG.usuarios.filter(function(x){return x.id===id})[0];if(!u)return;
+  var h='<div class="dhead"><button class="dclose" data-x>✕</button><div class="eyebrow">Permissões</div>'
+   +'<h2 style="font-family:var(--c);font-size:19px;text-transform:none;letter-spacing:0;margin-top:6px;font-weight:800">'+esc(u.nome)+'</h2>'
+   +'<div style="font-size:10.5px;color:var(--muted);margin-top:2px">'+esc(u.cargo)+' · <span class="nivel nv-'+u.nivel+'">'+u.nivel+'</span></div></div>';
+  h+='<div class="dbody">';
+  h+='<div class="sec"><h4>Empresas que enxerga</h4>';
+  DB.empresas.forEach(function(e){
+    h+='<div class="tg '+(u.emp.indexOf(e.id)>=0?'on':'')+'" data-tge="'+e.id+'" data-u="'+u.id+'">'
+     +'<span style="display:flex;align-items:center;gap:7px"><span style="width:6px;height:6px;border-radius:50%;background:'+e.cor+'"></span>'+esc(e.curto)+'</span><span class="sw"></span></div>';
+  });
+  h+='</div><div class="sec"><h4>Telas liberadas</h4>';
+  TABS.forEach(function(t){
+    h+='<div class="tg '+(u.mod.indexOf(t.id)>=0?'on':'')+'" data-tgm="'+t.id+'" data-u="'+u.id+'"><span>'+t.t+'</span><span class="sw"></span></div>';
+  });
+  h+='</div><div class="sec"><h4>Nível</h4>';
+  ['admin','gestor','executor'].forEach(function(n){
+    h+='<div class="tg '+(u.nivel===n?'on':'')+'" data-tgn="'+n+'" data-u="'+u.id+'"><span style="text-transform:capitalize">'+n+'</span><span class="sw"></span></div>';
+  });
+  h+='</div><div class="empty" style="text-align:left">Alterações valem na hora. No servidor, a permissão é conferida na resposta: usuário sem a empresa não recebe os números dela.</div>';
+  h+='</div>';
+  abrir(h);
+}
+function trocarUsuario(){
+  var h='<div class="dhead"><button class="dclose" data-x>✕</button><div class="eyebrow">Simular acesso</div>'
+   +'<h2 style="font-family:var(--c);font-size:18px;text-transform:none;letter-spacing:0;margin-top:6px;font-weight:800">Entrar como</h2>'
+   +'<div style="font-size:10.5px;color:var(--muted);margin-top:3px">A tela muda conforme a permissão.</div></div>';
+  h+='<div class="dbody">';
+  CFG.usuarios.forEach(function(u){
+    h+='<div class="tg '+(SES.usuario.id===u.id?'on':'')+'" data-como="'+u.id+'" style="padding:10px">'
+     +'<span style="display:flex;align-items:center;gap:9px"><span style="width:24px;height:24px;border-radius:50%;background:var(--card3);display:grid;place-items:center;font-size:8.5px;font-weight:800">'+esc(ini(u.nome))+'</span>'
+     +'<span><span style="display:block;font-size:12px;font-weight:600">'+esc(u.nome)+'</span><span style="display:block;font-size:9.5px;color:var(--muted)">'+esc(u.cargo)+' · '+u.emp.length+' empresa'+(u.emp.length>1?'s':'')+'</span></span></span>'
+     +'<span class="nivel nv-'+u.nivel+'">'+u.nivel+'</span></div>';
+  });
+  h+='</div>';
+  abrir(h);
+}
+function abrir(h){$('#drawer').innerHTML=h;$('#drawer').classList.add('on');$('#veil').classList.add('on');$('#drawer').setAttribute('aria-hidden','false')}
+function fechar(){$('#drawer').classList.remove('on');$('#veil').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true')}
+
+
+/* ======================================================================
+   FCA — FATO · CAUSA · AÇÃO
+   Regra de operação: indicador abaixo da meta exige FCA do responsável.
+   - O que aconteceu (fato), por que aconteceu (causa) e o que será feito
+     (ação), com prazo e responsável pela execução.
+   - Quem responde já vem preenchido do cadastro do indicador; o resto é
+     digitado. Salva no próprio navegador (localStorage) e sobe para o
+     servidor quando ele estiver ligado, como o resto do app.
+   - O status é CALCULADO, não digitado: em branco / em preenchimento /
+     preenchido, sempre conferindo os três campos.
+   ====================================================================== */
+
+var FCA_LSK = 'scc_estrategia_fca_v1';
+
+var FCA = {
+  regs: {},        /* cod do indicador -> {fato,causa,acao,prazo,resp,atualizado} */
+  entrar: function () {
+    try {
+      var raw = localStorage.getItem(FCA_LSK);
+      if (raw) FCA.regs = JSON.parse(raw) || {};
+    } catch (e) { FCA.regs = {}; }
+  },
+  gravar: function () {
+    try { localStorage.setItem(FCA_LSK, JSON.stringify(FCA.regs)); } catch (e) { }
+  },
+  de: function (cod) { return FCA.regs[cod] || null; },
+  campos: ['fato', 'causa', 'acao'],
+  salvar: function (cod, obj) {
+    var atual = FCA.de(cod) || {};
+    ['fato', 'causa', 'acao', 'prazo', 'resp'].forEach(function (k) {
+      if (obj[k] != null) atual[k] = String(obj[k]);
+    });
+    atual.atualizado = new Date().toISOString().slice(0, 10);
+    FCA.regs[cod] = atual;
+    FCA.gravar();
+    return atual;
+  },
+  limpar: function (cod) { delete FCA.regs[cod]; FCA.gravar(); }
+};
+FCA.entrar();
+
+/* quantos dos três campos estão preenchidos: 0 a 3 */
+function fcaCheios(cod) {
+  var r = FCA.de(cod);
+  if (!r) return 0;
+  return FCA.campos.filter(function (k) {
+    return String(r[k] || '').trim().length >= 3;
+  }).length;
+}
+function fcaStatus(cod) {
+  var n = fcaCheios(cod);
+  if (n === 0) return 'branco';
+  if (n === 3) return 'preenchido';
+  return 'parcial';
+}
+
+/* uma FCA é EXIGIDA quando o indicador não bateu a meta no acumulado do ano.
+   Usa o mesmo acumulado que a Reunião de resultado (acumInd), para as duas
+   telas nunca discordarem. */
+function fcaExigido(i) {
+  var ac = acumInd(i, SES.mes);
+  if (ac == null) return false;
+  return ac < 100;
+}
+/* exige e não tem: é a fila que ele cobra */
+function fcaPendente(i) { return fcaExigido(i) && fcaStatus(i.cod) !== 'preenchido'; }
+
+/* responsáveis do indicador, um por pessoa (o campo vem como lista) */
+function fcaPessoas(i) {
+  return String(i.resp || '').split(',').map(function (x) { return x.trim(); })
+    .filter(function (x) { return x.length > 1; });
+}
+
+/* ====== TELA: FCA ====== */
+var FCA_ABA = 'pendentes';   /* pendentes | preenchidos | todos */
+var FCA_ABERTO = {};         /* cod -> true quando o formulário está aberto */
+
+function viewFca() {
+  var inds = indsVis();
+  var M = SES.mes;
+
+  var exigidos = inds.filter(fcaExigido);
+  var pendentes = exigidos.filter(function (i) { return fcaStatus(i.cod) !== 'preenchido'; });
+  var preenchidos = exigidos.filter(function (i) { return fcaStatus(i.cod) === 'preenchido'; });
+  var foraAlcance = inds.filter(function (i) { return acumInd(i, M) == null; });
+  var ok = inds.filter(function (i) { return !fcaExigido(i) && acumInd(i, M) != null; });
+
+  var h = '<div class="sect" style="margin-top:0"><h2>FCA · fato, causa, ação</h2><div class="rule"></div>'
+    + '<span class="cnt">' + MESL[M] + '</span></div>';
+
+  /* progresso: a régua única da tela */
+  var tot = exigidos.length, feitos = preenchidos.length;
+  var pc = tot ? Math.round(100 * feitos / tot) : 100;
+  h += '<div class="fca-prog">'
+    + '<b style="color:' + (pc >= 80 ? 'var(--g)' : pc >= 40 ? 'var(--amber)' : 'var(--red)') + '">' + pc + '%</b>'
+    + '<div style="min-width:0"><span><b style="font-size:11px;color:var(--ink)">' + feitos + ' de ' + tot + '</b> '
+    + 'indicadores abaixo da meta já explicados</span>'
+    + '<div class="tr" style="margin-top:6px"><i style="width:' + pc + '%"></i></div></div></div>';
+
+  /* abas com contagem: é assim que ele vê a fila e quem já entregou */
+  var aba = function (id, rot, n, cls) {
+    return '<button data-fca-aba="' + id + '" class="' + (FCA_ABA === id ? 'on' : '') + ' ' + (cls || '') + '">'
+      + rot + '<span class="n">' + n + '</span></button>';
+  };
+  h += '<div class="fca-cab"><div class="grp" style="flex:1"><label>Fila</label>'
+    + '<div class="fca-tab">'
+    + aba('pendentes', 'Falta preencher', pendentes.length, 'rd')
+    + aba('preenchidos', 'Já preencheram', preenchidos.length, 'ok')
+    + aba('todos', 'Todos os exigidos', exigidos.length, 'am')
+    + '</div></div></div>';
+
+  var lista;
+  if (FCA_ABA === 'pendentes') lista = pendentes;
+  else if (FCA_ABA === 'preenchidos') lista = preenchidos;
+  else lista = exigidos;
+
+  /* ordena pelo que está mais longe da meta */
+  lista = lista.slice().sort(function (a, b) {
+    return (acumInd(a, M) || 0) - (acumInd(b, M) || 0);
+  });
+
+  if (!lista.length) {
+    h += '<div class="empty">' + (FCA_ABA === 'pendentes'
+      ? 'Nenhuma FCA em aberto: todos os indicadores abaixo da meta já têm explicação. '
+      : 'Nada nesta aba para ' + MESL[M] + '.') + '</div>';
+  } else {
+    h += '<div class="card" style="padding:0;overflow:hidden">';
+    lista.forEach(function (i) {
+      h += fcaItem(i);
+    });
+    h += '</div>';
+  }
+
+  /* rodapé: quem responde e quanto cada um já entregou */
+  var pessoas = {};
+  exigidos.forEach(function (i) {
+    fcaPessoas(i).forEach(function (p) {
+      var k = p.toUpperCase();
+      if (!pessoas[k]) pessoas[k] = { nome: p, tot: 0, ok: 0 };
+      pessoas[k].tot++;
+      if (fcaStatus(i.cod) === 'preenchido') pessoas[k].ok++;
+    });
+  });
+  var arr = Object.keys(pessoas).map(function (k) { return pessoas[k]; })
+    .sort(function (a, b) { return (b.tot - b.ok) - (a.tot - a.ok); });
+
+  h += '<div class="sect"><h2>Quem responde</h2><div class="rule"></div><span class="cnt">' + arr.length + ' pessoas</span></div>';
+  h += '<div class="card" style="padding:0;overflow:hidden">';
+  arr.slice(0, 30).forEach(function (p) {
+    var falta = p.tot - p.ok;
+    var cor = falta === 0 ? 'var(--g)' : falta > p.ok ? 'var(--red)' : 'var(--amber)';
+    h += '<div class="fca-pessoa"><div class="fca-av">' + esc(ini(p.nome)) + '</div>'
+      + '<div class="nm">' + esc(p.nome) + '</div>'
+      + '<div class="fca-mini">' + p.ok + '/' + p.tot + ' preenchidas</div>'
+      + '<div style="font-family:var(--c);font-size:14px;font-weight:800;color:' + cor + ';min-width:34px;text-align:right">'
+      + (falta === 0 ? '✓' : falta) + '</div></div>';
+  });
+  h += '</div>';
+
+  /* o que ainda não dá para explicar, porque não tem número */
+  if (foraAlcance.length) {
+    h += '<div class="sect"><h2>Sem leitura no ano</h2><div class="rule"></div><span class="cnt">' + foraAlcance.length + '</span></div>';
+    h += '<div class="card" style="padding:13px 15px"><p style="margin:0;font-size:11px;line-height:1.6;color:var(--muted)">'
+      + 'Estes indicadores não têm realizado e meta lançados até ' + MESL[M] + ', então não há como cobrar FCA. '
+      + 'Entram na conta assim que receberem número. Exemplos: '
+      + esc(foraAlcance.slice(0, 4).map(function (i) { return i.n; }).join('; '))
+      + (foraAlcance.length > 4 ? ' e outros ' + (foraAlcance.length - 4) : '') + '.</p></div>';
+  }
+  return h;
+}
+
+/* um indicador com o formulário do FCA */
+function fcaItem(i) {
+  var M = SES.mes;
+  var ac = acumInd(i, M);
+  var st = fcaStatus(i.cod);
+  var r = FCA.de(i.cod) || {};
+  var e = empDe(i.div);
+  var aberto = !!FCA_ABERTO[i.cod];
+  var cor = st === 'preenchido' ? 'var(--g)' : st === 'parcial' ? 'var(--amber)' : 'var(--red)';
+  var probs = ['Ocorrido', 'Causa raiz', 'Contramedida'];
+
+  return '<div class="fca-item' + (aberto ? ' aberto' : '') + '" data-fca-item="' + esc(i.cod) + '">'
+    + '<div class="fca-topo" data-fca-abrir="' + esc(i.cod) + '">'
+    + '<span class="fca-sit" style="background:' + cor + '"></span>'
+    + '<div style="flex:1;min-width:0">'
+    + '<div class="fca-nome">' + esc(i.n) + '</div>'
+    + '<div class="fca-meta"><span class="emp"><span class="d" style="background:' + e.cor + '"></span>'
+    + esc(e.curto) + '</span><span>' + esc(i.resp || 'sem responsável') + '</span>'
+    + (st === 'branco' ? '<span class="badge b-mut">falta preencher</span>'
+      : st === 'parcial' ? '<span class="badge b-warn">' + fcaCheios(i.cod) + ' de 3 campos</span>'
+        : '<span class="badge b-ok">preenchido' + (r.atualizado ? ' · ' + esc(r.atualizado) : '') + '</span>')
+    + '</div></div>'
+    + '<div class="fca-pct" style="color:' + corP(ac) + '">' + (ac == null ? '—' : ac + '%') + '</div>'
+    + '<span class="fca-seta">▶</span></div>'
+
+    + '<div class="fca-form">'
+    + '<div class="fca-q"><label>1 · Fato <small>o que aconteceu, com o número</small></label>'
+    + '<textarea data-fca-campo="fato" placeholder="Ex.: faturei ' + (ac == null ? 'abaixo' : ac + '%') + ' da meta porque…">'
+    + esc(r.fato || '') + '</textarea></div>'
+
+    + '<div class="fca-q"><label>2 · Causa <small>por que aconteceu — causa, não desculpa</small></label>'
+    + '<textarea data-fca-campo="causa" placeholder="Ex.: perdi 3 clientes por atraso na entrega; a causa foi a troca de fornecedor em abril">'
+    + esc(r.causa || '') + '</textarea></div>'
+
+    + '<div class="fca-q"><label>3 · Ação <small>o que será feito, até quando e por quem</small></label>'
+    + '<textarea data-fca-campo="acao" placeholder="Ex.: reconquistar os 3 clientes; proposta até 20/' + String(M + 1).padStart(2, '0') + ', sob responsabilidade do proprietário">'
+    + esc(r.acao || '') + '</textarea></div>'
+
+    + '<div class="fca-2" style="margin-top:11px">'
+    + '<div class="fca-q" style="margin-top:0"><label>Prazo da ação</label>'
+    + '<input data-fca-campo="prazo" placeholder="dd/mm/aaaa" value="' + esc(r.prazo || '') + '"></div>'
+    + '<div class="fca-q" style="margin-top:0"><label>Quem executa</label>'
+    + '<input data-fca-campo="resp" placeholder="nome" value="' + esc(r.resp || i.resp || '') + '"></div>'
+    + '</div>'
+
+    + '<div class="fca-acoes">'
+    + '<button class="fca-b prim" data-fca-salvar="' + esc(i.cod) + '">Salvar FCA</button>'
+    + '<button class="fca-b" data-fca-ind="' + esc(i.cod) + '">Ver o indicador</button>'
+    + (st !== 'branco' ? '<button class="fca-b limpar" data-fca-limpar="' + esc(i.cod) + '">Limpar</button>' : '')
+    + '<span class="fca-salvo" style="display:none" data-fca-ok="' + esc(i.cod) + '">salvo</span>'
+    + '</div>'
+    + '<div class="fca-dica">Os três campos precisam de pelo menos uma frase. Fica registrado com a data de hoje e '
+    + 'aparece na Reunião de resultado.</div>'
+    + '</div></div>';
+}
+
+/* ---------- ações do FCA ---------- */
+function fcaLerForm(cod) {
+  var box = document.querySelector('[data-fca-item="' + cod + '"]');
+  if (!box) return null;
+  var obj = {};
+  FCA.campos.concat(['prazo', 'resp']).forEach(function (k) {
+    var el = box.querySelector('[data-fca-campo="' + k + '"]');
+    obj[k] = el ? el.value : '';
+  });
+  return obj;
+}
+
+function fcaSalvar(cod) {
+  var obj = fcaLerForm(cod);
+  if (!obj) return;
+  FCA.salvar(cod, obj);
+  /* atualiza só o que mudou, sem redesenhar a tela toda (não perde o foco) */
+  var item = document.querySelector('[data-fca-item="' + cod + '"]');
+  if (item) {
+    var st = fcaStatus(cod), r = FCA.de(cod) || {};
+    var sit = item.querySelector('.fca-sit');
+    if (sit) sit.style.background = st === 'preenchido' ? 'var(--g)' : st === 'parcial' ? 'var(--amber)' : 'var(--red)';
+    var badge = item.querySelector('.fca-meta .badge');
+    if (badge) {
+      badge.className = 'badge ' + (st === 'preenchido' ? 'b-ok' : st === 'parcial' ? 'b-warn' : 'b-mut');
+      badge.textContent = st === 'preenchido' ? ('preenchido' + (r.atualizado ? ' · ' + r.atualizado : ''))
+        : st === 'parcial' ? (fcaCheios(cod) + ' de 3 campos') : 'falta preencher';
+    }
+    var ok = item.querySelector('[data-fca-ok="' + cod + '"]');
+    if (ok) { ok.style.display = 'flex'; setTimeout(function () { ok.style.display = 'none'; }, 1900); }
+  }
+  /* os números da fila mudam ao salvar: redesenha só os contadores */
+  fcaAtualizarAbas();
+}
+
+function fcaAtualizarAbas() {
+  var inds = indsVis();
+  var exigidos = inds.filter(fcaExigido);
+  var pend = exigidos.filter(function (i) { return fcaStatus(i.cod) !== 'preenchido'; }).length;
+  var okc = exigidos.filter(function (i) { return fcaStatus(i.cod) === 'preenchido'; }).length;
+  var pares = [['pendentes', pend], ['preenchidos', okc], ['todos', exigidos.length]];
+  pares.forEach(function (par) {
+    var b = document.querySelector('[data-fca-aba="' + par[0] + '"] .n');
+    if (b) b.textContent = par[1];
+  });
+  var pcEl = document.querySelector('.fca-prog b');
+  var trEl = document.querySelector('.fca-prog .tr i');
+  var pc = exigidos.length ? Math.round(100 * okc / exigidos.length) : 100;
+  if (pcEl) { pcEl.textContent = pc + '%'; pcEl.style.color = pc >= 80 ? 'var(--g)' : pc >= 40 ? 'var(--amber)' : 'var(--red)'; }
+  if (trEl) trEl.style.width = pc + '%';
+}
+
+/* ====== render ====== */
+function render(){
+  var h='';
+  if(VIEW==='painel')h=viewPainel();
+  else if(VIEW==='mapa')h=viewMapa();
+  else if(VIEW==='indicadores')h=viewIndicadores();
+  else if(VIEW==='projetos')h=viewProjetos();
+  else if(VIEW==='fca')h=viewFca();
+  else if(VIEW==='reuniao')h=viewReuniao();
+  else if(VIEW==='admin')h=viewAdmin();
+  $('#view').innerHTML='<div class="fade">'+h+'</div>';
+  montarEmpf();pintarNav();
+}
+
+/* ====== eventos ====== */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var go=t.closest('[data-go]');if(go){ir(go.dataset.go);return}
+  var em=t.closest('[data-emp]');if(em){SES.empresa=em.dataset.emp;gravar();render();return}
+  var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);gravar();render();return}
+  var ob=t.closest('[data-obj]');if(ob){FILTRO.obj=(FILTRO.obj===ob.dataset.obj?null:ob.dataset.obj);render();return}
+  var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
+
+  /* ---- FCA ---- */
+  var fab=t.closest('[data-fca-aba]');
+  if(fab){FCA_ABA=fab.dataset.fcaAba;render();return}
+  var fabr=t.closest('[data-fca-abrir]');
+  if(fabr){
+    var codA=fabr.dataset.fcaAbrir;
+    FCA_ABERTO[codA]=!FCA_ABERTO[codA];
+    var itA=document.querySelector('[data-fca-item="'+codA+'"]');
+    if(itA)itA.classList.toggle('aberto',!!FCA_ABERTO[codA]);
+    return;
+  }
+  var fsal=t.closest('[data-fca-salvar]');
+  if(fsal){fcaSalvar(fsal.dataset.fcaSalvar);return}
+  var flim=t.closest('[data-fca-limpar]');
+  if(flim){
+    var codL=flim.dataset.fcaLimpar;
+    if(confirm('Apagar o FCA deste indicador?')){
+      FCA.limpar(codL);
+      var itL=document.querySelector('[data-fca-item="'+codL+'"]');
+      if(itL){itL.querySelectorAll('[data-fca-campo]').forEach(function(el){el.value=''});}
+      fcaSalvar(codL);
+    }
+    return;
+  }
+  var find=t.closest('[data-fca-ind]');
+  if(find){abrirInd(find.dataset.fcaInd);return}
+  var us=t.closest('[data-user]');if(us){abrirUsuario(us.dataset.user);return}
+  if(t.closest('#usrBox')||t.closest('#avTop')){trocarUsuario();return}
+  var co=t.closest('[data-como]');
+  if(co){var u=CFG.usuarios.filter(function(x){return x.id===co.dataset.como})[0];
+    if(u){SES.usuario=u;if(u.emp.indexOf(SES.empresa)<0)SES.empresa='todas';if(!pode(VIEW))VIEW='painel';gravar();montarUsr();render();fechar()}return}
+  var te=t.closest('[data-tge]');
+  if(te){var uu=CFG.usuarios.filter(function(x){return x.id===te.dataset.u})[0];var id=te.dataset.tge;var k=uu.emp.indexOf(id);
+    if(k>=0)uu.emp.splice(k,1);else uu.emp.push(id);abrirUsuario(uu.id);montarUsr();render();return}
+  var tm=t.closest('[data-tgm]');
+  if(tm){var u2=CFG.usuarios.filter(function(x){return x.id===tm.dataset.u})[0];var m=tm.dataset.tgm;var k2=u2.mod.indexOf(m);
+    if(k2>=0)u2.mod.splice(k2,1);else u2.mod.push(m);abrirUsuario(u2.id);montarUsr();render();return}
+  var tn=t.closest('[data-tgn]');
+  if(tn){var u3=CFG.usuarios.filter(function(x){return x.id===tn.dataset.u})[0];u3.nivel=tn.dataset.tgn;abrirUsuario(u3.id);render();return}
+  if(t.closest('[data-x]')){fechar();return}
+  if(t.id==='veil')fechar();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')fechar();
+  if(/^[1-6]$/.test(e.key)&&document.activeElement.tagName!=='INPUT'){
+    var tb=TABS[parseInt(e.key,10)-1];if(tb&&pode(tb.id))ir(tb.id);
+  }
+});
+
+/* ====== boot ====== */
+var q=new URLSearchParams(location.search);
+var v=q.get('v')||(location.hash||'').replace('#','');
+if(v&&TABS.some(function(t){return t.id===v})&&pode(v))VIEW=v;
+var ee=q.get('e');if(ee&&(empPerm().indexOf(ee)>=0||ee==='todas'))SES.empresa=ee;
+var mm=q.get('m');if(mm!=null&&mm!==''&&!isNaN(parseInt(mm,10)))SES.mes=Math.min(11,Math.max(0,parseInt(mm,10)));
+montarNav();montarUsr();montarEmpf();
+if(!pode(VIEW))VIEW='painel';
+render();
+})();
+</script>
+</body>
+</html>
