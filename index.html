@@ -121,6 +121,14 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2
 .who .nm small{display:block;font-size:9px;color:var(--muted);letter-spacing:.03em}
 
 /* mapa */
+/* o quadro do mapa estratégico abre os indicadores daquele objetivo */
+.bsc-no{cursor:pointer}
+.bsc-no .bsc-fundo{transition:fill .14s,stroke .14s,filter .14s}
+.bsc-no:hover .bsc-fundo{fill:#162226;stroke-opacity:1;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.bsc-no:focus{outline:none}
+.bsc-no:focus-visible .bsc-fundo{stroke:#ECF2F4;stroke-width:1.6}
+.bsc-dica{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-top:7px}
+.bsc-dica svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
 .mapwrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#0C1315,#080D0E)}
 .mapscroll{min-width:1020px;padding:6px}
 
@@ -193,6 +201,52 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2
 .fca-q textarea::placeholder,.fca-q input::placeholder{color:var(--muted2)}
 .fca-q textarea{min-height:58px}
 .fca-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ---- anexos do FCA ---- */
+.fca-anx{margin-top:13px;border-top:1px solid rgba(255,255,255,.06);padding-top:11px}
+.fca-anx .topo{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fca-anx .topo .rot{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.fca-anx .topo .n{font-size:9px;color:var(--muted)}
+.fca-solta{display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1px dashed var(--line3);border-radius:9px;padding:13px 12px;cursor:pointer;
+  color:var(--ink2);font-size:11.5px;font-weight:600;transition:.15s;text-align:center;line-height:1.35}
+.fca-solta:hover,.fca-solta.sobre{border-color:rgba(55,214,122,.6);background:rgba(55,214,122,.05);color:var(--ink)}
+.fca-solta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fca-solta small{display:block;font-weight:500;color:var(--muted2);font-size:9.5px;margin-top:2px}
+
+/* lista de anexos: cada um abre no visualizador aqui mesmo */
+.fca-arqs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fca-arq{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.035);
+  border:1px solid var(--line);border-radius:8px;padding:7px 9px;transition:.14s}
+.fca-arq:hover{border-color:var(--line3);background:rgba(255,255,255,.06)}
+.fca-arq .ico{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;flex:none;
+  font-size:8px;font-weight:900;letter-spacing:.02em;background:var(--card3);color:var(--ink2);border:1px solid var(--line2)}
+.fca-arq .ico.img{background:rgba(91,157,255,.14);color:#8AB8FF;border-color:rgba(91,157,255,.3)}
+.fca-arq .ico.pdf{background:rgba(255,107,107,.14);color:#FF9B9B;border-color:rgba(255,107,107,.3)}
+.fca-arq .ico.planilha{background:rgba(55,214,122,.14);color:#7BE8A4;border-color:rgba(55,214,122,.3)}
+.fca-arq .ico.video{background:rgba(181,139,255,.14);color:#CBB0FF;border-color:rgba(181,139,255,.3)}
+.fca-arq .info{flex:1;min-width:0}
+.fca-arq .nm{font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.fca-arq .nm:hover{color:var(--g);text-decoration:underline}
+.fca-arq .mb{font-size:9px;color:var(--muted);margin-top:1px}
+.fca-arq .x{border:0;background:transparent;color:var(--muted2);cursor:pointer;font-size:12px;
+  width:24px;height:24px;border-radius:6px;line-height:1;flex:none}
+.fca-arq .x:hover{background:rgba(255,107,107,.12);color:var(--red)}
+
+/* visualizador embutido */
+.fca-vis{border:1px solid var(--line2);border-radius:9px;overflow:hidden;margin-top:8px;background:#05090A}
+.fca-vis .bar{display:flex;align-items:center;gap:8px;padding:6px 9px;background:rgba(255,255,255,.04);
+  border-bottom:1px solid var(--line);font-size:10.5px;color:var(--ink2)}
+.fca-vis .bar .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fca-vis .bar a,.fca-vis .bar button{border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font:inherit;font-size:10.5px;padding:3px 6px;border-radius:5px;text-decoration:none}
+.fca-vis .bar a:hover,.fca-vis .bar button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.fca-vis img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;background:#0A0F10}
+.fca-vis iframe{display:block;width:100%;height:420px;border:0;background:#fff}
+.fca-vis video{display:block;width:100%;max-height:360px;background:#000}
+.fca-vis .fora{padding:16px;text-align:center;font-size:11px;color:var(--muted);line-height:1.6}
+.fca-vis .carregando{padding:22px;text-align:center;font-size:11px;color:var(--muted)}
+@media (max-width:640px){ .fca-vis iframe{height:330px} .fca-vis img{max-height:280px} }
+
 .fca-dica{font-size:9.5px;color:var(--muted2);margin-top:4px;line-height:1.5}
 .fca-acoes{display:flex;gap:8px;align-items:center;margin-top:13px;flex-wrap:wrap}
 .fca-b{border:1px solid var(--line2);background:rgba(255,255,255,.045);color:var(--ink);
@@ -286,6 +340,7 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2
     <div class="logo">S</div>
     <nav class="nav" id="nav"></nav>
     <div class="av" id="avTop">RA</div>
+    <div id="estadoSrv" style="font-size:7.5px;text-align:center;color:var(--muted2);margin-top:6px;line-height:1.25;max-width:52px">…</div>
   </aside>
   <main id="main">
     <header class="top">
@@ -441,7 +496,7 @@ function montarUsr(){
 }
 
 /* ====== PAINEL ====== */
-var FILTRO={obj:null};
+var FILTRO={obj:null,grupo:null};
 function viewPainel(){
   var M=SES.mes;
   var inds=indsVis();
@@ -706,8 +761,9 @@ function viewMapa(){
       if(l2.length>28)l2=l2.slice(0,26)+'…';
     }
     if(!l2&&nome.length>26)l1=nome.slice(0,26)+'…';
-    s+='<g>'
-     +'<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="7" fill="#101A1C" stroke="'+n.cor+'38" stroke-width="1"/>'
+    s+='<g class="bsc-no" data-bsc-obj="'+esc(k)+'" role="button" tabindex="0" aria-label="'+esc(k)+' — abrir os indicadores">'
+     +'<title>'+esc(k)+' — clique para ver os '+n.d.tot+' indicadores</title>'
+     +'<rect class="bsc-fundo" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="7" fill="#101A1C" stroke="'+n.cor+'38" stroke-width="1"/>'
      +'<rect x="'+n.x+'" y="'+n.y+'" width="3" height="'+n.h+'" rx="1.5" fill="'+n.cor+'"/>'
      +'<text x="'+(n.x+11)+'" y="'+(n.y+17)+'" fill="#D6E2E6" font-size="9.5" font-family="Inter,Arial" font-weight="650">'+esc(l1)+'</text>';
     if(l2)s+='<text x="'+(n.x+11)+'" y="'+(n.y+29)+'" fill="#D6E2E6" font-size="9.5" font-family="Inter,Arial" font-weight="650">'+esc(l2)+'</text>';
@@ -720,6 +776,9 @@ function viewMapa(){
 
   var h='<div class="sect" style="margin-top:0"><h2>Mapa estratégico 2026</h2><div class="rule"></div><span class="cnt">'+MESL[M]+' · relação de causa</span></div>';
   h+='<div class="mapwrap"><div class="mapscroll">'+s+'</div></div>';
+  h+='<div class="bsc-dica">'
+   +'<svg viewBox="0 0 24 24"><path d="M9 3h6v3H9z"/><path d="M5 6h14v15H5z"/></svg>'
+   +'Toque em qualquer quadro para abrir os indicadores daquele objetivo.</div>';
   h+='<div class="card" style="padding:13px 15px;margin-top:10px"><p style="margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)">'
    +'<b style="color:var(--ink2)">Leitura:</b> a base sustenta o topo. Pessoas desenvolve a equipe, que melhora o processo e a entrega, que conquista mercado, que gera resultado. '
    +'<br>O número de cada caixa é a <b style="color:var(--ink2)">taxa de acerto</b>: quantos indicadores daquele objetivo fecharam na meta em '+MESL[M]+'.</p></div>';
@@ -763,13 +822,33 @@ var BUSCA='';
 function viewIndicadores(){
   var M=SES.mes;
   var inds=indsVis();
+  /* filtro vindo do mapa estratégico (quadro do objetivo) ou do painel */
+  if(FILTRO.obj)inds=inds.filter(function(i){return i.obj===FILTRO.obj});
+  if(FILTRO.grupo){
+    var OBJS_DO_GRUPO=(function(g){
+      var G=[{id:'res',objs:['RENTABILIDADE','EBITDA','SUSTENTABILIDADE DO NEGÓCIO']},
+             {id:'merc',objs:['AUMENTAR FATURAMENTO']},
+             {id:'proc',objs:['ENTREGAS DE QUALIDADE','TECNOLOGIA E SOLUÇÕES INOVADORAS','MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS']},
+             {id:'pess',objs:['ATRAIR E RETER TALENTOS','DESENVOLVIMENTO DE COMPETENCIAS']}];
+      for(var k=0;k<G.length;k++)if(G[k].id===g)return G[k].objs;
+      return null;
+    })(FILTRO.grupo);
+    if(OBJS_DO_GRUPO)inds=inds.filter(function(i){return OBJS_DO_GRUPO.indexOf(i.obj)>=0});
+  }
   if(BUSCA)inds=inds.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(BUSCA.toLowerCase())>=0});
+  var rotFiltro=FILTRO.obj||(FILTRO.grupo?({res:'Resultado',merc:'Mercado',proc:'Processos',pess:'Pessoas'})[FILTRO.grupo]:null);
   var ok=0,mid=0,low=0,zero=0;
   inds.forEach(function(i){
     var p=acumInd(i,M);
     if(p==null)zero++;else if(p>=100)ok++;else if(p>=70)mid++;else low++;
   });
-  var h='<div class="sect" style="margin-top:0"><h2>Indicadores</h2><div class="rule"></div><span class="cnt">'+inds.length+' · acumulado até '+MESES[M]+'</span></div>';
+  var h='<div class="sect" style="margin-top:0"><h2>'+(rotFiltro?esc(rotFiltro):'Indicadores')+'</h2><div class="rule"></div>'
+   +'<span class="cnt">'+inds.length+' · acumulado até '+MESES[M]+'</span></div>';
+  if(rotFiltro){
+    h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">'
+     +'<span class="badge b-mut">filtro: '+esc(rotFiltro)+'</span>'
+     +'<button class="chip" data-limpar-filtro="1" style="cursor:pointer">ver todos os indicadores</button></div>';
+  }
   h+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(115px,1fr));margin-bottom:10px">'
    +st(ok,'na meta','var(--g)')+st(mid,'70 a 99%','var(--amber)')+st(low,'abaixo de 70%','var(--red)')+st(zero,'sem dado','var(--muted)')+'</div>';
   h+='<div class="chips">';
@@ -986,6 +1065,31 @@ function abrir(h){$('#drawer').innerHTML=h;$('#drawer').classList.add('on');$('#
 function fechar(){$('#drawer').classList.remove('on');$('#veil').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true')}
 
 
+
+/* ======================================================================
+   SERVIDOR — o que é escrito sobe e desce do servidor.
+   Enquanto ele não responde, a tela continua funcionando com o que está
+   no navegador (nada trava); o que foi digitado sem servidor é enviado
+   quando ele volta. A API é a mesma em qualquer lugar:
+     GET  api/fca       · todos os FCAs
+     POST api/fca       · grava um
+     POST api/anexos/<cod> · envia arquivo
+     GET  arquivo/<id>  · abre o arquivo
+   ====================================================================== */
+var API_BASE = (function () {
+  /* servido por http(s) -> mesma origem; aberto como arquivo local -> sem servidor */
+  try {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      return location.pathname.replace(/\/[^\/]*$/, '/');
+    }
+  } catch (e) { }
+  return '';
+})();
+
+function apiUrl(caminho) { return API_BASE ? API_BASE.replace(/\/$/, '') + '/' + caminho : ''; }
+
+function temServidor() { return !!API_BASE; }
+
 /* ======================================================================
    FCA — FATO · CAUSA · AÇÃO
    Regra de operação: indicador abaixo da meta exige FCA do responsável.
@@ -1001,30 +1105,125 @@ function fechar(){$('#drawer').classList.remove('on');$('#veil').classList.remov
 var FCA_LSK = 'scc_estrategia_fca_v1';
 
 var FCA = {
-  regs: {},        /* cod do indicador -> {fato,causa,acao,prazo,resp,atualizado} */
+  regs: {},        /* cod do indicador -> {fato,causa,acao,prazo,resp,atualizado,anexos[]} */
+  online: false,   /* o servidor respondeu alguma vez nesta sessão */
+  pendentes: {},   /* o que foi salvo sem servidor e ainda não subiu */
+  carregando: true,
   entrar: function () {
     try {
       var raw = localStorage.getItem(FCA_LSK);
       if (raw) FCA.regs = JSON.parse(raw) || {};
     } catch (e) { FCA.regs = {}; }
+    try {
+      var raw2 = localStorage.getItem(FCA_LSK + '_pend');
+      if (raw2) FCA.pendentes = JSON.parse(raw2) || {};
+    } catch (e) { FCA.pendentes = {}; }
   },
   gravar: function () {
     try { localStorage.setItem(FCA_LSK, JSON.stringify(FCA.regs)); } catch (e) { }
+    try { localStorage.setItem(FCA_LSK + '_pend', JSON.stringify(FCA.pendentes)); } catch (e) { }
   },
   de: function (cod) { return FCA.regs[cod] || null; },
   campos: ['fato', 'causa', 'acao'],
+
+  /* junta duas versões do mesmo registro: a mais NOVA ganha */
+  juntar: function (a, b) {
+    if (!a) return b || null;
+    if (!b) return a;
+    var da = String(a.atualizado || ''), db = String(b.atualizado || '');
+    var base = db > da ? b : a, outro = db > da ? a : b;
+    var out = {};
+    Object.keys(outro).forEach(function (k) { out[k] = outro[k]; });
+    Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+    /* anexos são uma lista: une as duas, sem repetir id */
+    var lista = [], vistos = {};
+    (outro.anexos || []).concat(base.anexos || []).forEach(function (x) {
+      if (x && x.id && !vistos[x.id]) { vistos[x.id] = 1; lista.push(x); }
+    });
+    out.anexos = lista;
+    return out;
+  },
+
   salvar: function (cod, obj) {
     var atual = FCA.de(cod) || {};
     ['fato', 'causa', 'acao', 'prazo', 'resp'].forEach(function (k) {
       if (obj[k] != null) atual[k] = String(obj[k]);
     });
-    atual.atualizado = new Date().toISOString().slice(0, 10);
+    atual.atualizado = (window.__AGORA || new Date().toISOString()).slice(0, 16).replace('T', ' ');
+    atual.cod = cod;
     FCA.regs[cod] = atual;
     FCA.gravar();
+
+    /* sobe para o servidor; se falhar, fica na fila e vai depois */
+    if (temServidor()) {
+      fetchCompleto(apiUrl('api/fca'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cod: cod, fato: atual.fato || '', causa: atual.causa || '',
+          acao: atual.acao || '', prazo: atual.prazo || '', resp: atual.resp || '',
+          autor: (SES.usuario && SES.usuario.nome) || ''
+        })
+      }).then(function (r) {
+        if (r && r.ok) { delete FCA.pendentes[cod]; FCA.online = true; FCA.gravar(); }
+        else { FCA.pendentes[cod] = atual; FCA.gravar(); }
+      }).catch(function () { FCA.pendentes[cod] = atual; FCA.gravar(); });
+    } else {
+      FCA.pendentes[cod] = atual;
+      FCA.gravar();
+    }
     return atual;
   },
-  limpar: function (cod) { delete FCA.regs[cod]; FCA.gravar(); }
+
+  limpar: function (cod) {
+    delete FCA.regs[cod];
+    delete FCA.pendentes[cod];
+    FCA.gravar();
+    if (temServidor()) {
+      fetchCompleto(apiUrl('api/fca/' + encodeURIComponent(cod)), { method: 'DELETE' }).catch(function () { });
+    }
+  },
+
+  /* baixa o que está no servidor e junta com o local */
+  sincronizar: function (depois) {
+    FCA.carregando = true;
+    if (!temServidor()) { FCA.carregando = false; if (depois) depois(false); return; }
+    fetchCompleto(apiUrl('api/fca'))
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (remoto) {
+        if (remoto && typeof remoto === 'object') {
+          FCA.online = true;
+          Object.keys(remoto).forEach(function (cod) {
+            FCA.regs[cod] = FCA.juntar(FCA.regs[cod], remoto[cod]);
+          });
+          FCA.gravar();
+        }
+        /* depois de juntar, sobe o que era local e não existia lá */
+        var fila = Object.keys(FCA.pendentes);
+        FCA.carregando = false;
+        if (depois) depois(true, fila.length);
+      })
+      .catch(function () { FCA.carregando = false; if (depois) depois(false); });
+  }
 };
+
+/* fetch com tempo limite: servidor parado não pode travar a tela */
+function fetchCompleto(url, opt) {
+  if (!url) return Promise.reject(new Error('sem servidor'));
+  return new Promise(function (ok, falha) {
+    var ctl = null;
+    try { ctl = new AbortController(); } catch (e) { }
+    var t = setTimeout(function () {
+      if (ctl) { try { ctl.abort(); } catch (e) { } }
+      falha(new Error('tempo esgotado'));
+    }, 9000);
+    var o = opt || {};
+    if (ctl) o.signal = ctl.signal;
+    fetch(url, o).then(function (r) { clearTimeout(t); ok(r); })
+      .catch(function (e) { clearTimeout(t); falha(e); });
+  });
+}
+
 FCA.entrar();
 
 /* quantos dos três campos estão preenchidos: 0 a 3 */
@@ -1207,10 +1406,217 @@ function fcaItem(i) {
     + '<button class="fca-b" data-fca-ind="' + esc(i.cod) + '">Ver o indicador</button>'
     + (st !== 'branco' ? '<button class="fca-b limpar" data-fca-limpar="' + esc(i.cod) + '">Limpar</button>' : '')
     + '<span class="fca-salvo" style="display:none" data-fca-ok="' + esc(i.cod) + '">salvo</span>'
+    + '<span class="fca-mini" data-fca-estado="' + esc(i.cod) + '"></span>'
     + '</div>'
-    + '<div class="fca-dica">Os três campos precisam de pelo menos uma frase. Fica registrado com a data de hoje e '
+    + '<div class="fca-dica">Os três campos precisam de pelo menos uma frase. Fica registrado com a data e hora e '
     + 'aparece na Reunião de resultado.</div>'
+
+    /* ---- anexos: envie e veja aqui mesmo ---- */
+    + '<div class="fca-anx" data-fca-anx="' + esc(i.cod) + '">'
+    + '<div class="topo"><span class="rot">Anexos</span>'
+    + '<span class="n" data-fca-anx-n="' + esc(i.cod) + '"></span></div>'
+    + '<label class="fca-solta" data-fca-solta="' + esc(i.cod) + '">'
+    + '<svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>'
+    + '<span>Anexar arquivo<small>foto, PDF, planilha ou vídeo · até ' + (window.FCA_LIMITE_MB || 25) + ' MB</small></span>'
+    + '<input type="file" multiple hidden data-fca-file="' + esc(i.cod) + '">'
+    + '</label>'
+    + '<div class="fca-arqs" data-fca-arqs="' + esc(i.cod) + '"></div>'
+    + '<div data-fca-vis="' + esc(i.cod) + '"></div>'
+    + '</div>'
+
     + '</div></div>';
+}
+
+/* ---------- anexos do FCA ----------
+   Cada anexo pertence a um indicador. O arquivo vai para o servidor; sem
+   servidor, o mesmo arquivo fica guardado no navegador (base64) e sobe
+   quando ele responder — nada se perde. */
+window.FCA_LIMITE_MB = 25;
+
+function fBytes(n) {
+  if (n == null) return '—';
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return Math.round(n / 1024) + ' KB';
+  return (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+}
+
+function fRotuloTipo(t) {
+  return ({ imagem: 'IMG', pdf: 'PDF', planilha: 'XLS', documento: 'DOC', video: 'MP4', audio: 'ÁUD', outro: 'ARQ' })[t] || 'ARQ';
+}
+
+function fcaAnexos(cod) {
+  var r = FCA.de(cod);
+  return (r && r.anexos) || [];
+}
+
+/* desenha a lista de anexos de um item (sem redesenhar a tela toda) */
+function fcaPintarAnexos(cod) {
+  var alvo = document.querySelector('[data-fca-arqs="' + cod + '"]');
+  if (!alvo) return;
+  var lista = fcaAnexos(cod);
+  var cont = document.querySelector('[data-fca-anx-n="' + cod + '"]');
+  if (cont) cont.textContent = lista.length ? lista.length + (lista.length === 1 ? ' arquivo' : ' arquivos') : 'nenhum';
+
+  if (!lista.length) { alvo.innerHTML = ''; return; }
+  alvo.innerHTML = lista.map(function (a) {
+    return '<div class="fca-arq" data-fca-id="' + esc(a.id) + '">'
+      + '<span class="ico ' + esc(a.tipo) + '">' + fRotuloTipo(a.tipo) + '</span>'
+      + '<div class="info"><div class="nm" data-fca-abrir-arq="' + esc(a.id) + '" data-fca-cod="' + esc(cod) + '">'
+      + esc(a.nome) + '</div><div class="mb">' + fBytes(a.bytes) + (a.quando ? ' · ' + esc(a.quando) : '')
+      + (a.local ? ' · aguardando envio' : '') + '</div></div>'
+      + '<button class="x" data-fca-apagar-arq="' + esc(a.id) + '" data-fca-cod="' + esc(cod) + '" title="Remover">✕</button>'
+      + '</div>';
+  }).join('');
+}
+
+/* visualizador embutido: imagem, PDF, vídeo, áudio abrem aqui; o resto
+   mostra o cartão com o botão de baixar */
+function fcaVerAnexo(cod, aid) {
+  var lista = fcaAnexos(cod);
+  var a = null;
+  for (var k = 0; k < lista.length; k++) if (lista[k].id === aid) a = lista[k];
+  if (!a) return;
+  var alvo = document.querySelector('[data-fca-vis="' + cod + '"]');
+  if (!alvo) return;
+
+  /* clicar de novo no mesmo arquivo fecha */
+  if (alvo.dataset.aberto === aid) {
+    alvo.innerHTML = ''; alvo.dataset.aberto = '';
+    return;
+  }
+  alvo.dataset.aberto = aid;
+
+  var url = a.url || (temServidor() ? apiUrl('arquivo/' + encodeURIComponent(a.id)) : a.dataUrl);
+  var corpo;
+  if (a.tipo === 'imagem' && url) {
+    corpo = '<img src="' + esc(url) + '" alt="' + esc(a.nome) + '">';
+  } else if (a.tipo === 'pdf' && url) {
+    corpo = '<iframe src="' + esc(url) + '#view=FitH" title="' + esc(a.nome) + '" loading="lazy"></iframe>';
+  } else if (a.tipo === 'video' && url) {
+    corpo = '<video src="' + esc(url) + '" controls playsinline></video>';
+  } else if (a.tipo === 'audio' && url) {
+    corpo = '<div style="padding:14px"><audio src="' + esc(url) + '" controls style="width:100%"></audio></div>';
+  } else if (a.dataUrl && (a.tipo === 'imagem' || a.tipo === 'pdf')) {
+    corpo = a.tipo === 'imagem'
+      ? '<img src="' + esc(a.dataUrl) + '" alt="' + esc(a.nome) + '">'
+      : '<iframe src="' + esc(a.dataUrl) + '" title="' + esc(a.nome) + '"></iframe>';
+  } else {
+    corpo = '<div class="fora">Este tipo de arquivo não abre na tela.<br>'
+      + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:var(--g)">Baixar ' + esc(a.nome) + '</a>'
+        : 'Sem link para baixar.') + '</div>';
+  }
+
+  alvo.innerHTML = '<div class="fca-vis">'
+    + '<div class="bar"><span class="nm">' + esc(a.nome) + '</span>'
+    + '<span style="color:var(--muted2);font-size:9.5px">' + fBytes(a.bytes) + '</span>'
+    + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">abrir</a>' : '')
+    + '<button data-fca-fechar-vis="' + esc(cod) + '">✕</button></div>'
+    + corpo + '</div>';
+}
+
+/* onde guardar um arquivo quando não há servidor (navegador) */
+function fcaGuardarLocal(cod, arquivo) {
+  return new Promise(function (ok) {
+    var leitor = new FileReader();
+    leitor.onload = function () {
+      var dataUrl = leitor.result;
+      var r = FCA.de(cod) || { cod: cod };
+      r.anexos = r.anexos || [];
+      var item = {
+        id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        nome: arquivo.name,
+        bytes: arquivo.size,
+        tipo: (function (n, m) {
+          if ((m || '').indexOf('image/') === 0) return 'imagem';
+          if ((m || '').indexOf('pdf') >= 0 || /\.pdf$/i.test(n)) return 'pdf';
+          if ((m || '').indexOf('video/') === 0) return 'video';
+          if ((m || '').indexOf('audio/') === 0) return 'audio';
+          if (/\.(xlsx|xls|csv|ods)$/i.test(n)) return 'planilha';
+          if (/\.(docx|doc|odt|txt|md)$/i.test(n)) return 'documento';
+          return 'outro';
+        })(arquivo.name, arquivo.type),
+        mime: arquivo.type || '',
+        quando: new Date().toISOString().slice(0, 10),
+        dataUrl: dataUrl,
+        local: true,
+      };
+      r.anexos.push(item);
+      FCA.regs[cod] = r;
+      FCA.gravar();
+      ok(item);
+    };
+    leitor.onerror = function () { ok(null); };
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
+/* envia um ou vários arquivos para o FCA */
+function fcaEnviar(cod, arquivos) {
+  if (!arquivos || !arquivos.length) return;
+  var estado = document.querySelector('[data-fca-estado="' + cod + '"]');
+  var pend = arquivos.length;
+
+  function terminar() {
+    pend--;
+    if (pend <= 0) {
+      fcaPintarAnexos(cod);
+      if (estado) estado.textContent = '';
+    }
+  }
+
+  Array.prototype.forEach.call(arquivos, function (arq) {
+    if (arq.size > window.FCA_LIMITE_MB * 1048576) {
+      if (estado) estado.textContent = 'arquivo grande: ' + fBytes(arq.size) + ' (limite ' + window.FCA_LIMITE_MB + ' MB)';
+      return terminar();
+    }
+    if (estado) estado.textContent = 'enviando ' + arq.name + '…';
+
+    if (!temServidor()) {
+      fcaGuardarLocal(cod, arq).then(function () { terminar(); });
+      return;
+    }
+
+    var fd = new FormData();
+    fd.append('arquivo', arq);
+    fetchCompleto(apiUrl('api/anexos/' + encodeURIComponent(cod)), { method: 'POST', body: fd })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (item) {
+        if (item && item.id) {
+          var reg = FCA.de(cod) || { cod: cod };
+          reg.anexos = reg.anexos || [];
+          var jaTem = reg.anexos.some(function (x) { return x.id === item.id; });
+          if (!jaTem) reg.anexos.push(item);
+          FCA.regs[cod] = reg;
+          FCA.gravar();
+          if (estado) estado.textContent = '';
+        } else {
+          /* servidor recusou: guarda no navegador para não perder o arquivo */
+          return fcaGuardarLocal(cod, arq).then(function () {
+            if (estado) estado.textContent = 'guardado aqui; sobe ao servidor depois';
+          });
+        }
+      })
+      .catch(function () {
+        return fcaGuardarLocal(cod, arq).then(function () {
+          if (estado) estado.textContent = 'sem servidor agora: guardado aqui';
+        });
+      })
+      .then(terminar);
+  });
+}
+
+function fcaApagarAnexo(cod, aid) {
+  if (!confirm('Remover este anexo?')) return;
+  var reg = FCA.de(cod) || {};
+  reg.anexos = (reg.anexos || []).filter(function (x) { return x.id !== aid; });
+  FCA.regs[cod] = reg;
+  FCA.gravar();
+  if (temServidor() && aid.indexOf('l') !== 0) {
+    fetchCompleto(apiUrl('arquivo/' + encodeURIComponent(aid)), { method: 'DELETE' }).catch(function () { });
+  }
+  var alvo = document.querySelector('[data-fca-vis="' + cod + '"]');
+  if (alvo) { alvo.innerHTML = ''; alvo.dataset.aberto = ''; }
+  fcaPintarAnexos(cod);
 }
 
 /* ---------- ações do FCA ---------- */
@@ -1286,6 +1692,30 @@ document.addEventListener('click',function(e){
   var em=t.closest('[data-emp]');if(em){SES.empresa=em.dataset.emp;gravar();render();return}
   var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);gravar();render();return}
   var ob=t.closest('[data-obj]');if(ob){FILTRO.obj=(FILTRO.obj===ob.dataset.obj?null:ob.dataset.obj);render();return}
+
+  var lf=t.closest('[data-limpar-filtro]');
+  if(lf){FILTRO.obj=null;FILTRO.grupo=null;render();return}
+
+  /* quadro do mapa estratégico: abre a lista daquele objetivo já filtrada */
+  var bs=t.closest('[data-bsc-obj]');
+  if(bs){
+    var objAlvo=bs.dataset.bscObj;
+    FILTRO.obj=objAlvo;
+    /* marca só este objetivo e mostra todos os indicadores dele */
+    VIEW='indicadores';
+    SES.empresa='todas';
+    FCA_ABA=FCA_ABA||'pendentes';
+    ir('indicadores');
+    return;
+  }
+  var bsg=t.closest('[data-bsc-grupo]');
+  if(bsg){
+    /* cartão do grupo (Resultado, Mercado, Processos, Pessoas) */
+    FILTRO.grupo=bsg.dataset.bscGrupo;
+    FILTRO.obj=null;
+    ir('indicadores');
+    return;
+  }
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
 
   /* ---- FCA ---- */
@@ -1314,6 +1744,19 @@ document.addEventListener('click',function(e){
   }
   var find=t.closest('[data-fca-ind]');
   if(find){abrirInd(find.dataset.fcaInd);return}
+
+  /* ---- anexos ---- */
+  var vv=t.closest('[data-fca-fechar-vis]');
+  if(vv){
+    var codF=vv.dataset.fcaFecharVis;
+    var boxF=document.querySelector('[data-fca-vis="'+codF+'"]');
+    if(boxF){boxF.innerHTML='';boxF.dataset.aberto=''}
+    return;
+  }
+  var aa=t.closest('[data-fca-abrir-arq]');
+  if(aa){fcaVerAnexo(aa.dataset.fcaCod, aa.dataset.fcaAbrirArq);return}
+  var ap=t.closest('[data-fca-apagar-arq]');
+  if(ap){fcaApagarAnexo(ap.dataset.fcaCod, ap.dataset.fcaApagarArq);return}
   var us=t.closest('[data-user]');if(us){abrirUsuario(us.dataset.user);return}
   if(t.closest('#usrBox')||t.closest('#avTop')){trocarUsuario();return}
   var co=t.closest('[data-como]');
@@ -1330,6 +1773,46 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-x]')){fechar();return}
   if(t.id==='veil')fechar();
 });
+/* ---- anexos: escolher pelo seletor e por arrastar-e-soltar ---- */
+document.addEventListener('click', function (e) {
+  var solta = e.target.closest('[data-fca-solta]');
+  if (solta) {
+    var inp = solta.querySelector('input[type=file]');
+    if (inp) inp.click();
+    return;
+  }
+});
+
+document.addEventListener('change', function (e) {
+  var inp = e.target.closest('[data-fca-file]');
+  if (!inp) return;
+  var cod = inp.dataset.fcaFile;
+  if (inp.files && inp.files.length) fcaEnviar(cod, inp.files);
+  inp.value = '';
+});
+
+/* soltar arquivo em cima da área de anexo */
+document.addEventListener('dragover', function (e) {
+  var z = e.target.closest('[data-fca-solta]');
+  if (!z) return;
+  e.preventDefault();
+  z.classList.add('sobre');
+});
+document.addEventListener('dragleave', function (e) {
+  var z = e.target.closest('[data-fca-solta]');
+  if (z) z.classList.remove('sobre');
+});
+document.addEventListener('drop', function (e) {
+  var z = e.target.closest('[data-fca-solta]');
+  if (!z) return;
+  e.preventDefault();
+  z.classList.remove('sobre');
+  var cod = z.dataset.fcaSolta;
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+    fcaEnviar(cod, e.dataTransfer.files);
+  }
+});
+
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape')fechar();
   if(/^[1-6]$/.test(e.key)&&document.activeElement.tagName!=='INPUT'){
@@ -1346,6 +1829,37 @@ var mm=q.get('m');if(mm!=null&&mm!==''&&!isNaN(parseInt(mm,10)))SES.mes=Math.min
 montarNav();montarUsr();montarEmpf();
 if(!pode(VIEW))VIEW='painel';
 render();
+
+/* ---- servidor: baixa o FCA que está lá e junta com o do navegador ---- */
+(function(){
+  var alvo=document.getElementById('estadoSrv');
+  function pintar(estado,txt){
+    if(!alvo)return;
+    alvo.textContent=txt;
+    alvo.style.color = estado==='ok'?'var(--g)':estado==='erro'?'var(--amber)':'var(--muted2)';
+  }
+  if(!temServidor()){pintar('off','cópia local');return}
+  pintar('off','conectando…');
+  FCA.sincronizar(function(ok,fila){
+    if(ok){
+      pintar('ok','servidor · '+Object.keys(FCA.regs).length+' FCA');
+      if(fila>0)pintar('erro','servidor · '+fila+' para subir');
+      render();
+      /* se ficou algo na fila, tenta subir agora */
+      Object.keys(FCA.pendentes||{}).forEach(function(cod){
+        var r=FCA.pendentes[cod];
+        fetchCompleto(apiUrl('api/fca'),{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({cod:cod,fato:r.fato||'',causa:r.causa||'',acao:r.acao||'',
+            prazo:r.prazo||'',resp:r.resp||'',autor:(SES.usuario&&SES.usuario.nome)||''})})
+          .then(function(x){if(x&&x.ok){delete FCA.pendentes[cod];FCA.gravar()}}).catch(function(){});
+      });
+    }else{
+      pintar('erro','offline · salvando aqui');
+    }
+  });
+  /* volta do sono / perdeu a rede: tenta de novo */
+  window.addEventListener('online',function(){location.reload()});
+})();
 })();
 </script>
 </body>
