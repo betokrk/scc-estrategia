@@ -88,7 +88,7 @@ MANDALA_SCC = {
                   {'nome': 'Margem das novas frentes', 'meta': 'Acima de 30%'},
               ]},
          ]},
-        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#7b4fa8', 'lado': 'br',
+        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#2f6fa8', 'lado': 'br',
          'objetivos': [
              {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável a médio e longo prazo',
               'fcs': [
@@ -101,7 +101,7 @@ MANDALA_SCC = {
                   {'nome': 'Reunião de resultado realizada', 'meta': '12 de 12'},
               ]},
          ]},
-        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade', 'cor': '#2f6fa8', 'lado': 'bl',
+        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade', 'cor': '#7b4fa8', 'lado': 'bl',
          'objetivos': [
              {'num': '3.1', 'nome': 'Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança',
               'fcs': [
@@ -157,14 +157,14 @@ MANDALA_DITEC = {
               'fcs': [{'nome': 'Soluções integradas em operação', 'meta': '5 soluções'},
                       {'nome': 'Tempo de implantação', 'meta': 'Abaixo de 15 dias'}]},
          ]},
-        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#7b4fa8', 'lado': 'br',
+        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#2f6fa8', 'lado': 'br',
          'objetivos': [
              {'num': '2.1', 'nome': 'Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos',
               'fcs': [{'nome': 'Processos críticos mapeados', 'meta': '100%'},
                       {'nome': 'Horas de retrabalho', 'meta': 'Redução de 20%'}]},
          ]},
         {'num': 3, 'nome': 'Fidelizar e Expandir com Credibilidade a Base de Clientes e Rentabilidade',
-         'cor': '#2f6fa8', 'lado': 'bl',
+         'cor': '#7b4fa8', 'lado': 'bl',
          'objetivos': [
              {'num': '3.1', 'nome': 'Ter estratégias para fidelização dos clientes atuais',
               'fcs': [{'nome': 'Contratos renovados', 'meta': 'Acima de 90%'},
