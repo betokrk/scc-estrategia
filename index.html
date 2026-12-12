@@ -859,14 +859,11 @@ function viewDash(){
   var ap=acertoPeriodo(a,ms),acOk=ap.ok,acTot=ap.tot;
 
   var h=filtroBarra({mes:true});
-  h+='<div class="dash">';
+  h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">';
   h+=kpiCard(tot,'Indicadores',nomePeriodo(),'',null);
-  h+=kpiCard(acOk+'/'+acTot,'Na meta',(acTot?Math.round(acOk/acTot*100):0)+'% do total','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
-  h+=kpiCard(risk,'Faixa verde','90 a 99%','#1f9254','risk');
-  h+=kpiCard(off,'Abaixo da meta','abaixo de 90%','#c62828','off');
-  h+=kpiCard(stale,'Sem dado','no período','var(--stale)','stale');
-  h+=kpiCard(projs().length,'Projetos','plano 2027','',null);
-  h+=kpiCard('—','Riscos','não cadastrado','var(--muted)',null);
+  h+=kpiCard((acTot?Math.round(acOk/acTot*100):0)+'%','Na meta',acOk+' de '+acTot+' medições','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
+  h+=kpiCard(off,'Abaixo da meta','vermelho no período','#c62828','off');
+  h+=kpiCard(stale,'Sem dado','sem medição','var(--stale)','stale');
   h+='</div>';
 
   /* fora do trilho — prioridade */
