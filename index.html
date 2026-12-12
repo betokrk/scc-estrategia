@@ -2281,7 +2281,7 @@ function mandalaCircular(m){
        +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+o.num+'</text>';
       s+='<text x="'+pt.x+'" y="'+(pt.y+9)+'" fill="'+corPonto+'" font-size="6.6" '
        +'font-weight="800" text-anchor="middle" dominant-baseline="middle" letter-spacing=".04em">'
-       +(dd.pct!=null? dd.ok+'/'+dd.tot : 'SEM')+'</text>';
+       +(dd.estado==='vazio'?'SEM IND':dd.estado==='semDado'?('0/'+dd.n):(dd.ok+'/'+dd.tot))+'</text>';
       s+='</g>';
     });
   });
@@ -2344,8 +2344,11 @@ function cardObjetivoV2(m,q,o){
     h+='<div><span>'+esc(f.nome)+'</span></div>';
   });
   h+='</div>';
+  var rotB=d.estado==='vazio'?'sem indicador'
+          :d.estado==='semDado'?('sem medição · '+d.n+' ind.')
+          :(d.ok+'/'+d.tot+' na meta');
   h+='<div class="man-obj-b">'
-   +'<span style="color:'+cor+'">'+(d.estado==='vazio'?'sem indicador':(d.ok+'/'+d.tot+' na meta'))+'</span></div>';
+   +'<span style="color:'+cor+'">'+rotB+'</span></div>';
   return h+'</div>';
 }
 
