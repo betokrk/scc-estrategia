@@ -1523,7 +1523,7 @@ function mandalasDisponiveis(){
 /* desempenho de um objetivo: usa os indicadores ligados aos FCS */
 function objDesempenho(m,o){
   var M=SES.mes,cods=[];
-  (o.fcs||[]).forEach(function(f){cods=cods.concat(f.indicadores||[])});
+  (o.fcs||[]).forEach(function(f){cods=cods.concat(f.efetivos||f.indicadores||[])});
   var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
   if(!inds.length)return {estado:'vazio',n:0,ok:0,tot:0,pct:null};
   var ok=0,tot=0;
@@ -1719,7 +1719,8 @@ function abrirObjetivoMandala(oid){
 
   h+='<div class="sect" style="margin:0 0 8px"><h2 style="font-size:12px">Fatores críticos de sucesso</h2><div class="rule"></div></div>';
   (o.fcs||[]).forEach(function(f){
-    var inds=DB.inds.filter(function(i){return (f.indicadores||[]).indexOf(i.cod)>=0});
+    var listaF=(f.efetivos||f.indicadores||[]);
+    var inds=DB.inds.filter(function(i){return listaF.indexOf(i.cod)>=0});
     var ok=0,tot=0;inds.forEach(function(i){var p=calcPct(i,SES.mes);if(p==null)return;tot++;if(p>=100)ok++});
     h+='<div style="border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:8px;background:#fff">';
     h+='<div style="display:flex;align-items:flex-start;gap:8px">'
@@ -1825,7 +1826,7 @@ function abrirVinculo(mid,fid,oid){
     if(o.id===oid)(o.fcs||[]).forEach(function(x){if(x.id===fid)f=x});
   })});
   if(!f)return;
-  var ligados=f.indicadores||[];
+  var ligados=f.efetivos||f.indicadores||[];
   var meus=DB.inds.filter(function(i){return perm().indexOf(i.div)>=0});
   var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Vincular</div>'
    +'<h2>Indicadores deste fator</h2>'

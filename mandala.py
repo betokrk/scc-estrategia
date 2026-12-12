@@ -255,6 +255,11 @@ def ligar(app, ctx):
                     sug = [c for c in catalogo.values() if c['objetivo'] in alvos
                            and c['empresa'] in (mm.get('empresas') or [])]
                     o['sugeridos'] = sug[:40]
+                    # a tela vê um campo só: manual + automático
+                    for f in (o.get('fcs') or []):
+                        manuais = [str(x) for x in (f.get('indicadores') or [])]
+                        autos = [str(x) for x in (f.get('auto') or [])]
+                        f['efetivos'] = manuais + [x for x in autos if x not in manuais]
             visiveis.append(mm)
 
         return jsonify({'mandalas': visiveis, 'por_empresa': por_empresa(d),
@@ -479,16 +484,39 @@ def ligar(app, ctx):
                     fcs = o.get('fcs') or []
                     if not fcs:
                         continue
-                    # distribui entre os FCS do objetivo, em rodízio
+                    # distribui entre os FCS do objetivo, em rodízio.
+                    # Guardo em 'auto' — o que o usuário marcou fica em 'indicadores'
+                    # e nunca é apagado por uma religação.
                     for n, f in enumerate(fcs):
-                        lista = [str(x) for x in (f.get('indicadores') or [])]
-                        for cod in achados[n::len(fcs)]:
-                            if cod not in lista:
-                                lista.append(cod)
-                        f['indicadores'] = lista
-                        ligados += len(lista)
+                        f['auto'] = []
+                    for n, f in enumerate(fcs):
+                        pedaco = [c for c in achados[n::len(fcs)]]
+                        f['auto'] = pedaco
+                        ligados += len(pedaco)
         gravar(d)
         return jsonify({'ok': True, 'vinculados': len(achados), 'objetivo': obj_id})
+
+
+    @app.route('/api/mandala/<mid>/limpar', methods=['POST'])
+    def limpar_auto(mid):
+        """Apaga só os vínculos automáticos. O que foi marcado à mão fica."""
+        u, err = exigir()
+        if err:
+            return err
+        if u.get('nivel') != 'admin':
+            return erro('só a administração limpa', 403)
+        d = carregar()
+        n = 0
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        n += len(f.get('auto') or [])
+                        f['auto'] = []
+        gravar(d)
+        return jsonify({'ok': True, 'removidos': n})
 
     @app.route('/api/mandala/saude')
     def mandala_saude():
