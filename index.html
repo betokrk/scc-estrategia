@@ -523,6 +523,31 @@ h3{font-size:14px;font-weight:700;margin:0}
   .man-svg{max-width:100%}
   .man-objs{grid-template-columns:1fr}
 }
+
+/* legenda das bolhas, embaixo do círculo */
+.man-legenda2{
+  display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:10px;
+  font-size:9px;color:#a9c3cd;
+}
+.man-legenda2 span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.man-legenda2 i{width:6px;height:6px;border-radius:50%;flex:none}
+/* círculo maior no desktop */
+.man-palco{
+  grid-template-columns:minmax(170px,.9fr) minmax(420px,2.1fr) minmax(170px,.9fr);
+  padding:22px 24px 20px;gap:20px;
+}
+.man-svg{max-width:660px}
+@media(max-width:1400px){.man-svg{max-width:560px}}
+
+/* pauta da reunião */
+.reun-topo{display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin-bottom:14px}
+.reun-k{display:flex;flex-direction:column;gap:1px}
+.reun-k b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.reun-k span{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+  font-weight:750;color:var(--muted)}
+.reun-acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1014,9 +1039,10 @@ function viewPlano(){
      +'<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'
      +'<span class="dot" style="background:'+p.cor+'"></span>'
      +'<b>'+esc(p.nome)+'</b>'
-     +'<div class="meta"><span>'+ps.ok+'/'+ps.tot+' na meta</span>'
+     +'<div class="meta">'
      +'<div class="bar '+barClass(pst)+'" style="width:70px"><i style="width:'+(ps.pct||0)+'%"></i></div>'
-     +'<b style="font-size:12px;color:'+corSt(pst)+'">'+(ps.pct==null?'—':ps.pct+'%')+'</b></div></div>';
+     +'<b style="font-size:12px;color:'+corSt(pst)+'">'+(ps.pct==null?'—':ps.pct+'%')+'</b>'
+     +'<span style="font-size:10px;color:var(--muted)">'+ps.ok+'/'+ps.tot+'</span></div></div>';
     h+='<div class="pb '+(aberto?'open':'')+'">';
     p.objs.forEach(function(o){
       var s=statsObj(o,M);
@@ -1269,6 +1295,10 @@ function viewProj(){
 function parseDate(s){if(!s)return null;var p=String(s).split('/');if(p.length<3)return null;var d=new Date(+p[2],+p[1]-1,+p[0]);return isNaN(d)?null:d}
 
 /* ================= REUNIÃO ================= */
+
+function resumoR(v,rot,cor){
+  return '<div class="reun-k"><b style="color:'+cor+'">'+v+'</b><span>'+rot+'</span></div>';
+}
 function viewReuniao(){
   var M=SES.mes,a=inds();
   var lista=a.map(function(i){return {i:i,p:calcPct(i,M),s:statusDe(i,M)}});
@@ -1278,11 +1308,15 @@ function viewReuniao(){
   var best=lista.filter(function(x){return x.s==='ok'}).sort(function(x,y){return (y.p||0)-(x.p||0)});
 
   var h=filtroBarra({});
-  h+='<div class="card pad" style="margin-bottom:12px">'
-   +'<div class="eyebrow">Pauta automática · '+(SES.empresa==='todas'?'Grupo SCC':esc(empDe(SES.empresa).nome))+'</div>'
-   +'<h2 style="font-size:21px;font-weight:750;letter-spacing:-.02em;margin:7px 0 3px">Reunião de '+MESL[M]+' de 2026</h2>'
-   +'<p style="margin:0;font-size:12.5px;color:var(--muted)">'+off.length+' fora do trilho · '+risk.length+' em risco · '+stale.length+' sem atualização. Ordem: o que caiu primeiro.</p>'
-   +'<div style="display:flex;gap:8px;margin-top:12px"><button class="btn pri" data-print>Baixar a pauta</button><button class="btn" data-cobrar>Lembrar quem não atualizou</button></div></div>';
+  /* os 4 números da pauta, sem repetir empresa/período (já estão na barra) */
+  h+='<div class="reun-topo">';
+  h+=resumoR(off.length,'Fora do trilho','#c62828');
+  h+=resumoR(risk.length,'Faixa verde','#1f9254');
+  h+=resumoR(stale.length,'Sem dado','#7b8a82');
+  h+=resumoR(best.length,'Na meta','#1f6fd0');
+  h+='<div class="reun-acoes"><button class="btn pri" data-print>Baixar a pauta</button>'
+   +'<button class="btn" data-cobrar>Lembrar quem não atualizou</button></div>';
+  h+='</div>';
 
   h+=blocoR('1 · Fora do trilho',off,'off',true);
   h+=blocoR('2 · Em risco',risk,'risk',true);
@@ -2144,7 +2178,7 @@ function viewMandala(){
   /* centro: a mandala */
   h+='<div class="man-centro-col">';
   h+=mandalaCircular(m);
-  h+='<div class="man-legenda">'+legendaMandala()+'</div>';
+  h+='<div class="man-legenda2">'+legendaBolhas()+'</div>';
   h+='</div>';
 
   /* coluna direita: valores + resumo dos quadrantes */
@@ -2174,16 +2208,18 @@ function viewMandala(){
    Cada setor tem o número e o nome do quadrante em volta; os objetivos
    aparecem como bolhas clicáveis na cor do quadrante. */
 function mandalaCircular(m){
-  /* ordem no círculo como no documento: 1 topo-esquerda, 4 topo-direita,
-     2 baixo-direita, 3 baixo-esquerda (ângulo 0 = topo, cresce horário) */
+  /* ordem no círculo como no documento: 1 topo-esq, 4 topo-dir,
+     2 baixo-dir, 3 baixo-esq (ângulo 0 = topo, cresce no sentido horário) */
   var ANG=[270,90,180,0];
-  var W=560,H=560,cx=280,cy=280,R=232,r0=72;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg" role="img" aria-label="Mandala estratégica">';
+  var W=620,H=620,cx=310,cy=310,R=286,r0=92;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg" role="img" aria-label="Mandala estratégica SCC">';
   s+='<defs>';
-  s+='<radialGradient id="mcentro"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eaf3ee"/></radialGradient>';
+  s+='<radialGradient id="mcentro"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e9f4ed"/></radialGradient>';
   m.quadrantes.forEach(function(q,ix){
-    s+='<filter id="sh'+ix+'" x="-25%" y="-25%" width="150%" height="150%">'
-     +'<feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="'+q.cor+'" flood-opacity=".24"/></filter>';
+    s+='<linearGradient id="g'+ix+'" x1="0" y1="0" x2="1" y2="1">'
+     +'<stop offset="0%" stop-color="'+q.cor+'"/><stop offset="100%" stop-color="'+escurecer(q.cor,18)+'"/></linearGradient>';
+    s+='<filter id="sh'+ix+'" x="-30%" y="-30%" width="160%" height="160%">'
+     +'<feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="'+q.cor+'" flood-opacity=".3"/></filter>';
   });
   s+='</defs>';
 
@@ -2193,49 +2229,88 @@ function mandalaCircular(m){
     var pI2=polar(cx,cy,r0,a1),pO2=polar(cx,cy,R,a1);
     var d='M'+pO.x+' '+pO.y+' A'+R+' '+R+' 0 0 1 '+pO2.x+' '+pO2.y
         +' L'+pI2.x+' '+pI2.y+' A'+r0+' '+r0+' 0 0 0 '+pI.x+' '+pI.y+' Z';
-    s+='<path d="'+d+'" fill="'+q.cor+'" stroke="#fff" stroke-width="3"/>';
+    s+='<path d="'+d+'" fill="url(#g'+ix+')" stroke="#0b2029" stroke-width="2.5"/>';
 
-    /* número grande, discreto, no miolo do setor */
-    var big=polar(cx,cy,r0+40,a0+45);
-    s+='<text x="'+big.x+'" y="'+big.y+'" fill="#fff" fill-opacity=".20" '
-     +'font-size="62" font-weight="800" text-anchor="middle" dominant-baseline="middle">'+q.num+'</text>';
+    /* fio do centro até cada objetivo: a mandala orbita o resultado */
+    q.objetivos.forEach(function(o,k){
+      var n0=q.objetivos.length;
+      var pt0=polar(cx,cy,r0+50,a0+(90/(n0+1))*(k+1));
+      s+='<line x1="'+polar(cx,cy,r0+2,a0+(90/(n0+1))*(k+1)).x+'" '
+       +'y1="'+polar(cx,cy,r0+2,a0+(90/(n0+1))*(k+1)).y+'" '
+       +'x2="'+pt0.x+'" y2="'+pt0.y+'" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>';
+    });
 
-    /* nome do quadrante em 2 linhas no aro externo + quantos objetivos na meta */
-    var okQ=0;q.objetivos.forEach(function(o){if(objDesempenho(m,o).estado==='ok')okQ++});
-    var linhas=quebraTexto(q.nome,19,3);
+    /* --- selo do quadrante: número no anel, na diagonal, sem atravessar texto --- */
+    var okQ=0; q.objetivos.forEach(function(o){if(objDesempenho(m,o).estado==='ok')okQ++});
+    var aMeio=a0+45;
+    var selo=polar(cx,cy,r0+19,aMeio);
+    s+='<g filter="url(#sh'+ix+')">';
+    s+='<circle cx="'+selo.x+'" cy="'+selo.y+'" r="15" fill="#fff"/>';
+    s+='<text x="'+selo.x+'" y="'+(selo.y+1)+'" fill="'+q.cor+'" font-size="14" '
+     +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+q.num+'</text>';
+    s+='</g>';
+
+    /* --- nome do quadrante: 3 linhas, legível, no aro externo --- */
+    var linhas=quebraTexto(q.curto||q.nome,15,3);
     var nL=linhas.length;
     var embaixo=(a0===90||a0===180);
     linhas.forEach(function(l,k){
       var kk=embaixo?(nL-1-k):k;
-      var pt=polar(cx,cy,R-38-kk*9.5,a0+45);
-      s+='<text x="'+pt.x+'" y="'+pt.y+'" fill="#fff" font-size="8.2" font-weight="750" '
-       +'text-anchor="middle" letter-spacing=".035em">'+esc(l.toUpperCase())+'</text>';
+      var pt=polar(cx,cy,R-34-kk*14,aMeio);
+      s+='<text x="'+pt.x+'" y="'+pt.y+'" fill="#fff" font-size="10.2" font-weight="800" '
+       +'text-anchor="middle" letter-spacing=".015em" opacity=".98">'+esc(l.toUpperCase())+'</text>';
     });
-    var ptQ=polar(cx,cy,R-17,a0+45);
-    s+='<text x="'+ptQ.x+'" y="'+ptQ.y+'" fill="#fff" fill-opacity=".85" font-size="8" '
-     +'font-weight="800" text-anchor="middle" letter-spacing=".08em">'+okQ+'/'+q.objetivos.length+' NA META</text>';
+    /* contador na ponta do aro */
+    var nFcs=0;q.objetivos.forEach(function(o){nFcs+=(o.fcs||[]).length});
+    var canto=polar(cx,cy,R-13,aMeio);
+    s+='<text x="'+canto.x+'" y="'+canto.y+'" fill="#fff" fill-opacity=".80" font-size="8.4" '
+     +'font-weight="800" text-anchor="middle" letter-spacing=".08em">'
+     +okQ+'/'+q.objetivos.length+' OBJ · '+nFcs+' FCS</text>';
 
-    /* bolhas dos objetivos, na faixa de baixo (mais perto do centro) */
+    /* --- bolhas dos objetivos, com o número e um traço do status --- */
     var n=q.objetivos.length;
     q.objetivos.forEach(function(o,k){
-      var pt=polar(cx,cy,r0+48,a0+(90/(n+1))*(k+1));
+      var pt=polar(cx,cy,r0+50,a0+(90/(n+1))*(k+1));
       var dd=objDesempenho(m,o);
       var corPonto=dd.estado==='ok'?'#1f6fd0':dd.estado==='risco'?'#1f9254'
                   :dd.estado==='fora'?'#c62828':dd.estado==='semDado'?'#7b8a82':'#9fb0a6';
       s+='<g class="mo-bubble" data-objm="'+esc(o.id)+'" style="cursor:pointer">';
-      s+='<circle cx="'+pt.x+'" cy="'+pt.y+'" r="25" fill="#fff" stroke="'+corPonto+'" stroke-width="3.5"/>';
-      s+='<text x="'+pt.x+'" y="'+pt.y+'" fill="'+corPonto+'" font-size="11" '
+      s+='<circle cx="'+pt.x+'" cy="'+pt.y+'" r="23" fill="#fff" stroke="'+corPonto+'" '
+       +'stroke-width="3.5" filter="url(#sh'+ix+')"/>';
+      s+='<text x="'+pt.x+'" y="'+(pt.y-4)+'" fill="#1d3a2a" font-size="12.5" '
        +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+o.num+'</text>';
+      s+='<text x="'+pt.x+'" y="'+(pt.y+9)+'" fill="'+corPonto+'" font-size="6.6" '
+       +'font-weight="800" text-anchor="middle" dominant-baseline="middle" letter-spacing=".04em">'
+       +(dd.pct!=null? dd.ok+'/'+dd.tot : 'SEM')+'</text>';
       s+='</g>';
     });
   });
 
-  /* centro */
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r0+'" fill="url(#mcentro)" stroke="#fff" stroke-width="3"/>';
-  s+='<text x="'+cx+'" y="'+(cy-12)+'" fill="#2c6339" font-size="11" font-weight="800" text-anchor="middle" letter-spacing=".1em">RESULTADO</text>';
-  s+='<text x="'+cx+'" y="'+(cy+2)+'" fill="#2c6339" font-size="11" font-weight="800" text-anchor="middle" letter-spacing=".1em">CLIENTE</text>';
-  s+='<text x="'+cx+'" y="'+(cy+21)+'" fill="#7d9a88" font-size="8" text-anchor="middle" letter-spacing=".2em">VALOR</text>';
+  /* centro: resultado do cliente */
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r0+'" fill="url(#mcentro)" stroke="#fff" stroke-width="4"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-9)+'" fill="none" stroke="#cfe3d6" stroke-width="1" stroke-dasharray="3 4"/>';
+  s+='<text x="'+cx+'" y="'+(cy-16)+'" fill="#245c37" font-size="12.5" font-weight="800" text-anchor="middle" letter-spacing=".11em">RESULTADO</text>';
+  s+='<text x="'+cx+'" y="'+(cy+1)+'" fill="#245c37" font-size="12.5" font-weight="800" text-anchor="middle" letter-spacing=".11em">CLIENTE</text>';
+  s+='<line x1="'+(cx-26)+'" y1="'+(cy+14)+'" x2="'+(cx+26)+'" y2="'+(cy+14)+'" stroke="#bcd6c4" stroke-width="1"/>';
+  s+='<text x="'+cx+'" y="'+(cy+30)+'" fill="#7d9a88" font-size="8.4" text-anchor="middle" letter-spacing=".24em">VALOR</text>';
   return s+'</svg>';
+}
+/* escurece uma cor hex (para dar profundidade ao setor) */
+function escurecer(hex,p){
+  hex=String(hex||'#377d47').replace('#','');
+  if(hex.length===3)hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+  var r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
+  var f=1-(p||15)/100;
+  var h2=function(v){v=Math.max(0,Math.min(255,Math.round(v*f)));return ('0'+v.toString(16)).slice(-2)};
+  return '#'+h2(r)+h2(g)+h2(b);
+}
+/* dica abaixo do círculo: o que cada cor de bolha significa */
+function legendaBolhas(){
+  var it=[['#1f6fd0','100%+ da meta'],['#1f9254','90–99%'],['#c62828','abaixo de 90%'],
+          ['#7b8a82','sem medição'],['#9fb0a6','sem indicador']];
+  return it.map(function(x){
+    return '<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>';
+  }).join('');
 }
 function quebraTexto(t,n,max){
   var out=[],atual='';
@@ -2244,7 +2319,14 @@ function quebraTexto(t,n,max){
     else atual=(atual+' '+w).trim();
   });
   if(atual)out.push(atual);
-  return out.slice(0,max);
+  max=max||99;
+  /* nunca cortar palavra: o que sobrar entra na última linha */
+  if(out.length>max){
+    var resto=out.slice(max-1).join(' ');
+    out=out.slice(0,max-1);
+    out.push(resto);
+  }
+  return out;
 }
 
 /* cartão enxuto: sem dizer de novo o nome do quadrante */

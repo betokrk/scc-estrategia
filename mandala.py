@@ -75,6 +75,7 @@ MANDALA_SCC = {
                 'Excelência', 'Pessoas', 'Entender para atender'],
     'quadrantes': [
         {'num': 1, 'nome': 'Crescer em Vendas e Faturamento com Sustentabilidade',
+         'curto': 'Crescer em Vendas e Faturamento',
          'cor': '#2f9e5a', 'lado': 'tr',
          'objetivos': [
              {'num': '1.1', 'nome': 'Crescer o faturamento anual em relação ao ano anterior',
@@ -101,7 +102,8 @@ MANDALA_SCC = {
                   {'nome': 'Reunião de resultado realizada', 'meta': '12 de 12'},
               ]},
          ]},
-        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade', 'cor': '#7b4fa8', 'lado': 'bl',
+        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade',
+         'curto': 'Fortalecer a Marca e a Audiência', 'cor': '#7b4fa8', 'lado': 'bl',
          'objetivos': [
              {'num': '3.1', 'nome': 'Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança',
               'fcs': [
@@ -114,7 +116,8 @@ MANDALA_SCC = {
                   {'nome': 'Tempo médio de escuta', 'meta': 'Acima de 45 min'},
               ]},
          ]},
-        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
+        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas',
+         'curto': 'Atrair e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
          'objetivos': [
              {'num': '4.1', 'nome': 'Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos',
               'fcs': [
@@ -142,7 +145,7 @@ MANDALA_DITEC = {
                 'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
                 'Excelência', 'Pessoas', 'Entender para atender'],
     'quadrantes': [
-        {'num': 1, 'nome': 'Crescer com Sustentabilidade', 'cor': '#2f9e5a', 'lado': 'tr',
+        {'num': 1, 'nome': 'Crescer com Sustentabilidade', 'curto': 'Crescer com Sustentabilidade', 'cor': '#2f9e5a', 'lado': 'tr',
          'objetivos': [
              {'num': '1.1', 'nome': 'Posicionamento de marca e MKT',
               'fcs': [{'nome': 'Reconhecimento de marca na região', 'meta': 'Acima de 60%'},
@@ -164,6 +167,7 @@ MANDALA_DITEC = {
                       {'nome': 'Horas de retrabalho', 'meta': 'Redução de 20%'}]},
          ]},
         {'num': 3, 'nome': 'Fidelizar e Expandir com Credibilidade a Base de Clientes e Rentabilidade',
+         'curto': 'Fidelizar e Expandir a Base de Clientes',
          'cor': '#7b4fa8', 'lado': 'bl',
          'objetivos': [
              {'num': '3.1', 'nome': 'Ter estratégias para fidelização dos clientes atuais',
@@ -173,7 +177,8 @@ MANDALA_DITEC = {
               'fcs': [{'nome': 'Novos clientes por mês', 'meta': '8 por mês'},
                       {'nome': 'Custo de aquisição', 'meta': 'Abaixo de R$ 800'}]},
          ]},
-        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade', 'cor': '#d97b20', 'lado': 'tl',
+        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
+         'curto': 'Atrair e Cuidar das Pessoas e Sociedade', 'cor': '#d97b20', 'lado': 'tl',
          'objetivos': [
              {'num': '4.1', 'nome': 'Manter e ampliar as iniciativas de sustentabilidade e responsabilidade social',
               'fcs': [{'nome': 'Ações sociais realizadas', 'meta': '4 no ano'},
