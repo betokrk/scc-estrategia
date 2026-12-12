@@ -112,7 +112,7 @@ def confere_senha(senha, sal, alvo):
 
 # ---------------------------------------------------------------- base
 EMPRESAS = ['DTL', 'RCL', 'RAL', 'RUL', 'RNL', 'RMS', 'RGL']
-TELAS = ['painel', 'mapa', 'indicadores', 'projetos', 'fca', 'reuniao', 'admin']
+TELAS = ['mand', 'painel', 'mapa', 'indicadores', 'projetos', 'fca', 'reuniao', 'cad', 'admin']
 
 SEMENTE = [
     ('u1', 'roberto', 'Roberto Amaral', 'CEO', 'admin', EMPRESAS, TELAS),
@@ -128,6 +128,23 @@ SENHA_INICIAL = os.environ.get('SCC_SENHA_INICIAL', 'scc2026')
 
 def usuarios():
     d = ler_json(DB_USU, {}) or {}
+    # migração: 'cad' passou a existir depois; admin/gestor ganham, executor não
+    mudou = False
+    if isinstance(d, dict) and isinstance(d.get('usuarios'), list):
+        for u in d['usuarios']:
+            if 'mand' not in (u.get('mod') or []):
+                u.setdefault('mod', []).insert(0, 'mand')
+                mudou = True
+            quer = u.get('nivel') in ('admin', 'gestor')
+            tem = 'cad' in (u.get('mod') or [])
+            if quer and not tem:
+                u.setdefault('mod', []).append('cad')
+                mudou = True
+            elif not quer and tem:
+                u['mod'] = [m for m in u['mod'] if m != 'cad']
+                mudou = True
+        if mudou:
+            gravar_json(DB_USU, d)
     if not isinstance(d, dict) or 'usuarios' not in d:
         lista = []
         for uid, login, nome, cargo, nivel, emp, mod in SEMENTE:
@@ -645,8 +662,35 @@ def grande(e):
     return jsonify({'erro': 'arquivo maior que %d MB' % LIMITE_MB}), 413
 
 
+# ---------------------------------------------------------------- cadastros
+# Módulo separado: indicadores, objetivos, pilares, empresas, unidades,
+# categorias, pessoas. Cada escrita é conferida por permissão no servidor.
+import cadastros as _cad
+CAD = _cad.ligar(app, {
+    'ler_json': ler_json, 'gravar_json': gravar_json, 'agora': agora,
+    'exigir': exigir, 'usuario_do_pedido': usuario_do_pedido,
+    'PASTA': PASTA, 'RAIZ': RAIZ, 'EMPRESAS': EMPRESAS, 'TELAS': TELAS,
+    'carregar_dados': carregar_dados,
+})
+
+# Mandala Estratégica 2027: o início do planejamento.
+import mandala as _man
+MAN = _man.ligar(app, {
+    'ler_json': ler_json, 'gravar_json': gravar_json, 'agora': agora,
+    'exigir': exigir, 'PASTA': PASTA, 'RAIZ': RAIZ,
+})
+
+
 carregar_dados()
 usuarios()
+try:
+    CAD['semear']()
+except Exception as _e:
+    print('aviso: semente de cadastros não rodou:', _e)
+try:
+    MAN['carregar']()
+except Exception as _e:
+    print('aviso: semente da mandala não rodou:', _e)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=int(os.environ.get('PORT', '8000')))

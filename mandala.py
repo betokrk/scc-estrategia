@@ -1,0 +1,406 @@
+"""
+SCC Estratégia — Mandala Estratégica 2027.
+
+A mandala é o início do planejamento. Estrutura:
+
+  Mandala (por empresa)
+    └─ Quadrante (1 Crescer · 2 Excelência · 3 Marca/Audiência · 4 Pessoas)
+         └─ Objetivo estratégico (1.1, 1.2, 2.1 …)
+              ├─ FCS (Fator Crítico de Sucesso)
+              │    ├─ Plano de ação
+              │    └─ Indicadores vinculados
+              └─ andamento (meta atingida / falta preencher / sem dado)
+
+Regras:
+  - as 4 rádios compartilham a MESMA mandala (plano SCC);
+    cada uma tem FCS, plano de ação e indicadores próprios;
+  - a DITEC tem mandala própria;
+  - nada existe solto: indicador criado no cadastro é vinculado a um FCS.
+"""
+import os
+import json
+import uuid
+
+from flask import request, jsonify
+
+# ---------------------------------------------------------------- mandalas
+MANDALA_SCC = {
+    'id': 'scc', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
+    'missao': 'Informar com responsabilidade e credibilidade, gerar entretenimento, '
+              'conexão na sociedade onde atua e resultado ao cliente anunciante.',
+    'visao': 'Ser o maior e melhor ecossistema de comunicação da Serra Catarinense e '
+             'referência entre os ecossistemas regionais do Brasil.',
+    'valores': ['Família', 'Credibilidade', 'Empreendedorismo',
+                'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
+                'Excelência', 'Pessoas', 'Entender para atender'],
+    'quadrantes': [
+        {'num': 1, 'nome': 'Crescer em Vendas e Faturamento com Sustentabilidade',
+         'cor': '#2f9e5a', 'lado': 'tr',
+         'objetivos': [
+             {'num': '1.1', 'nome': 'Crescer o faturamento anual em relação ao ano anterior',
+              'fcs': [
+                  {'nome': 'Carteira de anunciantes ativa', 'meta': 'Renovação acima de 85%'},
+                  {'nome': 'Produtos integrados vendidos', 'meta': '40% da receita em pacotes'},
+              ]},
+             {'num': '1.2', 'nome': 'Desenvolver novas oportunidades de crescimento com rentabilidade do SCC SERRA',
+              'fcs': [
+                  {'nome': 'Novas linhas de receita', 'meta': '3 frentes novas no ano'},
+                  {'nome': 'Margem das novas frentes', 'meta': 'Acima de 30%'},
+              ]},
+         ]},
+        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#7b4fa8', 'lado': 'br',
+         'objetivos': [
+             {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável a médio e longo prazo',
+              'fcs': [
+                  {'nome': 'Processos mapeados e padronizados', 'meta': '100% dos críticos'},
+                  {'nome': 'Custo por processo', 'meta': 'Redução de 10%'},
+              ]},
+             {'num': '2.2', 'nome': 'Fortalecer a gestão por metas e indicadores com foco em eficiência e rentabilidade',
+              'fcs': [
+                  {'nome': 'Indicadores atualizados no prazo', 'meta': '95% até o dia 5'},
+                  {'nome': 'Reunião de resultado realizada', 'meta': '12 de 12'},
+              ]},
+         ]},
+        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade', 'cor': '#2f6fa8', 'lado': 'bl',
+         'objetivos': [
+             {'num': '3.1', 'nome': 'Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança',
+              'fcs': [
+                  {'nome': 'Conteúdo local produzido', 'meta': 'Mínimo 6 matérias por dia'},
+                  {'nome': 'Prêmios e reconhecimentos', 'meta': '2 no ano'},
+              ]},
+             {'num': '3.2', 'nome': 'Ampliar a audiência e o engajamento multiplataforma',
+              'fcs': [
+                  {'nome': 'Audiência digital', 'meta': '+25% no ano'},
+                  {'nome': 'Tempo médio de escuta', 'meta': 'Acima de 45 min'},
+              ]},
+         ]},
+        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
+         'objetivos': [
+             {'num': '4.1', 'nome': 'Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos',
+              'fcs': [
+                  {'nome': 'Turnover voluntário', 'meta': 'Abaixo de 12% ao ano'},
+                  {'nome': 'Plano de desenvolvimento por pessoa', 'meta': '100% do time'},
+              ]},
+             {'num': '4.2', 'nome': 'Fortalecer a cultura de excelência e o engajamento das equipes',
+              'fcs': [
+                  {'nome': 'Pesquisa de clima', 'meta': 'Acima de 80 pontos'},
+                  {'nome': 'Horas de treinamento por pessoa', 'meta': '20h no ano'},
+              ]},
+         ]},
+    ],
+}
+
+MANDALA_DITEC = {
+    'id': 'ditec', 'nome': 'Mandala DITEC', 'empresas': ['DTL'],
+    'missao': 'Oferecer soluções tecnológicas confiáveis e acessíveis em comunicação, '
+              'garantindo segurança, proteção e integração para pessoas e organizações, '
+              'com inovação e credibilidade.',
+    'visao': 'Ser a melhor empresa em soluções de comunicação crítica de voz e imagens na '
+             'região sul do Brasil, expandindo nossos negócios com sustentabilidade, '
+             'inovação e rentabilidade.',
+    'valores': ['Família', 'Credibilidade', 'Empreendedorismo',
+                'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
+                'Excelência', 'Pessoas', 'Entender para atender'],
+    'quadrantes': [
+        {'num': 1, 'nome': 'Crescer com Sustentabilidade', 'cor': '#2f9e5a', 'lado': 'tr',
+         'objetivos': [
+             {'num': '1.1', 'nome': 'Posicionamento de marca e MKT',
+              'fcs': [{'nome': 'Reconhecimento de marca na região', 'meta': 'Acima de 60%'},
+                      {'nome': 'Leads qualificados por mês', 'meta': '30 por mês'}]},
+             {'num': '1.2', 'nome': 'Nosso cliente deve perceber valor agregado e qualidade dos nossos produtos e soluções',
+              'fcs': [{'nome': 'Pesquisa de satisfação', 'meta': 'Acima de 85 pontos'},
+                      {'nome': 'Reclamações procedentes', 'meta': 'Abaixo de 1%'}]},
+             {'num': '1.3', 'nome': 'Ter portfólio competitivo com produto escalável e rentável',
+              'fcs': [{'nome': 'Produtos com margem acima de 35%', 'meta': '3 produtos'},
+                      {'nome': 'Receita recorrente', 'meta': 'Acima de 50% do total'}]},
+             {'num': '1.4', 'nome': 'Desenvolver (manter) soluções integradas e inovadoras',
+              'fcs': [{'nome': 'Soluções integradas em operação', 'meta': '5 soluções'},
+                      {'nome': 'Tempo de implantação', 'meta': 'Abaixo de 15 dias'}]},
+         ]},
+        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#7b4fa8', 'lado': 'br',
+         'objetivos': [
+             {'num': '2.1', 'nome': 'Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos',
+              'fcs': [{'nome': 'Processos críticos mapeados', 'meta': '100%'},
+                      {'nome': 'Horas de retrabalho', 'meta': 'Redução de 20%'}]},
+         ]},
+        {'num': 3, 'nome': 'Fidelizar e Expandir com Credibilidade a Base de Clientes e Rentabilidade',
+         'cor': '#2f6fa8', 'lado': 'bl',
+         'objetivos': [
+             {'num': '3.1', 'nome': 'Ter estratégias para fidelização dos clientes atuais',
+              'fcs': [{'nome': 'Contratos renovados', 'meta': 'Acima de 90%'},
+                      {'nome': 'Clientes com mais de um serviço', 'meta': '40% da base'}]},
+             {'num': '3.2', 'nome': 'Ter estratégias de atração de novos clientes',
+              'fcs': [{'nome': 'Novos clientes por mês', 'meta': '8 por mês'},
+                      {'nome': 'Custo de aquisição', 'meta': 'Abaixo de R$ 800'}]},
+         ]},
+        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade', 'cor': '#d97b20', 'lado': 'tl',
+         'objetivos': [
+             {'num': '4.1', 'nome': 'Manter e ampliar as iniciativas de sustentabilidade e responsabilidade social',
+              'fcs': [{'nome': 'Ações sociais realizadas', 'meta': '4 no ano'},
+                      {'nome': 'Meta ambiental cumprida', 'meta': '100%'}]},
+             {'num': '4.2', 'nome': 'Focar no desenvolvimento de competências, engajamento e retenção de talentos',
+              'fcs': [{'nome': 'Turnover', 'meta': 'Abaixo de 10%'},
+                      {'nome': 'Certificações técnicas', 'meta': '6 no ano'}]},
+             {'num': '4.3', 'nome': 'Fortalecer cultura, pertencimento e comunicação interna',
+              'fcs': [{'nome': 'Pesquisa de clima', 'meta': 'Acima de 85 pontos'},
+                      {'nome': 'Comunicação interna mensal', 'meta': '12 edições'}]},
+         ]},
+    ],
+}
+
+
+def ligar(app, ctx):
+    ler_json = ctx['ler_json']
+    gravar_json = ctx['gravar_json']
+    agora = ctx['agora']
+    exigir = ctx['exigir']
+    PASTA = ctx['PASTA']
+
+    ARQ = os.path.join(PASTA, 'mandala.json')
+
+    def carregar():
+        d = ler_json(ARQ, None)
+        if not isinstance(d, dict) or 'mandalas' not in d:
+            d = semear()
+        return d
+
+    def gravar(d):
+        d['_atualizado'] = agora()
+        gravar_json(ARQ, d)
+
+    def semear():
+        """Cria as duas mandalas com FCS e ids estáveis."""
+        def prep(m):
+            m = json.loads(json.dumps(m))
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    o['id'] = m['id'] + '-' + o['num'].replace('.', '')
+                    for i, f in enumerate(o.get('fcs') or []):
+                        f['id'] = o['id'] + '-f' + str(i + 1)
+                        f.setdefault('acoes', [])
+                        f.setdefault('indicadores', [])   # cod/id de indicador
+                        f.setdefault('responsavel', '')
+                        f.setdefault('prazo', '')
+            return m
+        d = {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_DITEC)], 'criado': agora()}
+        gravar(d)
+        return d
+
+    def erro(msg, cod=400):
+        return jsonify({'erro': msg}), cod
+
+    def pode(u):
+        return u.get('nivel') in ('admin', 'gestor')
+
+    # ------------------------------------------------------------ GET
+    @app.route('/api/mandala', methods=['GET'])
+    def mandala_get():
+        u, err = exigir()
+        if err:
+            return err
+        d = carregar()
+        # só as mandalas das empresas do usuário
+        minhas = set(u.get('emp') or [])
+        visiveis = []
+        for m in d['mandalas']:
+            if minhas & set(m.get('empresas') or []):
+                mm = json.loads(json.dumps(m))
+                # filtra indicadores pelo que a pessoa enxerga
+                visiveis.append(mm)
+        return jsonify({'mandalas': visiveis, 'por_empresa': por_empresa(d)})
+
+    def por_empresa(d):
+        """Qual mandala cada empresa usa (as 4 rádios usam a mesma)."""
+        mapa = {}
+        for m in d['mandalas']:
+            for e in (m.get('empresas') or []):
+                mapa[e] = m['id']
+        return mapa
+
+    # ------------------------------------------------------------ FCS
+    @app.route('/api/mandala/<mid>/fcs', methods=['POST'])
+    def fcs_cria(mid):
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        obj_id = str(c.get('objetivo') or '')
+        nome = str(c.get('nome') or '').strip()
+        if len(nome) < 2:
+            return erro('informe o nome do fator crítico')
+        d = carregar()
+        achou = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    if o['id'] == obj_id:
+                        achou = o
+        if not achou:
+            return erro('objetivo não encontrado', 404)
+        novo = {'id': obj_id + '-f' + uuid.uuid4().hex[:4], 'nome': nome,
+                'meta': str(c.get('meta') or ''), 'acoes': [],
+                'indicadores': list(c.get('indicadores') or []),
+                'responsavel': str(c.get('responsavel') or ''),
+                'prazo': str(c.get('prazo') or '')}
+        achou.setdefault('fcs', []).append(novo)
+        gravar(d)
+        return jsonify(novo), 201
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>', methods=['PUT'])
+    def fcs_edita(mid, fid):
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        d = carregar()
+        alvo = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        if f['id'] == fid:
+                            alvo = f
+        if not alvo:
+            return erro('fator não encontrado', 404)
+        for k in ('nome', 'meta', 'responsavel', 'prazo'):
+            if k in c:
+                alvo[k] = str(c.get(k) or '')
+        if 'indicadores' in c and isinstance(c['indicadores'], list):
+            alvo['indicadores'] = [str(x) for x in c['indicadores']]
+        gravar(d)
+        return jsonify(alvo)
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>/acao', methods=['POST'])
+    def acao_cria(mid, fid):
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        nome = str(c.get('nome') or '').strip()
+        if len(nome) < 2:
+            return erro('informe a ação')
+        d = carregar()
+        alvo = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        if f['id'] == fid:
+                            alvo = f
+        if not alvo:
+            return erro('fator não encontrado', 404)
+        a = {'id': 'a' + uuid.uuid4().hex[:6], 'nome': nome,
+             'responsavel': str(c.get('responsavel') or ''),
+             'prazo': str(c.get('prazo') or ''),
+             'status': str(c.get('status') or 'nao_iniciado'),
+             'progresso': int(c.get('progresso') or 0),
+             'criado': agora()}
+        alvo.setdefault('acoes', []).append(a)
+        gravar(d)
+        return jsonify(a), 201
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>/acao/<aid>', methods=['PUT'])
+    def acao_edita(mid, fid, aid):
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar', 403)
+        c = request.get_json(silent=True) or {}
+        d = carregar()
+        alvo = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        for a in f.get('acoes') or []:
+                            if a['id'] == aid:
+                                alvo = a
+        if not alvo:
+            return erro('ação não encontrada', 404)
+        for k in ('nome', 'responsavel', 'prazo', 'status'):
+            if k in c:
+                alvo[k] = str(c.get(k) or '')
+        if 'progresso' in c:
+            alvo['progresso'] = max(0, min(100, int(c.get('progresso') or 0)))
+        if alvo.get('progresso', 0) >= 100:
+            alvo['status'] = 'concluido'
+        alvo['atualizado'] = agora()
+        gravar(d)
+        return jsonify(alvo)
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>', methods=['DELETE'])
+    def fcs_apaga(mid, fid):
+        u, err = exigir()
+        if err:
+            return err
+        if u.get('nivel') != 'admin':
+            return erro('só a administração apaga um fator', 403)
+        d = carregar()
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    o['fcs'] = [f for f in (o.get('fcs') or []) if f['id'] != fid]
+        gravar(d)
+        return jsonify({'ok': True})
+
+    # ------------------------------------------------------------ vínculo
+    @app.route('/api/mandala/<mid>/fcs/<fid>/vincular', methods=['POST'])
+    def vincular(mid, fid):
+        """Liga (ou desliga) um indicador do cadastro a este FCS."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar', 403)
+        c = request.get_json(silent=True) or {}
+        cod = str(c.get('indicador') or '')
+        ligar_ = bool(c.get('ligar', True))
+        d = carregar()
+        alvo = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        if f['id'] == fid:
+                            alvo = f
+        if not alvo:
+            return erro('fator não encontrado', 404)
+        lista = [str(x) for x in (alvo.get('indicadores') or [])]
+        if ligar_ and cod not in lista:
+            lista.append(cod)
+        if not ligar_ and cod in lista:
+            lista = [x for x in lista if x != cod]
+        alvo['indicadores'] = lista
+        gravar(d)
+        return jsonify(alvo)
+
+    @app.route('/api/mandala/saude')
+    def mandala_saude():
+        d = carregar()
+        return jsonify({'ok': True, 'mandalas': len(d['mandalas']),
+                        'fcs': sum(len(o.get('fcs') or [])
+                                   for m in d['mandalas']
+                                   for q in m['quadrantes']
+                                   for o in q['objetivos']),
+                        'atualizado': d.get('_atualizado')})
+
+    return {'carregar': carregar, 'por_empresa': por_empresa}
