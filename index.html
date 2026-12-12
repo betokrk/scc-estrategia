@@ -470,7 +470,7 @@ h3{font-size:14px;font-weight:700;margin:0}
 .man-palco{
   display:grid;
   grid-template-columns:minmax(180px,1fr) minmax(320px,1.55fr) minmax(180px,1fr);
-  gap:18px;align-items:start;
+  gap:18px;align-items:center;
   background:linear-gradient(160deg,#0d2734,#0a1c26);
   border-radius:16px;padding:20px 22px 18px;
 }
@@ -533,11 +533,11 @@ h3{font-size:14px;font-weight:700;margin:0}
 .man-legenda2 i{width:6px;height:6px;border-radius:50%;flex:none}
 /* círculo maior no desktop */
 .man-palco{
-  grid-template-columns:minmax(170px,.9fr) minmax(420px,2.1fr) minmax(170px,.9fr);
-  padding:22px 24px 20px;gap:20px;
+  grid-template-columns:minmax(200px,1fr) minmax(360px,1.62fr) minmax(200px,1fr);
+  padding:16px 18px 14px;gap:16px;
 }
-.man-svg{max-width:660px}
-@media(max-width:1400px){.man-svg{max-width:560px}}
+.man-svg{max-width:520px}
+@media(max-width:1400px){.man-svg{max-width:480px}}
 
 /* pauta da reunião */
 .reun-topo{display:flex;align-items:center;gap:26px;flex-wrap:wrap;
@@ -2191,9 +2191,9 @@ function viewMandala(){
   h+='</div></div>';
   h+='</div>';
 
-  /* ---- objetivos: só a lista  h+='</div>';
+  h+='</div>';
 
-  /* ---- objetivos: só a lista, sem repetir o cabeçalho do quadrante ---- */
+  /* ---- objetivos: fora do palco, sem repetir o cabeçalho do quadrante ---- */
   h+='<div class="sect"><h2>Objetivos e fatores críticos</h2><div class="rule"></div></div>';
   h+='<div class="man-objs">';
   m.quadrantes.forEach(function(q){
@@ -2234,7 +2234,7 @@ function mandalaCircular(m){
     /* fio do centro até cada objetivo: a mandala orbita o resultado */
     q.objetivos.forEach(function(o,k){
       var n0=q.objetivos.length;
-      var pt0=polar(cx,cy,r0+50,a0+(90/(n0+1))*(k+1));
+      var pt0=polar(cx,cy,r0+76,a0+(90/(n0+1))*(k+1));
       s+='<line x1="'+polar(cx,cy,r0+2,a0+(90/(n0+1))*(k+1)).x+'" '
        +'y1="'+polar(cx,cy,r0+2,a0+(90/(n0+1))*(k+1)).y+'" '
        +'x2="'+pt0.x+'" y2="'+pt0.y+'" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>';
@@ -2256,7 +2256,7 @@ function mandalaCircular(m){
     var embaixo=(a0===90||a0===180);
     linhas.forEach(function(l,k){
       var kk=embaixo?(nL-1-k):k;
-      var pt=polar(cx,cy,R-34-kk*14,aMeio);
+      var pt=polar(cx,cy,R-42-kk*14.5,aMeio);
       s+='<text x="'+pt.x+'" y="'+pt.y+'" fill="#fff" font-size="10.2" font-weight="800" '
        +'text-anchor="middle" letter-spacing=".015em" opacity=".98">'+esc(l.toUpperCase())+'</text>';
     });
@@ -2270,7 +2270,7 @@ function mandalaCircular(m){
     /* --- bolhas dos objetivos, com o número e um traço do status --- */
     var n=q.objetivos.length;
     q.objetivos.forEach(function(o,k){
-      var pt=polar(cx,cy,r0+50,a0+(90/(n+1))*(k+1));
+      var pt=polar(cx,cy,r0+76,a0+(90/(n+1))*(k+1));
       var dd=objDesempenho(m,o);
       var corPonto=dd.estado==='ok'?'#1f6fd0':dd.estado==='risco'?'#1f9254'
                   :dd.estado==='fora'?'#c62828':dd.estado==='semDado'?'#7b8a82':'#9fb0a6';
