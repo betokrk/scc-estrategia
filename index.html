@@ -435,11 +435,19 @@ var CFG={
   {id:'u7',nome:'Joacir',cargo:'Coordenador Urubici',nivel:'executor',emp:['RUL'],mod:['painel','indicadores']}
  ]
 };
+/* quem está logado é a SESSÃO do servidor: CFG.usuarios já vem só com
+   quem aquela pessoa pode ver, e o servidor não devolve o que não é dela.
+   O navegador guarda apenas empresa e mês escolhidos na tela. */
 var SES={usuario:CFG.usuarios[0],empresa:'todas',mes:9};
 var LSK='sccest_v3';
 (function(){
  try{var s=JSON.parse(localStorage.getItem(LSK)||'null');
-  if(s){var u=CFG.usuarios.filter(function(x){return x.id===s.u})[0];if(u)SES.usuario=u;if(s.e)SES.empresa=s.e;if(typeof s.m==='number')SES.mes=s.m}
+  if(s){
+   var u=CFG.usuarios.filter(function(x){return x.id===s.u})[0];
+   if(u)SES.usuario=u;
+   if(s.e)SES.empresa=s.e;
+   if(typeof s.m==='number')SES.mes=s.m;
+  }
  }catch(e){}
 })();
 function gravar(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:SES.empresa,m:SES.mes}))}catch(e){}}
@@ -481,7 +489,10 @@ function ir(v){if(!pode(v))v='painel';VIEW=v;render();$('#main').scrollTop=0;pin
 
 function montarEmpf(){
   if(SES.empresa!=='todas'&&empPerm().indexOf(SES.empresa)<0)SES.empresa='todas';
-  var lista=[{id:'todas',curto:'Todas',cor:'#8A9AA0'}].concat(DB.empresas.filter(function(e){return empPerm().indexOf(e.id)>=0}));
+  var minhas=DB.empresas.filter(function(e){return empPerm().indexOf(e.id)>=0});
+  /* quem tem uma empresa só não precisa do botão "todas" */
+  var lista=(minhas.length>1?[{id:'todas',curto:'Todas',cor:'#8A9AA0'}]:[]).concat(minhas);
+  if(minhas.length===1)SES.empresa=minhas[0].id;
   $('#empf').innerHTML=lista.map(function(e){
     return '<button data-emp="'+e.id+'" class="'+(SES.empresa===e.id?'on':'')+'"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</button>';
   }).join('');
@@ -1047,17 +1058,54 @@ function abrirUsuario(id){
   h+='</div>';
   abrir(h);
 }
+/* ---------- permissões: a tela pede, o SERVIDOR decide ---------- */
+function salvarPermissao(u){
+  if(!temServidor()){aviso('Sem servidor: a permissão não foi gravada');return}
+  fetchCompleto(apiUrl('api/usuarios'),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:u.id,emp:u.emp,mod:u.mod,nivel:u.nivel,cargo:u.cargo})
+  }).then(function(r){
+    if(r&&r.status===401){sessaoCaiu();return null}
+    if(r&&r.status===403){aviso('Só a diretoria altera permissões');return null}
+    return r&&r.ok?r.json():null;
+  }).then(function(x){
+    if(x&&x.nome)aviso('Permissão gravada no servidor');
+  }).catch(function(){aviso('Sem servidor: a permissão não foi gravada')});
+}
+
+/* ---------- sessão: quando o servidor expira, a tela avisa ---------- */
+var __Caiu=false;
+function sessaoCaiu(){
+  if(__Caiu)return;
+  __Caiu=true;
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(3,7,8,.93);display:grid;place-items:center;padding:24px;text-align:center';
+  d.innerHTML='<div style="max-width:340px">'
+   +'<div style="font-size:15px;font-weight:700;margin-bottom:8px">Sua sessão terminou</div>'
+   +'<div style="font-size:12.5px;color:#8CA0A6;line-height:1.6;margin-bottom:16px">'
+   +'Por segurança o acesso expira. Entre de novo para continuar.</div>'
+   +'<a href="/entrar" style="display:inline-block;padding:10px 20px;border-radius:8px;background:#37D67A;'
+   +'color:#05130B;font-weight:800;font-size:13px;text-decoration:none">Entrar novamente</a></div>';
+  document.body.appendChild(d);
+}
+
 function trocarUsuario(){
-  var h='<div class="dhead"><button class="dclose" data-x>✕</button><div class="eyebrow">Simular acesso</div>'
-   +'<h2 style="font-family:var(--c);font-size:18px;text-transform:none;letter-spacing:0;margin-top:6px;font-weight:800">Entrar como</h2>'
-   +'<div style="font-size:10.5px;color:var(--muted);margin-top:3px">A tela muda conforme a permissão.</div></div>';
+  /* não existe mais "entrar como": quem você é vem da sessão do servidor.
+     Aqui fica a própria conta, a troca de senha e o sair. */
+  var u=SES.usuario;
+  var h='<div class="dhead"><button class="dclose" data-x>✕</button><div class="eyebrow">Sua conta</div>'
+   +'<h2 style="font-family:var(--c);font-size:18px;text-transform:none;letter-spacing:0;margin-top:6px;font-weight:800">'+esc(u.nome)+'</h2>'
+   +'<div style="font-size:10.5px;color:var(--muted);margin-top:3px">'+esc(u.cargo)+' · '
+   +u.emp.length+' empresa'+(u.emp.length>1?'s':'')+'</div></div>';
   h+='<div class="dbody">';
-  CFG.usuarios.forEach(function(u){
-    h+='<div class="tg '+(SES.usuario.id===u.id?'on':'')+'" data-como="'+u.id+'" style="padding:10px">'
-     +'<span style="display:flex;align-items:center;gap:9px"><span style="width:24px;height:24px;border-radius:50%;background:var(--card3);display:grid;place-items:center;font-size:8.5px;font-weight:800">'+esc(ini(u.nome))+'</span>'
-     +'<span><span style="display:block;font-size:12px;font-weight:600">'+esc(u.nome)+'</span><span style="display:block;font-size:9.5px;color:var(--muted)">'+esc(u.cargo)+' · '+u.emp.length+' empresa'+(u.emp.length>1?'s':'')+'</span></span></span>'
-     +'<span class="nivel nv-'+u.nivel+'">'+u.nivel+'</span></div>';
-  });
+  h+='<div class="sec"><h4>Senha</h4>'
+   +'<input id="novaSenha" type="password" placeholder="Nova senha (mínimo 6)" autocomplete="new-password" '
+   +'style="width:100%;padding:10px 11px;border-radius:7px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-size:13px;font-family:inherit;outline:none">'
+   +'<button class="btn" data-trocar-senha="'+esc(u.id)+'" style="width:100%;margin-top:8px">Trocar a senha</button>'
+   +'<div style="font-size:10px;color:var(--muted2);margin-top:7px;line-height:1.5">A senha vale no servidor: entra em qualquer aparelho.</div></div>';
+  h+='<div class="sec"><h4>Sessão</h4>'
+   +'<a class="btn" href="/sair" style="display:block;text-align:center;text-decoration:none;background:transparent;border:1px solid var(--line3);color:var(--ink2)">Sair da conta</a>'
+   +'</div>';
   h+='</div>';
   abrir(h);
 }
@@ -1189,7 +1237,10 @@ var FCA = {
     FCA.carregando = true;
     if (!temServidor()) { FCA.carregando = false; if (depois) depois(false); return; }
     fetchCompleto(apiUrl('api/fca'))
-      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (r && r.status === 401) { sessaoCaiu(); return null; }
+        return r && r.ok ? r.json() : null;
+      })
       .then(function (remoto) {
         if (remoto && typeof remoto === 'object') {
           FCA.online = true;
@@ -1765,18 +1816,33 @@ document.addEventListener('click',function(e){
   var ap=t.closest('[data-fca-apagar-arq]');
   if(ap){fcaApagarAnexo(ap.dataset.fcaCod, ap.dataset.fcaApagarArq);return}
   var us=t.closest('[data-user]');if(us){abrirUsuario(us.dataset.user);return}
+  var ts=t.closest('[data-trocar-senha]');
+  if(ts){
+    var inp=document.getElementById('novaSenha');
+    var nova=inp?inp.value:'';
+    if(nova.length<6){aviso('A senha precisa de 6 caracteres');return}
+    if(!temServidor()){aviso('Sem servidor: não dá para trocar a senha');return}
+    fetchCompleto(apiUrl('api/senha'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:ts.dataset.trocarSenha,senha:nova})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(x){
+        if(x.s===200){aviso('Senha trocada');fechar()}
+        else if(x.s===401){sessaoCaiu()}
+        else{aviso(x.j&&x.j.erro?x.j.erro:'Não foi possível trocar')}
+      }).catch(function(){aviso('Sem servidor agora')});
+    return;
+  }
   if(t.closest('#usrBox')||t.closest('#avTop')){trocarUsuario();return}
   var co=t.closest('[data-como]');
-  if(co){var u=CFG.usuarios.filter(function(x){return x.id===co.dataset.como})[0];
-    if(u){SES.usuario=u;if(u.emp.indexOf(SES.empresa)<0)SES.empresa='todas';if(!pode(VIEW))VIEW='painel';gravar();montarUsr();render();fechar()}return}
+  if(co){return}
   var te=t.closest('[data-tge]');
   if(te){var uu=CFG.usuarios.filter(function(x){return x.id===te.dataset.u})[0];var id=te.dataset.tge;var k=uu.emp.indexOf(id);
-    if(k>=0)uu.emp.splice(k,1);else uu.emp.push(id);abrirUsuario(uu.id);montarUsr();render();return}
+    if(k>=0)uu.emp.splice(k,1);else uu.emp.push(id);salvarPermissao(uu);abrirUsuario(uu.id);montarUsr();render();return}
   var tm=t.closest('[data-tgm]');
   if(tm){var u2=CFG.usuarios.filter(function(x){return x.id===tm.dataset.u})[0];var m=tm.dataset.tgm;var k2=u2.mod.indexOf(m);
-    if(k2>=0)u2.mod.splice(k2,1);else u2.mod.push(m);abrirUsuario(u2.id);montarUsr();render();return}
+    if(k2>=0)u2.mod.splice(k2,1);else u2.mod.push(m);salvarPermissao(u2);abrirUsuario(u2.id);montarUsr();render();return}
   var tn=t.closest('[data-tgn]');
-  if(tn){var u3=CFG.usuarios.filter(function(x){return x.id===tn.dataset.u})[0];u3.nivel=tn.dataset.tgn;abrirUsuario(u3.id);render();return}
+  if(tn){var u3=CFG.usuarios.filter(function(x){return x.id===tn.dataset.u})[0];u3.nivel=tn.dataset.tgn;salvarPermissao(u3);abrirUsuario(u3.id);render();return}
   if(t.closest('[data-x]')){fechar();return}
   if(t.id==='veil')fechar();
 });
