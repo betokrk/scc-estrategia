@@ -921,15 +921,15 @@ function matrizMeses(){
     h+='<tr data-ind="'+i.cod+'">';
     h+='<td class="mx-n"><b>'+esc(i.n)+'</b><span>'+esc(i.obj||'')+'</span></td>';
     h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</td>';
-    var soma=0,n=0;
     ms.forEach(function(m){
       var p=calcPct(i,m),cor=corNivel(i,m);
       var v = p==null ? '<span class="mx-x">—</span>'
         : '<span class="mx-v" style="color:'+cor+';background:'+cor+'14">'+p+'</span>';
       h+='<td class="mx-m'+(m===M?' sel':'')+'">'+v+'</td>';
-      if(p!=null){soma+=p;n++}
     });
-    var med=n?Math.round(soma/n):null;
+    /* média do período = realizado somado / meta somada (não é média de %,
+       que estoura com indicador de valor negativo ou meta pequena) */
+    var med=pctPeriodo(i,ms);
     var medCor=med==null?'var(--muted2)':(med>=100?'#1f6fd0':med>=99?'#1f9254':'#c62828');
     h+='<td class="mx-t" style="color:'+medCor+'">'+(med==null?'—':med+'%')+'</td>';
     h+='</tr>';
@@ -2136,11 +2136,10 @@ function viewMandala(){
 }
 
 function legendaMandala(){
-  var itens=[['ok','Meta atingida'],['risco','Em evolução'],['fora','Abaixo da meta'],
-             ['falta','Falta preencher'],['vazio','Sem indicador']];
+  var itens=[['ok','Meta atingida (azul)'],['risco','Faixa verde (90–99%)'],
+             ['fora','Abaixo da meta (vermelho)'],['vazio','Sem indicador']];
   return itens.map(function(x){
-    var c=x[0]==='ok'?'#1f9254':x[0]==='risco'?'#b8790a':x[0]==='fora'?'#c62828':
-          x[0]==='falta'?'#7b8a82':'#b0bcb4';
+    var c=x[0]==='ok'?'#1f6fd0':x[0]==='risco'?'#1f9254':x[0]==='fora'?'#c62828':'#b0bcb4';
     return '<div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink2)">'
      +'<span style="width:9px;height:9px;border-radius:50%;background:'+c+'"></span>'+x[1]+'</div>';
   }).join('');
