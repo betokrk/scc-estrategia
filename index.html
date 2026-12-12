@@ -437,6 +437,34 @@ h3{font-size:14px;font-weight:700;margin:0}
 .fca-l span{flex:1;min-width:0;color:var(--ink2)}
 .fca-f{display:flex;gap:12px;font-size:9.5px;color:var(--muted);margin-top:5px;padding-top:5px;
   border-top:1px dashed #eef1ef}
+
+/* ================= BARRA DE FILTROS GLOBAL ================= */
+.fbar{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:9px 13px;margin-bottom:14px;
+}
+.fb-g{display:flex;align-items:center;gap:7px;min-width:0}
+.fb-l{font-size:9px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:800;color:var(--muted);flex:none}
+.fb-pills{display:flex;gap:3px;flex-wrap:wrap}
+.fbp{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--f);font-size:11px;font-weight:650;
+  padding:4px 9px;border-radius:6px;border:1px solid #e4eae6;
+  background:#fbfcfb;color:#5b7265;cursor:pointer;transition:.13s;
+  white-space:nowrap;
+}
+.fbp:hover{border-color:#c6d6cb;background:#f5f8f6}
+.fbp.on{background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+.fbp i{width:6px;height:6px;border-radius:50%;flex:none}
+.fbp-m{min-width:32px;justify-content:center;padding:4px 6px}
+.fb-info{margin-left:auto;font-size:10.5px;color:var(--muted);white-space:nowrap}
+@media(max-width:900px){
+  .fbar{gap:9px;padding:8px 10px}
+  .fb-info{display:none}
+  .fbp{font-size:10.5px;padding:4px 7px}
+}
 </style>
 </head>
 <body>
@@ -564,12 +592,65 @@ USUARIOS.forEach(function(u){
   /* a mandala é o início do planejamento: todos veem */
   if(u.mod.indexOf('mand')<0)u.mod.unshift('mand');
 });
-var SES={usuario:USUARIOS[0],empresa:'todas',mes:9};
+var SES={usuario:USUARIOS[0],empresa:'todas',mes:9,periodo:'ano'};
 var LSK='scc_v4';
 try{var sv=JSON.parse(localStorage.getItem(LSK)||'null');
-  if(sv){var uu=USUARIOS.filter(function(x){return x.id===sv.u})[0];if(uu)SES.usuario=uu;if(sv.e)SES.empresa=sv.e;if(typeof sv.m==='number')SES.mes=sv.m}
+  if(sv){var uu=USUARIOS.filter(function(x){return x.id===sv.u})[0];if(uu)SES.usuario=uu;if(sv.e)SES.empresa=sv.e;if(typeof sv.m==='number')SES.mes=sv.m;if(sv.p)SES.periodo=sv.p}
 }catch(e){}
-function sav(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:SES.empresa,m:SES.mes}))}catch(e){}}
+function sav(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:SES.empresa,m:SES.mes,p:SES.periodo}))}catch(e){}}
+
+/* ---------- período: o mesmo recorte em todas as telas ---------- */
+var PERIODOS=[
+  {id:'ano',t:'Ano'},{id:'t1',t:'1º tri'},{id:'t2',t:'2º tri'},{id:'t3',t:'3º tri'},{id:'t4',t:'4º tri'},
+  {id:'s1',t:'1º sem'},{id:'s2',t:'2º sem'},{id:'mes',t:'Mês'}
+];
+function mesesPeriodo(p){
+  p=p||SES.periodo||'ano';
+  if(p==='t1')return [0,1,2];
+  if(p==='t2')return [3,4,5];
+  if(p==='t3')return [6,7,8];
+  if(p==='t4')return [9,10,11];
+  if(p==='s1')return [0,1,2,3,4,5];
+  if(p==='s2')return [6,7,8,9,10,11];
+  if(p==='mes')return [SES.mes];
+  return [0,1,2,3,4,5,6,7,8,9,10,11];
+}
+function nomePeriodo(p){
+  p=p||SES.periodo||'ano';
+  var f=PERIODOS.filter(function(x){return x.id===p})[0];
+  if(p==='mes')return MESL[SES.mes]+' de 2026';
+  if(p==='ano')return 'ano de 2026';
+  return (f?f.t:'ano')+' de 2026';
+}
+/* taxa de acerto NO PERÍODO: quantas medições do recorte fecharam a meta */
+function acertoPeriodo(lista,meses){
+  var ok=0,tot=0;
+  lista.forEach(function(i){
+    meses.forEach(function(m){var p=calcPct(i,m);if(p==null)return;tot++;if(p>=100)ok++});
+  });
+  return {ok:ok,tot:tot,pct:tot?Math.round(ok/tot*100):null};
+}
+/* situação de um indicador no período (pior caso do recorte, para não esconder problema) */
+function statusPeriodo(i,meses){
+  var pior=null;
+  meses.forEach(function(m){
+    var n=nivelDe(i,m);
+    if(!n)return;
+    var rank={vermelho:0,verde:1,azul:2}[n];
+    if(pior==null||rank<pior.rank)pior={rank:rank,nivel:n,mes:m};
+  });
+  return pior?pior.nivel:null;
+}
+function pctPeriodo(i,meses){
+  var s=0,r=0;
+  meses.forEach(function(m){
+    if(i.r[m]==null||i.m[m]==null)return;
+    r+=i.r[m];s+=i.m[m];
+  });
+  if(!s||!r)return null;
+  var v=i.pol==='down'?s/r*100:r/s*100;
+  return isFinite(v)?Math.round(v):null;
+}
 function pode(m){return SES.usuario.mod.indexOf(m)>=0}
 function perm(){return SES.usuario.emp}
 
@@ -663,6 +744,46 @@ function ir(v){
   render();$('#main').scrollTop=0;
 }
 
+
+/* ================= BARRA DE FILTROS GLOBAL ================= */
+/* A mesma barra em toda tela: empresa, período e (quando faz sentido) o mês. */
+function filtroBarra(opts){
+  opts=opts||{};
+  var emps=[{id:'todas',curto:'Todas',cor:'#95a69c'}].concat(
+    DB.empresas.filter(function(e){return perm().indexOf(e.id)>=0}));
+  var h='<div class="fbar">';
+
+  /* empresa */
+  h+='<div class="fb-g"><span class="fb-l">Empresa</span><div class="fb-pills">';
+  emps.forEach(function(e){
+    h+='<button class="fbp '+(SES.empresa===e.id?'on':'')+'" data-emp="'+e.id+'">'
+     +'<i style="background:'+e.cor+'"></i>'+esc(e.curto)+'</button>';
+  });
+  h+='</div></div>';
+
+  /* período */
+  if(opts.periodo!==false){
+    h+='<div class="fb-g"><span class="fb-l">Período</span><div class="fb-pills">';
+    PERIODOS.forEach(function(p){
+      h+='<button class="fbp '+((SES.periodo||'ano')===p.id?'on':'')+'" data-per="'+p.id+'">'+p.t+'</button>';
+    });
+    h+='</div></div>';
+  }
+
+  /* mês (aparece para quem trabalha com o mês corrente) */
+  if(opts.mes){
+    h+='<div class="fb-g"><span class="fb-l">Mês</span><div class="fb-pills">';
+    MESES.forEach(function(mm,m){
+      h+='<button class="fbp fbp-m '+(SES.mes===m?'on':'')+'" data-mes="'+m+'">'+mm+'</button>';
+    });
+    h+='</div></div>';
+  }
+
+  h+='<div class="fb-info">'+esc(nomePeriodo())+'</div>';
+  h+='</div>';
+  return h;
+}
+
 /* ================= topo ================= */
 function topBar(titulo,sub,extra){
   $('#top').innerHTML='<div><h1>'+titulo+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div><div class="spacer"></div>'+(extra||'');
@@ -670,19 +791,22 @@ function topBar(titulo,sub,extra){
 
 /* ================= DASHBOARD ================= */
 function viewDash(){
-  var M=SES.mes,a=inds();
+  var M=SES.mes,a=inds(),ms=mesesPeriodo();
   var ok=0,risk=0,off=0,stale=0;
-  a.forEach(function(i){var s=statusDe(i,M);if(s==='ok')ok++;else if(s==='risk')risk++;else if(s==='off')off++;else stale++});
+  a.forEach(function(i){
+    var n=statusPeriodo(i,ms);
+    if(n==='azul')ok++;else if(n==='verde')risk++;else if(n==='vermelho')off++;else stale++;
+  });
   var tot=a.length;
-  var acOk=0,acTot=0;
-  a.forEach(function(i){var p=calcPct(i,M);if(p==null)return;acTot++;if(p>=100)acOk++});
+  var ap=acertoPeriodo(a,ms),acOk=ap.ok,acTot=ap.tot;
 
-  var h='<div class="dash">';
-  h+=kpiCard(tot,'Indicadores',MESL[M],'',null);
+  var h=filtroBarra({mes:true});
+  h+='<div class="dash">';
+  h+=kpiCard(tot,'Indicadores',nomePeriodo(),'',null);
   h+=kpiCard(acOk+'/'+acTot,'Na meta',(acTot?Math.round(acOk/acTot*100):0)+'% do total','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
   h+=kpiCard(risk,'Faixa verde','90 a 99%','#1f9254','risk');
   h+=kpiCard(off,'Abaixo da meta','abaixo de 90%','#c62828','off');
-  h+=kpiCard(stale,'Sem atualização','no mês de '+MESES[M],'var(--stale)','stale');
+  h+=kpiCard(stale,'Sem dado','no período','var(--stale)','stale');
   h+=kpiCard(projs().length,'Projetos','plano 2027','',null);
   h+=kpiCard('—','Riscos','não cadastrado','var(--muted)',null);
   h+='</div>';
@@ -770,25 +894,7 @@ function linha(){
 /* ================= MATRIZ MÊS A MÊS ================= */
 /* Visão geral: um indicador por linha, os 12 meses lado a lado.
    Filtro de período: ano inteiro, 1º/2º/3º/4º trimestre ou semestre. */
-function mesesDoPeriodo(){
-  var p=FIL.periodo||'ano';
-  if(p==='t1')return [0,1,2];
-  if(p==='t2')return [3,4,5];
-  if(p==='t3')return [6,7,8];
-  if(p==='t4')return [9,10,11];
-  if(p==='s1')return [0,1,2,3,4,5];
-  if(p==='s2')return [6,7,8,9,10,11];
-  return [0,1,2,3,4,5,6,7,8,9,10,11];
-}
-function filtroPeriodo(){
-  var ops=[['ano','Ano'],['t1','1º tri'],['t2','2º tri'],['t3','3º tri'],['t4','4º tri'],
-           ['s1','1º sem'],['s2','2º sem']];
-  return '<div class="chips" style="margin-bottom:10px">'
-    + ops.map(function(o){
-        return '<button class="chip '+((FIL.periodo||'ano')===o[0]?'on':'')+'" data-per="'+o[0]+'">'+o[1]+'</button>';
-      }).join('')
-    + '</div>';
-}
+function mesesDoPeriodo(){ return mesesPeriodo(SES.periodo); }
 function matrizMeses(){
   var a=inds(FIL.pilar||null);
   if(FIL.busca)a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(FIL.busca.toLowerCase())>=0});
@@ -800,7 +906,7 @@ function matrizMeses(){
     ms.forEach(function(m){var p=calcPct(i,m);if(p==null)return;tt++;if(p>=100)na++});
   });
 
-  var h=filtroPeriodo();
+  var h=filtroBarra({mes:true});
 
   h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 330px)">';
   h+='<table class="mtx"><thead><tr>';
@@ -843,7 +949,8 @@ function matrizMeses(){
 var ABERTO={};
 function viewPlano(){
   var M=SES.mes;
-  var h='<div class="sect" style="margin-top:0"><h2>Plano estratégico 2026</h2><div class="rule"></div><span class="cnt">Pilar › Objetivo › Indicador</span></div>';
+  var h=filtroBarra({});
+  h+='<div class="sect" style="margin-top:0"><h2>Plano estratégico 2027</h2><div class="rule"></div><span class="cnt">Pilar › Objetivo › Indicador · '+esc(nomePeriodo())+'</span></div>';
   h+='<div class="card tree">';
   PILARES.forEach(function(p,pi){
     var ps=statsPilar(p.id,M),pst=stPilar(p.id,M);
@@ -956,7 +1063,8 @@ function viewMapa(){
   });
   s+='</svg>';
 
-  var h='<div class="sect" style="margin-top:0"><h2>Mapa de alinhamento</h2><div class="rule"></div><span class="cnt">'+MESL[M]+' · causa e efeito</span></div>';
+  var h=filtroBarra({});
+  h+='<div class="sect" style="margin-top:0"><h2>Mapa de alinhamento</h2><div class="rule"></div><span class="cnt">'+esc(nomePeriodo())+' · causa e efeito</span></div>';
   h+='<div class="card pad" style="margin-bottom:10px;padding:12px 15px"><p style="margin:0;font-size:12px;line-height:1.55;color:var(--ink2)">'
    +'<b>Como ler:</b> a base sustenta o topo. O número é a taxa de acerto — quantos indicadores daquele objetivo fecharam na meta em '+MESL[M]+'. Setas mostram qual objetivo alimenta qual.</p></div>';
   h+='<div class="mapbox">'+s+'</div>';
@@ -1032,7 +1140,8 @@ function viewInd(){
 var VISTA='lista';
 function viewProj(){
   var ps=projs();
-  var h='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
+  var h=filtroBarra({});
+  h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
    +kpiCard(ps.length,'Projetos 2027','','')
    +kpiCard(ps.reduce(function(a,p){return a+(parseInt(p.ac)||0)},0),'Ações','','')
    +kpiCard(ps.filter(function(p){return p.st.indexOf('Andamento')>=0}).length,'Em andamento','',"var(--ok)")
@@ -1114,7 +1223,8 @@ function viewReuniao(){
   var stale=lista.filter(function(x){return x.s==='stale'});
   var best=lista.filter(function(x){return x.s==='ok'}).sort(function(x,y){return (y.p||0)-(x.p||0)});
 
-  var h='<div class="card pad" style="margin-bottom:12px">'
+  var h=filtroBarra({});
+  h+='<div class="card pad" style="margin-bottom:12px">'
    +'<div class="eyebrow">Pauta automática · '+(SES.empresa==='todas'?'Grupo SCC':esc(empDe(SES.empresa).nome))+'</div>'
    +'<h2 style="font-size:21px;font-weight:750;letter-spacing:-.02em;margin:7px 0 3px">Reunião de '+MESL[M]+' de 2026</h2>'
    +'<p style="margin:0;font-size:12.5px;color:var(--muted)">'+off.length+' fora do trilho · '+risk.length+' em risco · '+stale.length+' sem atualização. Ordem: o que caiu primeiro.</p>'
@@ -1909,9 +2019,22 @@ function mandalasDisponiveis(){
   });
 }
 /* desempenho de um objetivo: usa os indicadores ligados aos FCS */
+function empresaDoRecorte(m){
+  if(SES.empresa!=='todas'&&(m.empresas||[]).indexOf(SES.empresa)>=0)return SES.empresa;
+  return null;
+}
+function indicadoresDoFator(f,emp){
+  if(emp){
+    var b=(f.por_empresa||{})[emp];
+    if(b&&(b.indicadores||[]).length)return b.indicadores;
+    /* a rádio ainda não tem plano próprio: mostra o consolidado */
+    return f.efetivos||f.indicadores||[];
+  }
+  return f.efetivos||f.indicadores||[];
+}
 function objDesempenho(m,o){
-  var M=SES.mes,cods=[];
-  (o.fcs||[]).forEach(function(f){cods=cods.concat(f.efetivos||f.indicadores||[])});
+  var M=SES.mes,cods=[],emp=empresaDoRecorte(m);
+  (o.fcs||[]).forEach(function(f){cods=cods.concat(indicadoresDoFator(f,emp))});
   var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
   if(!inds.length)return {estado:'vazio',n:0,ok:0,tot:0,pct:null};
   var ok=0,tot=0;
@@ -1930,6 +2053,21 @@ function viewMandala(){
   if(!m)return '<div class="empty">Nenhuma mandala liberada para o seu acesso.</div>';
 
   var h='';
+  /* recorte de empresa: a mandala é a mesma, o plano é de cada rádio */
+  var ehRadios=(m.empresas||[]).length>1;
+  if(ehRadios){
+    h+='<div class="fb-g" style="margin-bottom:10px"><span class="fb-l">Rádio</span><div class="fb-pills">';
+    h+='<button class="fbp '+(SES.empresa==='todas'?'on':'')+'" data-emp="todas"><i style="background:#95a69c"></i>Todas</button>';
+    (m.empresas||[]).forEach(function(e){
+      var em=empDe(e);
+      h+='<button class="fbp '+(SES.empresa===e?'on':'')+'" data-emp="'+e+'"><i style="background:'+em.cor+'"></i>'+esc(em.curto)+'</button>';
+    });
+    h+='</div>';
+    h+='<span class="fb-info">'+(SES.empresa==='todas'
+      ? 'Mandala única · plano e indicadores de cada rádio'
+      : 'Plano e indicadores de '+esc(empDe(SES.empresa).curto))+'</span></div>';
+  }
+
   /* seletor: com várias mandalas liberadas, deixa escolher */
   var disp=mandalasDisponiveis();
   if(disp.length>1){
@@ -2116,15 +2254,21 @@ function abrirObjetivoMandala(oid){
   h+='<div class="sb">';
 
   h+='<div class="sect" style="margin:0 0 8px"><h2 style="font-size:12px">Fatores críticos de sucesso</h2><div class="rule"></div></div>';
+  var empRec=empresaDoRecorte(m);
   (o.fcs||[]).forEach(function(f){
-    var listaF=(f.efetivos||f.indicadores||[]);
+    var listaF=indicadoresDoFator(f,empRec);
     var inds=DB.inds.filter(function(i){return listaF.indexOf(i.cod)>=0});
     var ok=0,tot=0;inds.forEach(function(i){var p=calcPct(i,SES.mes);if(p==null)return;tot++;if(p>=100)ok++});
+    /* plano daquela rádio (quando uma está selecionada) */
+    var bp=empRec?((f.por_empresa||{})[empRec]||null):null;
+    var acoes=(empRec&&bp)?(bp.acoes||[]):(f.acoes||[]);
     h+='<div style="border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:8px;background:#fff">';
     h+='<div style="display:flex;align-items:flex-start;gap:8px">'
      +'<span style="width:7px;height:7px;border-radius:50%;background:'+q.cor+';margin-top:5px;flex:none"></span>'
      +'<div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:650">'+esc(f.nome)+'</div>'
-     +(f.meta?'<div style="font-size:10.5px;color:var(--muted);margin-top:2px">Meta: '+esc(f.meta)+'</div>':'')+'</div>';
+     +(f.meta?'<div style="font-size:10.5px;color:var(--muted);margin-top:2px">Meta: '+esc(f.meta)+'</div>':'')
+     +(empRec?'<div style="font-size:9.5px;font-weight:700;color:'+empDe(empRec).cor+';margin-top:3px">plano de '+esc(empDe(empRec).curto)+(bp?'':' · ainda no consolidado')+'</div>':'')
+     +'</div>';
     if(tot)h+='<b style="font-size:12px;color:'+(ok===tot?'var(--ok)':'var(--risk)')+'">'+ok+'/'+tot+'</b>';
     h+='</div>';
 
@@ -2144,16 +2288,15 @@ function abrirObjetivoMandala(oid){
     }
     if(podeCadastrar()){
       h+='<div style="display:flex;gap:5px;margin-top:7px">'
-       +'<button class="btn" data-vincular="'+esc(f.id)+'" data-objv="'+esc(o.id)+'" '
+       +'<button class="btn" data-vincular="'+esc(f.id)+'" data-objv="'+esc(o.id)+'" data-empf="'+(empRec||'')+'" '
        +'style="flex:1;justify-content:center;font-size:11px;padding:4px 8px">'
        +(inds.length?'+ Indicador':'Vincular indicador')+'</button>'
-       +'<button class="btn" data-novaacao="'+esc(f.id)+'" data-objv="'+esc(o.id)+'" '
+       +'<button class="btn" data-novaacao="'+esc(f.id)+'" data-objv="'+esc(o.id)+'" data-empf="'+(empRec||'')+'" '
        +'style="flex:1;justify-content:center;font-size:11px;padding:4px 8px">+ Ação</button>'
        +'</div>';
     }
 
-    /* plano de ação */
-    var acoes=f.acoes||[];
+    /* plano de ação (da rádio escolhida) */
     if(acoes.length){
       h+='<div style="margin-top:8px">';
       acoes.forEach(function(a){
@@ -2249,6 +2392,20 @@ function abrirVinculo(mid,fid,oid){
 function toggleVinculo(el){
   var cod=el.dataset.vinc, fid=el.dataset.fid, mid=el.dataset.mid;
   var on=el.classList.contains('on');
+  var emp=(MAN_ED&&MAN_ED.emp)||'';
+  if(emp){
+    /* grava a lista inteira no plano daquela rádio */
+    var lista=Array.from(document.querySelectorAll('[data-vinc="'+cod+'"]'));
+    var marcados=Array.from(document.querySelectorAll('[data-vinc].on')).map(function(x){return x.dataset.vinc});
+    var nova=marcados.indexOf(cod)>=0?marcados.filter(function(x){return x!==cod}):marcados.concat([cod]);
+    api('POST','/api/mandala/'+mid+'/fcs/'+fid+'/empresa/'+emp,{indicadores:nova},
+      function(ok,j){
+        if(!ok){aviso((j&&j.erro)||'não gravou');return}
+        el.classList.toggle('on');
+        manCarregar(function(){render()});
+      });
+    return;
+  }
   api('POST','/api/mandala/'+mid+'/fcs/'+fid+'/vincular',{indicador:cod,ligar:!on},
     function(ok,j){
       if(!ok){aviso((j&&j.erro)||'não gravou');return}
@@ -2278,7 +2435,10 @@ function salvarAcao(mid,fid){
   var corpo={nome:val('ca_nome'),responsavel:val('ca_resp'),prazo:val('ca_prazo'),
              progresso:parseInt(val('ca_prog')||'0',10)};
   if(!corpo.nome){aviso('Informe a ação');return}
-  api('POST','/api/mandala/'+mid+'/fcs/'+fid+'/acao',corpo,function(ok,j){
+  var emp=(MAN_ED&&MAN_ED.emp)||'';
+  var rota=emp?('/api/mandala/'+mid+'/fcs/'+fid+'/empresa/'+emp+'/acao')
+               :('/api/mandala/'+mid+'/fcs/'+fid+'/acao');
+  api('POST',rota,corpo,function(ok,j){
     if(!ok){aviso((j&&j.erro)||'não gravou');return}
     aviso('Ação cadastrada');
     var objId=(MAN_ED&&MAN_ED.obj)||null;
@@ -2350,7 +2510,8 @@ document.addEventListener('click',function(e){
   if(tg){var k=tg.dataset.tg;ABERTO[k]=!(ABERTO[k]!==false);render();return}
 
   var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
-  var per=t.closest('[data-per]');if(per){FIL.periodo=per.dataset.per;render();return}
+  var per=t.closest('[data-per]');if(per){SES.periodo=per.dataset.per;FIL.periodo=per.dataset.per;sav();render();return}
+  var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
   var ob=t.closest('[data-obj]');if(ob){abrirObj(ob.dataset.obj);return}
   var pr=t.closest('[data-proj]');if(pr){abrirProj(pr.dataset.proj);return}
@@ -2365,7 +2526,7 @@ document.addEventListener('click',function(e){
   if(au){ligarTodos(au.dataset.auto);return}
   var na=t.closest('[data-novaacao]');
   if(na){var mm=mandalaDe(MAN_EMP||null);
-    if(MAN_ED)MAN_ED.fcs=na.dataset.novaacao;
+    if(MAN_ED){MAN_ED.fcs=na.dataset.novaacao;MAN_ED.emp=na.dataset.empf||''}
     formAcao(mm?mm.id:'',na.dataset.novaacao);return}
   var sa=t.closest('[data-salvaracao]');
   if(sa){salvarAcao(sa.dataset.mid2,sa.dataset.salvaracao);return}

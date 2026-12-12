@@ -218,9 +218,12 @@ def ligar(app, ctx):
                     for i, f in enumerate(o.get('fcs') or []):
                         f['id'] = o['id'] + '-f' + str(i + 1)
                         f.setdefault('acoes', [])
-                        f.setdefault('indicadores', [])   # cod/id de indicador
+                        f.setdefault('indicadores', [])   # plano da mandala (grupo)
                         f.setdefault('responsavel', '')
                         f.setdefault('prazo', '')
+                        # POR EMPRESA: a mandala é uma; o plano e os indicadores
+                        # de cada rádio são dela. Fica em f['por_empresa'][sigla].
+                        f.setdefault('por_empresa', {})
             return m
         d = {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_DITEC)], 'criado': agora()}
         gravar(d)
@@ -228,6 +231,14 @@ def ligar(app, ctx):
 
     def erro(msg, cod=400):
         return jsonify({'erro': msg}), cod
+
+    def bloco(f, emp):
+        """O plano daquele FCS NAQUELA empresa (rádio)."""
+        pe = f.setdefault('por_empresa', {})
+        b = pe.setdefault(emp, {'indicadores': [], 'acoes': []})
+        b.setdefault('indicadores', [])
+        b.setdefault('acoes', [])
+        return b
 
     def pode(u):
         return u.get('nivel') in ('admin', 'gestor')
@@ -240,6 +251,8 @@ def ligar(app, ctx):
             return err
         d = carregar()
         minhas = set(u.get('emp') or [])
+        # recorte: uma empresa (rádio) ou todas
+        recorte = str(request.args.get('empresa') or '').strip()
 
         # catálogo de indicadores (cadastro), já filtrado pela permissão
         cad = ler_json(os.path.join(PASTA, 'cadastros.json'), {}) or {}
@@ -280,9 +293,15 @@ def ligar(app, ctx):
                         manuais = [str(x) for x in (f.get('indicadores') or [])]
                         autos = [str(x) for x in (f.get('auto') or [])]
                         f['efetivos'] = manuais + [x for x in autos if x not in manuais]
+                        # plano por empresa: cada rádio tem o seu
+                        pe = f.get('por_empresa') or {}
+                        for sig, b in pe.items():
+                            b['indicadores'] = [str(x) for x in (b.get('indicadores') or [])]
+                        f['empresas_plano'] = list(pe.keys())
             visiveis.append(mm)
 
         return jsonify({'mandalas': visiveis, 'por_empresa': por_empresa(d),
+                        'recorte': recorte,
                         'catalogo': {k: v for k, v in catalogo.items()},
                         'pilares': [{'id': p['id'], 'nome': p['nome'], 'cor': p.get('cor')}
                                     for p in (cad.get('pilares') or []) if p.get('ativo') != 0]})
@@ -539,6 +558,98 @@ def ligar(app, ctx):
                         f['auto'] = []
         gravar(d)
         return jsonify({'ok': True, 'removidos': n})
+
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>/empresa/<emp>', methods=['POST'], endpoint='plano_empresa')
+    def plano_empresa(mid, fid, emp):
+        """Grava o plano daquele FCS NAQUELA empresa (rádio).
+        A mandala é uma; o plano de ação e os indicadores são de cada rádio."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        if emp not in (u.get('emp') or []) and u.get('nivel') != 'admin':
+            return erro('esta empresa não é do seu acesso', 403)
+        c = request.get_json(silent=True) or {}
+        d = carregar()
+        alvo = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            if emp not in (m.get('empresas') or []):
+                return erro('esta empresa não usa esta mandala', 400)
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        if f['id'] == fid:
+                            alvo = f
+        if not alvo:
+            return erro('fator não encontrado', 404)
+        b = bloco(alvo, emp)
+        if 'indicadores' in c and isinstance(c['indicadores'], list):
+            b['indicadores'] = [str(x) for x in c['indicadores']]
+        if 'meta' in c:
+            b['meta'] = str(c.get('meta') or '')
+        if 'responsavel' in c:
+            b['responsavel'] = str(c.get('responsavel') or '')
+        b['atualizado'] = agora()
+        gravar(d)
+        return jsonify({'empresa': emp, 'bloco': b})
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>/empresa/<emp>/acao', methods=['POST'], endpoint='acao_empresa')
+    def acao_empresa(mid, fid, emp):
+        """Plano de ação daquela rádio para aquele fator."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar', 403)
+        if emp not in (u.get('emp') or []) and u.get('nivel') != 'admin':
+            return erro('esta empresa não é do seu acesso', 403)
+        c = request.get_json(silent=True) or {}
+        nome = str(c.get('nome') or '').strip()
+        if len(nome) < 2:
+            return erro('informe a ação')
+        d = carregar()
+        alvo = None
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        if f['id'] == fid:
+                            alvo = f
+        if not alvo:
+            return erro('fator não encontrado', 404)
+        b = bloco(alvo, emp)
+        a = {'id': 'a' + uuid.uuid4().hex[:6], 'nome': nome,
+             'responsavel': str(c.get('responsavel') or ''),
+             'prazo': str(c.get('prazo') or ''),
+             'status': str(c.get('status') or 'nao_iniciado'),
+             'progresso': int(c.get('progresso') or 0),
+             'empresa': emp, 'criado': agora()}
+        b['acoes'].append(a)
+        gravar(d)
+        return jsonify(a), 201
+
+    @app.route('/api/mandala/<mid>/fcs/<fid>/empresa/<emp>/plano', methods=['GET'], endpoint='ler_plano_empresa')
+    def ler_plano_empresa(mid, fid, emp):
+        u, err = exigir()
+        if err:
+            return err
+        d = carregar()
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    for f in o.get('fcs') or []:
+                        if f['id'] == fid:
+                            b = (f.get('por_empresa') or {}).get(emp) or {'indicadores': [], 'acoes': []}
+                            return jsonify({'fator': f['nome'], 'empresa': emp, 'plano': b})
+        return erro('fator não encontrado', 404)
 
     @app.route('/api/mandala/saude')
     def mandala_saude():
