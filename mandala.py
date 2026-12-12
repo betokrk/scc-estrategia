@@ -458,8 +458,14 @@ def ligar(app, ctx):
         obj_id = str(c.get('objetivo') or '')
         d = carregar()
         cad = ler_json(os.path.join(PASTA, 'cadastros.json'), {}) or {}
+        # só as empresas da PRÓPRIA mandala (a DITEC não pega indicador de rádio)
+        alvo_m = [x for x in d['mandalas'] if x['id'] == mid]
+        empresas_m = set((alvo_m[0].get('empresas') if alvo_m else []) or [])
+        permitidas = empresas_m & set(u.get('emp') or [])
+        if u.get('nivel') == 'admin' and not permitidas:
+            permitidas = empresas_m
         todos = [i for i in (cad.get('indicadores') or [])
-                 if i.get('ativo') != 0 and i.get('empresa') in (u.get('emp') or [])]
+                 if i.get('ativo') != 0 and i.get('empresa') in permitidas]
         alvos = MAPA_OBJETIVO.get(obj_id, [])
         achados = [str(i.get('id')) for i in todos if i.get('objetivo') in alvos]
         ligados = 0
