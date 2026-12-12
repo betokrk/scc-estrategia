@@ -531,8 +531,7 @@ h3{font-size:14px;font-weight:700;margin:0}
     <div class="marca"><div class="lg">S</div><div><b>SCC Estratégia</b><i id="mSub">Plano 2027</i></div></div>
     <nav class="nav" id="nav"></nav>
     <div class="sep"></div>
-    <div class="lbl">Filtro de empresa</div>
-    <div class="empbox" id="empbox"></div>
+    <div class="empbox" id="empbox" style="display:none"></div>
     <div class="usrbox" id="usrbox"><div class="av" id="uav">RA</div><div><b id="unm">Roberto</b><i id="url2">CEO</i></div></div>
   </aside>
   <main id="main">
@@ -1151,10 +1150,12 @@ function viewInd(){
   var ok=0,risk=0,off=0,stale=0;
   a.forEach(function(i){var s=statusDe(i,M);if(s==='ok')ok++;else if(s==='risk')risk++;else if(s==='off')off++;else stale++});
 
-  var h='<div class="dash" style="grid-template-columns:repeat(3,1fr)">'
+  var h='<div class="dash" style="grid-template-columns:repeat(5,1fr)">'
    +kpiCard(a.length,'Indicadores',esc(nomePeriodo()),'')
-   +kpiCard(ok+' · '+risk,'Na meta + verde','azul 100%+ · verde 90–99%','#1f6fd0')
-   +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')+'</div>';
+   +kpiCard(ok+'','No azul (100%+)','de '+a.length+' indicadores','#1f6fd0')
+   +kpiCard(risk,'Faixa verde','90 a 99%','#1f9254')
+   +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')
+   +kpiCard(stale,'Sem dado','sem medição','var(--stale)')+'</div>';
 
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
   h+='<button class="chip '+(FIL.pilar===''?'on':'')+'" data-pf="">Todos os pilares</button>';
@@ -2592,17 +2593,17 @@ function render(){
   var h='',titulo='',sub='',extra='';
   var M=SES.mes;
   var empNome=SES.empresa==='todas'?'Grupo SCC':empDe(SES.empresa).nome;
-  var mesSel='<div class="seg">'+MESES.map(function(m,ix){return '<button class="'+(ix===M?'on':'')+'" data-mes="'+ix+'">'+m+'</button>'}).join('')+'</div>';
-
+  /* o subtítulo diz só o que a barra de filtros não diz — nada de repetir
+     "Grupo SCC · outubro", que já está lá embaixo em toda tela */
   if(V==='mand'){titulo='Mandala estratégica 2027';sub='o início do planejamento';h=viewMandala();
     if(!MAN)manCarregar(function(){if(V==='mand')render()})}
-  else if(V==='dash'){titulo='Painel executivo';sub=empNome+' · '+MESL[M]+' de 2026';extra=mesSel;h=viewDash()}
-  else if(V==='plano'){titulo='Plano';sub=empNome+' · hierarquia completa';extra=mesSel;h=viewPlano()}
-  else if(V==='mapa'){titulo='Mapa de alinhamento';sub=empNome+' · '+MESL[M];extra=mesSel;h=viewMapa()}
-  else if(V==='ind'){titulo='Indicadores';sub=empNome+' · mês a mês';extra=mesSel;h=viewInd()}
-  else if(V==='proj'){titulo='Projetos';sub=empNome+' · plano 2027';h=viewProj()}
-  else if(V==='reuniao'){titulo='Reunião mensal';sub=empNome+' · '+MESL[M];extra=mesSel;h=viewReuniao()}
-  else if(V==='cad'){titulo='Cadastros';sub='indicadores, objetivos, empresas e listas';h=viewCad();
+  else if(V==='dash'){titulo='Painel executivo';sub='o que precisa de decisão';h=viewDash()}
+  else if(V==='plano'){titulo='Plano';sub='pilar › objetivo › indicador';h=viewPlano()}
+  else if(V==='mapa'){titulo='Mapa de alinhamento';sub='causa e efeito';h=viewMapa()}
+  else if(V==='ind'){titulo='Indicadores';sub='';h=viewInd()}
+  else if(V==='proj'){titulo='Projetos';sub='plano 2027';h=viewProj()}
+  else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}
+  else if(V==='cad'){titulo='Cadastros';sub='tudo que o sistema usa';h=viewCad();
     if(!CAD)apiCarregar(function(){if(V==='cad')render()})}
   else if(V==='acessos'){titulo='Acessos';sub=USUARIOS.length+' usuários';h=viewAcessos()}
 
