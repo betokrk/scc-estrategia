@@ -406,6 +406,28 @@ def quem():
 
 
 # ---------------------------------------------------------------- FCA
+# Um indicador pode ter MAIS DE UM FCA (um por causa raiz encontrada).
+# Guardamos {cod: {itens: [ {id, fato, causa, acao, prazo, resp, status, ...} ]}}
+# e continuamos lendo o formato antigo {cod: {fato, causa, ...}} como um item só.
+def _fca_normaliza(reg):
+    """Garante a lista de itens, migrando o registro antigo de item único."""
+    if not isinstance(reg, dict):
+        reg = {}
+    itens = reg.get('itens')
+    if not isinstance(itens, list):
+        itens = []
+        if reg.get('fato') or reg.get('causa') or reg.get('acao'):
+            itens.append({
+                'id': 'f1', 'fato': reg.get('fato', ''), 'causa': reg.get('causa', ''),
+                'acao': reg.get('acao', ''), 'prazo': reg.get('prazo', ''),
+                'resp': reg.get('resp', ''), 'status': reg.get('status') or 'aberto',
+                'criado': reg.get('atualizado') or '', 'autor': reg.get('autor') or '',
+                'anexos': reg.get('anexos') or [],
+            })
+    reg['itens'] = itens
+    return reg
+
+
 @app.route('/api/fca', methods=['GET'])
 def fca_lista():
     u, err = exigir()
@@ -413,7 +435,11 @@ def fca_lista():
         return err
     d = ler_json(DB_FCA, {})
     vis = cods_visiveis(u)
-    return jsonify({k: v for k, v in d.items() if k in vis})
+    saida = {}
+    for k, v in d.items():
+        if k in vis:
+            saida[k] = _fca_normaliza(v)
+    return jsonify(saida)
 
 
 @app.route('/api/fca', methods=['POST'])
@@ -428,21 +454,60 @@ def fca_grava():
     if cod not in cods_visiveis(u):
         return jsonify({'erro': 'este indicador não é da sua empresa'}), 403
     d = ler_json(DB_FCA, {})
-    reg = d.get(cod) or {}
-    for k in ('fato', 'causa', 'acao', 'prazo', 'resp'):
-        if k in corpo:
-            reg[k] = str(corpo.get(k) or '')
+    reg = _fca_normaliza(d.get(cod) or {})
+    iid = str(corpo.get('id') or '').strip()
+
+    if iid:
+        # editar um FCA existente
+        alvo = [x for x in reg['itens'] if str(x.get('id')) == iid]
+        if not alvo:
+            return jsonify({'erro': 'FCA não encontrado'}), 404
+        it = alvo[0]
+        for k in ('fato', 'causa', 'acao', 'prazo', 'resp', 'status'):
+            if k in corpo:
+                it[k] = str(corpo.get(k) or '')
+        it['atualizado'] = agora()
+        it['autor'] = u.get('nome')
+    else:
+        # novo FCA para o mesmo indicador
+        it = {'id': 'f' + uuid.uuid4().hex[:6]}
+        for k in ('fato', 'causa', 'acao', 'prazo', 'resp', 'status'):
+            it[k] = str(corpo.get(k) or '')
+        it['status'] = it.get('status') or 'aberto'
+        it['anexos'] = []
+        it['criado'] = agora()
+        it['autor'] = u.get('nome')
+        reg['itens'].append(it)
+
     reg['cod'] = cod
     reg['atualizado'] = agora()
-    reg['autor'] = u['nome']
-    reg.setdefault('anexos', [])
+    reg['autor'] = u.get('nome')
     d[cod] = reg
     gravar_json(DB_FCA, d)
-    return jsonify(reg)
+    return jsonify({'cod': cod, 'itens': reg['itens']}), 201
+
+
+@app.route('/api/fca/<cod>/<fid>', methods=['DELETE'])
+def fca_apaga_item(cod, fid):
+    u, err = exigir()
+    if err:
+        return err
+    if cod not in cods_visiveis(u):
+        return jsonify({'erro': 'este indicador não é da sua empresa'}), 403
+    d = ler_json(DB_FCA, {})
+    reg = _fca_normaliza(d.get(cod) or {})
+    reg['itens'] = [x for x in reg['itens'] if str(x.get('id')) != fid]
+    if reg['itens']:
+        d[cod] = reg
+    else:
+        d.pop(cod, None)
+    gravar_json(DB_FCA, d)
+    return jsonify({'ok': True})
 
 
 @app.route('/api/fca/<cod>', methods=['DELETE'])
 def fca_apaga(cod):
+    """Apaga TODOS os FCAs do indicador."""
     u, err = exigir()
     if err:
         return err
@@ -451,13 +516,14 @@ def fca_apaga(cod):
     d = ler_json(DB_FCA, {})
     reg = d.pop(cod, None)
     if reg:
-        for a in (reg.get('anexos') or []):
-            try:
-                p = os.path.join(ANEXOS, a.get('arquivo', ''))
-                if os.path.isfile(p):
-                    os.remove(p)
-            except Exception:
-                pass
+        for it in _fca_normaliza(reg).get('itens') or []:
+            for a in (it.get('anexos') or []):
+                try:
+                    p = os.path.join(ANEXOS, a.get('arquivo', ''))
+                    if os.path.isfile(p):
+                        os.remove(p)
+                except Exception:
+                    pass
         gravar_json(DB_FCA, d)
     return jsonify({'ok': True})
 

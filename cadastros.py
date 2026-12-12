@@ -125,6 +125,8 @@ def ligar(app, ctx):
                 'coordenador': i.get('coord') or '',
                 'direcao': i.get('pol') or 'up',
                 'frequencia': 'mensal', 'fonte': 'manual', 'categoria': 'c1',
+                'tipo': 'percentual' if (i.get('un') == '%') else 'bruto',
+                'faixa_vermelho': '90', 'faixa_verde': '99', 'faixa_azul': '100',
                 'ativo': 1, 'criado': agora(),
                 'real': i.get('r', [None] * 12), 'meta': i.get('m', [None] * 12),
             })
@@ -139,6 +141,12 @@ def ligar(app, ctx):
         if err:
             return err
         d = semear()
+        for i in d.get('indicadores') or []:
+            if not i.get('tipo'):
+                i['tipo'] = 'percentual' if i.get('unidade') == '%' else 'bruto'
+            i.setdefault('faixa_vermelho', '90')
+            i.setdefault('faixa_verde', '99')
+            i.setdefault('faixa_azul', '100')
         permitidas = u.get('emp') or []
         if u.get('nivel') != 'admin':
             d['empresas'] = [e for e in d['empresas'] if e.get('id') in permitidas]
@@ -147,13 +155,23 @@ def ligar(app, ctx):
 
     # ------------------------------------------------------------ INDICADOR
     CAMPOS_IND = ('nome', 'objetivo', 'empresa', 'unidade', 'responsavel', 'coordenador',
-                  'direcao', 'frequencia', 'fonte', 'categoria', 'nota')
+                  'direcao', 'frequencia', 'fonte', 'categoria', 'nota',
+                  'tipo', 'faixa_vermelho', 'faixa_verde', 'faixa_azul')
 
     def normaliza_ind(c, base=None):
         b = dict(base or {})
         for k in CAMPOS_IND:
             if k in c:
                 b[k] = str(c.get(k) or '').strip()
+        if 'tipo' in c:
+            b['tipo'] = 'percentual' if str(c.get('tipo')) == 'percentual' else 'bruto'
+        for k in ('faixa_vermelho', 'faixa_verde', 'faixa_azul'):
+            if k in c:
+                try:
+                    v = int(float(str(c.get(k)).replace(',', '.')))
+                    b[k] = str(max(0, min(9999, v)))
+                except Exception:
+                    b[k] = '90' if k == 'faixa_vermelho' else ('99' if k == 'faixa_verde' else '100')
         if 'real' in c and isinstance(c['real'], list):
             b['real'] = [None if v in (None, '') else float(v) for v in c['real']][:12]
         if 'meta' in c and isinstance(c['meta'], list):

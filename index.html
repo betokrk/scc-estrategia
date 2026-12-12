@@ -368,6 +368,75 @@ h3{font-size:14px;font-weight:700;margin:0}
 }
 
 
+
+/* ================= MATRIZ MÊS A MÊS ================= */
+.mtx{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+.mtx thead th{
+  position:sticky;top:0;z-index:2;background:#f7faf8;border-bottom:1px solid var(--line);
+  font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  font-weight:800;padding:7px 6px;text-align:center;white-space:nowrap;
+}
+.mtx thead th.mx-n,.mtx thead th.mx-e{text-align:left;padding-left:12px}
+.mtx thead th.sel{background:var(--brand-l);color:var(--brand-d)}
+.mtx tbody td{border-bottom:1px solid #f1f4f2;padding:5px 6px;vertical-align:middle}
+.mtx tbody tr{cursor:pointer}
+.mtx tbody tr:hover td{background:#fafcfb}
+.mtx td.mx-n{padding-left:12px;max-width:280px}
+.mtx td.mx-n b{display:block;font-size:11.5px;font-weight:600;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtx td.mx-n span{display:block;font-size:9px;color:var(--muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtx td.mx-e{white-space:nowrap;font-size:10.5px;color:var(--ink2)}
+.mx-dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.mtx td.mx-m{text-align:center;width:52px}
+.mtx td.mx-m.sel{background:var(--brand-l)}
+.mx-v{display:inline-block;min-width:34px;padding:2px 4px;border-radius:4px;
+  font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.mx-x{color:#c8d2cc;font-size:11px}
+.mtx td.mx-t{text-align:right;padding-right:12px;font-weight:800;font-size:11.5px;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.mx-leg{display:flex;align-items:center;gap:14px;margin-top:9px;font-size:10.5px;color:var(--ink2);flex-wrap:wrap}
+.mx-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+/* mais respiro no desktop */
+@media(min-width:1280px){
+  .dash{gap:12px}
+  .card{padding:0}
+  .pad{padding:16px 18px}
+  .dgrid{gap:12px}
+  .sect{margin:22px 0 10px}
+  .tbl th,.tbl td{padding:9px 12px}
+}
+
+.tp{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:3px}
+.tp-p{background:#e8f0fb;color:#1f6fd0}
+.tp-b{background:#eaf3ec;color:#2c6339}
+.fxp{display:inline-block;font-size:8.5px;font-weight:800;color:#fff;padding:1px 4px;border-radius:3px;margin-right:2px}
+.fx-row{display:flex;flex-direction:column;gap:6px;background:#f7faf8;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.fx{display:flex;align-items:center;gap:6px}
+.fx-t{font-size:9px;font-weight:800;color:#fff;padding:1px 6px;border-radius:3px;min-width:58px;text-align:center}
+.fx-a{font-size:10.5px;color:var(--muted)}
+.fx-b{font-size:11px;font-weight:700;color:#1f6fd0}
+.fx-i{width:52px;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-family:var(--f);
+  font-size:11.5px;text-align:center;outline:0}
+.fx-ex{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.45}
+
+/* ================= FCA ================= */
+.fca{border:1px solid var(--line);border-left:3px solid #e0a83c;border-radius:8px;
+  padding:9px 11px;margin-bottom:7px;background:#fff}
+.fca.done{border-left-color:#1f9254;background:#fbfdfc}
+.fca-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.fca-n{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fca-st{font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:20px}
+.fca-st.aberto{background:#fdf3e2;color:#956109}
+.fca-st.andamento{background:#e8f0fb;color:#1f6fd0}
+.fca-st.concluido{background:#e7f4ec;color:#1c7c47}
+.fca-l{display:flex;gap:6px;font-size:11px;line-height:1.45;margin-bottom:2px}
+.fca-l b{flex:none;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  min-width:40px;padding-top:2px}
+.fca-l span{flex:1;min-width:0;color:var(--ink2)}
+.fca-f{display:flex;gap:12px;font-size:9.5px;color:var(--muted);margin-top:5px;padding-top:5px;
+  border-top:1px dashed #eef1ef}
 </style>
 </head>
 <body>
@@ -418,7 +487,7 @@ function fmtFull(v,un){
 }
 
 /* ================= status ================= */
-var ST={ok:['ok','No trilho'],risk:['risk','Em risco'],off:['off','Fora do trilho'],stale:['stale','Desatualizado']};
+var ST={ok:['ok','Meta atingida'],risk:['risk','Faixa verde'],off:['off','Abaixo da meta'],stale:['stale','Sem dado']};
 function calcPct(i,m){
   var r=i.r[m],mt=i.m[m];
   if(r==null||mt==null||mt===0||r===0)return null;
@@ -426,19 +495,42 @@ function calcPct(i,m){
   if(!isFinite(v))return null;
   return Math.round(v);
 }
-function statusDe(i,m){
+/* faixas do indicador (configuráveis no cadastro): 0–90 vermelho,
+   90–99 verde, 100+ azul. O padrão vale para quem não configurou. */
+function faixasDe(i){
+  var f={vermelho:90,verde:99,azul:100};
+  if(i){
+    if(i.faixa_vermelho!=null)f.vermelho=parseFloat(i.faixa_vermelho);
+    if(i.faixa_verde!=null)f.verde=parseFloat(i.faixa_verde);
+    if(i.faixa_azul!=null)f.azul=parseFloat(i.faixa_azul);
+  }
+  return f;
+}
+function nivelDe(i,m){
   var p=calcPct(i,m);
-  if(p==null)return 'stale';
-  if(p>=100)return 'ok';
-  if(p>=70)return 'risk';
-  return 'off';
+  if(p==null)return null;
+  var f=faixasDe(i);
+  if(p>=f.azul)return 'azul';
+  if(p>=f.verde)return 'verde';
+  return 'vermelho';
+}
+function statusDe(i,m){
+  var n=nivelDe(i,m);
+  if(n==null)return 'stale';
+  return n==='azul'?'ok':n==='verde'?'risk':'off';
+}
+function corNivel(i,m){
+  var n=nivelDe(i,m);
+  return n==='azul'?'#1f6fd0':n==='verde'?'#1f9254':'#c62828';
 }
 function badge(st,label){
   var d=ST[st];
   return '<span class="st st-'+d[0]+'"><span class="d"></span>'+(label||d[1])+'</span>';
 }
 function barClass(st){return st==='ok'?'ok':st==='off'?'off':st==='risk'?'risk':'stale'}
-function corSt(st){return st==='ok'?'var(--ok)':st==='off'?'var(--off)':st==='risk'?'var(--risk)':'var(--stale)'}
+function corSt(st){
+  return st==='ok'?'#1f6fd0':st==='risk'?'#1f9254':st==='off'?'#c62828':'var(--stale)';
+}
 
 /* ================= pilares ================= */
 var PILARES=[
@@ -587,8 +679,9 @@ function viewDash(){
 
   var h='<div class="dash">';
   h+=kpiCard(tot,'Indicadores',MESL[M],'',null);
-  h+=kpiCard(acOk+'/'+acTot,'Na meta',(acTot?Math.round(acOk/acTot*100):0)+'% do total','',acTot?Math.round(acOk/acTot*100):0);
-  h+=kpiCard(off,'Fora do trilho','abaixo de 70%','var(--off)','off');
+  h+=kpiCard(acOk+'/'+acTot,'Na meta',(acTot?Math.round(acOk/acTot*100):0)+'% do total','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
+  h+=kpiCard(risk,'Faixa verde','90 a 99%','#1f9254','risk');
+  h+=kpiCard(off,'Abaixo da meta','abaixo de 90%','#c62828','off');
   h+=kpiCard(stale,'Sem atualização','no mês de '+MESES[M],'var(--stale)','stale');
   h+=kpiCard(projs().length,'Projetos','plano 2027','',null);
   h+=kpiCard('—','Riscos','não cadastrado','var(--muted)',null);
@@ -671,6 +764,79 @@ function linha(){
     o+='<text x="'+x(m)+'" y="'+(H-6)+'" fill="'+(m===M?'#16211b':'#95a69c')+'" font-size="9.5" text-anchor="middle" font-weight="'+(m===M?'750':'500')+'">'+mm+'</text>';
   });
   return o+'</svg>';
+}
+
+
+/* ================= MATRIZ MÊS A MÊS ================= */
+/* Visão geral: um indicador por linha, os 12 meses lado a lado.
+   Filtro de período: ano inteiro, 1º/2º/3º/4º trimestre ou semestre. */
+function mesesDoPeriodo(){
+  var p=FIL.periodo||'ano';
+  if(p==='t1')return [0,1,2];
+  if(p==='t2')return [3,4,5];
+  if(p==='t3')return [6,7,8];
+  if(p==='t4')return [9,10,11];
+  if(p==='s1')return [0,1,2,3,4,5];
+  if(p==='s2')return [6,7,8,9,10,11];
+  return [0,1,2,3,4,5,6,7,8,9,10,11];
+}
+function filtroPeriodo(){
+  var ops=[['ano','Ano'],['t1','1º tri'],['t2','2º tri'],['t3','3º tri'],['t4','4º tri'],
+           ['s1','1º sem'],['s2','2º sem']];
+  return '<div class="chips" style="margin-bottom:10px">'
+    + ops.map(function(o){
+        return '<button class="chip '+((FIL.periodo||'ano')===o[0]?'on':'')+'" data-per="'+o[0]+'">'+o[1]+'</button>';
+      }).join('')
+    + '</div>';
+}
+function matrizMeses(){
+  var a=inds(FIL.pilar||null);
+  if(FIL.busca)a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(FIL.busca.toLowerCase())>=0});
+  var ms=mesesDoPeriodo(), M=SES.mes;
+
+  /* resumo do período */
+  var na=0,tt=0;
+  a.forEach(function(i){
+    ms.forEach(function(m){var p=calcPct(i,m);if(p==null)return;tt++;if(p>=100)na++});
+  });
+
+  var h=filtroPeriodo();
+
+  h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 330px)">';
+  h+='<table class="mtx"><thead><tr>';
+  h+='<th class="mx-n">Indicador</th><th class="mx-e">Empresa</th>';
+  ms.forEach(function(m){
+    h+='<th class="mx-m'+(m===M?' sel':'')+'">'+MESES[m]+'</th>';
+  });
+  h+='<th class="mx-t">Média</th></tr></thead><tbody>';
+
+  a.forEach(function(i){
+    var e=empDe(i.div);
+    h+='<tr data-ind="'+i.cod+'">';
+    h+='<td class="mx-n"><b>'+esc(i.n)+'</b><span>'+esc(i.obj||'')+'</span></td>';
+    h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</td>';
+    var soma=0,n=0;
+    ms.forEach(function(m){
+      var p=calcPct(i,m),cor=corNivel(i,m);
+      var v = p==null ? '<span class="mx-x">—</span>'
+        : '<span class="mx-v" style="color:'+cor+';background:'+cor+'14">'+p+'</span>';
+      h+='<td class="mx-m'+(m===M?' sel':'')+'">'+v+'</td>';
+      if(p!=null){soma+=p;n++}
+    });
+    var med=n?Math.round(soma/n):null;
+    var medCor=med==null?'var(--muted2)':(med>=100?'#1f6fd0':med>=99?'#1f9254':'#c62828');
+    h+='<td class="mx-t" style="color:'+medCor+'">'+(med==null?'—':med+'%')+'</td>';
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+
+  h+='<div class="mx-leg">';
+  h+='<span><i style="background:#c62828"></i>abaixo de '+90+'%</span>';
+  h+='<span><i style="background:#1f9254"></i>'+90+'% a '+99+'%</span>';
+  h+='<span><i style="background:#1f6fd0"></i>100% ou mais</span>';
+  h+='<span style="margin-left:auto;color:var(--muted)">'+(tt?Math.round(na/tt*100):0)+'% das medições do período na meta · '+na+' de '+tt+'</span>';
+  h+='</div>';
+  return h;
 }
 
 /* ================= PLANO (árvore) ================= */
@@ -814,23 +980,34 @@ function viewMapa(){
 }
 
 /* ================= INDICADORES ================= */
-var FIL={pilar:'',busca:''};
+var FIL={pilar:'',busca:'',periodo:'ano'};
+var VISTA_IND='m';
 function viewInd(){
   var M=SES.mes,a=inds(FIL.pilar||null);
   if(FIL.busca)a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(FIL.busca.toLowerCase())>=0});
   var ok=0,risk=0,off=0,stale=0;
   a.forEach(function(i){var s=statusDe(i,M);if(s==='ok')ok++;else if(s==='risk')risk++;else if(s==='off')off++;else stale++});
 
-  var h='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
-   +kpiCard(ok,'No trilho','',"var(--ok)")+kpiCard(risk,'Em risco','70 a 99%',"var(--risk)")
-   +kpiCard(off,'Fora','abaixo de 70%',"var(--off)")+kpiCard(stale,'Sem dado','',"var(--stale)")+'</div>';
+  var h='<div class="dash" style="grid-template-columns:repeat(5,1fr)">'
+   +kpiCard(ok,'Na meta (azul)','100% ou mais','#1f6fd0')
+   +kpiCard(risk,'Faixa verde','90 a 99%','#1f9254')
+   +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')
+   +kpiCard(stale,'Sem dado','',"var(--stale)")
+   +kpiCard(a.length,'Indicadores','',"")+'</div>';
 
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
   h+='<button class="chip '+(FIL.pilar===''?'on':'')+'" data-pf="">Todos os pilares</button>';
   PILARES.forEach(function(p){h+='<button class="chip '+(FIL.pilar===p.id?'on':'')+'" data-pf="'+p.id+'">'+esc(p.nome)+'</button>'});
-  h+='<input id="busca" placeholder="Buscar indicador, objetivo ou responsável" value="'+esc(FIL.busca)+'" style="margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-family:var(--f);font-size:12px;min-width:220px;outline:0">';
+  h+='<div style="margin-left:auto;display:flex;gap:5px">'
+   +'<button class="chip '+(VISTA_IND==='m'?'on':'')+'" data-vind="m">Mês a mês</button>'
+   +'<button class="chip '+(VISTA_IND!=='m'?'on':'')+'" data-vind="l">Lista</button></div>';
   h+='</div>';
+  h+='<input id="busca" placeholder="Buscar indicador, objetivo ou responsável" value="'+esc(FIL.busca)+'" style="width:100%;margin-bottom:10px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-family:var(--f);font-size:12px;outline:0">';
 
+  if(VISTA_IND==='m'){
+    h+=matrizMeses();
+    return h;
+  }
   h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 300px)"><table class="tbl"><thead><tr>'
    +'<th>Indicador</th><th class="hideM">Objetivo</th><th>Empresa</th><th class="hideM">Responsável</th>'
    +'<th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th>Status</th><th></th></tr></thead><tbody>';
@@ -989,9 +1166,20 @@ function fecha(){$('#side').classList.remove('on');$('#veil').classList.remove('
 function abrirInd(cod){
   var i=DB.inds.filter(function(x){return x.cod===cod})[0];if(!i)return;
   var M=SES.mes,st=statusDe(i,M),p=calcPct(i,M),e=empDe(i.div);
-  var ac=0,acT=0;
-  for(var m=0;m<=M;m++){var pp=calcPct(i,m);if(pp==null)continue;acT++;if(pp>=100)ac++}
-  var acPct=acT?Math.round(ac/acT*100):null;
+  /* acumulado do ano = soma do realizado / soma da meta (até o mês),
+     respeitando a direção do indicador. Antes eu contava meses na meta
+     e isso aparecia como "10% acumulado" — número sem sentido. */
+  var somaR=0,somaM=0,meses=0;
+  for(var m=0;m<=M;m++){
+    if(i.r[m]==null||i.m[m]==null)continue;
+    somaR+=i.r[m];somaM+=i.m[m];meses++;
+  }
+  var acPct=null;
+  if(meses&&somaM!==0&&somaR!==0){
+    acPct=Math.round((i.pol==='down'?somaM/somaR:somaR/somaM)*100);
+    if(!isFinite(acPct))acPct=null;
+  }
+  var acT=meses,ac=acT;
 
   var h='<div class="sh"><button class="x" data-x>✕</button>'
    +'<div class="eyebrow" style="color:'+e.cor+'">'+esc(e.nome)+'</div>'
@@ -1015,7 +1203,7 @@ function abrirInd(cod){
    +'<div><div style="font-size:32px;font-weight:750;letter-spacing:-.03em;line-height:1;color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</div>'
    +'<div class="eyebrow" style="margin-top:4px">'+MESES[M]+'</div></div>'
    +'<div><div style="font-size:23px;font-weight:700;color:'+corSt(acPct==null?'stale':acPct>=100?'ok':acPct>=70?'risk':'off')+'">'+(acPct==null?'—':acPct+'%')+'</div>'
-   +'<div class="eyebrow" style="margin-top:4px">acumulado</div></div>'
+   +'<div class="eyebrow" style="margin-top:4px">acumulado no ano</div></div>'
    +'<div style="margin-left:auto">'+badge(st,p==null?'sem dado':null)+'</div></div>';
 
   h+='<div class="sect" style="margin:14px 0 8px"><h2 style="font-size:12px">Série do ano</h2><div class="rule"></div></div>';
@@ -1032,6 +1220,11 @@ function abrirInd(cod){
   });
   h+='</tbody></table>';
 
+  /* FCAs: pode haver mais de um por indicador (um por causa raiz) */
+  h+='<div class="sect" style="margin:16px 0 8px"><h2 style="font-size:12px">FCA — fato, causa e ação</h2>'
+   +'<div class="rule"></div><span class="cnt" id="fcaCnt"></span></div>';
+  h+='<div id="fcaBox"><div class="empty" style="margin:0">Carregando…</div></div>';
+
   h+='<div class="sect" style="margin:16px 0 8px"><h2 style="font-size:12px">Quem responde</h2><div class="rule"></div></div>';
   h+='<div class="drow"><span>Responsável</span><b>'+esc(i.resp||'—')+'</b></div>';
   h+='<div class="drow"><span>Coordenador</span><b>'+esc(i.coord||'—')+'</b></div>';
@@ -1039,6 +1232,71 @@ function abrirInd(cod){
   h+='<div class="drow"><span>Última atualização</span><b>'+(i.r[M]!=null?MESES[M]+' 2026':'— desatualizado')+'</b></div>';
   h+='</div>';
   abre(h);
+  carregarFCA(cod);
+}
+
+/* ---------- FCA múltiplo ---------- */
+var FCA_DADOS=null;
+function carregarFCA(cod){
+  fetch('/api/fca',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{}})
+    .then(function(d){FCA_DADOS=d||{};pintarFCA(cod)})
+    .catch(function(){pintarFCA(cod)});
+}
+function pintarFCA(cod){
+  var box=$('#fcaBox');if(!box)return;
+  var reg=(FCA_DADOS||{})[cod]||{};
+  var itens=reg.itens||[];
+  var cnt=$('#fcaCnt');if(cnt)cnt.textContent=itens.length?(itens.length+(itens.length>1?' fatores':' fator')):'nenhum';
+  var h='';
+  if(!itens.length){
+    h+='<div class="empty" style="margin:0 0 8px">Nenhum FCA registrado. Registre o fato, a causa e a ação para este indicador.</div>';
+  }
+  itens.forEach(function(f,ix){
+    var aberto=f.status!=='concluido';
+    h+='<div class="fca '+(f.status==='concluido'?'done':'')+'">';
+    h+='<div class="fca-h"><span class="fca-n">FCA '+(ix+1)+'</span>'
+     +'<span class="fca-st '+(f.status||'aberto')+'">'+(f.status==='concluido'?'concluído':f.status==='andamento'?'em andamento':'aberto')+'</span>'
+     +'<span style="margin-left:auto;font-size:9.5px;color:var(--muted)">'+esc(f.autor||'')+'</span></div>';
+    if(f.fato)h+='<div class="fca-l"><b>Fato</b><span>'+esc(f.fato)+'</span></div>';
+    if(f.causa)h+='<div class="fca-l"><b>Causa</b><span>'+esc(f.causa)+'</span></div>';
+    if(f.acao)h+='<div class="fca-l"><b>Ação</b><span>'+esc(f.acao)+'</span></div>';
+    if(f.resp||f.prazo)h+='<div class="fca-f"><span>'+(f.resp?'Resp.: '+esc(f.resp):'')+'</span><span>'+(f.prazo?'Prazo: '+esc(f.prazo):'')+'</span></div>';
+    h+='</div>';
+  });
+  h+='<button class="btn pri" data-novofca="'+esc(cod)+'" style="width:100%;justify-content:center;margin-top:6px">+ Novo FCA para este indicador</button>';
+  box.innerHTML=h;
+}
+
+function formFCA(cod){
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Novo FCA</div>'
+   +'<h2>Fato, causa e ação</h2><div style="font-size:11px;color:var(--muted);margin-top:3px">Um indicador pode ter vários FCAs</div></div>';
+  h+='<div class="sb">';
+  h+=inp('fa_fato','Fato (o que aconteceu)','','o número ficou abaixo da meta porque…');
+  h+=inp('fa_causa','Causa raiz','','por que aconteceu');
+  h+=inp('fa_acao','Ação corretiva','','o que será feito');
+  h+=inp('fa_resp','Responsável','','quem executa');
+  h+=inp('fa_prazo','Prazo','','ex: 31/03/2027');
+  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Situação</label>'
+   +'<div id="fa_st" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px">'
+   +'<button class="btn pri" data-fast="aberto" style="justify-content:center;font-size:11px">Aberto</button>'
+   +'<button class="btn" data-fast="andamento" style="justify-content:center;font-size:11px">Em andamento</button>'
+   +'<button class="btn" data-fast="concluido" style="justify-content:center;font-size:11px">Concluído</button></div>';
+  h+='<button class="btn pri" data-salvarfca="'+esc(cod)+'" style="width:100%;justify-content:center">Registrar FCA</button>';
+  h+='</div>';
+  abre(h);
+}
+
+function salvarFCA(cod){
+  var corpo={cod:cod,fato:val('fa_fato'),causa:val('fa_causa'),acao:val('fa_acao'),
+             resp:val('fa_resp'),prazo:val('fa_prazo'),status:FCA_ST};
+  if(!corpo.fato&&!corpo.causa&&!corpo.acao){aviso('Preencha ao menos o fato');return}
+  api('POST','/api/fca',corpo,function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não gravou');return}
+    aviso('FCA registrado');
+    FCA_DADOS=null;
+    carregarFCA(cod);
+    abrirInd(cod);
+  });
 }
 
 function spark(i,M){
@@ -1153,7 +1411,7 @@ function trocarUser(){
 
 
 /* ================= CADASTROS ================= */
-var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up';
+var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up', CAD_TIPO='bruto';
 var API_BASE='';
 
 function apiCarregar(cb){
@@ -1259,9 +1517,13 @@ function cadInd(){
      +'<td style="font-weight:600;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.nome)+'</td>'
      +'<td style="color:var(--muted);font-size:11.5px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.objetivo||'—')+'</td>'
      +'<td style="font-size:11.5px">'+esc(empDe(i.empresa).curto)+'</td>'
-     +'<td style="font-size:11.5px">'+esc(i.responsavel||'—')+'</td>'
-     +'<td style="font-size:11.5px;color:var(--muted)">'+esc(i.unidade||'—')+'</td>'
-     +'<td style="font-size:11px;color:var(--muted)">'+(i.direcao==='down'?'menor':'maior')+'</td>'
+     +'<td style="font-size:11.5px">'+((i.tipo||(i.unidade==='%'?'percentual':'bruto'))==='percentual'
+        ?'<span class="tp tp-p">%</span>':'<span class="tp tp-b">R$</span>')+'</td>'
+     +'<td style="font-size:11px;color:var(--muted)">'+(i.direcao==='down'?'menor é melhor':'maior é melhor')+'</td>'
+     +'<td style="font-size:10.5px;white-space:nowrap">'
+        +'<span class="fxp" style="background:#c62828">&lt;'+esc(String(i.faixa_vermelho!=null?i.faixa_vermelho:90))+'</span>'
+        +'<span class="fxp" style="background:#1f9254">'+esc(String(i.faixa_verde!=null?i.faixa_verde:99))+'</span>'
+        +'<span class="fxp" style="background:#1f6fd0">'+esc(String(i.faixa_azul!=null?i.faixa_azul:100))+'</span></td>'
      +'<td style="font-size:11px;color:var(--muted)">'+esc(i.frequencia||'mensal')+'</td>'
      +'<td style="text-align:right"><button class="btn" style="padding:3px 8px;font-size:11px" data-cadedit="'+esc(i.id)+'">Editar</button></td></tr>';
   });
@@ -1417,6 +1679,13 @@ function formInd(id){
   h+=inp('ci_nome','Nome do indicador',i.nome,'ex: Faturamento Bruto');
   h+=sel('ci_obj','Objetivo',CAD.objetivos,i.objetivo);
   h+=sel('ci_emp','Empresa',empOpts.map(function(e){return {id:e.id,nome:(e.curto||e.nome)+' · '+e.id}}),i.empresa);
+  /* tipo do indicador: percentual ou valor bruto */
+  var tp=i.tipo||(i.unidade==='%'?'percentual':'bruto');
+  h+='<div style="margin-bottom:10px"><label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Tipo</label>'
+   +'<div id="ci_tipo" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
+   +'<button class="btn '+(tp==='percentual'?'pri':'')+'" data-tipo="percentual" style="justify-content:center">Percentual (%)</button>'
+   +'<button class="btn '+(tp==='bruto'?'pri':'')+'" data-tipo="bruto" style="justify-content:center">Valor bruto (R$)</button></div></div>';
+
   h+=inp('ci_un','Unidade',i.unidade||'R$','R$, %, quantidade');
   h+=sel('ci_resp','Responsável',CAD.pessoas.map(function(p){return {id:p.nome,nome:p.nome}}),i.responsavel);
   h+=inp('ci_coord','Coordenador',i.coordenador,'quem cobra a atualização');
@@ -1425,6 +1694,23 @@ function formInd(id){
    +'<div id="ci_dir" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
    +'<button class="btn '+(i.direcao!=='down'?'pri':'')+'" data-dir="up" style="justify-content:center">Maior é melhor</button>'
    +'<button class="btn '+(i.direcao==='down'?'pri':'')+'" data-dir="down" style="justify-content:center">Menor é melhor</button></div></div>';
+
+  /* faixas de cor: 0–vermelho, vermelho–verde, verde+ azul */
+  var fr=i.faixa_vermelho!=null?i.faixa_vermelho:'90';
+  var fv=i.faixa_verde!=null?i.faixa_verde:'99';
+  var fa=i.faixa_azul!=null?i.faixa_azul:'100';
+  h+='<div style="margin-bottom:10px">'
+   +'<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Faixas de cor (% da meta)</label>'
+   +'<div class="fx-row">'
+   +'<div class="fx"><span class="fx-t" style="background:#c62828">Vermelho</span>'
+   +'<span class="fx-a">abaixo de</span><input id="ci_fr" inputmode="numeric" value="'+esc(String(fr))+'" class="fx-i"></div>'
+   +'<div class="fx"><span class="fx-t" style="background:#1f9254">Verde</span>'
+   +'<span class="fx-a">de</span><input id="ci_fv" inputmode="numeric" value="'+esc(String(fv))+'" class="fx-i">'
+   +'<span class="fx-a">até</span><input id="ci_fa" inputmode="numeric" value="'+esc(String(fa))+'" class="fx-i"></div>'
+   +'<div class="fx"><span class="fx-t" style="background:#1f6fd0">Azul</span>'
+   +'<span class="fx-a">de</span><span class="fx-b">'+esc(String(fa))+'% ou mais</span></div>'
+   +'</div>'
+   +'<div class="fx-ex">Padrão: 0 a 90% vermelho · 90 a 99% verde · 100% ou mais azul.</div></div>';
 
   h+=sel('ci_freq','Frequência de atualização',[{id:'semanal',nome:'Semanal'},{id:'mensal',nome:'Mensal'},{id:'trimestral',nome:'Trimestral'}],i.frequencia||'mensal');
   h+=sel('ci_cat','Categoria',CAD.categorias.map(function(c){return {id:c.id,nome:c.nome}}),i.categoria);
@@ -1515,7 +1801,8 @@ function salvarCad(tipo){
       nome:val('ci_nome'),objetivo:val('ci_obj'),empresa:val('ci_emp'),
       unidade:val('ci_un'),responsavel:val('ci_resp'),coordenador:val('ci_coord'),
       direcao:CAD_DIR,frequencia:val('ci_freq'),categoria:val('ci_cat'),
-      fonte:val('ci_fonte')
+      fonte:val('ci_fonte'),tipo:CAD_TIPO,
+      faixa_vermelho:val('ci_fr'),faixa_verde:val('ci_fv'),faixa_azul:val('ci_fa')
     };
     if(!corpo.nome||!corpo.empresa){aviso('Preencha nome e empresa');return}
     var id=CAD_ED&&CAD_ED.id;
@@ -2062,6 +2349,8 @@ document.addEventListener('click',function(e){
   var tg=t.closest('[data-tg]');
   if(tg){var k=tg.dataset.tg;ABERTO[k]=!(ABERTO[k]!==false);render();return}
 
+  var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
+  var per=t.closest('[data-per]');if(per){FIL.periodo=per.dataset.per;render();return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
   var ob=t.closest('[data-obj]');if(ob){abrirObj(ob.dataset.obj);return}
   var pr=t.closest('[data-proj]');if(pr){abrirProj(pr.dataset.proj);return}
@@ -2088,16 +2377,29 @@ document.addEventListener('click',function(e){
 
   /* cadastros */
   var ct=t.closest('[data-cadtab]');if(ct){CAD_TAB=ct.dataset.cadtab;CAD_BUSCA='';render();return}
-  var cn=t.closest('[data-cadnovo]');if(cn){CAD_DIR='up';abrirCad(cn.dataset.cadnovo,null);return}
+  var cn=t.closest('[data-cadnovo]');if(cn){CAD_DIR='up';CAD_TIPO='bruto';abrirCad(cn.dataset.cadnovo,null);return}
   var ce=t.closest('[data-cadedit]');
   if(ce){
     var v=ce.dataset.cadedit;
     if(v.indexOf(':')>0){var pp=v.split(':');abrirCad(pp[0],pp[1])}
-    else{abrirCad('ind',v)}
+    else{
+      var i0=(CAD.indicadores||[]).filter(function(x){return x.id===v})[0]||{};
+      CAD_TIPO=i0.tipo||(i0.unidade==='%'?'percentual':'bruto');
+      abrirCad('ind',v);
+    }
     return;
   }
   var cd=t.closest('[data-dir]');
   if(cd){CAD_DIR=cd.dataset.dir;$$('[data-dir]').forEach(function(b){b.classList.toggle('pri',b.dataset.dir===CAD_DIR)});return}
+  var tp=t.closest('[data-tipo]');
+  if(tp){CAD_TIPO=tp.dataset.tipo;
+    $$('[data-tipo]').forEach(function(b){b.classList.toggle('pri',b.dataset.tipo===CAD_TIPO)});
+    var uu=$('#ci_un');if(uu&&CAD_TIPO==='percentual'&&!uu.value)uu.value='%';
+    return}
+  var nf=t.closest('[data-novofca]');if(nf){FCA_ST='aberto';formFCA(nf.dataset.novofca);return}
+  var fs=t.closest('[data-fast]');
+  if(fs){FCA_ST=fs.dataset.fast;$$('[data-fast]').forEach(function(b){b.classList.toggle('pri',b.dataset.fast===FCA_ST)});return}
+  var sfca=t.closest('[data-salvarfca]');if(sfca){salvarFCA(sfca.dataset.salvarfca);return}
   var cs=t.closest('[data-cadsalvar]');
   if(cs){salvarCad(cs.dataset.cadsalvar);return}
   var ca=t.closest('[data-cadapagar]');
