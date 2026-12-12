@@ -50,6 +50,19 @@ MAPA_OBJETIVO = {
     'ditec-43': ['DESENVOLVIMENTO DE COMPETENCIAS'],
 }
 
+
+# Pilar (perspectiva do BSC) de cada objetivo da mandala.
+PILAR_OBJETIVO = {
+    'scc-11': 'fin', 'scc-12': 'mer',
+    'scc-21': 'pro', 'scc-22': 'pro',
+    'scc-31': 'mer', 'scc-32': 'mer',
+    'scc-41': 'pes', 'scc-42': 'pes',
+    'ditec-11': 'mer', 'ditec-12': 'mer', 'ditec-13': 'fin', 'ditec-14': 'pro',
+    'ditec-21': 'pro',
+    'ditec-31': 'mer', 'ditec-32': 'mer',
+    'ditec-41': 'pes', 'ditec-42': 'pes', 'ditec-43': 'pes',
+}
+
 # ---------------------------------------------------------------- mandalas
 MANDALA_SCC = {
     'id': 'scc', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
@@ -243,6 +256,8 @@ def ligar(app, ctx):
                 'unidade': i.get('unidade'), 'direcao': i.get('direcao')
             }
 
+        pilares = {p['id']: p for p in (cad.get('pilares') or [])}
+
         visiveis = []
         for m in d['mandalas']:
             if not (minhas & set(m.get('empresas') or [])):
@@ -250,6 +265,11 @@ def ligar(app, ctx):
             mm = json.loads(json.dumps(m))
             for q in mm['quadrantes']:
                 for o in q['objetivos']:
+                    pid = o.get('pilar') or PILAR_OBJETIVO.get(o['id'], '')
+                    o['pilar'] = pid
+                    pl = pilares.get(pid) or {}
+                    o['pilar_nome'] = pl.get('nome', '')
+                    o['pilar_cor'] = pl.get('cor', '#6b7c72')
                     # sugere os indicadores do cadastro ligados a este objetivo
                     alvos = MAPA_OBJETIVO.get(o['id'], [])
                     sug = [c for c in catalogo.values() if c['objetivo'] in alvos
@@ -263,7 +283,9 @@ def ligar(app, ctx):
             visiveis.append(mm)
 
         return jsonify({'mandalas': visiveis, 'por_empresa': por_empresa(d),
-                        'catalogo': {k: v for k, v in catalogo.items()}})
+                        'catalogo': {k: v for k, v in catalogo.items()},
+                        'pilares': [{'id': p['id'], 'nome': p['nome'], 'cor': p.get('cor')}
+                                    for p in (cad.get('pilares') or []) if p.get('ativo') != 0]})
 
     def por_empresa(d):
         """Qual mandala cada empresa usa (as 4 rádios usam a mesma)."""
