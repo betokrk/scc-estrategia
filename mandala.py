@@ -23,6 +23,33 @@ import uuid
 
 from flask import request, jsonify
 
+
+# ---------------------------------------------------------------- mapa
+# Ligação entre o objetivo da mandala e o objetivo do cadastro (Scopi).
+# É o que permite puxar os indicadores sozinho, sem ligar um por um.
+MAPA_OBJETIVO = {
+    # Mandala SCC (rádios)
+    'scc-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
+    'scc-12': ['AUMENTAR FATURAMENTO', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'scc-21': ['SUSTENTABILIDADE DO NEGÓCIO', 'MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
+    'scc-22': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS', 'RENTABILIDADE'],
+    'scc-31': ['ENTREGAS DE QUALIDADE'],
+    'scc-32': ['ENTREGAS DE QUALIDADE', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'scc-41': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
+    'scc-42': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
+    # Mandala DITEC
+    'ditec-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
+    'ditec-12': ['ENTREGAS DE QUALIDADE'],
+    'ditec-13': ['RENTABILIDADE', 'AUMENTAR FATURAMENTO'],
+    'ditec-14': ['TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'ditec-21': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
+    'ditec-31': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
+    'ditec-32': ['AUMENTAR FATURAMENTO'],
+    'ditec-41': ['SUSTENTABILIDADE DO NEGÓCIO'],
+    'ditec-42': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
+    'ditec-43': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+}
+
 # ---------------------------------------------------------------- mandalas
 MANDALA_SCC = {
     'id': 'scc', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
@@ -199,15 +226,39 @@ def ligar(app, ctx):
         if err:
             return err
         d = carregar()
-        # só as mandalas das empresas do usuário
         minhas = set(u.get('emp') or [])
+
+        # catálogo de indicadores (cadastro), já filtrado pela permissão
+        cad = ler_json(os.path.join(PASTA, 'cadastros.json'), {}) or {}
+        todos = cad.get('indicadores') or []
+        catalogo = {}
+        for i in todos:
+            if i.get('ativo') == 0:
+                continue
+            if i.get('empresa') not in minhas:
+                continue
+            catalogo[str(i.get('id'))] = {
+                'cod': str(i.get('id')), 'nome': i.get('nome'),
+                'empresa': i.get('empresa'), 'objetivo': i.get('objetivo'),
+                'unidade': i.get('unidade'), 'direcao': i.get('direcao')
+            }
+
         visiveis = []
         for m in d['mandalas']:
-            if minhas & set(m.get('empresas') or []):
-                mm = json.loads(json.dumps(m))
-                # filtra indicadores pelo que a pessoa enxerga
-                visiveis.append(mm)
-        return jsonify({'mandalas': visiveis, 'por_empresa': por_empresa(d)})
+            if not (minhas & set(m.get('empresas') or [])):
+                continue
+            mm = json.loads(json.dumps(m))
+            for q in mm['quadrantes']:
+                for o in q['objetivos']:
+                    # sugere os indicadores do cadastro ligados a este objetivo
+                    alvos = MAPA_OBJETIVO.get(o['id'], [])
+                    sug = [c for c in catalogo.values() if c['objetivo'] in alvos
+                           and c['empresa'] in (mm.get('empresas') or [])]
+                    o['sugeridos'] = sug[:40]
+            visiveis.append(mm)
+
+        return jsonify({'mandalas': visiveis, 'por_empresa': por_empresa(d),
+                        'catalogo': {k: v for k, v in catalogo.items()}})
 
     def por_empresa(d):
         """Qual mandala cada empresa usa (as 4 rádios usam a mesma)."""
@@ -392,6 +443,46 @@ def ligar(app, ctx):
         alvo['indicadores'] = lista
         gravar(d)
         return jsonify(alvo)
+
+
+    @app.route('/api/mandala/<mid>/auto', methods=['POST'])
+    def auto_vincular(mid):
+        """Liga ao objetivo todos os indicadores sugeridos do objetivo.
+        Resolve o trabalho de ligar 194 indicadores um por um."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        obj_id = str(c.get('objetivo') or '')
+        d = carregar()
+        cad = ler_json(os.path.join(PASTA, 'cadastros.json'), {}) or {}
+        todos = [i for i in (cad.get('indicadores') or [])
+                 if i.get('ativo') != 0 and i.get('empresa') in (u.get('emp') or [])]
+        alvos = MAPA_OBJETIVO.get(obj_id, [])
+        achados = [str(i.get('id')) for i in todos if i.get('objetivo') in alvos]
+        ligados = 0
+        for m in d['mandalas']:
+            if m['id'] != mid:
+                continue
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    if o['id'] != obj_id:
+                        continue
+                    fcs = o.get('fcs') or []
+                    if not fcs:
+                        continue
+                    # distribui entre os FCS do objetivo, em rodízio
+                    for n, f in enumerate(fcs):
+                        lista = [str(x) for x in (f.get('indicadores') or [])]
+                        for cod in achados[n::len(fcs)]:
+                            if cod not in lista:
+                                lista.append(cod)
+                        f['indicadores'] = lista
+                        ligados += len(lista)
+        gravar(d)
+        return jsonify({'ok': True, 'vinculados': len(achados), 'objetivo': obj_id})
 
     @app.route('/api/mandala/saude')
     def mandala_saude():

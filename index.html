@@ -1773,6 +1773,12 @@ function abrirObjetivoMandala(oid){
   if(!(o.fcs||[]).length)h+='<div class="empty">Nenhum fator crítico cadastrado para este objetivo.</div>';
 
   if(podeCadastrar()){
+    if((o.sugeridos||[]).length){
+      h+='<div style="border:1px solid var(--brand-m);background:var(--brand-l);border-radius:9px;padding:11px 12px;margin-bottom:8px">'
+       +'<div style="font-size:11.5px;font-weight:650;color:var(--brand-d)">'+(o.sugeridos||[]).length+' indicadores deste objetivo no cadastro</div>'
+       +'<div style="font-size:10.5px;color:var(--brand-d);opacity:.8;margin-top:2px">Liga todos de uma vez, distribuindo entre os fatores.</div>'
+       +'<button class="btn pri" data-auto="'+esc(o.id)+'" style="width:100%;justify-content:center;margin-top:8px;font-size:11.5px">Ligar os '+(o.sugeridos||[]).length+'</button></div>';
+    }
     h+='<button class="btn" data-novofcs="'+esc(o.id)+'" style="width:100%;justify-content:center;margin-top:10px">+ Fator crítico de sucesso</button>';
   }
   h+='</div>';
@@ -1881,6 +1887,17 @@ function salvarAcao(mid,fid){
   });
 }
 
+
+function ligarTodos(oid){
+  var m=mandalaDe(MAN_EMP||null);
+  if(!m)return;
+  api('POST','/api/mandala/'+m.id+'/auto',{objetivo:oid},function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não ligou');return}
+    aviso((j.vinculados||0)+' indicadores ligados');
+    manCarregar(function(){render();abrirObjetivoMandala(oid)});
+  });
+}
+
 /* ================= render ================= */
 function render(){
   var h='',titulo='',sub='',extra='';
@@ -1943,6 +1960,8 @@ document.addEventListener('click',function(e){
   var nf=t.closest('[data-novofcs]');if(nf){formFCS(nf.dataset.novofcs);return}
   var sf=t.closest('[data-salvarfcs]');
   if(sf){salvarFCS(sf.dataset.salvarfcs);return}
+  var au=t.closest('[data-auto]');
+  if(au){ligarTodos(au.dataset.auto);return}
   var na=t.closest('[data-novaacao]');
   if(na){var mm=mandalaDe(MAN_EMP||null);
     if(MAN_ED)MAN_ED.fcs=na.dataset.novaacao;
