@@ -198,10 +198,26 @@ def ligar(app, ctx):
 
     ARQ = os.path.join(PASTA, 'mandala.json')
 
+    # cor canônica de cada quadrante (conforme o documento 2027)
+    CORES = {}
+    for _m in (MANDALA_SCC, MANDALA_DITEC):
+        for _q in _m['quadrantes']:
+            CORES[(_m['id'], str(_q['num']))] = _q['cor']
+
     def carregar():
         d = ler_json(ARQ, None)
         if not isinstance(d, dict) or 'mandalas' not in d:
             d = semear()
+        # corrige a cor de quem foi semeado antes do ajuste (produção)
+        mudou = False
+        for m in d.get('mandalas') or []:
+            for q in m.get('quadrantes') or []:
+                certa = CORES.get((m['id'], str(q.get('num'))))
+                if certa and q.get('cor') != certa:
+                    q['cor'] = certa
+                    mudou = True
+        if mudou:
+            gravar(d)
         return d
 
     def gravar(d):
