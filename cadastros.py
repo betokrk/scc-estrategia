@@ -494,6 +494,46 @@ def ligar(app, ctx):
         auditar(u, 'criar', tipo + ':' + str(item.get('id')), None, {'nome': nome})
         return jsonify(item), 201
 
+
+    # ------------------------------------------------------------ PILAR / EMPRESA
+    @app.route('/api/pilar/<pid>', methods=['DELETE'])
+    def pilar_apaga(pid):
+        u, err = exigir()
+        if err:
+            return err
+        if u.get('nivel') != 'admin':
+            return erro('só a administração apaga', 403)
+        d = semear()
+        usados = [o for o in d['objetivos'] if o.get('pilar') == pid]
+        if usados:
+            return erro('este pilar tem %d objetivo(s): mova-os antes de apagar' % len(usados), 409)
+        antes = [x for x in d['pilares'] if str(x.get('id')) == pid]
+        if not antes:
+            return erro('pilar não encontrado', 404)
+        d['pilares'] = [x for x in d['pilares'] if str(x.get('id')) != pid]
+        gravar(d)
+        auditar(u, 'apagar', 'pilar:' + pid, antes[0] if antes else None)
+        return jsonify({'ok': True})
+
+    @app.route('/api/empresa/<eid>', methods=['DELETE'])
+    def empresa_apaga(eid):
+        u, err = exigir()
+        if err:
+            return err
+        if u.get('nivel') != 'admin':
+            return erro('só a administração apaga', 403)
+        d = semear()
+        n_ind = len([i for i in d['indicadores'] if i.get('empresa') == eid])
+        if n_ind:
+            return erro('esta empresa tem %d indicador(es): apague ou mova antes' % n_ind, 409)
+        antes = [x for x in d['empresas'] if str(x.get('id')) == eid]
+        if not antes:
+            return erro('empresa não encontrada', 404)
+        d['empresas'] = [x for x in d['empresas'] if str(x.get('id')) != eid]
+        gravar(d)
+        auditar(u, 'apagar', 'empresa:' + eid, antes[0] if antes else None)
+        return jsonify({'ok': True})
+
     @app.route('/api/lista/<tipo>/<iid>', methods=['DELETE'])
     def lista_apaga(tipo, iid):
         u, err = exigir()
