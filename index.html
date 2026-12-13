@@ -594,6 +594,18 @@ h3{font-size:14px;font-weight:700;margin:0}
 .mx-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
 
 
+
+/* a conta do ano, aberta */
+.anobox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:#f5f9f6;border:1px solid #e2ece6;border-radius:9px;
+  padding:10px 13px;margin-bottom:14px}
+.anobox>div{display:flex;flex-direction:column;gap:1px}
+.anobox span{font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:750;color:var(--muted)}
+.anobox b{font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+.anobox .anotag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--brand-d);background:var(--brand-l);
+  padding:3px 8px;border-radius:20px}
 </style>
 </head>
 <body>
@@ -754,11 +766,12 @@ function sav(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:S
 
 /* ---------- período: o mesmo recorte em todas as telas ---------- */
 var PERIODOS=[
-  {id:'ano',t:'Ano'},{id:'t1',t:'1º tri'},{id:'t2',t:'2º tri'},{id:'t3',t:'3º tri'},{id:'t4',t:'4º tri'},
+  {id:'ano',t:'Ano até o mês'},{id:'anoInt',t:'Ano inteiro'},{id:'t1',t:'1º tri'},{id:'t2',t:'2º tri'},{id:'t3',t:'3º tri'},{id:'t4',t:'4º tri'},
   {id:'s1',t:'1º sem'},{id:'s2',t:'2º sem'},{id:'mes',t:'Mês'}
 ];
 function mesesPeriodo(p){
   p=p||SES.periodo||'ano';
+  var ate=function(fim){var a=[];for(var m=0;m<=fim;m++)a.push(m);return a};
   if(p==='t1')return [0,1,2];
   if(p==='t2')return [3,4,5];
   if(p==='t3')return [6,7,8];
@@ -766,13 +779,17 @@ function mesesPeriodo(p){
   if(p==='s1')return [0,1,2,3,4,5];
   if(p==='s2')return [6,7,8,9,10,11];
   if(p==='mes')return [SES.mes];
-  return [0,1,2,3,4,5,6,7,8,9,10,11];
+  if(p==='anoInt')return [0,1,2,3,4,5,6,7,8,9,10,11];
+  /* ANO = do começo do ano até o mês corrente: em outubro, é jan→out.
+     É o número que a reunião usa. */
+  return ate(SES.mes);
 }
 function nomePeriodo(p){
   p=p||SES.periodo||'ano';
   var f=PERIODOS.filter(function(x){return x.id===p})[0];
   if(p==='mes')return MESL[SES.mes]+' de 2026';
-  if(p==='ano')return 'ano de 2026';
+  if(p==='ano')return 'ano até '+MESES[SES.mes]+' de 2026';
+  if(p==='anoInt')return 'ano inteiro de 2026';
   return (f?f.t:'ano')+' de 2026';
 }
 /* taxa de acerto NO PERÍODO: quantas medições do recorte fecharam a meta */
@@ -794,15 +811,43 @@ function statusPeriodo(i,meses){
   });
   return pior?pior.nivel:null;
 }
+/* % do período. No modo ACUMULADO o número de cada mês já é o total do ano,
+   então NÃO se soma: vale o último mês que tem lançamento. */
 function pctPeriodo(i,meses){
-  var s=0,r=0;
+  /* realizado e meta são somados SEPARADOS: a meta do ano inteiro existe,
+     o realizado só até o mês. Somar só os meses que têm os dois
+     encolheria a meta e inflaria o percentual. */
+  var temR=false,temM=false,somaR=0,somaM=0,ultR=null,ultM=null;
   meses.forEach(function(m){
-    if(i.r[m]==null||i.m[m]==null)return;
-    r+=i.r[m];s+=i.m[m];
+    if(i.r[m]!=null){temR=true;somaR+=i.r[m];ultR=i.r[m]}
+    if(i.m[m]!=null){temM=true;somaM+=i.m[m];ultM=i.m[m]}
   });
+  if(!temR||!temM)return null;
+  var r,s;
+  if(i.modo==='acum'){
+    /* acumulado: o último mês já é o total do ano */
+    r=ultR;s=ultM;
+  } else {
+    r=somaR;s=somaM;
+  }
   if(!s||!r)return null;
   var v=i.pol==='down'?s/r*100:r/s*100;
   return isFinite(v)?Math.round(v):null;
+}
+/* valor do mês isolado (para a série): no acumulado, é a diferença */
+function valorDoMes(i,m){
+  if(i.r[m]==null)return null;
+  if(i.modo!=='acum')return i.r[m];
+  var ant=null;
+  for(var k=m-1;k>=0;k--){if(i.r[k]!=null){ant=i.r[k];break}}
+  return ant==null?i.r[m]:i.r[m]-ant;
+}
+function metaDoMes(i,m){
+  if(i.m[m]==null)return null;
+  if(i.modo!=='acum')return i.m[m];
+  var ant=null;
+  for(var k=m-1;k>=0;k--){if(i.m[k]!=null){ant=i.m[k];break}}
+  return ant==null?i.m[m]:i.m[m]-ant;
 }
 function pode(m){return SES.usuario.mod.indexOf(m)>=0}
 function perm(){return SES.usuario.emp}
@@ -1107,7 +1152,8 @@ function matrizMeses(){
   ms.forEach(function(m){
     h+='<th class="mx-m'+(m===M?' sel':'')+'">'+MESES[m]+'</th>';
   });
-  h+='<th class="mx-t">Média</th></tr></thead><tbody>';
+  h+='<th class="mx-t" title="realizado do período ÷ meta do período">'
+   +(SES.periodo==='ano'?'Ano até '+MESES[SES.mes]:SES.periodo==='anoInt'?'Ano':'Período')+'</th></tr></thead><tbody>';
 
   a.forEach(function(i){
     var e=empDe(i.div);
@@ -1490,14 +1536,17 @@ function abrirInd(cod){
   /* acumulado do ano = soma do realizado / soma da meta (até o mês),
      respeitando a direção do indicador. Antes eu contava meses na meta
      e isso aparecia como "10% acumulado" — número sem sentido. */
-  var somaR=0,somaM=0,meses=0;
+  var ultR=null,ultM=null,somaR=0,somaM=0,meses=0;
   for(var m=0;m<=M;m++){
     if(i.r[m]==null||i.m[m]==null)continue;
     somaR+=i.r[m];somaM+=i.m[m];meses++;
+    ultR=i.r[m];ultM=i.m[m];
   }
   var acPct=null;
-  if(meses&&somaM!==0&&somaR!==0){
-    acPct=Math.round((i.pol==='down'?somaM/somaR:somaR/somaM)*100);
+  var baseR=(i.modo==='acum')?ultR:somaR;
+  var baseM=(i.modo==='acum')?ultM:somaM;
+  if(meses&&baseM!==0&&baseR!==0){
+    acPct=Math.round((i.pol==='down'?baseM/baseR:baseR/baseM)*100);
     if(!isFinite(acPct))acPct=null;
   }
   var acT=meses,ac=acT;
@@ -1510,9 +1559,10 @@ function abrirInd(cod){
   h+='<div class="sb">';
 
   /* atualização rápida — 3 campos */
-  h+='<div class="upd"><div class="h">Atualizar agora · menos de 30 segundos</div>'
-   +'<div class="row"><div><label>Novo valor</label><input id="uv" inputmode="decimal" placeholder="'+(i.r[M]!=null?fmtFull(i.r[M],i.un):'valor do mês')+'"></div>'
-   +'<div><label>Data</label><input id="ud" value="'+String(new Date().getDate()).padStart(2,'0')+'/'+String(new Date().getMonth()+1).padStart(2,'0')+'/'+new Date().getFullYear()+'" readonly style="background:#f6f9f7"></div></div>'
+  h+='<div class="upd"><div class="h">Lançar '+MESES[M]+' · '+esc(i.un||'R$')+'</div>'
+   +'<div class="row">'
+   +'<div><label>Realizado</label><input id="uv" inputmode="decimal" value="'+(i.r[M]!=null?i.r[M]:'')+'" placeholder="'+(i.r[M]!=null?fmtFull(i.r[M],i.un):'valor do mês')+'"></div>'
+   +'<div><label>Meta do mês</label><input id="um" inputmode="decimal" value="'+(i.m[M]!=null?i.m[M]:'')+'" placeholder="'+(i.m[M]!=null?fmtFull(i.m[M],i.un):'meta do mês')+'"></div></div>'
    +'<label>Como está?</label><div class="stpick" id="upick">'
    +'<button data-st="ok">No trilho</button><button data-st="risk" class="sel">Em risco</button><button data-st="off">Fora</button></div>'
    +'<label>Comentário curto</label><textarea id="uc" placeholder="O que muda e por quê"></textarea>'
@@ -1524,8 +1574,16 @@ function abrirInd(cod){
    +'<div><div style="font-size:32px;font-weight:750;letter-spacing:-.03em;line-height:1;color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</div>'
    +'<div class="eyebrow" style="margin-top:4px">'+MESES[M]+'</div></div>'
    +'<div><div style="font-size:23px;font-weight:700;color:'+corSt(acPct==null?'stale':acPct>=100?'ok':acPct>=70?'risk':'off')+'">'+(acPct==null?'—':acPct+'%')+'</div>'
-   +'<div class="eyebrow" style="margin-top:4px">acumulado no ano</div></div>'
+   +'<div class="eyebrow" style="margin-top:4px">'+(i.modo==='acum'?'ano até '+MESES[M]:'ano até '+MESES[M])+'</div></div>'
    +'<div style="margin-left:auto">'+badge(st,p==null?'sem dado':null)+'</div></div>';
+
+  /* a conta do ano, aberta: de onde vem o % */
+  h+='<div class="anobox">'
+   +'<div><span>Realizado até '+MESES[M]+'</span><b>'+fmtFull(baseR,i.un)+'</b></div>'
+   +'<div><span>'+(i.modo==='acum'?'Meta acumulada':'Meta até '+MESES[M])+'</span><b>'+fmtFull(baseM,i.un)+'</b></div>'
+   +'<div><span>Atingido</span><b style="color:'+corSt(acPct==null?'stale':acPct>=100?'ok':acPct>=70?'risk':'off')+'">'+(acPct==null?'—':acPct+'%')+'</b></div>'
+   +'<div class="anotag">'+(i.modo==='acum'?'acumulado':'soma dos meses')+'</div>'
+   +'</div>';
 
   h+='<div class="sect" style="margin:14px 0 8px"><h2 style="font-size:12px">Série do ano</h2><div class="rule"></div></div>';
   h+=spark(i,M);
@@ -1535,7 +1593,9 @@ function abrirInd(cod){
     var pp=calcPct(i,m),s=statusDe(i,m);
     h+='<tr style="cursor:default;'+(m===M?'background:var(--brand-l)':'')+'">'
      +'<td style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:650">'+MESES[m]+'</td>'
-     +'<td class="num">'+fmtFull(v,i.un)+'</td><td class="num mut">'+fmtFull(i.m[m],i.un)+'</td>'
+     +'<td class="num">'+fmtFull(i.modo==='acum'?valorDoMes(i,m):v,i.un)
+     +(i.modo==='acum'?'<span style="font-size:8.5px;color:var(--muted)"> acum.</span>':'')+'</td>'
+     +'<td class="num mut">'+fmtFull(i.m[m],i.un)+'</td>'
      +'<td class="num" style="color:'+corSt(s)+'">'+(pp==null?'—':pp+'%')+'</td>'
      +'<td>'+badge(s,'')+'</td></tr>';
   });
@@ -1739,7 +1799,7 @@ function trocarUser(){
 
 
 /* ================= CADASTROS ================= */
-var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up', CAD_TIPO='bruto', FCA_ST='aberto';
+var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up', CAD_TIPO='bruto', CAD_MODO='mes', FCA_ST='aberto';
 var API_BASE='';
 
 function apiCarregar(cb){
@@ -1766,10 +1826,13 @@ function aplicarCadastro(d){
   }
   /* indicadores no formato das telas */
   DB.inds=d.indicadores.filter(function(i){return i.ativo!==0}).map(function(i){
-    return {cod:i.id,n:i.nome,obj:i.objetivo,div:i.empresa,un:i.unidade||'R$',
+    return {cod:i.id,idCad:i.id,n:i.nome,obj:i.objetivo,div:i.empresa,un:i.unidade||'R$',
             pol:i.direcao||'up',resp:i.responsavel||'',coord:i.coordenador||'',
             r:(i.real||[]).slice(0,12),m:(i.meta||[]).slice(0,12),
-            cat:i.categoria,freq:i.frequencia,fonte:i.fonte};
+            cat:i.categoria,freq:i.frequencia,fonte:i.fonte,
+            tipo:i.tipo||(i.unidade==='%'?'percentual':'bruto'),
+            modo:i.modo||'mes',  /* 'mes' = valor do mês · 'acum' = acumulado do ano */
+            fv:i.faixa_vermelho,fverde:i.faixa_verde,fazul:i.faixa_azul};
   });
   /* pilares e objetivos do cadastro */
   if(d.pilares&&d.pilares.length){
@@ -2019,6 +2082,18 @@ function formInd(id){
    +'<button class="btn '+(tp==='percentual'?'pri':'')+'" data-tipo="percentual" style="justify-content:center">Percentual (%)</button>'
    +'<button class="btn '+(tp==='bruto'?'pri':'')+'" data-tipo="bruto" style="justify-content:center">Valor bruto (R$)</button></div></div>';
 
+  /* como o número se comporta no ano */
+  var md=i.modo||'mes';
+  h+='<div style="margin-bottom:10px"><label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">O valor lançado é</label>'
+   +'<div id="ci_modo" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
+   +'<button class="btn '+(md==='mes'?'pri':'')+'" data-modo="mes" style="justify-content:center;font-size:11px">Do mês</button>'
+   +'<button class="btn '+(md==='acum'?'pri':'')+'" data-modo="acum" style="justify-content:center;font-size:11px">Acumulado no ano</button></div>'
+   +'<div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.45">'
+   +(md==='acum'
+      ?'O número de cada mês já é o total do ano até ali (receita acumulada).'
+      :'O número é o do mês fechado; o ano é a soma dos meses.')
+   +'</div></div>';
+
   h+=inp('ci_un','Unidade',i.unidade||'R$','R$, %, quantidade');
   h+=sel('ci_resp','Responsável',CAD.pessoas.map(function(p){return {id:p.nome,nome:p.nome}}),i.responsavel);
   h+=inp('ci_coord','Coordenador',i.coordenador,'quem cobra a atualização');
@@ -2134,7 +2209,7 @@ function salvarCad(tipo){
       nome:val('ci_nome'),objetivo:val('ci_obj'),empresa:val('ci_emp'),
       unidade:val('ci_un'),responsavel:val('ci_resp'),coordenador:val('ci_coord'),
       direcao:CAD_DIR,frequencia:val('ci_freq'),categoria:val('ci_cat'),
-      fonte:val('ci_fonte'),tipo:CAD_TIPO,
+      fonte:val('ci_fonte'),tipo:CAD_TIPO,modo:CAD_MODO,
       faixa_vermelho:val('ci_fr'),faixa_verde:val('ci_fv'),faixa_azul:val('ci_fa')
     };
     if(!corpo.nome||!corpo.empresa){aviso('Preencha nome e empresa');return}
@@ -2203,6 +2278,36 @@ function apagarCad(par){
     aviso('Apagado');apiCarregar(function(){if(CAD)aplicarCadastro(CAD);fecha();render()});
   });
 }
+
+/* ================= LANÇAR VALOR (grava no servidor) ================= */
+/* O botão "Salvar atualização" antes só mudava o número na tela.
+   Agora grava o valor do mês no servidor e recarrega. */
+function gravarAtualizacao(){
+  /* o painel do indicador guarda o CÓDIGO (o que o banco mostra);
+     a rota precisa do ID do cadastro. Tenta os dois. */
+  var i=DB.inds.filter(function(x){return x.cod===CURRENT})[0];
+  if(!i)i=DB.inds.filter(function(x){return x.id===CURRENT})[0];
+  if(!i){aviso('indicador não encontrado');return}
+  var alvoId=(i.idCad||i.id||i.cod);
+  var v=vnum($('#uv').value);
+  if(v==null){aviso('informe o valor do mês');return}
+  var st=$('#upick .sel'); st=st?st.dataset.st:'risk';
+  var corpo={mes:SES.mes,valor:v,status:st,comentario:($('#uc')||{}).value||''};
+  var mt=($('#um')||{}).value; if(mt!==''&&mt!=null)corpo.meta=vnum(mt);
+  var botao=$('#ugo');
+  if(botao){botao.disabled=true;botao.textContent='Salvando…'}
+  api('POST','/api/indicador/'+encodeURIComponent(alvoId)+'/valor',corpo,function(ok,j){
+    if(botao){botao.disabled=false;botao.textContent='Salvar atualização'}
+    if(!ok){aviso((j&&j.erro)||'não gravou');return}
+    aviso('Atualização salva em '+MESES[SES.mes]);
+    apiCarregar(function(){
+      if(CAD)aplicarCadastro(CAD);
+      render();
+      abrirInd(CURRENT);
+    });
+  });
+}
+
 function lancarValor(){
   var id=CAD_ED&&CAD_ED.id; if(!id){aviso('abra um indicador salvo');return}
   var st=$('#upick .sel'); st=st?st.dataset.st:'risk';
@@ -2917,12 +3022,17 @@ document.addEventListener('click',function(e){
     else{
       var i0=(CAD.indicadores||[]).filter(function(x){return x.id===v})[0]||{};
       CAD_TIPO=i0.tipo||(i0.unidade==='%'?'percentual':'bruto');
+      CAD_MODO=i0.modo||'mes';
       abrirCad('ind',v);
     }
     return;
   }
   var cd=t.closest('[data-dir]');
   if(cd){CAD_DIR=cd.dataset.dir;$$('[data-dir]').forEach(function(b){b.classList.toggle('pri',b.dataset.dir===CAD_DIR)});return}
+  var mo=t.closest('[data-modo]');
+  if(mo){CAD_MODO=mo.dataset.modo;
+    $$('[data-modo]').forEach(function(b){b.classList.toggle('pri',b.dataset.modo===CAD_MODO)});
+    return}
   var tp=t.closest('[data-tipo]');
   if(tp){CAD_TIPO=tp.dataset.tipo;
     $$('[data-tipo]').forEach(function(b){b.classList.toggle('pri',b.dataset.tipo===CAD_TIPO)});
@@ -2948,8 +3058,7 @@ document.addEventListener('click',function(e){
   var sp=t.closest('[data-st]');
   if(sp){$$('#upick button').forEach(function(b){b.classList.remove('sel')});sp.classList.add('sel');return}
   if(t.id==='ugo'){
-    var i=DB.inds.filter(function(x){return x.cod===CURRENT})[0];
-    if(i){var v=vnum($('#uv').value);if(v!=null)i.r[SES.mes]=v;fecha();render();aviso('Atualização salva')}
+    gravarAtualizacao();
     return;
   }
 

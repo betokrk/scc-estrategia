@@ -126,6 +126,7 @@ def ligar(app, ctx):
                 'direcao': i.get('pol') or 'up',
                 'frequencia': 'mensal', 'fonte': 'manual', 'categoria': 'c1',
                 'tipo': 'percentual' if (i.get('un') == '%') else 'bruto',
+                'modo': 'mes',
                 'faixa_vermelho': '90', 'faixa_verde': '99', 'faixa_azul': '100',
                 'ativo': 1, 'criado': agora(),
                 'real': i.get('r', [None] * 12), 'meta': i.get('m', [None] * 12),
@@ -144,6 +145,7 @@ def ligar(app, ctx):
         for i in d.get('indicadores') or []:
             if not i.get('tipo'):
                 i['tipo'] = 'percentual' if i.get('unidade') == '%' else 'bruto'
+            i.setdefault('modo', 'mes')
             i.setdefault('faixa_vermelho', '90')
             i.setdefault('faixa_verde', '99')
             i.setdefault('faixa_azul', '100')
@@ -156,7 +158,7 @@ def ligar(app, ctx):
     # ------------------------------------------------------------ INDICADOR
     CAMPOS_IND = ('nome', 'objetivo', 'empresa', 'unidade', 'responsavel', 'coordenador',
                   'direcao', 'frequencia', 'fonte', 'categoria', 'nota',
-                  'tipo', 'faixa_vermelho', 'faixa_verde', 'faixa_azul')
+                  'tipo', 'faixa_vermelho', 'faixa_verde', 'faixa_azul', 'modo')
 
     def normaliza_ind(c, base=None):
         b = dict(base or {})
@@ -165,6 +167,10 @@ def ligar(app, ctx):
                 b[k] = str(c.get(k) or '').strip()
         if 'tipo' in c:
             b['tipo'] = 'percentual' if str(c.get('tipo')) == 'percentual' else 'bruto'
+        if 'modo' in c:
+            # mes  = o número lançado é o do mês
+            # acum = o número lançado já é o acumulado do ano até aquele mês
+            b['modo'] = 'acum' if str(c.get('modo')) == 'acum' else 'mes'
         for k in ('faixa_vermelho', 'faixa_verde', 'faixa_azul'):
             if k in c:
                 try:
