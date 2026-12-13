@@ -474,20 +474,23 @@ h3{font-size:14px;font-weight:700;margin:0}
   background:linear-gradient(160deg,#0d2734,#0a1c26);
   border-radius:16px;padding:20px 22px 18px;
 }
-.man-centro-col{min-width:0}
-.man-svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
+.man-centro-col{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.man-svg{width:100%;height:auto;display:block;max-width:100%;margin:0 auto}
 .mo-bubble{transition:transform .14s}
 .mo-bubble:hover{transform:scale(1.06)}
 .man-svg{transform-origin:center}
 
-.man-lado{display:flex;flex-direction:column;min-width:0}
+.man-lado{display:flex;flex-direction:column;min-width:0;
+  justify-content:space-between;gap:12px}
 .man-bloco{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
   border-radius:10px;padding:11px 13px}
 .mb-t{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;
   color:#7fd4a8;margin-bottom:6px}
-.man-bloco p{margin:0;font-size:11px;line-height:1.6;color:#d5e5ec}
-.man-vals{display:flex;flex-direction:column;gap:4px}
-.mv{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#d5e5ec;line-height:1.35}
+.man-bloco p{margin:0;font-size:12.5px;line-height:1.72;color:#dbe9f0}
+.man-bloco{display:flex;flex-direction:column;justify-content:center}
+.man-lado .man-bloco{overflow:hidden}
+.man-vals{display:flex;flex-direction:column;gap:6px;justify-content:space-between;flex:1}
+.mv{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#dbe9ef;line-height:1.4}
 .mv i{width:5px;height:5px;border-radius:50%;flex:none}
 .man-sit{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#c3d6de;
   padding:3px 0;line-height:1.3}
@@ -516,7 +519,7 @@ h3{font-size:14px;font-weight:700;margin:0}
   .man-palco{grid-template-columns:1fr;padding:14px}
   .man-lado{flex-direction:row;gap:8px;flex-wrap:wrap}
   .man-lado>.man-bloco{flex:1;min-width:150px}
-  .man-svg{max-width:520px}
+  .man-svg{width:100%;max-width:100%;height:auto}
 }
 @media(max-width:620px){
   .man-palco{padding:10px;border-radius:12px}
@@ -533,11 +536,11 @@ h3{font-size:14px;font-weight:700;margin:0}
 .man-legenda2 i{width:6px;height:6px;border-radius:50%;flex:none}
 /* círculo maior no desktop */
 .man-palco{
-  grid-template-columns:minmax(200px,1fr) minmax(360px,1.62fr) minmax(200px,1fr);
-  padding:16px 18px 14px;gap:16px;
+  grid-template-columns:minmax(0,1fr) clamp(300px,min(42vw,56vh),560px) minmax(0,1fr);
+  padding:16px 20px 14px;gap:18px;align-items:stretch;
 }
-.man-svg{max-width:520px}
-@media(max-width:1400px){.man-svg{max-width:480px}}
+.man-svg{width:100%;max-width:100%;height:auto}
+@media(max-width:1400px){.man-svg{width:100%;max-width:100%;height:auto}}
 
 /* pauta da reunião */
 .reun-topo{display:flex;align-items:center;gap:26px;flex-wrap:wrap;
@@ -2169,9 +2172,9 @@ function viewMandala(){
 
   /* coluna esquerda: missão */
   h+='<div class="man-lado">';
-  h+='<div class="man-bloco"><div class="mb-t">Missão</div>'
+  h+='<div class="man-bloco" style="flex:1;display:flex;flex-direction:column"><div class="mb-t">Missão</div>'
    +'<p>'+esc(m.missao)+'</p></div>';
-  h+='<div class="man-bloco" style="margin-top:10px"><div class="mb-t">Visão</div>'
+  h+='<div class="man-bloco" style="flex:1;display:flex;flex-direction:column"><div class="mb-t">Visão</div>'
    +'<p>'+esc(m.visao)+'</p></div>';
   h+='</div>';
 
@@ -2183,7 +2186,7 @@ function viewMandala(){
 
   /* coluna direita: valores + resumo dos quadrantes */
   h+='<div class="man-lado">';
-  h+='<div class="man-bloco"><div class="mb-t">Valores</div><div class="man-vals">';
+  h+='<div class="man-bloco" style="flex:1;display:flex;flex-direction:column"><div class="mb-t">Valores</div><div class="man-vals">';
   (m.valores||[]).forEach(function(v,ix){
     var cor=m.quadrantes[ix%4].cor;
     h+='<span class="mv"><i style="background:'+cor+'"></i>'+esc(v)+'</span>';
