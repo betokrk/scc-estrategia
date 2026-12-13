@@ -644,6 +644,29 @@ function fmtFull(v,un){
   return 'R$ '+Math.round(v).toLocaleString('pt-BR');
 }
 
+
+/* ================= EMPRESAS QUE SÃO A MESMA ================= */
+/* Gralha e Urubici são a mesma emissora; Araucária e Massa também.
+   O número fica numa sigla só, mas quem responde é a mesma empresa —
+   por isso o indicador da RUL aparece na Gralha e vice-versa. */
+var PAR_EMPRESA={RUL:'RGL', RGL:'RUL', RAL:'RMS', RMS:'RAL'};
+/* a sigla que MANDA no par (onde o número mora) */
+var DONO_PAR={RUL:'RUL', RGL:'RUL', RAL:'RAL', RMS:'RAL'};
+function grupoEmp(e){ return DONO_PAR[e]||e; }
+function mesmaEmpresa(a,b){
+  if(a===b)return true;
+  return grupoEmp(a)===grupoEmp(b);
+}
+/* para exibição: mostra sempre a sigla canônica, sem duplicar a empresa */
+function empVisivel(e){ return ['RGL','RMS'].indexOf(e)>=0 ? e : e; }
+/* nome que aparece nas linhas: o par inteiro */
+function empNomeGrupo(e){
+  var g=grupoEmp(e);
+  var par=DB.empresas.filter(function(x){return grupoEmp(x.id)===g});
+  if(par.length<2)return empDe(e).curto;
+  return par.map(function(x){return x.curto||x.id}).join(' ');
+}
+
 /* ================= status ================= */
 var ST={ok:['ok','Meta atingida'],risk:['risk','Faixa verde'],off:['off','Abaixo da meta'],stale:['stale','Sem dado']};
 function calcPct(i,m){
@@ -785,8 +808,10 @@ function pode(m){return SES.usuario.mod.indexOf(m)>=0}
 function perm(){return SES.usuario.emp}
 
 function indOk(i){
-  if(perm().indexOf(i.div)<0)return false;
-  if(SES.empresa!=='todas'&&i.div!==SES.empresa)return false;
+  /* mesmo grupo: a RUL responde pela Gralha, a RAL pela Massa */
+  var permitidas={};perm().forEach(function(e){permitidas[grupoEmp(e)]=1;permitidas[e]=1});
+  if(!permitidas[i.div]&&!permitidas[grupoEmp(i.div)])return false;
+  if(SES.empresa!=='todas'&&!mesmaEmpresa(i.div,SES.empresa))return false;
   return true;
 }
 function inds(pilar){
@@ -796,7 +821,9 @@ function inds(pilar){
 }
 function projs(){
   return DB.projs.filter(function(p){
-    return perm().indexOf(p.div)>=0&&(SES.empresa==='todas'||p.div===SES.empresa);
+    var okPerm=perm().some(function(e){return mesmaEmpresa(p.div,e)});
+    if(!okPerm)return false;
+    return SES.empresa==='todas'||mesmaEmpresa(p.div,SES.empresa);
   });
 }
 
@@ -848,15 +875,42 @@ function nav(){
   }).join('');
   $$('.nb').forEach(function(b){b.classList.toggle('on',b.dataset.go===V)});
 }
+
+/* lista de empresas para os seletores: o par vira uma opção só */
+function empresasVisiveis(){
+  var vistas={}, out=[];
+  DB.empresas.forEach(function(e){
+    if(perm().indexOf(e.id)<0)return;
+    var g=grupoEmp(e.id);
+    if(vistas[g])return;
+    vistas[g]=1;
+    var par=DB.empresas.filter(function(x){return grupoEmp(x.id)===g});
+    var siglas=par.map(function(x){return x.curto||x.id});
+    out.push({id:g,nome:par[0].nome,curto:par[0].curto||g,
+              nome2:siglas.length>1?siglas.join(' = '):'',cor:par[0].cor,
+              siglas:par.map(function(x){return x.id}),par:par.length>1});
+  });
+  return out;
+}
+/* contagem que soma o par inteiro */
+function indsDaEmpresa(id){
+  if(id==='todas')return DB.inds.filter(function(i){return perm().indexOf(i.div)>=0||perm().indexOf(grupoEmp(i.div))>=0});
+  return DB.inds.filter(function(i){return mesmaEmpresa(i.div,id)});
+}
+function projsDaEmpresa(id){
+  if(id==='todas')return DB.projs.filter(function(p){return perm().some(function(e){return mesmaEmpresa(p.div,e)})});
+  return DB.projs.filter(function(p){return mesmaEmpresa(p.div,id)});
+}
+
 function empBox(){
-  if(SES.empresa!=='todas'&&perm().indexOf(SES.empresa)<0)SES.empresa='todas';
-  var list=[{id:'todas',curto:'Todas as empresas',cor:'#95a69c'}].concat(DB.empresas.filter(function(e){return perm().indexOf(e.id)>=0}));
-  var tot=DB.inds.filter(function(i){return perm().indexOf(i.div)>=0});
+  var vis=empresasVisiveis();
+  if(SES.empresa!=='todas'&&!vis.filter(function(v){return mesmaEmpresa(v.id,SES.empresa)}).length)SES.empresa='todas';
+  var list=[{id:'todas',curto:'Todas as empresas',cor:'#95a69c'}].concat(vis);
   $('#empbox').innerHTML=list.map(function(e){
-    var c=e.id==='todas'?tot.length:DB.inds.filter(function(i){return i.div===e.id}).length;
-    var np=e.id==='todas'?0:DB.projs.filter(function(p){return p.div===e.id}).length;
+    var c=indsDaEmpresa(e.id).length;
+    var np=e.id==='todas'?0:projsDaEmpresa(e.id).length;
     var tag=c? '<span class="c">'+c+'</span>' : (np?'<span class="c" style="color:var(--risk);font-size:9px">sem ind.</span>':'<span class="c">0</span>');
-    return '<button class="eb '+(SES.empresa===e.id?'on':'')+'" data-emp="'+e.id+'"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+tag+'</button>';
+    return '<button class="eb '+(mesmaEmpresa(SES.empresa,e.id)?'on':'')+'" data-emp="'+e.id+'"><span class="d" style="background:'+e.cor+'"></span>'+esc(e.curto)+tag+'</button>';
   }).join('');
 }
 function usrBox(){
@@ -879,15 +933,15 @@ function ir(v){
 /* A mesma barra em toda tela: empresa, período e (quando faz sentido) o mês. */
 function filtroBarra(opts){
   opts=opts||{};
-  var emps=[{id:'todas',curto:'Todas',cor:'#95a69c'}].concat(
-    DB.empresas.filter(function(e){return perm().indexOf(e.id)>=0}));
+  var emps=[{id:'todas',curto:'Todas',cor:'#95a69c'}].concat(empresasVisiveis());
   var h='<div class="fbar">';
 
   /* empresa */
   h+='<div class="fb-g"><span class="fb-l">Empresa</span><div class="fb-pills">';
   emps.forEach(function(e){
-    h+='<button class="fbp '+(SES.empresa===e.id?'on':'')+'" data-emp="'+e.id+'">'
-     +'<i style="background:'+e.cor+'"></i>'+esc(e.curto)+'</button>';
+    h+='<button class="fbp '+(mesmaEmpresa(SES.empresa,e.id)?'on':'')+'" data-emp="'+e.id+'">'
+     +'<i style="background:'+e.cor+'"></i>'+esc(e.curto)
+     +(e.nome2?'<span style="opacity:.55;font-weight:600;margin-left:2px">'+esc(e.nome2.split(' = ').slice(-1)[0])+'</span>':'')+'</button>';
   });
   h+='</div></div>';
 
@@ -1065,7 +1119,8 @@ function matrizMeses(){
         ? '<span class="fca-b '+(fc.abertos?'ab':'ok')+'" title="'+fc.total+' FCA'+(fc.total>1?'s':'')+' · '+fc.abertos+' em aberto">'
           +fc.total+'</span>'
         : '<span class="fca-b no" title="sem FCA registrado">—</span>')+'</td>';
-    h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</td>';
+    h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'
+     +esc(empNomeGrupo(i.div))+'</td>';
     ms.forEach(function(m){
       var p=calcPct(i,m),cor=corNivel(i,m);
       var v = p==null ? '<span class="mx-x">—</span>'
@@ -2249,10 +2304,16 @@ function viewMandala(){
   if(ehRadios){
     h+='<div class="fb-g"><span class="fb-l">Plano de</span><div class="fb-pills">';
     h+='<button class="fbp '+(SES.empresa==='todas'?'on':'')+'" data-emp="todas">Consolidado</button>';
+    /* o par aparece uma vez: Gralha = Urubici, Araucária = Massa */
+    var vistos={};
     (m.empresas||[]).forEach(function(e){
-      var em=empDe(e);
-      h+='<button class="fbp '+(SES.empresa===e?'on':'')+'" data-emp="'+e+'">'
-       +'<i style="background:'+em.cor+'"></i>'+esc(em.curto)+'</button>';
+      var g=grupoEmp(e);
+      if(vistos[g])return; vistos[g]=1;
+      var par=DB.empresas.filter(function(x){return grupoEmp(x.id)===g});
+      var em=empDe(g);
+      var rot=par.map(function(x){return x.curto||x.id}).join(' ');
+      h+='<button class="fbp '+(mesmaEmpresa(SES.empresa,g)?'on':'')+'" data-emp="'+g+'">'
+       +'<i style="background:'+em.cor+'"></i>'+esc(rot)+'</button>';
     });
     h+='</div></div>';
   }
