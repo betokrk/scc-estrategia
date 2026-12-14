@@ -467,8 +467,10 @@ def ligar(app, ctx):
                     # a tela vê um campo só: manual + automático
                     for f in (o.get('fcs') or []):
                         manuais = [str(x) for x in (f.get('indicadores') or [])]
-                        autos = [str(x) for x in (f.get('auto') or [])]
-                        f['efetivos'] = manuais + [x for x in autos if x not in manuais]
+                        # 'auto' não entra mais: ele guardava a ligação por
+                        # objetivo do cadastro e fazia o mesmo indicador
+                        # aparecer em vários objetivos (107 onde há 81).
+                        f['efetivos'] = list(manuais)
                         # plano por empresa: cada rádio tem o seu
                         pe = f.get('por_empresa') or {}
                         for sig, b in pe.items():
@@ -909,6 +911,9 @@ def ligar(app, ctx):
                 # O plano de ação de cada FCS fica intacto.
                 for f_ in (o.get('fcs') or []):
                     f_['indicadores'] = []
+                    # 'auto' é a ligação antiga e a rota GET soma auto + manual
+                    # em 'efetivos': era ela que voltava cheia a cada leitura.
+                    f_['auto'] = []
                     # `efetivos` era o cache antigo e vence na leitura quando
                     # existe: sai de TODO FCS, inclusive dos que já estavam
                     # vazios (4.1 e 4.2 guardavam 2 cada um).
