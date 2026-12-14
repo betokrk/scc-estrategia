@@ -2762,13 +2762,17 @@ function empresaDoRecorte(m){
   return null;
 }
 function indicadoresDoFator(f,emp){
+  /* `indicadores` manda; `efetivos` é o cache antigo e só serve de reserva
+     quando o novo está vazio (senão o mesmo indicador aparecia em dois
+     objetivos: 1.1 e 1.2 com os mesmos 13/31). */
   if(emp){
     var b=(f.por_empresa||{})[emp];
     if(b&&(b.indicadores||[]).length)return b.indicadores;
-    /* a rádio ainda não tem plano próprio: mostra o consolidado */
-    return f.efetivos||f.indicadores||[];
+    if((f.indicadores||[]).length)return f.indicadores;
+    return f.efetivos||[];
   }
-  return f.efetivos||f.indicadores||[];
+  if((f.indicadores||[]).length)return f.indicadores;
+  return f.efetivos||[];
 }
 function objDesempenho(m,o){
   var M=SES.mes,cods=[],emp=empresaDoRecorte(m);

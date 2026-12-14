@@ -909,9 +909,13 @@ def ligar(app, ctx):
                 # O plano de ação de cada FCS fica intacto.
                 for f_ in (o.get('fcs') or []):
                     f_['indicadores'] = []
+                    # `efetivos` era o cache antigo e vence na leitura quando
+                    # existe: sai de TODO FCS, inclusive dos que já estavam
+                    # vazios (4.1 e 4.2 guardavam 2 cada um).
                     f_.pop('efetivos', None)
                     for b2 in (f_.get('por_empresa') or {}).values():
                         b2['indicadores'] = []
+                        b2.pop('efetivos', None)
                 nomes = MAPA_OBJETIVO.get(o['id']) or []
                 if not nomes:
                     sem_par.append({'objetivo': o['num'], 'motivo': 'sem mapa para o cadastro'})
