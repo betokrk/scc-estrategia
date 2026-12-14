@@ -149,6 +149,24 @@ def ligar(app, ctx):
             i.setdefault('faixa_vermelho', '90')
             i.setdefault('faixa_verde', '99')
             i.setdefault('faixa_azul', '100')
+        # série do ano pedido: ?ano=2027 devolve real/meta daquele ano,
+        # e a lista de anos que o indicador tem (o seletor da tela)
+        try:
+            ano_ped = int(str(request.args.get('ano') or '0').strip()[:4]) or None
+        except Exception:
+            ano_ped = None
+        for i in d.get('indicadores') or []:
+            anos = i.get('anos') if isinstance(i.get('anos'), dict) else {}
+            if i.get('real') or i.get('meta'):
+                anos.setdefault('2026', {'real': list(i.get('real') or [None]*12),
+                                         'meta': list(i.get('meta') or [None]*12)})
+            if anos:
+                i['anos'] = anos
+            i['anos_disponiveis'] = sorted([int(k) for k in anos.keys()])
+            if ano_ped:
+                b = anos.get(str(ano_ped))
+                i['real'] = (b or {}).get('real') or [None]*12
+                i['meta'] = (b or {}).get('meta') or [None]*12
         permitidas = u.get('emp') or []
         if u.get('nivel') != 'admin':
             d['empresas'] = [e for e in d['empresas'] if e.get('id') in permitidas]
@@ -178,15 +196,29 @@ def ligar(app, ctx):
                     b[k] = str(max(0, min(9999, v)))
                 except Exception:
                     b[k] = '90' if k == 'faixa_vermelho' else ('99' if k == 'faixa_verde' else '100')
+        # a série entra na chave do ANO (anos['2026'], anos['2027']…);
+        # nada de um campo novo por ano dentro do indicador
+        _ano = None
         if 'ano' in c:
             try:
-                b['ano'] = int(str(c.get('ano')).strip()[:4])
+                _ano = int(str(c.get('ano')).strip()[:4])
             except Exception:
-                b.setdefault('ano', 2026)
-        if 'real' in c and isinstance(c['real'], list):
-            b['real'] = [None if v in (None, '') else float(v) for v in c['real']][:12]
-        if 'meta' in c and isinstance(c['meta'], list):
-            b['meta'] = [None if v in (None, '') else float(v) for v in c['meta']][:12]
+                _ano = None
+        if ('real' in c and isinstance(c['real'], list)) or ('meta' in c and isinstance(c['meta'], list)):
+            anos = b.get('anos') if isinstance(b.get('anos'), dict) else {}
+            b['anos'] = anos
+            k = str(_ano or 2026)
+            b_ = anos.setdefault(k, {'real': [None] * 12, 'meta': [None] * 12})
+            if 'real' in c and isinstance(c['real'], list):
+                b_['real'] = [None if v in (None, '') else float(v) for v in c['real']][:12]
+            if 'meta' in c and isinstance(c['meta'], list):
+                b_['meta'] = [None if v in (None, '') else float(v) for v in c['meta']][:12]
+            # 2026 continua espelhado nos campos antigos (compatibilidade)
+            if k == '2026':
+                if 'real' in c:
+                    b['real'] = b_['real']
+                if 'meta' in c:
+                    b['meta'] = b_['meta']
         for k in ('real', 'meta'):
             b.setdefault(k, [None] * 12)
             while len(b[k]) < 12:
@@ -214,7 +246,6 @@ def ligar(app, ctx):
         novo['id'] = 'i' + uuid.uuid4().hex[:10]
         novo['cod'] = novo.get('cod') or novo['id']
         novo['ativo'] = 1
-        novo.setdefault('ano', 2026)
         novo['criado'] = agora()
         novo['criado_por'] = u.get('nome')
         d['indicadores'].append(novo)
@@ -270,6 +301,36 @@ def ligar(app, ctx):
         auditar(u, 'apagar', 'indicador:' + iid, {'nome': nome}, None)
         return jsonify({'ok': True})
 
+
+    def serie_do(a, ano, cria=True):
+        """A série de UM indicador NAQUELE ano.
+
+        O indicador é único (nasce uma vez) e a série de cada ano mora em
+        a['anos'][ano] = {'real': [12], 'meta': [12]}. Assim 2033 não cria
+        campo novo: é só mais uma chave. Os campos 'real'/'meta' antigos
+        continuam valendo como 2026, para não perder o que já existe."""
+        try:
+            ano = int(ano)
+        except Exception:
+            ano = 2026
+        if 'anos' not in a or not isinstance(a.get('anos'), dict):
+            a['anos'] = {}
+        # migração preguiçosa: o dado antigo vira a série de 2026
+        if not a['anos'] and (a.get('real') or a.get('meta')):
+            a['anos']['2026'] = {'real': list(a.get('real') or [None] * 12),
+                                 'meta': list(a.get('meta') or [None] * 12)}
+        k = str(ano)
+        if k not in a['anos']:
+            if not cria:
+                return None
+            a['anos'][k] = {'real': [None] * 12, 'meta': [None] * 12}
+        b = a['anos'][k]
+        for f in ('real', 'meta'):
+            b.setdefault(f, [None] * 12)
+            while len(b[f]) < 12:
+                b[f].append(None)
+        return b
+
     @app.route('/api/indicador/<iid>/valor', methods=['POST'])
     def ind_valor(iid):
         """Lançamento mensal. Executor pode, mas só na empresa dele."""
@@ -291,19 +352,15 @@ def ligar(app, ctx):
         a = alvo[0]
         if not empresa_permitida(u, a.get('empresa')):
             return erro('este indicador não é da sua empresa', 403)
-        antes = (a.get('real') or [None] * 12)[mes]
+        ano = c.get('ano') or c.get('_ano') or 2026
+        serie = serie_do(a, ano)
+        antes = serie['real'][mes]
         if 'valor' in c:
             v = c.get('valor')
-            a.setdefault('real', [None] * 12)
-            while len(a['real']) < 12:
-                a['real'].append(None)
-            a['real'][mes] = None if v in (None, '') else float(v)
+            serie['real'][mes] = None if v in (None, '') else float(v)
         if 'meta' in c:
             v = c.get('meta')
-            a.setdefault('meta', [None] * 12)
-            while len(a['meta']) < 12:
-                a['meta'].append(None)
-            a['meta'][mes] = None if v in (None, '') else float(v)
+            serie['meta'][mes] = None if v in (None, '') else float(v)
         a['atualizado'] = agora()
         a['atualizado_por'] = u.get('nome')
         if c.get('status'):
@@ -313,8 +370,7 @@ def ligar(app, ctx):
             a['historico'] = a['historico'][-60:]
         d['indicadores'] = [a if i.get('id') == iid else i for i in d['indicadores']]
         gravar(d)
-        auditar(u, 'lancar', 'indicador:%s:m%d' % (iid, mes), antes,
-                a['real'][mes] if a.get('real') else None)
+        auditar(u, 'lancar', 'indicador:%s:%s-m%d' % (iid, ano, mes), antes, serie['real'][mes])
         return jsonify(a)
 
     # ------------------------------------------------------------ OBJETIVOS
@@ -628,7 +684,6 @@ def ligar(app, ctx):
                 'unidade': ln.get('unidade') or 'R$',
                 'real': ln.get('real'), 'meta': ln.get('meta')})
             novo['ativo'] = 1
-            novo.setdefault('ano', 2026)
             if ex:
                 ex.update(novo)
                 ex['id'] = ex.get('id') or ('i' + uuid.uuid4().hex[:10])

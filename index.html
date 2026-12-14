@@ -860,7 +860,6 @@ function empNomeGrupo(e){
 /* ================= status ================= */
 var ST={ok:['ok','Meta atingida'],risk:['risk','Faixa verde'],off:['off','Abaixo da meta'],stale:['stale','Sem dado']};
 function calcPct(i,m){
-  if((i.ano||2026)!==Number(SES.ano||2026))return null;
   var r=i.r[m],mt=i.m[m];
   if(r==null||mt==null||mt===0||r===0)return null;
   var v=i.pol==='down'?mt/r*100:r/mt*100;
@@ -951,19 +950,28 @@ function sav(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:S
 var ANOS=[2026,2027];
 function anosDisponiveis(){
   var vistos={};
-  DB.inds.forEach(function(i){if(i.ano)vistos[i.ano]=1});
+  DB.inds.forEach(function(i){
+    (i.anos||[]).forEach(function(a){vistos[a]=1});
+  });
   var out=Object.keys(vistos).map(Number).sort();
+  /* o ano corrente entra sempre, mesmo sem indicador, para dar onde lançar */
   ANOS.forEach(function(a){if(out.indexOf(a)<0)out.push(a)});
   return out.sort();
 }
 function indicadoresDoAno(){
-  var a=Number(SES.ano||2026);
-  return DB.inds.filter(function(i){return (i.ano||2026)===a});
+  /* o indicador NÃO tem ano: ele existe sempre. O que muda por ano é a
+     série (meta e realizado). Sem série do ano, a meta do ano aparece
+     vazia — e isso é a verdade, não zero. */
+  return DB.inds;
+}
+function temSerieNoAno(i){
+  var a=String(SES.ano||2026);
+  var s=(i.anosSeries||{})[a];
+  if(!s)return false;
+  return (s.meta||[]).some(function(x){return x!=null});
 }
 /* em 2027 o realizado não existe: a tela mostra a META, não um zero */
 function anoSoMeta(){
-  var a=Number(SES.ano||2026);
-  if(!indicadoresDoAno().length)return false;
   var temR=false;
   indicadoresDoAno().forEach(function(i){
     (i.r||[]).forEach(function(x){if(x!=null)temR=true});
@@ -2050,7 +2058,8 @@ var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='
 var API_BASE='';
 
 function apiCarregar(cb){
-  fetch('/api/cadastros',{headers:{'Accept':'application/json'}})
+  /* o ano é uma FLAG: a mesma base, lida na série daquele ano */
+  fetch('/api/cadastros?ano='+(SES.ano||2026),{headers:{'Accept':'application/json'}})
     .then(function(r){return r.ok?r.json():null})
     .then(function(d){
       CAD=d;
@@ -2075,7 +2084,8 @@ function aplicarCadastro(d){
   DB.inds=d.indicadores.filter(function(i){return i.ativo!==0}).map(function(i){
     return {cod:i.id,idCad:i.id,n:i.nome,obj:i.objetivo,div:i.empresa,un:i.unidade||'R$',
             pol:i.direcao||'up',resp:i.responsavel||'',coord:i.coordenador||'',
-            ano:i.ano||2026,
+            anos:i.anos_disponiveis||[2026],
+            anosSeries:i.anos||{},
             r:(i.real||[]).slice(0,12),m:(i.meta||[]).slice(0,12),
             cat:i.categoria,freq:i.frequencia,fonte:i.fonte,
             tipo:i.tipo||(i.unidade==='%'?'percentual':'bruto'),
@@ -2321,17 +2331,6 @@ function formInd(id){
   }
 
   h+=inp('ci_nome','Nome do indicador',i.nome,'ex: Faturamento Bruto');
-  /* ANO do indicador: o mesmo cadastro serve a 2026 (medido) e 2027 (plano) */
-  h+='<div style="margin-bottom:10px"><label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Ano do indicador</label>'
-   +'<div id="ci_ano" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
-   +anosDisponiveis().map(function(a){
-       var on=(Number(i.ano||2026)===a);
-       return '<button class="btn '+(on?'pri':'')+'" data-anoind="'+a+'" style="justify-content:center">'+a+'</button>';
-     }).join('')
-   +'</div>'
-   +'<div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.45">'
-   +'2026 é o ano medido; 2027 é o plano (a meta existe, o realizado começa em janeiro).</div></div>';
-  ANO_IND=Number(i.ano||2026);
   h+=sel('ci_obj','Objetivo',CAD.objetivos,i.objetivo);
   h+=sel('ci_emp','Empresa',empOpts.map(function(e){return {id:e.id,nome:(e.curto||e.nome)+' · '+e.id}}),i.empresa);
   /* tipo do indicador: percentual ou valor bruto */
@@ -2468,7 +2467,7 @@ function salvarCad(tipo){
       nome:val('ci_nome'),objetivo:val('ci_obj'),empresa:val('ci_emp'),
       unidade:val('ci_un'),responsavel:val('ci_resp'),coordenador:val('ci_coord'),
       direcao:CAD_DIR,frequencia:val('ci_freq'),categoria:val('ci_cat'),
-      fonte:val('ci_fonte'),tipo:CAD_TIPO,modo:CAD_MODO,ano:ANO_IND,
+      fonte:val('ci_fonte'),tipo:CAD_TIPO,modo:CAD_MODO,ano:(SES.ano||2026),
       faixa_vermelho:val('ci_fr'),faixa_verde:val('ci_fv'),faixa_azul:val('ci_fa')
     };
     if(!corpo.nome||!corpo.empresa){aviso('Preencha nome e empresa');return}
@@ -2551,7 +2550,7 @@ function gravarAtualizacao(){
   var v=vnum($('#uv').value);
   if(v==null){aviso('informe o valor do mês');return}
   var st=$('#upick .sel'); st=st?st.dataset.st:'risk';
-  var corpo={mes:SES.mes,valor:v,status:st,comentario:($('#uc')||{}).value||''};
+  var corpo={mes:SES.mes,ano:(SES.ano||2026),valor:v,status:st,comentario:($('#uc')||{}).value||''};
   var mt=($('#um')||{}).value; if(mt!==''&&mt!=null)corpo.meta=vnum(mt);
   var botao=$('#ugo');
   if(botao){botao.disabled=true;botao.textContent='Salvando…'}
@@ -2571,7 +2570,7 @@ function lancarValor(){
   var id=CAD_ED&&CAD_ED.id; if(!id){aviso('abra um indicador salvo');return}
   var st=$('#upick .sel'); st=st?st.dataset.st:'risk';
   api('POST','/api/indicador/'+encodeURIComponent(id)+'/valor',{
-    mes:SES.mes, valor:numDe(val('uv')), meta:numDe(val('um')),
+    mes:SES.mes, ano:(SES.ano||2026), valor:numDe(val('uv')), meta:numDe(val('um')),
     status:st, comentario:val('uc')
   },function(ok,j){
     if(!ok){aviso((j&&j.erro)||'não gravou');return}
@@ -3243,7 +3242,7 @@ function editarObjetivoMandala(oid){
   abre(h);
   PIL_SEL=pil;
 }
-var PIL_SEL='', ANO_IND=2026;
+var PIL_SEL='';
 function salvarObjetivoMandala(oid){
   var m=mandalaDe(MAN_EMP||null); if(!m)return;
   var corpo={num:val('eo_num'),nome:val('eo_nome'),pilar:PIL_SEL};
@@ -3631,7 +3630,9 @@ document.addEventListener('click',function(e){
   if(tg){var k=tg.dataset.tg;ABERTO[k]=!(ABERTO[k]!==false);render();return}
 
   var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
-  var an=t.closest('[data-ano]');if(an){SES.ano=parseInt(an.dataset.ano,10);sav();render();return}
+  var an=t.closest('[data-ano]');
+  if(an){SES.ano=parseInt(an.dataset.ano,10);sav();
+    apiCarregar(function(){render()});return}
   var per=t.closest('[data-per]');if(per){SES.periodo=per.dataset.per;FIL.periodo=per.dataset.per;sav();render();return}
   var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
@@ -3672,15 +3673,13 @@ document.addEventListener('click',function(e){
     else{
       var i0=(CAD.indicadores||[]).filter(function(x){return x.id===v})[0]||{};
       CAD_TIPO=i0.tipo||(i0.unidade==='%'?'percentual':'bruto');
-      ANO_IND=Number(i0.ano||2026);
+
       CAD_MODO=i0.modo||'mes';
       abrirCad('ind',v);
     }
     return;
   }
   var ai=t.closest('[data-anoind]');
-  if(ai){ANO_IND=parseInt(ai.dataset.anoind,10);
-    $$('[data-anoind]').forEach(function(b){b.classList.toggle('pri',Number(b.dataset.anoind)===ANO_IND)});return}
   var cd=t.closest('[data-dir]');
   if(cd){CAD_DIR=cd.dataset.dir;$$('[data-dir]').forEach(function(b){b.classList.toggle('pri',b.dataset.dir===CAD_DIR)});return}
   var mo=t.closest('[data-modo]');
