@@ -31,12 +31,16 @@ MAPA_OBJETIVO = {
     # Mandala SCC (rádios)
     'scc-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
     'scc-12': ['AUMENTAR FATURAMENTO', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'scc-13': ['TECNOLOGIA E SOLUÇÕES INOVADORAS', 'AUMENTAR FATURAMENTO'],
     'scc-21': ['SUSTENTABILIDADE DO NEGÓCIO', 'MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
     'scc-22': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS', 'RENTABILIDADE'],
-    'scc-31': ['ENTREGAS DE QUALIDADE'],
-    'scc-32': ['ENTREGAS DE QUALIDADE', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
-    'scc-41': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
+    'scc-31': ['ENTREGAS DE QUALIDADE', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'scc-32': ['TECNOLOGIA E SOLUÇÕES INOVADORAS', 'ENTREGAS DE QUALIDADE'],
+    'scc-33': ['ENTREGAS DE QUALIDADE'],
+    'scc-41': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
     'scc-42': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
+    'scc-43': ['ATRAIR E RETER TALENTOS'],
+    'scc-44': ['DESENVOLVIMENTO DE COMPETENCIAS'],
     # Mandala DITEC
     'ditec-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
     'ditec-12': ['ENTREGAS DE QUALIDADE'],
@@ -48,6 +52,19 @@ MAPA_OBJETIVO = {
     'ditec-41': ['SUSTENTABILIDADE DO NEGÓCIO'],
     'ditec-42': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
     'ditec-43': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+}
+
+
+# Pilar (perspectiva do BSC) de cada objetivo da mandala.
+PILAR_OBJETIVO = {
+    'scc-11': 'fin', 'scc-12': 'mer', 'scc-13': 'mer',
+    'scc-21': 'pro', 'scc-22': 'pro',
+    'scc-31': 'mer', 'scc-32': 'pro', 'scc-33': 'mer',
+    'scc-41': 'pes', 'scc-42': 'pes', 'scc-43': 'pes', 'scc-44': 'pes',
+    'ditec-11': 'mer', 'ditec-12': 'mer', 'ditec-13': 'fin', 'ditec-14': 'pro',
+    'ditec-21': 'pro',
+    'ditec-31': 'mer', 'ditec-32': 'mer',
+    'ditec-41': 'pes', 'ditec-42': 'pes', 'ditec-43': 'pes',
 }
 
 
@@ -66,68 +83,90 @@ PILAR_OBJETIVO = {
 # ---------------------------------------------------------------- mandalas
 MANDALA_SCC = {
     'id': 'scc', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
-    'missao': 'Informar com responsabilidade e credibilidade, gerar entretenimento, '
-              'conexão na sociedade onde atua e resultado ao cliente anunciante.',
-    'visao': 'Ser o maior e melhor ecossistema de comunicação da Serra Catarinense e '
-             'referência entre os ecossistemas regionais do Brasil.',
+    'subtitulo': 'Diretrizes da Holding SCC alinhadas à Mandala Estratégica',
+    'missao': 'Encantar famílias e organizações com mídia de credibilidade, '
+              'desenvolvendo conteúdo e negócios inovadores, contribuindo para uma '
+              'sociedade melhor.',
+    'visao': 'Ser o principal ecossistema de comunicação da Serra Catarinense e '
+             'referência em tecnologia para missão crítica.',
     'valores': ['Família', 'Credibilidade', 'Empreendedorismo',
                 'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
                 'Excelência', 'Pessoas', 'Entender para atender'],
     'quadrantes': [
-        {'num': 1, 'nome': 'Crescer em Vendas e Faturamento com Sustentabilidade',
-         'curto': 'Crescer em Vendas e Faturamento',
-         'cor': '#2f9e5a', 'lado': 'tr',
+        {'num': 1, 'nome': 'Crescer com Inovação e Sustentabilidade, Rentabilidade',
+         'curto': 'Crescer com Inovação e Sustentabilidade', 'cor': '#2f9e5a', 'lado': 'tr',
          'objetivos': [
-             {'num': '1.1', 'nome': 'Crescer o faturamento anual em relação ao ano anterior',
+             {'num': '1.1', 'nome': 'Expandir negócios e fontes de receita',
               'fcs': [
                   {'nome': 'Carteira de anunciantes ativa', 'meta': 'Renovação acima de 85%'},
                   {'nome': 'Produtos integrados vendidos', 'meta': '40% da receita em pacotes'},
               ]},
-             {'num': '1.2', 'nome': 'Desenvolver novas oportunidades de crescimento com rentabilidade do SCC SERRA',
+             {'num': '1.2', 'nome': 'Desenvolver novos produtos, serviços e soluções',
               'fcs': [
                   {'nome': 'Novas linhas de receita', 'meta': '3 frentes novas no ano'},
                   {'nome': 'Margem das novas frentes', 'meta': 'Acima de 30%'},
               ]},
+             {'num': '1.3', 'nome': 'Identificar e aproveitar novas oportunidades de mercado',
+              'fcs': [
+                  {'nome': 'Oportunidades mapeadas', 'meta': '1 por trimestre'},
+                  {'nome': 'Receita de novas oportunidades', 'meta': '10% do total'},
+              ]},
          ]},
-        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#2f6fa8', 'lado': 'br',
+        {'num': 2, 'nome': 'Excelência na Gestão', 'curto': 'Excelência na Gestão',
+         'cor': '#7b4fa8', 'lado': 'br',
          'objetivos': [
-             {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável a médio e longo prazo',
+             {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável no médio e longo prazo',
               'fcs': [
                   {'nome': 'Processos mapeados e padronizados', 'meta': '100% dos críticos'},
                   {'nome': 'Custo por processo', 'meta': 'Redução de 10%'},
               ]},
-             {'num': '2.2', 'nome': 'Fortalecer a gestão por metas e indicadores com foco em eficiência e rentabilidade',
+             {'num': '2.2', 'nome': 'Fortalecer a gestão orientada a resultados',
               'fcs': [
                   {'nome': 'Indicadores atualizados no prazo', 'meta': '95% até o dia 5'},
                   {'nome': 'Reunião de resultado realizada', 'meta': '12 de 12'},
               ]},
          ]},
-        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade',
-         'curto': 'Fortalecer a Marca e a Audiência', 'cor': '#7b4fa8', 'lado': 'bl',
+        {'num': 3, 'nome': 'Aumentar o Número de Utilizadores dos Produtos Novos e Atuais',
+         'curto': 'Aumentar Utilizadores dos Produtos', 'cor': '#2f6fa8', 'lado': 'bl',
          'objetivos': [
-             {'num': '3.1', 'nome': 'Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança',
-              'fcs': [
-                  {'nome': 'Conteúdo local produzido', 'meta': 'Mínimo 6 matérias por dia'},
-                  {'nome': 'Prêmios e reconhecimentos', 'meta': '2 no ano'},
-              ]},
-             {'num': '3.2', 'nome': 'Ampliar a audiência e o engajamento multiplataforma',
+             {'num': '3.1', 'nome': 'Aumentar o número de utilizadores seja com audiência nas nossas plataformas ou usuários dos nossos serviços',
               'fcs': [
                   {'nome': 'Audiência digital', 'meta': '+25% no ano'},
                   {'nome': 'Tempo médio de escuta', 'meta': 'Acima de 45 min'},
               ]},
+             {'num': '3.2', 'nome': 'Criar e desenvolver novos produtos e serviços',
+              'fcs': [
+                  {'nome': 'Produtos lançados no ano', 'meta': '4 lançamentos'},
+                  {'nome': 'Adoção dos novos produtos', 'meta': 'Meta por produto'},
+              ]},
+             {'num': '3.3', 'nome': 'Entregar produtos com credibilidade, rentabilidade e relevância',
+              'fcs': [
+                  {'nome': 'Conteúdo local produzido', 'meta': 'Mínimo 6 matérias por dia'},
+                  {'nome': 'Prêmios e reconhecimentos', 'meta': '2 no ano'},
+              ]},
          ]},
-        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas',
+        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
          'curto': 'Atrair e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
          'objetivos': [
-             {'num': '4.1', 'nome': 'Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos',
+             {'num': '4.1', 'nome': 'Desenvolver competências e promover a cultura',
               'fcs': [
-                  {'nome': 'Turnover voluntário', 'meta': 'Abaixo de 12% ao ano'},
                   {'nome': 'Plano de desenvolvimento por pessoa', 'meta': '100% do time'},
+                  {'nome': 'Horas de treinamento por pessoa', 'meta': '20h no ano'},
               ]},
-             {'num': '4.2', 'nome': 'Fortalecer a cultura de excelência e o engajamento das equipes',
+             {'num': '4.2', 'nome': 'Fortalecer a cultura de excelência e engajamento dos times',
               'fcs': [
                   {'nome': 'Pesquisa de clima', 'meta': 'Acima de 80 pontos'},
-                  {'nome': 'Horas de treinamento por pessoa', 'meta': '20h no ano'},
+                  {'nome': 'Ações de cultura realizadas', 'meta': '4 no ano'},
+              ]},
+             {'num': '4.3', 'nome': 'Fortalecer práticas de desenvolvimento e retenção de talentos',
+              'fcs': [
+                  {'nome': 'Turnover voluntário', 'meta': 'Abaixo de 12% ao ano'},
+                  {'nome': 'Promoções internas', 'meta': '5 no ano'},
+              ]},
+             {'num': '4.4', 'nome': 'Promover um ambiente de colaboração e desenvolvimento contínuo',
+              'fcs': [
+                  {'nome': 'Avaliações de desempenho', 'meta': '100% do time'},
+                  {'nome': 'Clima por área', 'meta': 'Acima de 75 pontos'},
               ]},
          ]},
     ],
@@ -135,6 +174,7 @@ MANDALA_SCC = {
 
 MANDALA_DITEC = {
     'id': 'ditec', 'nome': 'Mandala DITEC', 'empresas': ['DTL'],
+    'subtitulo': 'Diretrizes da DITEC alinhadas à Mandala Estratégica',
     'missao': 'Oferecer soluções tecnológicas confiáveis e acessíveis em comunicação, '
               'garantindo segurança, proteção e integração para pessoas e organizações, '
               'com inovação e credibilidade.',
@@ -145,7 +185,8 @@ MANDALA_DITEC = {
                 'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
                 'Excelência', 'Pessoas', 'Entender para atender'],
     'quadrantes': [
-        {'num': 1, 'nome': 'Crescer com Sustentabilidade', 'curto': 'Crescer com Sustentabilidade', 'cor': '#2f9e5a', 'lado': 'tr',
+        {'num': 1, 'nome': 'Crescer com Sustentabilidade', 'curto': 'Crescer com Sustentabilidade',
+         'cor': '#2f9e5a', 'lado': 'tr',
          'objetivos': [
              {'num': '1.1', 'nome': 'Posicionamento de marca e MKT',
               'fcs': [{'nome': 'Reconhecimento de marca na região', 'meta': 'Acima de 60%'},
@@ -160,15 +201,15 @@ MANDALA_DITEC = {
               'fcs': [{'nome': 'Soluções integradas em operação', 'meta': '5 soluções'},
                       {'nome': 'Tempo de implantação', 'meta': 'Abaixo de 15 dias'}]},
          ]},
-        {'num': 2, 'nome': 'Excelência na Gestão', 'cor': '#2f6fa8', 'lado': 'br',
+        {'num': 2, 'nome': 'Excelência na Gestão', 'curto': 'Excelência na Gestão',
+         'cor': '#7b4fa8', 'lado': 'br',
          'objetivos': [
              {'num': '2.1', 'nome': 'Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos',
               'fcs': [{'nome': 'Processos críticos mapeados', 'meta': '100%'},
                       {'nome': 'Horas de retrabalho', 'meta': 'Redução de 20%'}]},
          ]},
-        {'num': 3, 'nome': 'Fidelizar e Expandir com Credibilidade a Base de Clientes e Rentabilidade',
-         'curto': 'Fidelizar e Expandir a Base de Clientes',
-         'cor': '#7b4fa8', 'lado': 'bl',
+        {'num': 3, 'nome': 'Fidelizar e Expandir com Credibilidade e Rentabilidade',
+         'curto': 'Fidelizar e Expandir', 'cor': '#2f6fa8', 'lado': 'bl',
          'objetivos': [
              {'num': '3.1', 'nome': 'Ter estratégias para fidelização dos clientes atuais',
               'fcs': [{'nome': 'Contratos renovados', 'meta': 'Acima de 90%'},
@@ -178,7 +219,7 @@ MANDALA_DITEC = {
                       {'nome': 'Custo de aquisição', 'meta': 'Abaixo de R$ 800'}]},
          ]},
         {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
-         'curto': 'Atrair e Cuidar das Pessoas e Sociedade', 'cor': '#d97b20', 'lado': 'tl',
+         'curto': 'Atrair e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
          'objetivos': [
              {'num': '4.1', 'nome': 'Manter e ampliar as iniciativas de sustentabilidade e responsabilidade social',
               'fcs': [{'nome': 'Ações sociais realizadas', 'meta': '4 no ano'},
@@ -213,6 +254,9 @@ def ligar(app, ctx):
         d = ler_json(ARQ, None)
         if not isinstance(d, dict) or 'mandalas' not in d:
             d = semear()
+        semente = semear_base()
+        if migrar(d, semente):
+            gravar(d)
         # corrige a cor de quem foi semeado antes do ajuste (produção)
         mudou = False
         for m in d.get('mandalas') or []:
@@ -228,6 +272,104 @@ def ligar(app, ctx):
     def gravar(d):
         d['_atualizado'] = agora()
         gravar_json(ARQ, d)
+
+
+    def semear_base():
+        """As mandalas como estão definidas no código (sem tocar no arquivo)."""
+        def prep(m):
+            m = json.loads(json.dumps(m))
+            for q in m['quadrantes']:
+                for o in q['objetivos']:
+                    o['id'] = m['id'] + '-' + o['num'].replace('.', '')
+                    for i, f in enumerate(o.get('fcs') or []):
+                        f['id'] = o['id'] + '-f' + str(i + 1)
+                        f.setdefault('acoes', [])
+                        f.setdefault('indicadores', [])
+                        f.setdefault('por_empresa', {})
+            return m
+        return {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_DITEC)]}
+
+    def migrar(d, semente):
+        """Alinha a estrutura ao documento novo SEM perder o que foi feito:
+        mantém os FCAs (ações, indicadores, planos por rádio) de cada objetivo
+        cujo id continua existindo, e completa o que falta. Objetivo que sumiu
+        do documento tem o conteúdo guardado em 'objetivos_antigos'."""
+        mudou = False
+        antigos = d.setdefault('objetivos_antigos', {})
+        for sm in semente['mandalas']:
+            alvo = [m for m in d['mandalas'] if m['id'] == sm['id']]
+            if not alvo:
+                d['mandalas'].append(sm)
+                mudou = True
+                continue
+            m = alvo[0]
+            # textos que vêm do documento
+            for k in ('nome', 'subtitulo', 'missao', 'visao', 'valores', 'empresas'):
+                if k in sm and m.get(k) != sm[k]:
+                    m[k] = sm[k]
+                    mudou = True
+            # FCS que já existiam, por id de objetivo
+            antigos_fcs = {}
+            for q in m.get('quadrantes') or []:
+                for o in q.get('objetivos') or []:
+                    fcs = o.get('fcs') or []
+                    if fcs:
+                        antigos_fcs[o['id']] = fcs
+                    else:
+                        antigos_fcs.setdefault(o['id'], [])
+            # quadrantes e objetivos do documento
+            novos_q = []
+            for sq in sm['quadrantes']:
+                nq = json.loads(json.dumps(sq))
+                for o in nq['objetivos']:
+                    velhos = antigos_fcs.get(o['id'])
+                    if velhos:
+                        # preserva exatamente o que o cliente já escreveu
+                        # (mesmo que o número de FCS seja outro, mantém os dois lados)
+                        nomes_novos = [x['nome'] for x in o.get('fcs') or []]
+                        usados = []
+                        fcs_final = []
+                        for nome in nomes_novos:
+                            achado = next((v for v in velhos
+                                           if v.get('nome') == nome and v not in usados), None)
+                            if achado:
+                                usados.append(achado)
+                                fcs_final.append(achado)
+                            else:
+                                base = next((x for x in o['fcs'] if x['nome'] == nome), {})
+                                base = json.loads(json.dumps(base))
+                                base.setdefault('acoes', [])
+                                base.setdefault('indicadores', [])
+                                base.setdefault('por_empresa', {})
+                                fcs_final.append(base)
+                        # FCS que o cliente criou e não existem no documento: mantém
+                        for v in velhos:
+                            if v not in usados and v.get('nome'):
+                                fcs_final.append(v)
+                        for i, f in enumerate(fcs_final):
+                            f.setdefault('acoes', [])
+                            f.setdefault('indicadores', [])
+                            f.setdefault('por_empresa', {})
+                        o['fcs'] = fcs_final
+                novos_q.append(nq)
+            if m.get('quadrantes') != novos_q:
+                m['quadrantes'] = novos_q
+                mudou = True
+            # objetivos que saíram do documento ficam guardados
+            ids_novos = set()
+            for q in sm['quadrantes']:
+                for o in q['objetivos']:
+                    ids_novos.add(o['id'])
+            for oid, fcs in antigos_fcs.items():
+                if oid not in ids_novos and fcs:
+                    antigos[oid] = fcs
+                    mudou = True
+        # garante que todas as mandalas do código existam
+        for sm in semente['mandalas']:
+            if not any(m['id'] == sm['id'] for m in d['mandalas']):
+                d['mandalas'].append(sm)
+                mudou = True
+        return mudou
 
     def semear():
         """Cria as duas mandalas com FCS e ids estáveis."""

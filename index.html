@@ -606,6 +606,78 @@ h3{font-size:14px;font-weight:700;margin:0}
 .anobox .anotag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.06em;
   text-transform:uppercase;color:var(--brand-d);background:var(--brand-l);
   padding:3px 8px;border-radius:20px}
+
+/* ================= FOLHA DO PLANEJAMENTO ================= */
+.folha{
+  background:#fff;border:1px solid #dfe7e2;border-radius:6px;
+  box-shadow:0 1px 3px rgba(20,50,35,.06);
+  padding:0;overflow:hidden;margin-bottom:16px;
+}
+.fl-topo{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  padding:16px 22px 14px;border-bottom:1px solid #eef2ef;
+  background:linear-gradient(180deg,#fbfdfc,#fff);
+}
+.fl-tit{font-size:17px;font-weight:800;letter-spacing:.02em;color:#1d3a2a}
+.fl-sub{font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.fl-logo{font-size:11px;font-weight:800;letter-spacing:.12em;color:#245c37;
+  border:1.5px solid #245c37;border-radius:4px;padding:4px 9px;white-space:nowrap}
+.fl-logo span{color:#2f6fa8;margin-left:3px}
+
+.fl-corpo{
+  display:grid;grid-template-columns:minmax(210px,300px) 1fr;
+  gap:8px;padding:14px 16px 6px;align-items:start;
+}
+.fl-esq{display:flex;flex-direction:column;gap:9px;position:sticky;top:8px}
+.fl-bloco{
+  border:1px solid #e6ece8;border-radius:5px;padding:9px 11px;background:#fafcfb;
+}
+.fl-lb{
+  display:flex;align-items:center;gap:6px;
+  font-size:9px;font-weight:800;letter-spacing:.13em;color:#2f5a42;margin-bottom:6px;
+}
+.fl-ic{width:13px;height:13px;fill:none;stroke:#2f5a42;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fl-edi{
+  margin-left:auto;border:1px solid #dfe7e2;background:#fff;border-radius:4px;
+  font-size:10px;line-height:1;padding:2px 5px;cursor:pointer;color:var(--muted);
+  font-family:var(--f);
+}
+.fl-edi:hover{border-color:var(--brand);color:var(--brand)}
+.fl-bloco p{margin:0;font-size:10.6px;line-height:1.62;color:#41544a}
+.fl-vals{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.fl-val{display:flex;align-items:center;gap:6px;font-size:10.2px;color:#41544a;line-height:1.35}
+.fl-val i{width:5px;height:5px;border-radius:50%;flex:none}
+
+.fl-dir{min-width:0;display:flex;justify-content:center}
+/* a mandala do documento: grande, quadrada */
+.man-svg-2{width:100%;max-width:880px;height:auto;display:block}
+.mo-linha{transition:opacity .12s}
+.mo-linha:hover{opacity:.82}
+
+.fl-pe{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:8px 20px 12px;border-top:1px solid #eef2ef;margin-top:2px;
+}
+.fl-pe .man-legenda2{justify-content:flex-start;gap:12px;margin:0}
+.fl-pe .man-legenda2 span{font-size:8.2px;color:var(--muted)}
+.fl-rodape{font-size:8.6px;color:var(--muted2);letter-spacing:.02em;white-space:nowrap}
+
+@media(max-width:1280px){
+  .fl-corpo{grid-template-columns:minmax(180px,240px) 1fr}
+}
+@media(max-width:1000px){
+  .fl-corpo{grid-template-columns:1fr;padding:10px}
+  .fl-esq{position:static;flex-direction:row;flex-wrap:wrap}
+  .fl-esq>.fl-bloco{flex:1;min-width:160px}
+  .fl-pe{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:620px){
+  .folha{border-radius:4px}
+  .fl-topo{padding:11px 13px}
+  .fl-tit{font-size:13px}
+  .man-svg-2{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -2396,7 +2468,7 @@ function viewMandala(){
   var ehRadios=(m.empresas||[]).length>1;
   var h='';
 
-  /* ---- barra única de contexto: qual mandala, qual rádio ---- */
+  /* ---- barra única: qual mandala, qual rádio ---- */
   h+='<div class="fbar" style="gap:14px">';
   if(disp.length>1){
     h+='<div class="fb-g"><span class="fb-l">Mandala</span><div class="fb-pills">';
@@ -2409,7 +2481,6 @@ function viewMandala(){
   if(ehRadios){
     h+='<div class="fb-g"><span class="fb-l">Plano de</span><div class="fb-pills">';
     h+='<button class="fbp '+(SES.empresa==='todas'?'on':'')+'" data-emp="todas">Consolidado</button>';
-    /* o par aparece uma vez: Gralha = Urubici, Araucária = Massa */
     var vistos={};
     (m.empresas||[]).forEach(function(e){
       var g=grupoEmp(e);
@@ -2424,36 +2495,43 @@ function viewMandala(){
   }
   h+='<span class="fb-info">'+esc(nomePeriodo())+'</span></div>';
 
-  /* ---- palco: missão | mandala | visão+valores ---- */
-  h+='<div class="man-palco">';
+  /* ================= FOLHA DO PLANEJAMENTO ================= */
+  h+='<div class="folha">';
 
-  /* coluna esquerda: missão */
-  h+='<div class="man-lado">';
-  h+='<div class="man-bloco" style="flex:1;display:flex;flex-direction:column"><div class="mb-t">Missão</div>'
-   +'<p>'+esc(m.missao)+'</p></div>';
-  h+='<div class="man-bloco" style="flex:1;display:flex;flex-direction:column"><div class="mb-t">Visão</div>'
-   +'<p>'+esc(m.visao)+'</p></div>';
-  h+='</div>';
+  /* cabeçalho do documento */
+  h+='<div class="fl-topo">'
+   +'<div><div class="fl-tit">PLANEJAMENTO ESTRATÉGICO 2027</div>'
+   +'<div class="fl-sub">'+esc(m.subtitulo||'Diretrizes alinhadas à Mandala Estratégica')+'</div></div>'
+   +'<div class="fl-logo">GRUPO<span>SCC</span></div></div>';
 
-  /* centro: a mandala */
-  h+='<div class="man-centro-col">';
-  h+=mandalaCircular(m);
-  h+='<div class="man-legenda2">'+legendaBolhas()+'</div>';
-  h+='</div>';
+  h+='<div class="fl-corpo">';
 
-  /* coluna direita: valores + resumo dos quadrantes */
-  h+='<div class="man-lado">';
-  h+='<div class="man-bloco" style="flex:1;display:flex;flex-direction:column"><div class="mb-t">Valores</div><div class="man-vals">';
+  /* ---- coluna esquerda: missão, visão, valores ---- */
+  h+='<div class="fl-esq">';
+  h+=blocoTexto('missao', m, 'MISSÃO', 'missao');
+  h+=blocoTexto('visao', m, 'VISÃO', 'visao');
+  h+='<div class="fl-bloco" data-editavel="valores"><div class="fl-lb">'
+   +'<svg viewBox="0 0 24 24" class="fl-ic"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1a5.5 5.5 0 10-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 000-7.8z"/></svg>'
+   +'VALORES</div><div class="fl-vals">';
+  var CORESV=['#2f9e5a','#7b4fa8','#2f6fa8','#d97b20','#1f4e8c','#7b4fa8','#2f6fa8','#d97b20','#2f9e5a'];
   (m.valores||[]).forEach(function(v,ix){
-    var cor=m.quadrantes[ix%4].cor;
-    h+='<span class="mv"><i style="background:'+cor+'"></i>'+esc(v)+'</span>';
+    h+='<div class="fl-val"><i style="background:'+CORESV[ix%CORESV.length]+'"></i>'+esc(v)+'</div>';
   });
   h+='</div></div>';
   h+='</div>';
 
-  h+='</div>';
+  /* ---- coluna direita: a mandala ---- */
+  h+='<div class="fl-dir">'+mandalaGrande(m)+'</div>';
 
-  /* ---- objetivos: fora do palco, sem repetir o cabeçalho do quadrante ---- */
+  h+='</div>';  /* fl-corpo */
+
+  /* rodapé com a legenda */
+  h+='<div class="fl-pe"><div class="man-legenda2">'+legendaBolhas()+'</div>'
+   +'<div class="fl-rodape">'+esc(m.nome)+' · toque num objetivo para abrir o plano</div></div>';
+
+  h+='</div>';  /* folha */
+
+  /* ---- objetivos em cartões, abaixo ---- */
   h+='<div class="sect"><h2>Objetivos e fatores críticos</h2><div class="rule"></div></div>';
   h+='<div class="man-objs">';
   m.quadrantes.forEach(function(q){
@@ -2463,115 +2541,18 @@ function viewMandala(){
   return h;
 }
 
-/* ================= MANDALA CIRCULAR ================= */
-/* Círculo dividido em 4 setores de 90°, como no documento original.
-   Cada setor tem o número e o nome do quadrante em volta; os objetivos
-   aparecem como bolhas clicáveis na cor do quadrante. */
-function mandalaCircular(m){
-  /* ordem no círculo como no documento: 1 topo-esq, 4 topo-dir,
-     2 baixo-dir, 3 baixo-esq (ângulo 0 = topo, cresce no sentido horário) */
-  var ANG=[270,90,180,0];
-  var W=620,H=620,cx=310,cy=310,R=286,r0=92;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg" role="img" aria-label="Mandala estratégica SCC">';
-  s+='<defs>';
-  s+='<radialGradient id="mcentro"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e9f4ed"/></radialGradient>';
-  m.quadrantes.forEach(function(q,ix){
-    s+='<linearGradient id="g'+ix+'" x1="0" y1="0" x2="1" y2="1">'
-     +'<stop offset="0%" stop-color="'+q.cor+'"/><stop offset="100%" stop-color="'+escurecer(q.cor,18)+'"/></linearGradient>';
-    s+='<filter id="sh'+ix+'" x="-30%" y="-30%" width="160%" height="160%">'
-     +'<feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="'+q.cor+'" flood-opacity=".3"/></filter>';
-  });
-  s+='</defs>';
-
-  m.quadrantes.forEach(function(q,ix){
-    var a0=ANG[ix], a1=a0+90;
-    var pI=polar(cx,cy,r0,a0),pO=polar(cx,cy,R,a0);
-    var pI2=polar(cx,cy,r0,a1),pO2=polar(cx,cy,R,a1);
-    var d='M'+pO.x+' '+pO.y+' A'+R+' '+R+' 0 0 1 '+pO2.x+' '+pO2.y
-        +' L'+pI2.x+' '+pI2.y+' A'+r0+' '+r0+' 0 0 0 '+pI.x+' '+pI.y+' Z';
-    s+='<path d="'+d+'" fill="url(#g'+ix+')" stroke="#0b2029" stroke-width="2.5"/>';
-
-    /* fio do centro até cada objetivo: a mandala orbita o resultado */
-    q.objetivos.forEach(function(o,k){
-      var n0=q.objetivos.length;
-      var pt0=polar(cx,cy,r0+76,a0+(90/(n0+1))*(k+1));
-      s+='<line x1="'+polar(cx,cy,r0+2,a0+(90/(n0+1))*(k+1)).x+'" '
-       +'y1="'+polar(cx,cy,r0+2,a0+(90/(n0+1))*(k+1)).y+'" '
-       +'x2="'+pt0.x+'" y2="'+pt0.y+'" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>';
-    });
-
-    /* --- selo do quadrante: número no anel, na diagonal, sem atravessar texto --- */
-    var okQ=0; q.objetivos.forEach(function(o){if(objDesempenho(m,o).estado==='ok')okQ++});
-    var aMeio=a0+45;
-    var selo=polar(cx,cy,r0+19,aMeio);
-    s+='<g filter="url(#sh'+ix+')">';
-    s+='<circle cx="'+selo.x+'" cy="'+selo.y+'" r="15" fill="#fff"/>';
-    s+='<text x="'+selo.x+'" y="'+(selo.y+1)+'" fill="'+q.cor+'" font-size="14" '
-     +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+q.num+'</text>';
-    s+='</g>';
-
-    /* --- nome do quadrante: 3 linhas, legível, no aro externo --- */
-    var linhas=quebraTexto(q.curto||q.nome,15,3);
-    var nL=linhas.length;
-    var embaixo=(a0===90||a0===180);
-    linhas.forEach(function(l,k){
-      var kk=embaixo?(nL-1-k):k;
-      var pt=polar(cx,cy,R-42-kk*14.5,aMeio);
-      s+='<text x="'+pt.x+'" y="'+pt.y+'" fill="#fff" font-size="10.2" font-weight="800" '
-       +'text-anchor="middle" letter-spacing=".015em" opacity=".98">'+esc(l.toUpperCase())+'</text>';
-    });
-    /* contador na ponta do aro */
-    var nFcs=0;q.objetivos.forEach(function(o){nFcs+=(o.fcs||[]).length});
-    var canto=polar(cx,cy,R-13,aMeio);
-    s+='<text x="'+canto.x+'" y="'+canto.y+'" fill="#fff" fill-opacity=".80" font-size="8.4" '
-     +'font-weight="800" text-anchor="middle" letter-spacing=".08em">'
-     +okQ+'/'+q.objetivos.length+' OBJ · '+nFcs+' FCS</text>';
-
-    /* --- bolhas dos objetivos, com o número e um traço do status --- */
-    var n=q.objetivos.length;
-    q.objetivos.forEach(function(o,k){
-      var pt=polar(cx,cy,r0+76,a0+(90/(n+1))*(k+1));
-      var dd=objDesempenho(m,o);
-      var corPonto=dd.estado==='ok'?'#1f6fd0':dd.estado==='risco'?'#1f9254'
-                  :dd.estado==='fora'?'#c62828':dd.estado==='semDado'?'#7b8a82':'#9fb0a6';
-      s+='<g class="mo-bubble" data-objm="'+esc(o.id)+'" style="cursor:pointer">';
-      s+='<circle cx="'+pt.x+'" cy="'+pt.y+'" r="23" fill="#fff" stroke="'+corPonto+'" '
-       +'stroke-width="3.5" filter="url(#sh'+ix+')"/>';
-      s+='<text x="'+pt.x+'" y="'+(pt.y-4)+'" fill="#1d3a2a" font-size="12.5" '
-       +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+o.num+'</text>';
-      s+='<text x="'+pt.x+'" y="'+(pt.y+9)+'" fill="'+corPonto+'" font-size="6.6" '
-       +'font-weight="800" text-anchor="middle" dominant-baseline="middle" letter-spacing=".04em">'
-       +(dd.estado==='vazio'?'SEM IND':dd.estado==='semDado'?'S/MED':(dd.ok+'/'+dd.tot))+'</text>';
-      s+='</g>';
-    });
-  });
-
-  /* centro: resultado do cliente */
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r0+'" fill="url(#mcentro)" stroke="#fff" stroke-width="4"/>';
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-9)+'" fill="none" stroke="#cfe3d6" stroke-width="1" stroke-dasharray="3 4"/>';
-  s+='<text x="'+cx+'" y="'+(cy-16)+'" fill="#245c37" font-size="12.5" font-weight="800" text-anchor="middle" letter-spacing=".11em">RESULTADO</text>';
-  s+='<text x="'+cx+'" y="'+(cy+1)+'" fill="#245c37" font-size="12.5" font-weight="800" text-anchor="middle" letter-spacing=".11em">CLIENTE</text>';
-  s+='<line x1="'+(cx-26)+'" y1="'+(cy+14)+'" x2="'+(cx+26)+'" y2="'+(cy+14)+'" stroke="#bcd6c4" stroke-width="1"/>';
-  s+='<text x="'+cx+'" y="'+(cy+30)+'" fill="#7d9a88" font-size="8.4" text-anchor="middle" letter-spacing=".24em">VALOR</text>';
-  return s+'</svg>';
+/* bloco de texto editável (missão, visão) */
+function blocoTexto(chave, m, rotulo, campo){
+  var ic=chave==='missao'
+    ? '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>'
+    : '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>';
+  return '<div class="fl-bloco" data-editavel="'+chave+'">'
+   +'<div class="fl-lb"><svg viewBox="0 0 24 24" class="fl-ic">'+ic+'</svg>'+rotulo
+   +(podeCadastrar()?'<button class="fl-edi" data-mandaedit="'+chave+'" title="Editar">✎</button>':'')
+   +'</div><p>'+esc(m[campo]||'')+'</p></div>';
 }
-/* escurece uma cor hex (para dar profundidade ao setor) */
-function escurecer(hex,p){
-  hex=String(hex||'#377d47').replace('#','');
-  if(hex.length===3)hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
-  var r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
-  var f=1-(p||15)/100;
-  var h2=function(v){v=Math.max(0,Math.min(255,Math.round(v*f)));return ('0'+v.toString(16)).slice(-2)};
-  return '#'+h2(r)+h2(g)+h2(b);
-}
-/* dica abaixo do círculo: o que cada cor de bolha significa */
-function legendaBolhas(){
-  var it=[['#1f6fd0','100%+ da meta'],['#1f9254','90–99%'],['#c62828','abaixo de 90%'],
-          ['#7b8a82','sem medição'],['#9fb0a6','sem indicador']];
-  return it.map(function(x){
-    return '<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>';
-  }).join('');
-}
+
+/* ============ helpers da mandala (separados para não se perderem) ============ */
 function quebraTexto(t,n,max){
   var out=[],atual='';
   String(t||'').split(/\s+/).forEach(function(w){
@@ -2580,7 +2561,6 @@ function quebraTexto(t,n,max){
   });
   if(atual)out.push(atual);
   max=max||99;
-  /* nunca cortar palavra: o que sobrar entra na última linha */
   if(out.length>max){
     var resto=out.slice(max-1).join(' ');
     out=out.slice(0,max-1);
@@ -2588,11 +2568,32 @@ function quebraTexto(t,n,max){
   }
   return out;
 }
-
-/* cartão enxuto: sem dizer de novo o nome do quadrante */
+function escurecer(hex,p){
+  hex=String(hex||'#377d47').replace('#','');
+  if(hex.length===3)hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+  var r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
+  var f=1-(p||15)/100;
+  var h2=function(v){v=Math.max(0,Math.min(255,Math.round(v*f)));return ('0'+v.toString(16)).slice(-2)};
+  return '#'+h2(r)+h2(g)+h2(b);
+}
+var PILAR_CURTO={'fin':'Financeiro','mer':'Mercado','pro':'Processos','pes':'Pessoas'};
+function pilarCurto(o){
+  if(!o)return '';
+  return PILAR_CURTO[o.pilar] || String(o.pilar_nome||'pilar').split(' ')[0];
+}
+function legendaBolhas(){
+  var it=[['#ffffff','100%+ da meta'],['#e9fff2','90–99%'],['#ffd9d6','abaixo de 90%'],
+          ['#e3ebe6','sem medição'],['#d3dfd8','sem indicador']];
+  return it.map(function(x){
+    return '<span><i style="background:'+x[0]+';box-shadow:0 0 0 1px rgba(0,0,0,.16)"></i>'+x[1]+'</span>';
+  }).join('');
+}
 function cardObjetivoV2(m,q,o){
   var d=objDesempenho(m,o);
   var cor=d.estado==='ok'?'#1f6fd0':d.estado==='risco'?'#1f9254':d.estado==='fora'?'#c62828':'#b0bcb4';
+  var rotB=d.estado==='vazio'?'sem indicador'
+          :d.estado==='semDado'?('sem medição · '+d.n+' ind.')
+          :(d.ok+'/'+d.tot+' na meta');
   var h='<div class="man-obj" style="--qc:'+q.cor+'" data-objm="'+esc(o.id)+'">';
   h+='<div style="display:flex;align-items:flex-start;gap:7px">'
    +'<span class="mo-n" style="background:'+q.cor+'">'+o.num+'</span>'
@@ -2604,86 +2605,89 @@ function cardObjetivoV2(m,q,o){
     h+='<div><span>'+esc(f.nome)+'</span></div>';
   });
   h+='</div>';
-  var rotB=d.estado==='vazio'?'sem indicador'
-          :d.estado==='semDado'?('sem medição · '+d.n+' ind.')
-          :(d.ok+'/'+d.tot+' na meta');
-  h+='<div class="man-obj-b">'
-   +'<span style="color:'+cor+'">'+rotB+'</span></div>';
+  h+='<div class="man-obj-b"><span style="color:'+cor+'">'+rotB+'</span></div>';
   return h+'</div>';
 }
 
-function legendaMandala(){
-  var itens=[['ok','Meta atingida (azul)'],['risco','Faixa verde (90–99%)'],
-             ['fora','Abaixo da meta (vermelho)'],['vazio','Sem indicador']];
-  return itens.map(function(x){
-    var c=x[0]==='ok'?'#1f6fd0':x[0]==='risco'?'#1f9254':x[0]==='fora'?'#c62828':'#b0bcb4';
-    return '<div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink2)">'
-     +'<span style="width:9px;height:9px;border-radius:50%;background:'+c+'"></span>'+x[1]+'</div>';
-  }).join('');
-}
-
-/* ================= MANDALA (desenho visual) ================= */
-/* Cor por quadrante + pilar + FCS escritos dentro de cada faixa.
-   Feito em HTML (não SVG) para o texto poder quebrar linha e ficar legível. */
-var COR_Q = ['#2f9e5a','#7b4fa8','#2f6fa8','#d97b20'];
-var PILAR_CURTO = {'fin':'Financeiro','mer':'Mercado','pro':'Processos','pes':'Pessoas'};
-function pilarCurto(o){
-  return PILAR_CURTO[o.pilar] || (o.pilar_nome||'pilar').split(' ')[0];
-}
-
-function mandalaVisual(m){
-  /* monta as 4 faixas em cruz: topo, direita, baixo, esquerda */
-  var pos = ['topo','direita','baixo','esquerda'];
-  var h = '<div class="mand-wrap">';
-
-  /* centro */
-  h += '<div class="mand-centro">'
-     + '<div class="mand-centro-in">'
-     + '<div class="mc1">RESULTADO</div><div class="mc1">CLIENTE</div>'
-     + '<div class="mc3">VALOR</div></div></div>';
+/* ================= MANDALA GRANDE ================= */
+/* Cada setor recebe um PAINEL retangular totalmente dentro da fatia:
+   nome do quadrante e os objetivos, um por linha, com o número em selo.
+   O painel é posicionado na bissetriz do setor, a uma distância que
+   garante que os cantos fiquem dentro do círculo. */
+function mandalaGrande(m){
+  var ANG=[270,0,90,180];   /* 1 topo-esq · 4 topo-dir · 2 baixo-dir · 3 baixo-esq */
+  var W=900,H=900,cx=450,cy=450,R=418,r0=136;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg-2" role="img" aria-label="Mandala estratégica">';
+  s+='<defs>';
+  s+='<radialGradient id="mc2"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef6f1"/></radialGradient>';
+  m.quadrantes.forEach(function(q,ix){
+    s+='<linearGradient id="gg'+ix+'" x1="0" y1="0" x2=".7" y2="1">'
+     +'<stop offset="0%" stop-color="'+q.cor+'"/><stop offset="100%" stop-color="'+escurecer(q.cor,12)+'"/></linearGradient>';
+  });
+  s+='</defs>';
 
   m.quadrantes.forEach(function(q,ix){
-    var cor = q.cor || COR_Q[ix];
-    var d = q.objetivos.map(function(o){return objDesempenho(m,o)});
-    var ok = d.filter(function(x){return x.estado==='ok'}).length;
-    var tot = q.objetivos.length;
-    h += '<div class="mand-q q-'+pos[ix]+'" style="--qc:'+cor+'">';
-    /* cabeçalho do quadrante */
-    h += '<div class="mq-top"><span class="mq-num">'+q.num+'</span>'
-       + '<span class="mq-nome">'+esc(q.nome)+'</span>'
-       + '<span class="mq-ok">'+ok+'/'+tot+'</span></div>';
+    var a0=ANG[ix], a1=a0+90, meio=a0+45;
+    var pI=polar(cx,cy,r0,a0),pO=polar(cx,cy,R,a0);
+    var pI2=polar(cx,cy,r0,a1),pO2=polar(cx,cy,R,a1);
+    var d='M'+pO.x+' '+pO.y+' A'+R+' '+R+' 0 0 1 '+pO2.x+' '+pO2.y
+        +' L'+pI2.x+' '+pI2.y+' A'+r0+' '+r0+' 0 0 0 '+pI.x+' '+pI.y+' Z';
+    s+='<path data-quad-path="'+ix+'" d="'+d+'" fill="url(#gg'+ix+')" stroke="#ffffff" stroke-width="3.5"/>';
+
+    /* --- painel dentro do setor --- */
+    var n=q.objetivos.length;
+    var LARG=252, ALT_LINHA=30, ALT_NOME=32;
+    var altTotal=ALT_NOME+n*ALT_LINHA;
+    var centro=polar(cx,cy,272,meio);
+    var x0=Math.round(centro.x-LARG/2), y0=Math.round(centro.y-altTotal/2);
+
+    /* nome do quadrante, na primeira linha do painel */
+    var linhas=quebraTexto(q.curto||q.nome,26,2);
+    var eTopo=(a0===270||a0===0);
+    if(eTopo){
+      linhas.forEach(function(l,k){
+        s+='<text x="'+x0+'" y="'+(y0+13+k*13)+'" fill="#fff" font-size="12.6" font-weight="800" '
+         +'text-anchor="start" letter-spacing=".01em">'+esc(l.toUpperCase())+'</text>';
+      });
+    } else {
+      var yNomeFim=y0+altTotal;
+      linhas.forEach(function(l,k){
+        s+='<text x="'+x0+'" y="'+(yNomeFim-2-(linhas.length-1-k)*13)+'" fill="#fff" font-size="12.6" '
+         +'font-weight="800" text-anchor="start" letter-spacing=".01em">'+esc(l.toUpperCase())+'</text>';
+      });
+    }
+
     /* objetivos */
-    h += '<div class="mq-objs">';
-    q.objetivos.forEach(function(o){
-      var dd = objDesempenho(m,o);
-      var st = dd.estado==='ok'?'ok':dd.estado==='risco'?'risco':dd.estado==='fora'?'fora':'falta';
-      h += '<div class="mq-obj" data-objm="'+esc(o.id)+'">';
-      h += '<div class="mo-l1"><b>'+o.num+'</b>'
-         + '<span class="mo-pil" title="'+esc(o.pilar_nome||'')+'">'
-         + '<i style="background:'+(o.pilar_cor||cor)+'"></i>'+esc(pilarCurto(o))+'</span>'
-         + '<span class="mo-st '+st+'">'+(dd.pct!=null?dd.ok+'/'+dd.tot:'—')+'</span></div>';
-      h += '<div class="mo-nome">'+esc(o.nome)+'</div>';
-      /* FCS por extenso */
-      var fcs = o.fcs||[];
-      if(fcs.length){
-        h += '<div class="mo-fcs">';
-        fcs.forEach(function(f){
-          var nInd=(f.efetivos||f.indicadores||[]).length;
-          var acs=(f.acoes||[]).length;
-          h += '<div class="mo-fcs-i"><span class="fi-dot" style="background:'+(o.pilar_cor||cor)+'"></span>'
-             + '<span class="fi-n">'+esc(f.nome)+'</span>'
-             + '<span class="fi-c">'+nInd+'</span></div>';
-        });
-        h += '</div>';
-      } else {
-        h += '<div class="mo-sem">sem fator crítico</div>';
-      }
-      h += '</div>';
+    var yObjIni = eTopo ? (y0+ALT_NOME+8) : (y0+8);
+    q.objetivos.forEach(function(o,k){
+      var dd=objDesempenho(m,o);
+      var y = yObjIni + k*ALT_LINHA;
+      var corPonto=dd.estado==='ok'?'#ffffff':dd.estado==='risco'?'#e9fff2':
+                   dd.estado==='fora'?'#ffd9d6':dd.estado==='semDado'?'#e3ebe6':'#d3dfd8';
+      s+='<g class="mo-linha" data-objm="'+esc(o.id)+'" style="cursor:pointer">';
+      s+='<rect x="'+x0+'" y="'+(y-12)+'" width="'+LARG+'" height="'+(ALT_LINHA-5)+'" '
+       +'fill="#ffffff" fill-opacity=".10" rx="5"/>';
+      s+='<circle cx="'+(x0+12)+'" cy="'+(y-2)+'" r="9" fill="#fff" fill-opacity=".95"/>';
+      s+='<text x="'+(x0+12)+'" y="'+(y-1.5)+'" fill="'+escurecer(q.cor,28)+'" font-size="7.9" '
+       +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+o.num+'</text>';
+      var txt=quebraTexto(o.nome,27,2);
+      txt.forEach(function(l,li){
+        s+='<text x="'+(x0+27)+'" y="'+(y-5+li*9.4)+'" fill="#fff" font-size="8.2" font-weight="600" '
+         +'text-anchor="start" opacity=".97">'+esc(l)+'</text>';
+      });
+      s+='<circle cx="'+(x0+LARG-9)+'" cy="'+(y-2)+'" r="3.2" fill="'+corPonto+'" fill-opacity=".92"/>';
+      s+='</g>';
     });
-    h += '</div></div>';
   });
-  h += '</div>';
-  return h;
+
+  /* centro */
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r0+'" fill="url(#mc2)" stroke="#fff" stroke-width="4"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-11)+'" fill="none" stroke="#d3e6da" stroke-width="1" stroke-dasharray="3 4"/>';
+  s+='<text x="'+cx+'" y="'+(cy-13)+'" fill="#245c37" font-size="16.5" font-weight="800" text-anchor="middle" letter-spacing=".09em">RESULTADO</text>';
+  s+='<text x="'+cx+'" y="'+(cy+9)+'" fill="#245c37" font-size="16.5" font-weight="800" text-anchor="middle" letter-spacing=".09em">CLIENTE</text>';
+  s+='<line x1="'+(cx-36)+'" y1="'+(cy+25)+'" x2="'+(cx+36)+'" y2="'+(cy+25)+'" stroke="#bcd6c4" stroke-width="1"/>';
+  s+='<text x="'+cx+'" y="'+(cy+46)+'" fill="#7d9a88" font-size="11" text-anchor="middle" letter-spacing=".22em">VALOR</text>';
+  return s+'</svg>';
 }
 
 function polar(cx,cy,r,graus){
