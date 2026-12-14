@@ -651,7 +651,7 @@ h3{font-size:14px;font-weight:700;margin:0}
 
 .fl-dir{min-width:0;display:flex;justify-content:center}
 /* a mandala do documento: grande, quadrada */
-.man-svg-2{width:100%;max-width:880px;height:auto;display:block}
+.man-svg-2{width:100%;max-width:704px;height:auto;display:block}
 .mo-linha{transition:opacity .12s}
 .mo-linha:hover{opacity:.82}
 
@@ -678,6 +678,33 @@ h3{font-size:14px;font-weight:700;margin:0}
   .fl-tit{font-size:13px}
   .man-svg-2{max-width:100%}
 }
+
+/* ---- cartão do objetivo que abre os indicadores ali mesmo ---- */
+.mo-cab{display:flex;align-items:flex-start;gap:7px;cursor:pointer}
+.mo-mais{
+  flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #d5e2da;background:#fff;
+  color:#2f6b48;font-size:15px;font-weight:800;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-family:var(--f);
+  transition:.12s;padding:0;
+}
+.mo-mais:hover{background:#2f9e5a;border-color:#2f9e5a;color:#fff}
+.mo-mais.sm{width:20px;height:20px;font-size:13px}
+.mo-qtd{font-size:9.5px;color:var(--muted2);margin-left:auto}
+.man-obj.aberto{grid-column:span 2}
+.mo-aberto{margin-top:7px;border-top:1px solid #eef2ef;padding-top:6px}
+.mo-fcs{border-bottom:1px solid #f3f6f4;padding:3px 0}
+.mo-fcs:last-child{border:0}
+.mo-fcs-cab{display:flex;align-items:center;gap:6px;cursor:pointer;padding:3px 0}
+.mo-dot{width:6px;height:6px;border-radius:50%;flex:none}
+.mo-fcs-n{flex:1;min-width:0;font-size:11px;font-weight:600;color:#33463c;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-fcs-num{font-size:10.5px;flex:none}
+.mo-inds{display:flex;flex-direction:column;gap:2px;padding:2px 0 5px 12px}
+.mo-ind{display:flex;align-items:center;gap:6px;font-size:10.5px;padding:3px 7px;
+  border-radius:5px;background:#f7faf8;cursor:pointer}
+.mo-ind:hover{background:#eef6f1}
+.mo-ind-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#41544a}
+.mo-vazio{font-size:10px;color:var(--muted2);padding:4px 0 4px 12px}
 </style>
 </head>
 <body>
@@ -2595,20 +2622,62 @@ function cardObjetivoV2(m,q,o){
   var rotB=d.estado==='vazio'?'sem indicador'
           :d.estado==='semDado'?('sem medição · '+d.n+' ind.')
           :(d.ok+'/'+d.tot+' na meta');
-  var h='<div class="man-obj" style="--qc:'+q.cor+'" data-objm="'+esc(o.id)+'">';
-  h+='<div style="display:flex;align-items:flex-start;gap:7px">'
+  var aberto = !!ABRE_OBJ[o.id];
+  var emp=empresaDoRecorte(m);
+  var nInd=0;
+  (o.fcs||[]).forEach(function(f){nInd+=(indicadoresDoFator(f,emp)||[]).length});
+
+  var h='<div class="man-obj'+(aberto?' aberto':'')+'" style="--qc:'+q.cor+'">';
+  /* cabeçalho clicável: o + abre e fecha, sem sair da tela */
+  h+='<div class="mo-cab" data-abreobj="'+esc(o.id)+'">'
    +'<span class="mo-n" style="background:'+q.cor+'">'+o.num+'</span>'
    +'<div style="flex:1;min-width:0"><div class="man-obj-n">'+esc(o.nome)+'</div>';
   if(o.pilar_nome)h+='<div class="man-obj-p">'+esc(pilarCurto(o))+'</div>';
-  h+='</div></div>';
-  h+='<div class="man-obj-f">';
-  (o.fcs||[]).slice(0,4).forEach(function(f){
-    h+='<div><span>'+esc(f.nome)+'</span></div>';
-  });
-  h+='</div>';
-  h+='<div class="man-obj-b"><span style="color:'+cor+'">'+rotB+'</span></div>';
+  h+='</div>'
+   +'<button class="mo-mais" data-abreobj="'+esc(o.id)+'" title="Abrir os indicadores">'
+   +(aberto?'−':'+')+'</button></div>';
+
+  h+='<div class="man-obj-b"><span style="color:'+cor+'">'+rotB+'</span>'
+   +(nInd?'<span class="mo-qtd">'+nInd+' indicador'+(nInd>1?'es':'')+'</span>':'')+'</div>';
+
+  if(aberto){
+    h+='<div class="mo-aberto">';
+    (o.fcs||[]).forEach(function(f){
+      var cods=indicadoresDoFator(f,emp)||[];
+      var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
+      var ok=0,tot=0;
+      inds.forEach(function(i){var p=calcPct(i,SES.mes);if(p==null)return;tot++;if(p>=100)ok++});
+      var fAberto = !!ABRE_FCS[f.id];
+      h+='<div class="mo-fcs">';
+      h+='<div class="mo-fcs-cab" data-abrefcs="'+esc(f.id)+'">'
+       +'<span class="mo-dot" style="background:'+q.cor+'"></span>'
+       +'<span class="mo-fcs-n">'+esc(f.nome)+'</span>';
+      if(tot)h+='<b class="mo-fcs-num" style="color:'+(ok===tot?'#1f9254':'#c62828')+'">'+ok+'/'+tot+'</b>';
+      h+='<button class="mo-mais sm" data-abrefcs="'+esc(f.id)+'">'+(fAberto?'−':'+')+'</button>';
+      h+='</div>';
+      if(fAberto){
+        if(inds.length){
+          h+='<div class="mo-inds">';
+          inds.forEach(function(i){
+            var p=calcPct(i,SES.mes);
+            var cp=p==null?'#b0bcb4':p>=100?'#1f6fd0':p>=90?'#1f9254':'#c62828';
+            h+='<div class="mo-ind" data-ind="'+esc(i.cod)+'">'
+             +'<span class="mo-ind-n">'+esc(i.n)+'</span>'
+             +'<b style="color:'+cp+'">'+(p==null?'—':p+'%')+'</b></div>';
+          });
+          h+='</div>';
+        } else {
+          h+='<div class="mo-vazio">Nenhum indicador ligado a este fator</div>';
+        }
+      }
+      h+='</div>';
+    });
+    if(!(o.fcs||[]).length)h+='<div class="mo-vazio">Nenhum fator crítico cadastrado</div>';
+    h+='</div>';
+  }
   return h+'</div>';
 }
+var ABRE_OBJ={}, ABRE_FCS={};
 
 /* ============ edição do texto da mandala ============ */
 function editarTextoMandala(chave){
@@ -2679,8 +2748,10 @@ function salvarQuadrante(num){
    O painel é posicionado na bissetriz do setor, a uma distância que
    garante que os cantos fiquem dentro do círculo. */
 function mandalaGrande(m){
-  var ANG=[270,0,90,180];   /* 1 topo-esq · 4 topo-dir · 2 baixo-dir · 3 baixo-esq */
-  var W=900,H=900,cx=450,cy=450,R=418,r0=136;
+  /* posição vem do NÚMERO do quadrante, como no documento:
+     1 topo-esq · 4 topo-dir · 2 baixo-dir · 3 baixo-esq */
+  var ANG_POR_NUM={1:270, 4:0, 2:90, 3:180};
+  var W=900,H=900,cx=450,cy=450,R=334,r0=109;
   var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg-2" role="img" aria-label="Mandala estratégica">';
   s+='<defs>';
   s+='<radialGradient id="mc2"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef6f1"/></radialGradient>';
@@ -2691,7 +2762,9 @@ function mandalaGrande(m){
   s+='</defs>';
 
   m.quadrantes.forEach(function(q,ix){
-    var a0=ANG[ix], a1=a0+90, meio=a0+45;
+    var a0=ANG_POR_NUM[q.num];
+    if(a0===undefined)a0=[270,0,90,180][ix];
+    var a1=a0+90, meio=a0+45;
     var pI=polar(cx,cy,r0,a0),pO=polar(cx,cy,R,a0);
     var pI2=polar(cx,cy,r0,a1),pO2=polar(cx,cy,R,a1);
     var d='M'+pO.x+' '+pO.y+' A'+R+' '+R+' 0 0 1 '+pO2.x+' '+pO2.y
@@ -2700,9 +2773,9 @@ function mandalaGrande(m){
 
     /* --- painel dentro do setor --- */
     var n=q.objetivos.length;
-    var LARG=252, ALT_LINHA=30, ALT_NOME=32;
+    var LARG=246, ALT_LINHA=29, ALT_NOME=31;
     var altTotal=ALT_NOME+n*ALT_LINHA;
-    var centro=polar(cx,cy,272,meio);
+    var centro=polar(cx,cy,221,meio);
     var x0=Math.round(centro.x-LARG/2), y0=Math.round(centro.y-altTotal/2);
 
     /* nome do quadrante, na primeira linha do painel */
@@ -3067,7 +3140,11 @@ document.addEventListener('click',function(e){
   var pr=t.closest('[data-proj]');if(pr){abrirProj(pr.dataset.proj);return}
   var us=t.closest('[data-user]');if(us){abrirUsuario(us.dataset.user);return}
 
-  /* mandala */
+  /* mandala — o "+" abre e fecha ali mesmo */
+  var ab=t.closest('[data-abreobj]');
+  if(ab){var kk=ab.dataset.abreobj;ABRE_OBJ[kk]=!ABRE_OBJ[kk];render();return}
+  var af=t.closest('[data-abrefcs]');
+  if(af){var kf=af.dataset.abrefcs;ABRE_FCS[kf]=!ABRE_FCS[kf];render();return}
   var om=t.closest('[data-objm]');if(om){abrirObjetivoMandala(om.dataset.objm);return}
   var nf=t.closest('[data-novofcs]');if(nf){formFCS(nf.dataset.novofcs);return}
   var sf=t.closest('[data-salvarfcs]');
