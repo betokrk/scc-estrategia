@@ -762,6 +762,10 @@ h3{font-size:14px;font-weight:700;margin:0}
 @media(max-width:620px){
   .p27-t th:nth-child(3),.p27-t td:nth-child(3){display:none}
 }
+
+.mo-ed{flex:none;border:1px solid #dfe7e2;background:#fff;border-radius:4px;cursor:pointer;
+  font-size:10px;line-height:1;padding:3px 6px;color:var(--muted);font-family:var(--f);margin-left:6px}
+.mo-ed:hover{border-color:#2f9e5a;color:#2f6b48}
 </style>
 </head>
 <body>
@@ -2626,7 +2630,12 @@ function viewMandala(){
   h+='</div>';
 
   /* ---- coluna direita: a mandala ---- */
-  h+='<div class="fl-dir">'+mandalaGrande(m)+'</div>';
+  h+='<div class="fl-dir" style="flex-direction:column;align-items:center">'
+   +mandalaGrande(m)
+   +(podeCadastrar()?'<div style="align-self:flex-end;display:flex;gap:6px;margin-top:-4px">'
+     +'<button class="fl-edi" data-editquadrantes="1" title="Editar os títulos dos quadrantes">✎ títulos</button>'
+     +'<button class="fl-edi" data-editcentro="1" title="Editar as palavras do centro">✎ centro</button></div>':'')
+   +'</div>';
 
   h+='</div>';  /* fl-corpo */
 
@@ -2715,7 +2724,9 @@ function cardObjetivoV2(m,q,o){
    +(aberto?'−':'+')+'</button></div>';
 
   h+='<div class="man-obj-b"><span style="color:'+cor+'">'+rotB+'</span>'
-   +(nInd?'<span class="mo-qtd">'+nInd+' indicador'+(nInd>1?'es':'')+'</span>':'')+'</div>';
+   +(nInd?'<span class="mo-qtd">'+nInd+' indicador'+(nInd>1?'es':'')+'</span>':'')
+   +(podeCadastrar()?'<button class="mo-ed" data-editobj="'+esc(o.id)+'" title="Editar objetivo e pilar">✎</button>':'')
+   +'</div>';
 
   if(aberto){
     h+='<div class="mo-aberto">';
@@ -2825,90 +2836,87 @@ function salvarQuadrante(num){
    O painel é posicionado na bissetriz do setor, a uma distância que
    garante que os cantos fiquem dentro do círculo. */
 function mandalaGrande(m){
-  /* posição vem do NÚMERO do quadrante, como no documento:
-     1 topo-esq · 4 topo-dir · 2 baixo-dir · 3 baixo-esq */
-  var ANG_POR_NUM={1:270, 4:0, 2:90, 3:180};
-  var W=900,H=900,cx=450,cy=450,R=334,r0=109;
+  /* posição pelo NÚMERO, como no documento: 1 topo-dir · 2 baixo-dir · 3 baixo-esq · 4 topo-esq */
+  /* polar: 0=topo, 90=direita, 180=baixo, 270=esquerda. O setor vai de a0 a a0+90.
+     Oficial: 1 verde topo-DIR (0) · 4 laranja topo-ESQ (270) · 2 roxo baixo-DIR (90) · 3 azul baixo-ESQ (180) */
+  var A0={1:0, 4:270, 2:90, 3:180};
+  var W=1000,H=1000,cx=500,cy=500,R=430;
+  var rMarg=R*0.90, rAE=R*0.86, rAI=R*0.76, rCI=R*0.245;
   var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg-2" role="img" aria-label="Mandala estratégica">';
-  s+='<defs>';
-  s+='<radialGradient id="mc2"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef6f1"/></radialGradient>';
-  m.quadrantes.forEach(function(q,ix){
-    s+='<linearGradient id="gg'+ix+'" x1="0" y1="0" x2=".7" y2="1">'
-     +'<stop offset="0%" stop-color="'+q.cor+'"/><stop offset="100%" stop-color="'+escurecer(q.cor,12)+'"/></linearGradient>';
-  });
-  s+='</defs>';
+  s+='<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">'
+   +'<feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-opacity=".14"/></filter></defs>';
 
   m.quadrantes.forEach(function(q,ix){
-    var a0=ANG_POR_NUM[q.num];
-    if(a0===undefined)a0=[270,0,90,180][ix];
+    var num=q.num||(ix+1);
+    var cor=q.cor||MAN_CORES[num]||'#1C904F';
+    var tinta=MAN_TINT[num]||'#EFEFEF';
+    var a0=(A0[num]!==undefined)?A0[num]:[270,180,90,0][ix];
     var a1=a0+90, meio=a0+45;
-    var pI=polar(cx,cy,r0,a0),pO=polar(cx,cy,R,a0);
-    var pI2=polar(cx,cy,r0,a1),pO2=polar(cx,cy,R,a1);
-    var d='M'+pO.x+' '+pO.y+' A'+R+' '+R+' 0 0 1 '+pO2.x+' '+pO2.y
-        +' L'+pI2.x+' '+pI2.y+' A'+r0+' '+r0+' 0 0 0 '+pI.x+' '+pI.y+' Z';
-    s+='<path data-quad-path="'+ix+'" d="'+d+'" fill="url(#gg'+ix+')" stroke="#ffffff" stroke-width="3.5"/>';
 
-    /* --- painel dentro do setor --- */
-    var n=q.objetivos.length;
-    var LARG=246, ALT_LINHA=29, ALT_NOME=31;
-    var altTotal=ALT_NOME+n*ALT_LINHA;
-    var centro=polar(cx,cy,221,meio);
-    var x0=Math.round(centro.x-LARG/2), y0=Math.round(centro.y-altTotal/2);
+    s+='<path data-quad-path="'+num+'" d="'+setorPath(cx,cy,rCI,rAI,a0,a1)
+     +'" fill="'+tinta+'" stroke="#ffffff" stroke-width="2.5"/>';
+    s+='<path d="'+setorPath(cx,cy,rAI,rAE,a0,a1)
+     +'" fill="'+cor+'" stroke="#ffffff" stroke-width="2.5"/>';
 
-    /* nome do quadrante, na primeira linha do painel */
-    var linhas=quebraTexto(q.curto||q.nome,26,2);
-    var eTopo=(a0===270||a0===0);
-    s+='<g data-quadedit="'+q.num+'" style="cursor:pointer"><title>'+esc(q.nome)+'</title>';
-    if(eTopo){
-      linhas.forEach(function(l,k){
-        s+='<text x="'+x0+'" y="'+(y0+13+k*13)+'" fill="#fff" font-size="12.6" font-weight="800" '
-         +'text-anchor="start" letter-spacing=".01em">'+esc(l.toUpperCase())+'</text>';
+    if(q.foco){
+      s+=arcoTexto(cx,cy,(rAI+rAE)/2-0.5,a0+5,a1-5,q.foco,'#ffffff',11.2,700);
+      /* o nome do quadrante vai no corpo, em até 2 linhas curvas */
+      var ln=quebraTexto((q.curto||q.nome).toUpperCase(),34,2);
+      ln.forEach(function(l,k){
+        s+=arcoTexto(cx,cy,rAI-13-k*11,a0+5,a1-5,l,'#25333C',8.8,800);
       });
     } else {
-      var yNomeFim=y0+altTotal;
-      linhas.forEach(function(l,k){
-        s+='<text x="'+x0+'" y="'+(yNomeFim-2-(linhas.length-1-k)*13)+'" fill="#fff" font-size="12.6" '
-         +'font-weight="800" text-anchor="start" letter-spacing=".01em">'+esc(l.toUpperCase())+'</text>';
+      var ln2=quebraTexto((q.curto||q.nome).toUpperCase(),34,3);
+      var linhas=ln2.length;
+      ln2.forEach(function(l,k){
+        var rr=(rAI+rAE)/2-1+(k-(linhas-1)/2)*10.5;
+        s+=arcoTexto(cx,cy,rr,a0+4,a1-4,l,'#ffffff',10.6,800);
       });
     }
-    s+='</g>';
 
-    /* objetivos */
-    var yObjIni = eTopo ? (y0+ALT_NOME+8) : (y0+8);
+    /* selo do número: dentro do corpo do setor, logo abaixo do anel */
+    var pn=polar(cx,cy,rAI-(q.foco?44:24),meio);
+    s+='<circle cx="'+pn.x+'" cy="'+pn.y+'" r="13" fill="#ffffff" filter="url(#sombra)"/>';
+    s+='<text x="'+pn.x+'" y="'+(pn.y+1)+'" fill="'+cor+'" font-size="14" font-weight="800" '
+     +'text-anchor="middle" dominant-baseline="middle">'+num+'</text>';
+
+    var n=q.objetivos.length;
+    var largQ=206;
+    var altL=Math.min(38,(rAI-rCI-56)/Math.max(n,1));
+    var base=(rCI+rAI)/2+(q.foco?14:8);
+    var ctr=polar(cx,cy,base,meio);
+    var x0=Math.round(ctr.x-largQ/2), y0=Math.round(ctr.y-(n*altL)/2);
+
     q.objetivos.forEach(function(o,k){
-      var dd=objDesempenho(m,o);
-      var y = yObjIni + k*ALT_LINHA;
-      var corPonto=dd.estado==='ok'?'#ffffff':dd.estado==='risco'?'#e9fff2':
-                   dd.estado==='fora'?'#ffd9d6':dd.estado==='semDado'?'#e3ebe6':'#d3dfd8';
-      s+='<g class="mo-linha" data-objm="'+esc(o.id)+'" style="cursor:pointer">';
-      s+='<rect x="'+x0+'" y="'+(y-12)+'" width="'+LARG+'" height="'+(ALT_LINHA-5)+'" '
-       +'fill="#ffffff" fill-opacity=".10" rx="5"/>';
-      s+='<circle cx="'+(x0+12)+'" cy="'+(y-2)+'" r="9" fill="#fff" fill-opacity=".95"/>';
-      s+='<text x="'+(x0+12)+'" y="'+(y-1.5)+'" fill="'+escurecer(q.cor,28)+'" font-size="7.9" '
-       +'font-weight="800" text-anchor="middle" dominant-baseline="middle">'+o.num+'</text>';
-      var txt=quebraTexto(o.nome,27,2);
+      var y=y0+k*altL;
+      s+='<g class="mo-linha" data-objm="'+esc(o.id)+'" data-mid="'+esc(m.id)+'" style="cursor:pointer">';
+      s+='<circle cx="'+(x0+7)+'" cy="'+(y+5)+'" r="7.4" fill="'+cor+'"/>';
+      s+='<text x="'+(x0+7)+'" y="'+(y+6)+'" fill="#ffffff" font-size="6.4" font-weight="800" '
+       +'text-anchor="middle" dominant-baseline="middle">'+esc(o.num)+'</text>';
+      var txt=quebraTexto(o.nome,31,3);
       txt.forEach(function(l,li){
-        s+='<text x="'+(x0+27)+'" y="'+(y-5+li*9.4)+'" fill="#fff" font-size="8.2" font-weight="600" '
-         +'text-anchor="start" opacity=".97">'+esc(l)+'</text>';
+        s+='<text x="'+(x0+19)+'" y="'+(y+2+li*8.4)+'" fill="#2C3A44" font-size="7.8" '
+         +'font-weight="500" text-anchor="start">'+esc(l)+'</text>';
       });
-      s+='<circle cx="'+(x0+LARG-9)+'" cy="'+(y-2)+'" r="3.2" fill="'+corPonto+'" fill-opacity=".92"/>';
       s+='</g>';
     });
   });
 
-  /* centro */
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r0+'" fill="url(#mc2)" stroke="#fff" stroke-width="4"/>';
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-11)+'" fill="none" stroke="#d3e6da" stroke-width="1" stroke-dasharray="3 4"/>';
-  s+='<text x="'+cx+'" y="'+(cy-13)+'" fill="#245c37" font-size="16.5" font-weight="800" text-anchor="middle" letter-spacing=".09em">RESULTADO</text>';
-  s+='<text x="'+cx+'" y="'+(cy+9)+'" fill="#245c37" font-size="16.5" font-weight="800" text-anchor="middle" letter-spacing=".09em">CLIENTE</text>';
-  s+='<line x1="'+(cx-36)+'" y1="'+(cy+25)+'" x2="'+(cx+36)+'" y2="'+(cy+25)+'" stroke="#bcd6c4" stroke-width="1"/>';
-  s+='<text x="'+cx+'" y="'+(cy+46)+'" fill="#7d9a88" font-size="11" text-anchor="middle" letter-spacing=".22em">VALOR</text>';
+  [0,90,180,270].forEach(function(a){
+    var p1=polar(cx,cy,rCI,a),p2=polar(cx,cy,rMarg,a);
+    s+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="#ffffff" stroke-width="3"/>';
+  });
+
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rCI+'" fill="#ffffff" filter="url(#sombra)"/>';
+  var c=(m.centro&&m.centro.length)?m.centro:['RESULTADO','CLIENTE','VALOR'];
+  s+='<text x="'+cx+'" y="'+(cy-13)+'" fill="#4A5A63" font-size="14" font-weight="600" '
+   +'text-anchor="middle" letter-spacing=".15em">'+esc(c[0]||'RESULTADO')+'</text>';
+  s+='<text x="'+cx+'" y="'+(cy+11)+'" fill="#1B2C38" font-size="24" font-weight="800" '
+   +'text-anchor="middle" letter-spacing=".05em">'+esc(c[1]||'CLIENTE')+'</text>';
+  s+='<text x="'+cx+'" y="'+(cy+33)+'" fill="#4A5A63" font-size="14" font-weight="600" '
+   +'text-anchor="middle" letter-spacing=".15em">'+esc(c[2]||'VALOR')+'</text>';
   return s+'</svg>';
 }
-
-/* ================= PLANEJAMENTO 2027 — por unidade e por gestor ================= */
-var P27_U='todas';      /* unidade em foco */
-var P27_G='';           /* gestor em foco */
 
 function unidadesP27(){
   var out=[];
@@ -3071,6 +3079,152 @@ function tabelaGestores27(unid){
     h+='<td class="c"><b>'+g.total+'</b></td></tr>';
   });
   return h+'</tbody></table>';
+}
+
+
+/* ---- peças do desenho oficial ---- */
+var MAN_CORES={1:'#1C904F',2:'#6E3FBF',3:'#1D81CF',4:'#E5921C'};
+var MAN_TINT={1:'#E7F4EB',2:'#F1EAFA',3:'#E9F7FF',4:'#FCF4DF'};
+
+/* largura real do texto, medida no canvas com a mesma fonte da tela */
+var _cvM=null;
+function larguraTexto(txt,tam,peso){
+  try{
+    if(!_cvM)_cvM=document.createElement('canvas').getContext('2d');
+    var fam=(getComputedStyle(document.body).fontFamily)||'sans-serif';
+    _cvM.font=(peso||700)+' '+tam+'px '+fam;
+    return _cvM.measureText(String(txt||'')).width;
+  }catch(e){return String(txt||'').length*tam*0.6}
+}
+var ARCO_ID=0;
+function setorPath(cx,cy,r0,r1,a0,a1){
+  var p0=polar(cx,cy,r1,a0),p1=polar(cx,cy,r1,a1);
+  var p2=polar(cx,cy,r0,a1),p3=polar(cx,cy,r0,a0);
+  return 'M'+p0.x+' '+p0.y+' A'+r1+' '+r1+' 0 0 1 '+p1.x+' '+p1.y
+       +' L'+p2.x+' '+p2.y+' A'+r0+' '+r0+' 0 0 0 '+p3.x+' '+p3.y+' Z';
+}
+/* texto acompanhando o arco, sempre na leitura (não de cabeça para baixo) */
+function arcoTexto(cx,cy,r,a0,a1,texto,cor,tam,peso){
+  ARCO_ID++;
+  var id='at'+ARCO_ID;
+  var meio=(a0+a1)/2, inv=(meio>90&&meio<270);
+  var comp=Math.abs(a1-a0)*Math.PI/180*r;
+  var t=tam||12;
+  var alvo=comp*0.93;
+  /* mede o texto de verdade (canvas), não por estimativa: é o que garante
+     que o título não seja cortado nas pontas do arco */
+  var w=larguraTexto(texto,t,peso);
+  if(w>alvo&&w>0)t=Math.max(5.8,t*alvo/w);
+  else if(w<alvo*0.72&&w>0)t=Math.min(t*1.35,t*alvo/w*0.96);
+  var ini=polar(cx,cy,r,inv?a1:a0), fim=polar(cx,cy,r,inv?a0:a1);
+  return '<path id="'+id+'" d="M'+ini.x+' '+ini.y+' A'+r+' '+r+' 0 0 '+(inv?0:1)+' '
+   +fim.x+' '+fim.y+'" fill="none"/>'
+   +'<text fill="'+cor+'" font-size="'+t.toFixed(1)+'" font-weight="'+peso+'" letter-spacing=".02em">'
+   +'<textPath href="#'+id+'" startOffset="50%" text-anchor="middle">'+esc(texto)+'</textPath></text>';
+}
+
+/* ============ edição de objetivo, pilar e centro ============ */
+function editarObjetivoMandala(oid){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var q=null,o=null;
+  m.quadrantes.forEach(function(qq){qq.objetivos.forEach(function(oo){
+    if(oo.id===oid){q=qq;o=oo}})});
+  if(!o)return;
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow" style="color:'+q.cor+'">Quadrante '+q.num+'</div>'
+   +'<h2>Editar objetivo</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">O texto vai para a mandala e para todo lugar que a usa.</div></div>';
+  h+='<div class="sb">';
+  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px">Número</label>'
+   +'<input id="eo_num" value="'+esc(o.num)+'" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-family:var(--f);font-size:12px;outline:0">';
+  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 5px">Objetivo estratégico</label>'
+   +'<textarea id="eo_nome" rows="4" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-family:var(--f);font-size:12.5px;line-height:1.5;outline:0">'
+   +esc(o.nome)+'</textarea>';
+  /* pilar (perspectiva) */
+  var pil=o.pilar||'';
+  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 5px">Pilar / perspectiva</label>'
+   +'<div class="fb-pills" id="eo_pil" style="flex-wrap:wrap">';
+  [['fin','Financeiro'],['mer','Mercado'],['pro','Processos'],['pes','Pessoas']].forEach(function(p){
+    h+='<button class="fbp '+(pil===p[0]?'on':'')+'" data-pilsel="'+p[0]+'">'+p[1]+'</button>';
+  });
+  h+='</div>';
+  h+='<button class="btn pri" data-salvarobj="'+esc(oid)+'" style="width:100%;justify-content:center;margin-top:12px">Salvar objetivo</button>';
+  h+='</div>';
+  abre(h);
+  PIL_SEL=pil;
+}
+var PIL_SEL='';
+function salvarObjetivoMandala(oid){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var corpo={num:val('eo_num'),nome:val('eo_nome'),pilar:PIL_SEL};
+  api('PUT','/api/mandala/'+m.id+'/objetivo/'+encodeURIComponent(oid),corpo,function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não gravou');return}
+    aviso('Objetivo salvo');
+    manCarregar(function(){fecha();render()});
+  });
+}
+function editarCentroMandala(){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var c=m.centro||['RESULTADO','CLIENTE','VALOR'];
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Centro da mandala</div>'
+   +'<h2>As três palavras do centro</h2></div><div class="sb">';
+  ['Linha de cima','Palavra do meio','Linha de baixo'].forEach(function(rot,i){
+    h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:'+(i?'10px':'0')+' 0 5px">'+rot+'</label>'
+     +'<input id="ec'+i+'" value="'+esc(c[i]||'')+'" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-family:var(--f);font-size:12px;outline:0">';
+  });
+  h+='<button class="btn pri" data-salvarcentro="1" style="width:100%;justify-content:center;margin-top:12px">Salvar</button></div>';
+  abre(h);
+}
+function salvarCentroMandala(){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  api('PUT','/api/mandala/'+m.id+'/centro',{centro:[val('ec0'),val('ec1'),val('ec2')]},function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não gravou');return}
+    aviso('Centro salvo'); manCarregar(function(){fecha();render()});
+  });
+}
+
+/* edita os 4 títulos dos quadrantes de uma vez */
+function editarQuadrantesMandala(){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">'+esc(m.nome)+'</div>'
+   +'<h2>Títulos dos quadrantes</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'
+   +'O nome completo e o nome curto que aparece no anel.</div></div><div class="sb">';
+  m.quadrantes.forEach(function(q){
+    h+='<div style="border:1px solid var(--line);border-radius:8px;padding:10px 11px;margin-bottom:9px">'
+     +'<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px">'
+     +'<span style="width:16px;height:16px;border-radius:50%;background:'+q.cor+';color:#fff;'
+     +'font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center">'+q.num+'</span>'
+     +'<b style="font-size:11.5px">Quadrante '+q.num+'</b></div>'
+     +'<label style="display:block;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Nome completo</label>'
+     +'<textarea id="qt'+q.num+'_nome" rows="2" style="width:100%;border:1px solid var(--line);border-radius:6px;'
+     +'padding:7px 9px;font-family:var(--f);font-size:11.5px;line-height:1.4;outline:0">'+esc(q.nome)+'</textarea>'
+     +'<label style="display:block;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:7px 0 4px">Nome curto (no anel)</label>'
+     +'<input id="qt'+q.num+'_curto" value="'+esc(q.curto||'')+'" style="width:100%;border:1px solid var(--line);'
+     +'border-radius:6px;padding:6px 9px;font-family:var(--f);font-size:11.5px;outline:0">'
+     +'</div>';
+  });
+  h+='<button class="btn pri" data-salvartodosq="1" style="width:100%;justify-content:center">Salvar os 4 títulos</button>';
+  h+='</div>';
+  abre(h);
+}
+function salvarTodosQuadrantes(){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var fila=[];
+  m.quadrantes.forEach(function(q){
+    fila.push({num:q.num,nome:val('qt'+q.num+'_nome'),curto:val('qt'+q.num+'_curto')});
+  });
+  var i=0;
+  function passo(){
+    if(i>=fila.length){aviso('Títulos salvos');manCarregar(function(){fecha();render()});return}
+    var q=fila[i++];
+    api('PUT','/api/mandala/'+m.id+'/texto',
+      {quadrante:q.num,nome:q.nome,curto:q.curto},function(ok,j){
+        if(!ok){aviso((j&&j.erro)||'não gravou');return}
+        passo();
+      });
+  }
+  passo();
 }
 
 function polar(cx,cy,r,graus){
@@ -3369,6 +3523,14 @@ document.addEventListener('click',function(e){
   var em=t.closest('[data-emp]');if(em){SES.empresa=em.dataset.emp;MAN_SEL=null;sav();render();return}
   var ms=t.closest('[data-mansel]');if(ms){MAN_SEL=ms.dataset.mansel;render();return}
   var me=t.closest('[data-mandaedit]');if(me){editarTextoMandala(me.dataset.mandaedit);return}
+  var eo=t.closest('[data-editobj]');if(eo){editarObjetivoMandala(eo.dataset.editobj);return}
+  var so=t.closest('[data-salvarobj]');if(so){salvarObjetivoMandala(so.dataset.salvarobj);return}
+  var ce=t.closest('[data-editcentro]');if(ce){editarCentroMandala();return}
+  var eqd=t.closest('[data-editquadrantes]');if(eqd){editarQuadrantesMandala();return}
+  var stq=t.closest('[data-salvartodosq]');if(stq){salvarTodosQuadrantes();return}
+  var sc=t.closest('[data-salvarcentro]');if(sc){salvarCentroMandala();return}
+  var ps=t.closest('[data-pilsel]');if(ps){PIL_SEL=ps.dataset.pilsel;
+    $$('#eo_pil button').forEach(function(b){b.classList.toggle('on',b.dataset.pilsel===PIL_SEL)});return}
   var smt=t.closest('[data-salvarmt]');if(smt){salvarTextoMandala(smt.dataset.salvarmt);return}
   var eq=t.closest('[data-quadedit]');if(eq){editarQuadranteMandala(eq.dataset.quadedit);return}
   var sq=t.closest('[data-salvarq]');if(sq){salvarQuadrante(sq.dataset.salvarq);return}

@@ -41,6 +41,15 @@ MAPA_OBJETIVO = {
     'scc-42': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
     'scc-43': ['ATRAIR E RETER TALENTOS'],
     'scc-44': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+    # Mandala RADIOS
+    'radios-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
+    'radios-12': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'radios-21': ['SUSTENTABILIDADE DO NEGÓCIO', 'MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
+    'radios-22': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS', 'RENTABILIDADE'],
+    'radios-31': ['ENTREGAS DE QUALIDADE'],
+    'radios-32': ['ENTREGAS DE QUALIDADE', 'AUMENTAR FATURAMENTO'],
+    'radios-41': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
+    'radios-42': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
     # Mandala DITEC
     'ditec-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
     'ditec-12': ['ENTREGAS DE QUALIDADE'],
@@ -65,6 +74,10 @@ PILAR_OBJETIVO = {
     'ditec-21': 'pro',
     'ditec-31': 'mer', 'ditec-32': 'mer',
     'ditec-41': 'pes', 'ditec-42': 'pes', 'ditec-43': 'pes',
+    'radios-11': 'fin', 'radios-12': 'fin',
+    'radios-21': 'pro', 'radios-22': 'pro',
+    'radios-31': 'mer', 'radios-32': 'mer',
+    'radios-41': 'pes', 'radios-42': 'pes',
 }
 
 
@@ -78,159 +91,138 @@ PILAR_OBJETIVO = {
     'ditec-21': 'pro',
     'ditec-31': 'mer', 'ditec-32': 'mer',
     'ditec-41': 'pes', 'ditec-42': 'pes', 'ditec-43': 'pes',
+    'radios-11': 'fin', 'radios-12': 'fin',
+    'radios-21': 'pro', 'radios-22': 'pro',
+    'radios-31': 'mer', 'radios-32': 'mer',
+    'radios-41': 'pes', 'radios-42': 'pes',
 }
 
 # ---------------------------------------------------------------- mandalas
+# cores oficiais medidas nas imagens
+VERDE='#1C904F'; ROXO='#6E3FBF'; AZUL='#1D81CF'; LARANJA='#E5921C'
+VALORES=['Família','Credibilidade','Empreendedorismo','Responsabilidade social e ambiental',
+         'Comprometimento','Ética','Excelência','Pessoas','Entender para atender']
+
 MANDALA_SCC = {
-    'id': 'scc', 'versao_estrutura': '2027-1', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
+    'id': 'scc', 'versao_estrutura': '2027-3', 'nome': 'Mandala SCC Serra',
+    'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
     'subtitulo': 'Diretrizes da Holding SCC alinhadas à Mandala Estratégica',
-    'missao': 'Encantar famílias e organizações com mídia de credibilidade, '
-              'desenvolvendo conteúdo e negócios inovadores, contribuindo para uma '
-              'sociedade melhor.',
-    'visao': 'Ser o principal ecossistema de comunicação da Serra Catarinense e '
-             'referência em tecnologia para missão crítica.',
-    'valores': ['Família', 'Credibilidade', 'Empreendedorismo',
-                'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
-                'Excelência', 'Pessoas', 'Entender para atender'],
+    'centro': ['RESULTADO', 'CLIENTE', 'VALOR'],
+    'missao': 'Encantar famílias e organizações com mídia de credibilidade, desenvolvendo '
+              'conteúdo e negócios inovadores, contribuindo para uma sociedade melhor.',
+    'visao': 'Ser o principal ecossistema de comunicação da Serra Catarinense e referência '
+             'em tecnologia para missão crítica.',
+    'valores': VALORES,
+    'orgaos': ['CORPORATE', 'TECNOLOGIA', 'NOVOS NEGÓCIOS', 'GESTÃO INTEGRADA'],
     'quadrantes': [
-        {'num': 1, 'nome': 'Crescer com Inovação e Sustentabilidade, Rentabilidade',
-         'curto': 'Crescer com Inovação e Sustentabilidade', 'cor': '#2f9e5a', 'lado': 'tr',
-         'objetivos': [
-             {'num': '1.1', 'nome': 'Expandir negócios e fontes de receita',
-              'fcs': [
-                  {'nome': 'Carteira de anunciantes ativa', 'meta': 'Renovação acima de 85%'},
-                  {'nome': 'Produtos integrados vendidos', 'meta': '40% da receita em pacotes'},
-              ]},
-             {'num': '1.2', 'nome': 'Desenvolver novos produtos, serviços e soluções',
-              'fcs': [
-                  {'nome': 'Novas linhas de receita', 'meta': '3 frentes novas no ano'},
-                  {'nome': 'Margem das novas frentes', 'meta': 'Acima de 30%'},
-              ]},
-             {'num': '1.3', 'nome': 'Identificar e aproveitar novas oportunidades de mercado',
-              'fcs': [
-                  {'nome': 'Oportunidades mapeadas', 'meta': '1 por trimestre'},
-                  {'nome': 'Receita de novas oportunidades', 'meta': '10% do total'},
-              ]},
-         ]},
+        {'num': 1, 'nome': 'Crescer com Sustentabilidade, Inovação e Rentabilidade',
+         'curto': 'Crescer com Sustentabilidade, Inovação e Rentabilidade',
+         'cor': VERDE, 'objetivos': [
+            {'num': '1.1', 'nome': 'Expandir negócios e fontes de receita.'},
+            {'num': '1.2', 'nome': 'Desenvolver novos produtos, serviços e soluções.'},
+            {'num': '1.3', 'nome': 'Identificar e aproveitar novas oportunidades de mercado.'},
+        ]},
         {'num': 2, 'nome': 'Excelência na Gestão', 'curto': 'Excelência na Gestão',
-         'cor': '#7b4fa8', 'lado': 'br',
-         'objetivos': [
-             {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável no médio e longo prazo',
-              'fcs': [
-                  {'nome': 'Processos mapeados e padronizados', 'meta': '100% dos críticos'},
-                  {'nome': 'Custo por processo', 'meta': 'Redução de 10%'},
-              ]},
-             {'num': '2.2', 'nome': 'Fortalecer a gestão orientada a resultados',
-              'fcs': [
-                  {'nome': 'Indicadores atualizados no prazo', 'meta': '95% até o dia 5'},
-                  {'nome': 'Reunião de resultado realizada', 'meta': '12 de 12'},
-              ]},
-         ]},
+         'cor': ROXO, 'objetivos': [
+            {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável no médio e longo prazo.'},
+            {'num': '2.2', 'nome': 'Fortalecer a gestão orientada a resultados.'},
+        ]},
         {'num': 3, 'nome': 'Aumentar o Número de Utilizadores dos Produtos Novos e Atuais',
-         'curto': 'Aumentar Utilizadores dos Produtos', 'cor': '#2f6fa8', 'lado': 'bl',
-         'objetivos': [
-             {'num': '3.1', 'nome': 'Aumentar o número de utilizadores seja com audiência nas nossas plataformas ou usuários dos nossos serviços',
-              'fcs': [
-                  {'nome': 'Audiência digital', 'meta': '+25% no ano'},
-                  {'nome': 'Tempo médio de escuta', 'meta': 'Acima de 45 min'},
-              ]},
-             {'num': '3.2', 'nome': 'Criar e desenvolver novos produtos e serviços',
-              'fcs': [
-                  {'nome': 'Produtos lançados no ano', 'meta': '4 lançamentos'},
-                  {'nome': 'Adoção dos novos produtos', 'meta': 'Meta por produto'},
-              ]},
-             {'num': '3.3', 'nome': 'Entregar produtos com credibilidade, rentabilidade e relevância',
-              'fcs': [
-                  {'nome': 'Conteúdo local produzido', 'meta': 'Mínimo 6 matérias por dia'},
-                  {'nome': 'Prêmios e reconhecimentos', 'meta': '2 no ano'},
-              ]},
-         ]},
+         'curto': 'Aumentar o Número de Utilizadores dos Produtos Novos e Atuais',
+         'cor': AZUL, 'objetivos': [
+            {'num': '3.1', 'nome': 'Aumentar o número de utilizadores seja com audiência nas nossas plataformas ou usuários dos nossos serviços.'},
+            {'num': '3.2', 'nome': 'Criar e desenvolver novos produtos e serviços.'},
+            {'num': '3.3', 'nome': 'Entregar produtos com credibilidade, rentabilidade e relevância.'},
+        ]},
         {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
-         'curto': 'Atrair e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
-         'objetivos': [
-             {'num': '4.1', 'nome': 'Desenvolver competências e promover a cultura',
-              'fcs': [
-                  {'nome': 'Plano de desenvolvimento por pessoa', 'meta': '100% do time'},
-                  {'nome': 'Horas de treinamento por pessoa', 'meta': '20h no ano'},
-              ]},
-             {'num': '4.2', 'nome': 'Fortalecer a cultura de excelência e engajamento dos times',
-              'fcs': [
-                  {'nome': 'Pesquisa de clima', 'meta': 'Acima de 80 pontos'},
-                  {'nome': 'Ações de cultura realizadas', 'meta': '4 no ano'},
-              ]},
-             {'num': '4.3', 'nome': 'Fortalecer práticas de desenvolvimento e retenção de talentos',
-              'fcs': [
-                  {'nome': 'Turnover voluntário', 'meta': 'Abaixo de 12% ao ano'},
-                  {'nome': 'Promoções internas', 'meta': '5 no ano'},
-              ]},
-             {'num': '4.4', 'nome': 'Promover um ambiente de colaboração e desenvolvimento contínuo',
-              'fcs': [
-                  {'nome': 'Avaliações de desempenho', 'meta': '100% do time'},
-                  {'nome': 'Clima por área', 'meta': 'Acima de 75 pontos'},
-              ]},
-         ]},
+         'curto': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
+         'cor': LARANJA, 'objetivos': [
+            {'num': '4.1', 'nome': 'Desenvolver competências e promover a cultura.'},
+            {'num': '4.2', 'nome': 'Fortalecer a cultura de excelência e engajamento dos times.'},
+            {'num': '4.3', 'nome': 'Fortalecer práticas de desenvolvimento e retenção de talentos.'},
+            {'num': '4.4', 'nome': 'Promover um ambiente de colaboração e desenvolvimento contínuo.'},
+        ]},
+    ],
+}
+
+MANDALA_RADIOS = {
+    'id': 'radios', 'versao_estrutura': '2027-3', 'nome': 'Mandala Rádios',
+    'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
+    'subtitulo': 'Diretrizes do SCC Serra alinhadas à Mandala Estratégica',
+    'centro': ['RESULTADO', 'CLIENTE', 'VALOR'],
+    'missao': 'Informar com responsabilidade e credibilidade, gerar entretenimento, conexão '
+              'na sociedade onde atua e resultado ao cliente anunciante.',
+    'visao': 'Ser o maior e melhor ecossistema de comunicação da Serra Catarinense e '
+             'referência entre os ecossistemas regionais do Brasil.',
+    'valores': VALORES,
+    'quadrantes': [
+        {'num': 1, 'nome': 'Crescer em Vendas e Faturamento com Sustentabilidade',
+         'curto': 'Crescer em Vendas e Faturamento com Sustentabilidade',
+         'foco': '★ FOCO  Crescimento · Vendas · Faturamento · Rentabilidade',
+         'cor': VERDE, 'objetivos': [
+            {'num': '1.1', 'nome': 'Crescer o faturamento anual em relação ao ano anterior.'},
+            {'num': '1.2', 'nome': 'Desenvolver novas oportunidades de crescimento com rentabilidade do SCC SERRA.'},
+        ]},
+        {'num': 2, 'nome': 'Excelência na Gestão', 'curto': 'Excelência na Gestão',
+         'foco': '★ FOCO  Eficiência · Processos · Custos · Gestão · Resultados',
+         'cor': ROXO, 'objetivos': [
+            {'num': '2.1', 'nome': 'Otimizar processos e recursos de forma sustentável a médio e longo prazo.'},
+            {'num': '2.2', 'nome': 'Fortalecer a gestão por metas e indicadores com foco em eficiência e rentabilidade do SCC SERRA.'},
+        ]},
+        {'num': 3, 'nome': 'Fortalecer a Marca e a Audiência com Credibilidade',
+         'curto': 'Fortalecer a Marca e a Audiência com Credibilidade',
+         'foco': '★ FOCO  Audiência · Credibilidade · Conteúdo · Marca · Alcance · Engajamento',
+         'cor': AZUL, 'objetivos': [
+            {'num': '3.1', 'nome': 'Produzir conteúdo relevante e de qualidade fortalecendo a credibilidade e a confiança.'},
+            {'num': '3.2', 'nome': 'Ampliar a audiência e o engajamento multiplataforma.'},
+        ]},
+        {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
+         'curto': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
+         'foco': '★ FOCO  Pessoas · Desenvolvimento · Capacitação · Cultura · Engajamento · Talentos',
+         'cor': LARANJA, 'objetivos': [
+            {'num': '4.1', 'nome': 'Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos.'},
+            {'num': '4.2', 'nome': 'Fortalecer a cultura de excelência e o engajamento das equipes.'},
+        ]},
     ],
 }
 
 MANDALA_DITEC = {
-    'id': 'ditec', 'versao_estrutura': '2027-1', 'nome': 'Mandala DITEC', 'empresas': ['DTL'],
+    'id': 'ditec', 'versao_estrutura': '2027-3', 'nome': 'Mandala DITEC',
+    'empresas': ['DTL'],
     'subtitulo': 'Diretrizes da DITEC alinhadas à Mandala Estratégica',
+    'centro': ['RESULTADO', 'CLIENTE', 'VALOR'],
     'missao': 'Oferecer soluções tecnológicas confiáveis e acessíveis em comunicação, '
               'garantindo segurança, proteção e integração para pessoas e organizações, '
               'com inovação e credibilidade.',
     'visao': 'Ser a melhor empresa em soluções de comunicação crítica de voz e imagens na '
              'região sul do Brasil, expandindo nossos negócios com sustentabilidade, '
              'inovação e rentabilidade.',
-    'valores': ['Família', 'Credibilidade', 'Empreendedorismo',
-                'Responsabilidade social e ambiental', 'Comprometimento', 'Ética',
-                'Excelência', 'Pessoas', 'Entender para atender'],
+    'valores': VALORES,
     'quadrantes': [
         {'num': 1, 'nome': 'Crescer com Sustentabilidade', 'curto': 'Crescer com Sustentabilidade',
-         'cor': '#2f9e5a', 'lado': 'tr',
-         'objetivos': [
-             {'num': '1.1', 'nome': 'Posicionamento de marca e MKT',
-              'fcs': [{'nome': 'Reconhecimento de marca na região', 'meta': 'Acima de 60%'},
-                      {'nome': 'Leads qualificados por mês', 'meta': '30 por mês'}]},
-             {'num': '1.2', 'nome': 'Nosso cliente deve perceber valor agregado e qualidade dos nossos produtos e soluções',
-              'fcs': [{'nome': 'Pesquisa de satisfação', 'meta': 'Acima de 85 pontos'},
-                      {'nome': 'Reclamações procedentes', 'meta': 'Abaixo de 1%'}]},
-             {'num': '1.3', 'nome': 'Ter portfólio competitivo com produto escalável e rentável',
-              'fcs': [{'nome': 'Produtos com margem acima de 35%', 'meta': '3 produtos'},
-                      {'nome': 'Receita recorrente', 'meta': 'Acima de 50% do total'}]},
-             {'num': '1.4', 'nome': 'Desenvolver (manter) soluções integradas e inovadoras',
-              'fcs': [{'nome': 'Soluções integradas em operação', 'meta': '5 soluções'},
-                      {'nome': 'Tempo de implantação', 'meta': 'Abaixo de 15 dias'}]},
-         ]},
+         'cor': VERDE, 'objetivos': [
+            {'num': '1.1', 'nome': 'Posicionamento de marca e MKT.'},
+            {'num': '1.2', 'nome': 'Nosso cliente deve perceber valor agregado e qualidade dos nossos produtos e soluções.'},
+            {'num': '1.3', 'nome': 'Ter portfólio competitivo com produto escalável e rentável.'},
+            {'num': '1.4', 'nome': 'Desenvolver (manter) soluções integradas e inovadoras.'},
+        ]},
         {'num': 2, 'nome': 'Excelência na Gestão', 'curto': 'Excelência na Gestão',
-         'cor': '#7b4fa8', 'lado': 'br',
-         'objetivos': [
-             {'num': '2.1', 'nome': 'Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos',
-              'fcs': [{'nome': 'Processos críticos mapeados', 'meta': '100%'},
-                      {'nome': 'Horas de retrabalho', 'meta': 'Redução de 20%'}]},
-         ]},
+         'cor': ROXO, 'objetivos': [
+            {'num': '2.1', 'nome': 'Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos.'},
+        ]},
         {'num': 3, 'nome': 'Fidelizar e Expandir com Credibilidade e Rentabilidade',
-         'curto': 'Fidelizar e Expandir', 'cor': '#2f6fa8', 'lado': 'bl',
-         'objetivos': [
-             {'num': '3.1', 'nome': 'Ter estratégias para fidelização dos clientes atuais',
-              'fcs': [{'nome': 'Contratos renovados', 'meta': 'Acima de 90%'},
-                      {'nome': 'Clientes com mais de um serviço', 'meta': '40% da base'}]},
-             {'num': '3.2', 'nome': 'Ter estratégias de atração de novos clientes',
-              'fcs': [{'nome': 'Novos clientes por mês', 'meta': '8 por mês'},
-                      {'nome': 'Custo de aquisição', 'meta': 'Abaixo de R$ 800'}]},
-         ]},
+         'curto': 'Fidelizar e Expandir com Credibilidade e Rentabilidade',
+         'cor': AZUL, 'objetivos': [
+            {'num': '3.1', 'nome': 'Ter estratégias para fidelização dos clientes atuais.'},
+            {'num': '3.2', 'nome': 'Ter estratégias de atração de novos clientes.'},
+        ]},
         {'num': 4, 'nome': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
-         'curto': 'Atrair e Cuidar das Pessoas', 'cor': '#d97b20', 'lado': 'tl',
-         'objetivos': [
-             {'num': '4.1', 'nome': 'Manter e ampliar as iniciativas de sustentabilidade e responsabilidade social',
-              'fcs': [{'nome': 'Ações sociais realizadas', 'meta': '4 no ano'},
-                      {'nome': 'Meta ambiental cumprida', 'meta': '100%'}]},
-             {'num': '4.2', 'nome': 'Focar no desenvolvimento de competências, engajamento e retenção de talentos',
-              'fcs': [{'nome': 'Turnover', 'meta': 'Abaixo de 10%'},
-                      {'nome': 'Certificações técnicas', 'meta': '6 no ano'}]},
-             {'num': '4.3', 'nome': 'Fortalecer cultura, pertencimento e comunicação interna',
-              'fcs': [{'nome': 'Pesquisa de clima', 'meta': 'Acima de 85 pontos'},
-                      {'nome': 'Comunicação interna mensal', 'meta': '12 edições'}]},
-         ]},
+         'curto': 'Atrair, Desenvolver e Cuidar das Pessoas e Sociedade',
+         'cor': LARANJA, 'objetivos': [
+            {'num': '4.1', 'nome': 'Manter e ampliar as iniciativas de sustentabilidade e responsabilidade social.'},
+            {'num': '4.2', 'nome': 'Focar no desenvolvimento de competências, engajamento e retenção de talentos.'},
+            {'num': '4.3', 'nome': 'Fortalecer cultura, pertencimento e comunicação interna.'},
+        ]},
     ],
 }
 
@@ -287,7 +279,7 @@ def ligar(app, ctx):
                         f.setdefault('indicadores', [])
                         f.setdefault('por_empresa', {})
             return m
-        return {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_DITEC)]}
+        return {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_RADIOS), prep(MANDALA_DITEC)]}
 
     def migrar(d, semente):
         """Alinha a estrutura ao documento novo SEM perder o que foi feito:
@@ -323,8 +315,16 @@ def ligar(app, ctx):
                         antigos_fcs[o['id']] = fcs
                     else:
                         antigos_fcs.setdefault(o['id'], [])
-            # quadrantes e objetivos do documento (também só na primeira vez
-            # de cada estrutura, para não apagar o que o cliente editou)
+            # quadrantes e objetivos: SO na primeira vez de cada estrutura.
+            # Depois disso o texto e do cliente (nome do quadrante, titulo e
+            # numero do objetivo) e sobrescrever apagaria a edicao dele.
+            if not primeira:
+                for sq in sm['quadrantes']:
+                    for q in m.get('quadrantes') or []:
+                        if str(q.get('num')) == str(sq.get('num')) and q.get('cor') != sq.get('cor'):
+                            q['cor'] = sq.get('cor')
+                            mudou = True
+                continue
             novos_q = []
             for sq in sm['quadrantes']:
                 nq = json.loads(json.dumps(sq))
@@ -379,7 +379,7 @@ def ligar(app, ctx):
         return mudou
 
     def semear():
-        """Cria as duas mandalas com FCS e ids estáveis."""
+        """Cria as três mandalas com FCS e ids estáveis."""
         def prep(m):
             m = json.loads(json.dumps(m))
             for q in m['quadrantes']:
@@ -395,7 +395,8 @@ def ligar(app, ctx):
                         # de cada rádio são dela. Fica em f['por_empresa'][sigla].
                         f.setdefault('por_empresa', {})
             return m
-        d = {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_DITEC)], 'criado': agora()}
+        d = {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_RADIOS), prep(MANDALA_DITEC)],
+             'criado': agora()}
         for m in d['mandalas']:
             m['versao_estrutura'] = m.get('versao_estrutura') or '2027-1'
         gravar(d)
@@ -823,6 +824,53 @@ def ligar(app, ctx):
                             return jsonify({'fator': f['nome'], 'empresa': emp, 'plano': b})
         return erro('fator não encontrado', 404)
 
+
+
+    @app.route('/api/mandala/<mid>/objetivo/<oid>', methods=['PUT'])
+    def mandala_objetivo(mid, oid):
+        """Edita o texto de um objetivo (título, número e pilar) sem código."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        d = carregar()
+        m = next((x for x in d['mandalas'] if x['id'] == mid), None)
+        if not m:
+            return erro('mandala não encontrada', 404)
+        achou = None
+        for q in m['quadrantes']:
+            for o in q['objetivos']:
+                if o['id'] == oid:
+                    achou = o
+        if not achou:
+            return erro('objetivo não encontrado', 404)
+        for k in ('nome', 'num', 'pilar'):
+            if k in c:
+                achou[k] = str(c.get(k) or '').strip()
+        gravar(d)
+        return jsonify({'ok': True, 'objetivo': achou})
+
+    @app.route('/api/mandala/<mid>/centro', methods=['PUT'])
+    def mandala_centro(mid):
+        """Edita as três palavras do centro (RESULTADO / CLIENTE / VALOR)."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        d = carregar()
+        m = next((x for x in d['mandalas'] if x['id'] == mid), None)
+        if not m:
+            return erro('mandala não encontrada', 404)
+        if isinstance(c.get('centro'), list):
+            m['centro'] = [str(x) for x in c['centro']][:3]
+        if 'orgaos' in c and isinstance(c.get('orgaos'), list):
+            m['orgaos'] = [str(x) for x in c['orgaos']]
+        gravar(d)
+        return jsonify({'ok': True, 'mandala': m})
 
     @app.route('/api/mandala/<mid>/texto', methods=['PUT'])
     def mandala_texto(mid):
