@@ -477,7 +477,9 @@ h3{font-size:14px;font-weight:700;margin:0}
 .man-legenda span{width:7px!important;height:7px!important}
 
 /* lista de objetivos */
-.man-objs{display:flex;flex-direction:column;gap:8px}
+.man-objs{display:flex;flex-direction:column;gap:10px}
+/* duas colunas dentro do quadrante: 1.1 | 1.2, depois 2.1 | 2.2 */
+.mo-grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
 .man-obj{background:#fff;border:1px solid var(--line);border-radius:9px;
   border-left:3px solid var(--qc);padding:9px 13px;transition:.14s;min-width:0}
 .man-obj:hover{box-shadow:0 2px 9px rgba(30,70,45,.08)}
@@ -496,8 +498,9 @@ h3{font-size:14px;font-weight:700;margin:0}
 .mo-fl-i.aberto{background:#f8fbf9}
 .mo-fl-cab{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:6px;cursor:pointer}
 .mo-fl-cab:hover{background:#f4f8f6}
-.mo-fl-n{flex:1;min-width:0;font-size:11.5px;color:#3b4f45;line-height:1.3;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-fl-n{flex:1;min-width:0;font-size:11.5px;color:#3b4f45;line-height:1.28;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden}
 .mo-fl-num{font-size:11px;font-weight:800;flex:none;font-variant-numeric:tabular-nums}
 .mo-fl-sem{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
   color:#a8b6ae;flex:none}
@@ -507,6 +510,9 @@ h3{font-size:14px;font-weight:700;margin:0}
   .man-lado{flex-direction:row;gap:8px;flex-wrap:wrap}
   .man-lado>.man-bloco{flex:1;min-width:150px}
   .man-svg{width:100%;max-width:100%;height:auto}
+}
+@media(max-width:960px){
+  .mo-grupo{grid-template-columns:1fr}
 }
 @media(max-width:620px){
   .man-palco{padding:10px;border-radius:12px}
@@ -2915,9 +2921,14 @@ function viewMandala(){
 
   /* ---- objetivos em cartões, abaixo ---- */
   h+='<div class="sect"><h2>Objetivos e fatores críticos</h2><div class="rule"></div></div>';
+  /* um grupo por quadrante: 1.1 e 1.2 lado a lado, depois 2.1 e 2.2, e
+     assim por diante. Agrupar por quadrante evita que o 1.3 (que sobra
+     ímpar) faça par com o 2.1. */
   h+='<div class="man-objs">';
   m.quadrantes.forEach(function(q){
+    h+='<div class="mo-grupo">';
     q.objetivos.forEach(function(o){h+=cardObjetivoV2(m,q,o)});
+    h+='</div>';
   });
   h+='</div>';
   return h;
