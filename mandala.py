@@ -931,10 +931,13 @@ def ligar(app, ctx):
                 # só o primeiro: `efetivos` antigo era lido no lugar do novo e
                 # o mesmo indicador aparecia em vários objetivos (1.1 com 33 e
                 # o Setor 1 com 95). O plano de ação de cada FCS fica intacto.
-                for outro in fcs[1:]:
-                    outro['indicadores'] = []
-                    outro['efetivos'] = []
-                    for b2 in (outro.get('por_empresa') or {}).values():
+                # todo FCS do objetivo começa sem indicador; o primeiro recebe
+                # os do cadastro logo abaixo. Sem isso o mesmo indicador ficava
+                # em dois FCS do MESMO objetivo (2.1 com 5+5) e no vizinho.
+                for f_ in fcs:
+                    f_['indicadores'] = []
+                    f_.pop('efetivos', None)
+                    for b2 in (f_.get('por_empresa') or {}).values():
                         b2['indicadores'] = []
                 f.pop('efetivos', None)
                 for emp, cods in por_emp.items():
