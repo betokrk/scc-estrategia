@@ -949,7 +949,6 @@ function sav(){try{localStorage.setItem(LSK,JSON.stringify({u:SES.usuario.id,e:S
    Só existe o que está no cadastro: 2026 é medido; 2027 é o plano
    (meta existe, realizado ainda não). Nada é inventado. */
 var ANOS=[2026,2027];
-var ANO_META='';
 function anosDisponiveis(){
   var vistos={};
   DB.inds.forEach(function(i){if(i.ano)vistos[i.ano]=1});
@@ -3005,6 +3004,9 @@ function mandalaGrande(m){
    +'text-anchor="middle" letter-spacing=".15em">'+esc(c[2]||'VALOR')+'</text>';
   return s+'</svg>';
 }
+
+var P27_U='todas';      /* unidade em foco no Planejamento 2027 */
+var P27_G='';           /* gestor em foco */
 
 function unidadesP27(){
   var out=[];
