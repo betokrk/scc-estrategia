@@ -927,6 +927,14 @@ def ligar(app, ctx):
                 f = fcs[0]
                 f.setdefault('acoes', [])
                 f.setdefault('por_empresa', {})
+                # LIMPA os indicadores dos FCS antigos: eles repetiam o mesmo
+                # indicador em vários objetivos (1.1 com 42 e o setor com 122).
+                # O plano de ação de cada FCS continua intacto.
+                for outro in fcs[1:]:
+                    outro['indicadores'] = []
+                    outro['efetivos'] = []
+                    for b2 in (outro.get('por_empresa') or {}).values():
+                        b2['indicadores'] = []
                 for emp, cods in por_emp.items():
                     b = f['por_empresa'].setdefault(emp, {'indicadores': [], 'acoes': []})
                     b['indicadores'] = cods
