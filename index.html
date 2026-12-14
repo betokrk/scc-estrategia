@@ -1653,7 +1653,15 @@ function desempenhoObjetivo(m,o){
       return permitidas[i.div]||permitidas[grupoEmp(i.div)];
     });
   }
-  var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
+  /* UM indicador pode ter mais de uma linha em DB.inds (Gralha = Urubici,
+     Araucária = Massa): sem deduplicar, ele era contado duas vezes e o
+     setor mostrava 107 onde existem 81. */
+  var vistos={},inds=[];
+  DB.inds.forEach(function(i){
+    if(cods.indexOf(i.cod)<0)return;
+    if(vistos[i.cod])return;
+    vistos[i.cod]=1;inds.push(i);
+  });
   var ok=0,tot=0;
   inds.forEach(function(i){var p=calcPct(i,M);if(p==null)return;tot++;if(p>=100)ok++});
   return {nFcs:nFcs, nInds:inds.length, ok:ok, tot:tot,
