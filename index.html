@@ -480,6 +480,9 @@ h3{font-size:14px;font-weight:700;margin:0}
 .man-objs{display:flex;flex-direction:column;gap:10px}
 /* duas colunas dentro do quadrante: 1.1 | 1.2, depois 2.1 | 2.2 */
 .mo-grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+/* o objetivo que sobra ímpar no quadrante (1.3, 3.3) ocupa a linha inteira:
+   assim 2.1 e 2.2 caem sempre alinhados lado a lado na linha de baixo */
+.mo-grupo>.man-obj:last-child:nth-child(odd){grid-column:1 / -1}
 .man-obj{background:#fff;border:1px solid var(--line);border-radius:9px;
   border-left:3px solid var(--qc);padding:9px 13px;transition:.14s;min-width:0}
 .man-obj:hover{box-shadow:0 2px 9px rgba(30,70,45,.08)}
