@@ -902,6 +902,16 @@ def ligar(app, ctx):
         ligados, sem_par = 0, []
         for q in m['quadrantes']:
             for o in q['objetivos']:
+                # PRIMEIRO limpa: cada FCS do objetivo começa sem indicador.
+                # Antes a limpeza ficava depois dos 'continue' e, quando o
+                # objetivo não tinha par, os FCS antigos ficavam cheios e o
+                # mesmo indicador era contado em 2, 2.1 e 3.2 ao mesmo tempo.
+                # O plano de ação de cada FCS fica intacto.
+                for f_ in (o.get('fcs') or []):
+                    f_['indicadores'] = []
+                    f_.pop('efetivos', None)
+                    for b2 in (f_.get('por_empresa') or {}).values():
+                        b2['indicadores'] = []
                 nomes = MAPA_OBJETIVO.get(o['id']) or []
                 if not nomes:
                     sem_par.append({'objetivo': o['num'], 'motivo': 'sem mapa para o cadastro'})
@@ -927,19 +937,6 @@ def ligar(app, ctx):
                 f = fcs[0]
                 f.setdefault('acoes', [])
                 f.setdefault('por_empresa', {})
-                # LIMPA os indicadores de TODOS os FCS do objetivo e reescreve
-                # só o primeiro: `efetivos` antigo era lido no lugar do novo e
-                # o mesmo indicador aparecia em vários objetivos (1.1 com 33 e
-                # o Setor 1 com 95). O plano de ação de cada FCS fica intacto.
-                # todo FCS do objetivo começa sem indicador; o primeiro recebe
-                # os do cadastro logo abaixo. Sem isso o mesmo indicador ficava
-                # em dois FCS do MESMO objetivo (2.1 com 5+5) e no vizinho.
-                for f_ in fcs:
-                    f_['indicadores'] = []
-                    f_.pop('efetivos', None)
-                    for b2 in (f_.get('por_empresa') or {}).values():
-                        b2['indicadores'] = []
-                f.pop('efetivos', None)
                 for emp, cods in por_emp.items():
                     b = f['por_empresa'].setdefault(emp, {'indicadores': [], 'acoes': []})
                     b['indicadores'] = cods
