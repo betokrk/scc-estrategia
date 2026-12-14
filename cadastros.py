@@ -178,6 +178,11 @@ def ligar(app, ctx):
                     b[k] = str(max(0, min(9999, v)))
                 except Exception:
                     b[k] = '90' if k == 'faixa_vermelho' else ('99' if k == 'faixa_verde' else '100')
+        if 'ano' in c:
+            try:
+                b['ano'] = int(str(c.get('ano')).strip()[:4])
+            except Exception:
+                b.setdefault('ano', 2026)
         if 'real' in c and isinstance(c['real'], list):
             b['real'] = [None if v in (None, '') else float(v) for v in c['real']][:12]
         if 'meta' in c and isinstance(c['meta'], list):
@@ -209,6 +214,7 @@ def ligar(app, ctx):
         novo['id'] = 'i' + uuid.uuid4().hex[:10]
         novo['cod'] = novo.get('cod') or novo['id']
         novo['ativo'] = 1
+        novo.setdefault('ano', 2026)
         novo['criado'] = agora()
         novo['criado_por'] = u.get('nome')
         d['indicadores'].append(novo)
@@ -622,6 +628,7 @@ def ligar(app, ctx):
                 'unidade': ln.get('unidade') or 'R$',
                 'real': ln.get('real'), 'meta': ln.get('meta')})
             novo['ativo'] = 1
+            novo.setdefault('ano', 2026)
             if ex:
                 ex.update(novo)
                 ex['id'] = ex.get('id') or ('i' + uuid.uuid4().hex[:10])
