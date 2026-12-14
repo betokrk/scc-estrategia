@@ -2977,8 +2977,14 @@ function cardObjetivoV2(m,q,o){
           :d.estado==='semDado'?'sem medição'
           :(d.ok+'/'+d.tot+' na meta');
   var emp=empresaDoRecorte(m);
-  var nInd=0;
-  (o.fcs||[]).forEach(function(f){nInd+=(indicadoresDoFator(f,emp)||[]).length});
+  /* o mesmo indicador pode estar em dois FCS do objetivo: contar a lista de
+     cada FCS somava 77 onde o objetivo tem 58 indicadores */
+  var vistosO={},nInd=0;
+  (o.fcs||[]).forEach(function(f){
+    (indicadoresDoFator(f,emp)||[]).forEach(function(c){
+      if(!vistosO[c]){vistosO[c]=1;nInd++}
+    });
+  });
 
   /* uma linha por objetivo, com os fatores críticos listados abaixo — um por
      linha. Antes era uma grade de cartões com os FCS escondidos atrás do "+",
