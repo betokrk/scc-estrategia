@@ -101,6 +101,22 @@ PILAR_OBJETIVO = {
 }
 
 # ---------------------------------------------------------------- mandalas
+
+# As empresas que são a MESMA unidade contábil aparecem com duas siglas na
+# base (a rádio e a sua repetidora). A mandala declarava só a sigla "dona"
+# (RMS/RGL) e a outra (RAL/RUL) ficava sem mandala — caía no SCC Serra.
+PAR_EMPRESA = {'RUL': 'RGL', 'RGL': 'RUL', 'RAL': 'RMS', 'RMS': 'RAL'}
+
+
+def com_par(empresas):
+    """A lista de empresas mais o par de cada uma."""
+    fora = set(empresas or [])
+    for e in list(fora):
+        p_ = PAR_EMPRESA.get(e)
+        if p_:
+            fora.add(p_)
+    return fora
+
 # cores oficiais medidas nas imagens
 VERDE='#1C904F'; ROXO='#6E3FBF'; AZUL='#1D81CF'; LARANJA='#E5921C'
 VALORES=['Família','Credibilidade','Empreendedorismo','Responsabilidade social e ambiental',
@@ -485,10 +501,13 @@ def ligar(app, ctx):
                                     for p in (cad.get('pilares') or []) if p.get('ativo') != 0]})
 
     def por_empresa(d):
-        """Qual mandala cada empresa usa (as 4 rádios usam a mesma)."""
+        """Qual mandala cada empresa usa (as 4 rádios usam a mesma).
+
+        O par entra junto: Araucária (RAL) usa a mesma mandala do Massa
+        (RMS), e Urubici (RUL) a mesma da Gralha (RGL)."""
         mapa = {}
         for m in d['mandalas']:
-            for e in (m.get('empresas') or []):
+            for e in com_par(m.get('empresas')):
                 mapa[e] = m['id']
         return mapa
 
@@ -896,7 +915,7 @@ def ligar(app, ctx):
             return erro('mandala não encontrada', 404)
         cad = ler_json(os.path.join(PASTA, 'cadastros.json'), {}) or {}
         todos = [i for i in (cad.get('indicadores') or []) if i.get('ativo') != 0]
-        empresas_m = set(m.get('empresas') or [])
+        empresas_m = com_par(m.get('empresas'))
         corpo = request.get_json(silent=True)
         alvo = str((corpo if isinstance(corpo, dict) else {}).get('empresa') or '')
         if alvo:

@@ -1619,11 +1619,19 @@ function mandalaMapa(){
   var lista=MAN.mandalas||[];
   if(!lista.length)return null;
   if(SES.empresa&&SES.empresa!=='todas'){
-    var mid=(MAN.por_empresa||{})[SES.empresa];
+    var emp=SES.empresa;
+    var mid=(MAN.por_empresa||{})[emp];
+    /* o par conta como a mesma empresa: Araucária (RAL) usa a mandala do
+       Massa (RMS) e Urubici (RUL) a da Gralha (RGL). Sem isto a RAL caía
+       na mandala do SCC Serra. */
+    if(!mid)mid=(MAN.por_empresa||{})[grupoEmp(emp)];
     var daEmpresa=lista.filter(function(x){return x.id===mid})[0];
     if(daEmpresa)return daEmpresa;
-    /* empresa sem mandala própria: usa a que a contém */
-    var contem=lista.filter(function(x){return (x.empresas||[]).indexOf(SES.empresa)>=0})[0];
+    var contem=lista.filter(function(x){
+      var es=x.empresas||[];
+      return es.indexOf(emp)>=0||es.indexOf(grupoEmp(emp))>=0
+          ||(PAR_EMPRESA[emp]&&es.indexOf(PAR_EMPRESA[emp])>=0);
+    })[0];
     if(contem)return contem;
   }
   /* consolidado: a mandala da holding */
@@ -1720,7 +1728,8 @@ function tabelaEmpresasMapa(){
     var g=grupoEmp(e.id);
     if(vistos[g])return; vistos[g]=1;
     var dono=(EMP[g]||e);
-    var mid=(MAN&&MAN.por_empresa||{})[e.id]||(MAN&&MAN.por_empresa||{})[g];
+    var mid=(MAN&&MAN.por_empresa||{})[e.id]||(MAN&&MAN.por_empresa||{})[g]
+           ||(MAN&&MAN.por_empresa||{})[PAR_EMPRESA[e.id]];
     var mm=(MAN&&MAN.mandalas||[]).filter(function(x){return x.id===mid})[0];
     if(!mm)return;
     /* mede como se a empresa estivesse escolhida */
@@ -2766,7 +2775,13 @@ function mandalasDisponiveis(){
 }
 /* desempenho de um objetivo: usa os indicadores ligados aos FCS */
 function empresaDoRecorte(m){
-  if(SES.empresa!=='todas'&&(m.empresas||[]).indexOf(SES.empresa)>=0)return SES.empresa;
+  /* Vale a PRÓPRIA sigla escolhida quando a unidade está na mandala, direto
+     ou pelo par: os lançamentos da Araucária ficam em RAL (e os do Massa em
+     RMS), então trocar RAL por RMS aqui dava zero. */
+  if(SES.empresa==='todas')return null;
+  var es=m.empresas||[];
+  var par=PAR_EMPRESA[SES.empresa];
+  if(es.indexOf(SES.empresa)>=0||(par&&es.indexOf(par)>=0))return SES.empresa;
   return null;
 }
 function indicadoresDoFator(f,emp){
@@ -2774,8 +2789,19 @@ function indicadoresDoFator(f,emp){
      quando o novo está vazio (senão o mesmo indicador aparecia em dois
      objetivos: 1.1 e 1.2 com os mesmos 13/31). */
   if(emp){
-    var b=(f.por_empresa||{})[emp];
-    if(b&&(b.indicadores||[]).length)return b.indicadores;
+    var pe=f.por_empresa||{};
+    /* tenta a sigla escolhida, depois o par e depois a dona do par:
+       Araucária → RAL · Massa → RAL · Urubici → RUL · Gralha → RUL */
+    var cands=[emp],p1=PAR_EMPRESA[emp],g=grupoEmp(emp);
+    if(p1)cands.push(p1);
+    if(g&&cands.indexOf(g)<0)cands.push(g);
+    for(var i=0;i<cands.length;i++){
+      var b=pe[cands[i]];
+      if(b)return b.indicadores||[];
+    }
+    /* nenhum bloco desta unidade: não cai no consolidado (somaria as outras
+       rádios). Só usa o consolidado quando o FCS não é dividido por rádio. */
+    if(Object.keys(pe).length)return [];
     if((f.indicadores||[]).length)return f.indicadores;
     return f.efetivos||[];
   }
