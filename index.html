@@ -785,6 +785,58 @@ h3{font-size:14px;font-weight:700;margin:0}
 .ano-sel select:focus{border-color:#2f9e5a;box-shadow:0 0 0 2px rgba(47,158,90,.14)}
 .ano-car{position:absolute;right:8px;width:13px;height:13px;pointer-events:none;
   fill:none;stroke:#5c7a68;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ================= MAPA DE ALINHAMENTO (segue a mandala) ================= */
+.mapleitura{background:#F7FAF8;border:1px solid #E4EDE7;border-radius:6px;
+  padding:9px 13px;font-size:11px;line-height:1.55;color:#41544A;margin-bottom:12px}
+.mapleitura b{color:#1d3a2a}
+
+.mapq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.mapq{border:1px solid #E2EAE5;border-radius:8px;background:#fff;overflow:hidden;
+  display:flex;flex-direction:column;border-top:3px solid var(--qc)}
+.mapq-head{display:flex;align-items:flex-start;gap:8px;padding:11px 13px 9px;background:#FBFDFC;
+  border-bottom:1px solid #EDF2EF}
+.mapq-n{flex:none;width:19px;height:19px;border-radius:50%;color:#fff;font-size:10.5px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.mapq-t{flex:1;font-size:11.6px;font-weight:750;color:#1d3a2a;line-height:1.35;
+  text-transform:uppercase;letter-spacing:.01em}
+.mapq-obj{display:flex;flex-direction:column;flex:1}
+.mapo{padding:9px 13px;border-bottom:1px solid #F3F7F4;cursor:pointer;transition:.1s}
+.mapo:last-child{border-bottom:0}
+.mapo:hover{background:#FAFCFB}
+.mapo-top{display:flex;align-items:flex-start;gap:6px;margin-bottom:6px}
+.mapo-n{flex:none;font-size:10px;font-weight:800;line-height:1.5;font-variant-numeric:tabular-nums}
+.mapo-nome{flex:1;font-size:10.6px;line-height:1.45;color:#374842}
+.mapo-bot{display:flex;align-items:center;gap:8px}
+.mapo-pct{font-size:16px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;min-width:44px}
+.mapo-pct.ok{color:#1f7a45}
+.mapo-pct.risco{color:#b58200}
+.mapo-pct.fora{color:#c62828}
+.mapo-barra{flex:1;height:4px;border-radius:2px;background:#EEF3F0;overflow:hidden}
+.mapo-barra i{display:block;height:100%;border-radius:2px}
+.mapo-fr{flex:none;font-size:9px;color:#95a69c;font-variant-numeric:tabular-nums}
+.mapo-vazio{font-size:9.6px;color:#9aa8a0;font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.mapo-fcs{font-size:9px;color:#b3c0b8;margin-left:auto}
+
+.mapq-foot{display:flex;align-items:center;justify-content:space-between;
+  padding:8px 13px;background:#FAFCFB;border-top:1px solid #EDF2EF;margin-top:auto}
+.mapq-foot span{font-size:9.4px;color:#8fa096}
+.mapq-foot b{font-size:12px;font-variant-numeric:tabular-nums}
+
+.maptot{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;
+  border:1px solid #E2EAE5;border-radius:8px;background:#fff;padding:12px 16px;margin-bottom:16px}
+.maptot>div{display:flex;flex-direction:column;gap:2px}
+.maptot span{font-size:8.6px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#8fa096}
+.maptot b{font-size:17px;font-weight:800;color:#1d3a2a;font-variant-numeric:tabular-nums}
+.maptot-p{margin-left:auto;text-align:right}
+.maptot-p b{font-size:22px;color:#1f7a45}
+
+@media(max-width:1000px){
+  .mapq-grid{grid-template-columns:1fr}
+  .maptot{gap:14px;padding:10px 12px}
+  .maptot b{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1520,99 +1572,164 @@ function bar(p,w){
 
 /* ================= MAPA ================= */
 function viewMapa(){
-  var M=SES.mes;
-  var W=1060,padX=44;
-  var laneH=82,gap=42;
-  var nodes={},y=0,laneY={};
-  PILARES.forEach(function(p){
-    var objs=p.objs.filter(function(o){return DB.inds.some(function(i){return i.obj===o&&indOk(i)})});
-    laneY[p.id]=y;
-    var iw=W-padX*2,G=iw/Math.max(objs.length,1),nw=Math.min(G-14,225);
-    objs.forEach(function(o,k){
-      var cx=padX+G*k+G/2;
-      nodes[o]={x:cx-nw/2,y:y+16,w:nw,h:60,cor:p.cor,s:statsObj(o,M)};
-    });
-    y+=16+60+gap;
-  });
-  var H=y-gap+18;
-
-  var LINKS=[
-    ['DESENVOLVIMENTO DE COMPETENCIAS','ENTREGAS DE QUALIDADE'],
-    ['ATRAIR E RETER TALENTOS','ENTREGAS DE QUALIDADE'],
-    ['ATRAIR E RETER TALENTOS','MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
-    ['TECNOLOGIA E SOLUÇÕES INOVADORAS','AUMENTAR FATURAMENTO'],
-    ['ENTREGAS DE QUALIDADE','AUMENTAR FATURAMENTO'],
-    ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS','SUSTENTABILIDADE DO NEGÓCIO'],
-    ['AUMENTAR FATURAMENTO','RENTABILIDADE'],
-    ['SUSTENTABILIDADE DO NEGÓCIO','EBITDA'],
-    ['EBITDA','RENTABILIDADE']
-  ];
-
-  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-  s+='<defs>';
-  PILARES.forEach(function(p){
-    s+='<marker id="m-'+p.id+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,.5 L7.5,4 L0,7.5 z" fill="'+p.cor+'" fill-opacity=".5"/></marker>';
-  });
-  s+='</defs>';
-  PILARES.forEach(function(p){
-    s+='<rect x="0" y="'+(laneY[p.id]-5)+'" width="'+W+'" height="'+(16+60+26)+'" fill="'+p.cor+'" fill-opacity=".028"/>';
-    s+='<text x="13" y="'+(laneY[p.id]+9)+'" fill="'+p.cor+'" font-size="9" font-weight="750" letter-spacing=".14em">'+p.nome.toUpperCase()+'</text>';
-  });
-
-  LINKS.forEach(function(l){
-    var a=nodes[l[0]],b=nodes[l[1]];
-    if(!a||!b)return;
-    var ax=a.x+a.w/2,ay=a.y,bx=b.x+b.w/2,by=b.y+b.h;
-    var p=PILARES.filter(function(x){return x.objs.indexOf(l[0])>=0})[0];
-    var d;
-    if(Math.abs(ax-bx)<2.5){d='M'+ax+' '+ay+' L'+bx+' '+by}
-    else{var my=(ay+by)/2;d='M'+ax+' '+ay+' C '+ax+' '+(ay-(ay-by)*.45)+', '+bx+' '+(by+(ay-by)*.45)+', '+bx+' '+by}
-    s+='<path d="'+d+'" fill="none" stroke="'+p.cor+'" stroke-opacity=".38" stroke-width="1.5" marker-end="url(#m-'+p.id+')"/>';
-  });
-
-  Object.keys(nodes).forEach(function(k){
-    var n=nodes[k],st=n.s.pct==null?'stale':n.s.pct>=80?'ok':n.s.pct>=50?'risk':'off';
-    var nome=k,l1=nome,l2='';
-    if(nome.length>30){var cut=nome.lastIndexOf(' ',30);if(cut<10)cut=30;l1=nome.slice(0,cut);l2=nome.slice(cut+1);if(l2.length>32)l2=l2.slice(0,30)+'…'}
-    s+='<g style="cursor:pointer" data-obj="'+esc(k)+'">'
-     +'<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="7" fill="#fff" stroke="'+n.cor+'" stroke-opacity=".35" stroke-width="1.2"/>'
-     +'<rect x="'+n.x+'" y="'+n.y+'" width="3" height="'+n.h+'" rx="1.5" fill="'+n.cor+'"/>'
-     +'<text x="'+(n.x+11)+'" y="'+(n.y+16)+'" fill="#16211b" font-size="9.5" font-weight="650">'+esc(l1)+'</text>';
-    if(l2)s+='<text x="'+(n.x+11)+'" y="'+(n.y+27)+'" fill="#16211b" font-size="9.5" font-weight="650">'+esc(l2)+'</text>';
-    if(n.s.pct==null)s+='<text x="'+(n.x+11)+'" y="'+(n.y+n.h-8)+'" fill="#95a69c" font-size="8.5" font-weight="700" letter-spacing=".06em">SEM META</text>';
-    else s+='<text x="'+(n.x+11)+'" y="'+(n.y+n.h-7)+'" fill="'+corSt(st)+'" font-size="16" font-weight="750">'+n.s.pct+'%</text>';
-    s+='<text x="'+(n.x+n.w-10)+'" y="'+(n.y+n.h-8)+'" fill="#95a69c" font-size="8" text-anchor="end">'+n.s.ok+'/'+n.s.tot+'</text>';
-    s+='</g>';
-  });
-  s+='</svg>';
+  var m = mandalaMapa();
+  if(!m)return '<div class="card pad"><div class="empty">Carregando a mandala…</div></div>';
 
   var h=filtroBarra({});
-  h+='<div class="sect" style="margin-top:0"><h2>Mapa de alinhamento</h2><div class="rule"></div><span class="cnt">'+esc(nomePeriodo())+' · causa e efeito</span></div>';
-  h+='<div class="card pad" style="margin-bottom:10px;padding:12px 15px"><p style="margin:0;font-size:12px;line-height:1.55;color:var(--ink2)">'
-   +'<b>Como ler:</b> a base sustenta o topo. O número é a taxa de acerto — quantos indicadores daquele objetivo fecharam na meta em '+MESL[M]+'. Setas mostram qual objetivo alimenta qual.</p></div>';
-  h+='<div class="mapbox">'+s+'</div>';
 
-  h+='<div class="sect"><h2>Alinhamento por empresa</h2><div class="rule"></div></div>';
-  h+='<div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Empresa</th><th class="num">Indicadores</th><th class="num">Na meta</th><th style="width:110px">Acerto</th><th class="num hideM">Projetos 2027</th></tr></thead><tbody>';
-  DB.empresas.filter(function(e){return perm().indexOf(e.id)>=0}).forEach(function(e){
-    var a=DB.inds.filter(function(i){return i.div===e.id});
-    var ok=0,tot=0;a.forEach(function(i){var p=calcPct(i,M);if(p==null)return;tot++;if(p>=100)ok++});
-    var pc=tot?Math.round(ok/tot*100):null;
-    var pr=DB.projs.filter(function(x){return x.div===e.id}).length;
-    var semInd=a.length===0;
-    h+='<tr data-emp2="'+e.id+'"><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:'+e.cor+'"></span><b style="font-weight:600">'+esc(e.curto)+'</b>'
-     +(semInd?' <span style="font-size:9px;color:var(--risk);font-weight:700">sem indicador no Scopi</span>':'')+'</span></td>'
-     +'<td class="num">'+(semInd?'—':a.length)+'</td><td class="num">'+(semInd?'—':ok)+'</td>'
-     +'<td>'+(semInd?'<span style="font-size:10px;color:var(--muted)">—</span>':bar(pc,90))+'</td>'
-     +'<td class="num hideM">'+(pr||'—')+'</td></tr>';
+  /* cabeçalho: qual mandala está sendo lida */
+  h+='<div class="sect" style="margin-top:0"><h2>Mapa de alinhamento</h2><div class="rule"></div>'
+   +'<span class="cnt">causa e efeito · '+esc(m.nome)+'</span></div>';
+  h+='<div class="mapleitura">'
+   +'<b>Como ler:</b> cada bloco é um quadrante da mandala. O número grande é a taxa de acerto — '
+   +'quantos indicadores daquele objetivo fecharam a meta em '+esc(MESL[SES.mes])+' de '+esc(String(SES.ano||2026))
+   +'. A cor do card é a do quadrante na mandala.'
+   +(SES.empresa!=='todas'?' <b>Recorte: '+esc((EMP[SES.empresa]||{}).curto||SES.empresa)+'.</b>':'')
+   +'</div>';
+
+  /* um bloco por quadrante, na ordem 1-4, como na mandala */
+  var ordem=[1,2,3,4];
+  h+='<div class="mapq-grid">';
+  ordem.forEach(function(num){
+    var q=(m.quadrantes||[]).filter(function(x){return Number(x.num)===num})[0];
+    if(!q)return;
+    h+=blocoQuadranteMapa(m,q);
   });
-  h+='</tbody></table></div>';
+  h+='</div>';
+
+  /* rodapé: total do recorte */
+  var tot=totaisMapa(m);
+  h+='<div class="maptot">'
+   +'<div><span>Objetivos</span><b>'+tot.objs+'</b></div>'
+   +'<div><span>Fatores críticos</span><b>'+tot.fcs+'</b></div>'
+   +'<div><span>Indicadores ligados</span><b>'+tot.inds+'</b></div>'
+   +'<div><span>Na meta</span><b>'+tot.ok+'/'+tot.med+'</b></div>'
+   +'<div class="maptot-p">Acerto do recorte <b>'+(tot.pct==null?'—':tot.pct+'%')+'</b></div>'
+   +'</div>';
+
+  h+='<div class="sect"><h2>Alinhamento por empresa</h2><div class="rule"></div>'
+   +'<span class="cnt">cada empresa pela sua própria mandala</span></div>';
+  h+=tabelaEmpresasMapa();
   return h;
 }
 
-/* ================= INDICADORES ================= */
-var FIL={pilar:'',busca:'',periodo:'ano'};
-var VISTA_IND='m';
+/* qual mandala o mapa lê: a da empresa escolhida, ou a do grupo (SCC Serra) */
+function mandalaMapa(){
+  if(!MAN)return null;
+  var lista=MAN.mandalas||[];
+  if(!lista.length)return null;
+  if(SES.empresa&&SES.empresa!=='todas'){
+    var mid=(MAN.por_empresa||{})[SES.empresa];
+    var daEmpresa=lista.filter(function(x){return x.id===mid})[0];
+    if(daEmpresa)return daEmpresa;
+    /* empresa sem mandala própria: usa a que a contém */
+    var contem=lista.filter(function(x){return (x.empresas||[]).indexOf(SES.empresa)>=0})[0];
+    if(contem)return contem;
+  }
+  /* consolidado: a mandala da holding */
+  var scc=lista.filter(function(x){return x.id==='scc'})[0];
+  if(scc)return scc;
+  var melhor=lista[0];
+  lista.forEach(function(x){if((x.empresas||[]).length>(melhor.empresas||[]).length)melhor=x});
+  return melhor;
+}
+
+/* números de um objetivo: indicadores ligados aos FCS, no recorte de empresa */
+function desempenhoObjetivo(m,o){
+  var emp=empresaDoRecorte(m),M=SES.mes;
+  var cods=[],nFcs=(o.fcs||[]).length;
+  (o.fcs||[]).forEach(function(f){cods=cods.concat(indicadoresDoFator(f,emp)||[])});
+  /* o consolidado do grupo junta as rádios; a empresa escolhida mede só o
+     que é dela (a Ditec não herda os indicadores do Clube) */
+  if(!emp){
+    var permitidas={};
+    (m.empresas||[]).forEach(function(e){
+      if(perm().indexOf(e)>=0){permitidas[e]=1;permitidas[grupoEmp(e)]=1}
+    });
+    if(!Object.keys(permitidas).length)(DB.empresas||[]).forEach(function(e){permitidas[e.id]=1});
+    cods=cods.filter(function(c){
+      var i=DB.inds.filter(function(x){return x.cod===c})[0];
+      if(!i)return false;
+      return permitidas[i.div]||permitidas[grupoEmp(i.div)];
+    });
+  }
+  var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
+  var ok=0,tot=0;
+  inds.forEach(function(i){var p=calcPct(i,M);if(p==null)return;tot++;if(p>=100)ok++});
+  return {nFcs:nFcs, nInds:inds.length, ok:ok, tot:tot,
+          pct:tot?Math.round(ok/tot*100):null};
+}
+function blocoQuadranteMapa(m,q){
+  var cor=q.cor||MAN_CORES[q.num]||'#1C904F';
+  var soma={ok:0,tot:0,fcs:0,inds:0};
+  var h='<div class="mapq" style="--qc:'+cor+'">';
+  h+='<div class="mapq-head"><span class="mapq-n" style="background:'+cor+'">'+q.num+'</span>'
+   +'<div class="mapq-t">'+esc(q.curto||q.nome)+'</div></div>';
+  h+='<div class="mapq-obj">';
+  (q.objetivos||[]).forEach(function(o){
+    var d=desempenhoObjetivo(m,o);
+    soma.ok+=d.ok;soma.tot+=d.tot;soma.fcs+=d.nFcs;soma.inds+=d.nInds;
+    var estado=d.pct==null?'vazio':d.pct>=80?'ok':d.pct>=50?'risco':'fora';
+    h+='<div class="mapo" data-objm="'+esc(o.id)+'" data-mid="'+esc(m.id)+'">'
+     +'<div class="mapo-top"><span class="mapo-n" style="color:'+cor+'">'+esc(o.num)+'</span>'
+     +'<div class="mapo-nome">'+esc(o.nome)+'</div></div>'
+     +'<div class="mapo-bot">';
+    if(d.pct==null){
+      h+='<span class="mapo-vazio">'+(d.nInds?'sem medição':'sem indicador')+'</span>'
+       +'<span class="mapo-fcs">'+d.nFcs+' FCS</span>';
+    } else {
+      h+='<b class="mapo-pct '+estado+'">'+d.pct+'%</b>'
+       +'<span class="mapo-barra"><i style="width:'+d.pct+'%;background:'+cor+'"></i></span>'
+       +'<span class="mapo-fr">'+d.ok+'/'+d.tot+'</span>';
+    }
+    h+='</div></div>';
+  });
+  h+='</div>';
+  var pctQ=soma.tot?Math.round(soma.ok/soma.tot*100):null;
+  h+='<div class="mapq-foot"><span>'+soma.fcs+' FCS · '+soma.inds+' ind.</span>'
+   +'<b style="color:'+cor+'">'+(pctQ==null?'sem medição':pctQ+'%')+'</b></div>';
+  return h+'</div>';
+}
+function totaisMapa(m){
+  var objs=0,fcs=0,inds=0,ok=0,med=0;
+  (m.quadrantes||[]).forEach(function(q){
+    (q.objetivos||[]).forEach(function(o){
+      var d=desempenhoObjetivo(m,o);
+      objs++;fcs+=d.nFcs;inds+=d.nInds;ok+=d.ok;med+=d.tot;
+    });
+  });
+  return {objs:objs,fcs:fcs,inds:inds,ok:ok,med:med,pct:med?Math.round(ok/med*100):null};
+}
+/* a tabela de empresas mede cada uma pela SUA mandala */
+function tabelaEmpresasMapa(){
+  var h='<div class="card" style="overflow:hidden"><table class="tbl"><thead><tr>'
+   +'<th>Empresa</th><th>Mandala</th><th class="num">Objetivos</th>'
+   +'<th class="num">Indicadores</th><th class="num">Na meta</th>'
+   +'<th style="width:120px">Acerto</th></tr></thead><tbody>';
+  var emps=DB.empresas.filter(function(e){return perm().indexOf(e.id)>=0||perm().indexOf(grupoEmp(e.id))>=0});
+  var vistos={};
+  emps.forEach(function(e){
+    var g=grupoEmp(e.id);
+    if(vistos[g])return; vistos[g]=1;
+    var dono=(EMP[g]||e);
+    var mid=(MAN&&MAN.por_empresa||{})[e.id]||(MAN&&MAN.por_empresa||{})[g];
+    var mm=(MAN&&MAN.mandalas||[]).filter(function(x){return x.id===mid})[0];
+    if(!mm)return;
+    /* mede como se a empresa estivesse escolhida */
+    var antes=SES.empresa; SES.empresa=e.id;
+    var t=totaisMapa(mm);
+    SES.empresa=antes;
+    h+='<tr data-emp2="'+e.id+'"><td><span style="display:inline-flex;align-items:center;gap:6px">'
+     +'<span style="width:6px;height:6px;border-radius:50%;background:'+(dono.cor||'#377d47')+'"></span>'
+     +'<b style="font-weight:600">'+esc(dono.curto||dono.id)+'</b></span></td>'
+     +'<td style="color:var(--muted);font-size:10.5px">'+esc(mm.nome.replace('Mandala ',''))+'</td>'
+     +'<td class="num">'+t.objs+'</td><td class="num">'+t.inds+'</td>'
+     +'<td class="num">'+(t.med?t.ok:'—')+'</td>'
+     +'<td>'+(t.pct==null?'<span style="font-size:10px;color:var(--muted)">sem medição</span>':bar(t.pct,90))+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+
 function viewInd(){
   /* os FCAs alimentam o selo e o cartão de hover: carrega se ainda não veio */
   if(!FCA_DADOS)carregarTodosFCA(function(){if(V==='ind')render()});
@@ -3591,7 +3708,8 @@ function render(){
     if(!MAN)manCarregar(function(){if(V==='mand')render()})}
   else if(V==='dash'){titulo='Painel executivo';sub='o que precisa de decisão';h=viewDash()}
   else if(V==='plano'){titulo='Plano';sub='pilar › objetivo › indicador';h=viewPlano()}
-  else if(V==='mapa'){titulo='Mapa de alinhamento';sub='causa e efeito';h=viewMapa()}
+  else if(V==='mapa'){titulo='Mapa de alinhamento';sub='causa e efeito';h=viewMapa();
+    if(!MAN)manCarregar(function(){if(V==='mapa')render()})}
   else if(V==='ind'){titulo='Indicadores';sub='';h=viewInd()}
   else if(V==='proj'){titulo='Projetos';sub='plano 2027';h=viewProj()}
   else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}

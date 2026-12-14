@@ -28,39 +28,42 @@ from flask import request, jsonify
 # Ligação entre o objetivo da mandala e o objetivo do cadastro (Scopi).
 # É o que permite puxar os indicadores sozinho, sem ligar um por um.
 MAPA_OBJETIVO = {
-    # Mandala SCC (rádios)
-    'scc-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
-    'scc-12': ['AUMENTAR FATURAMENTO', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
-    'scc-13': ['TECNOLOGIA E SOLUÇÕES INOVADORAS', 'AUMENTAR FATURAMENTO'],
-    'scc-21': ['SUSTENTABILIDADE DO NEGÓCIO', 'MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
-    'scc-22': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS', 'RENTABILIDADE'],
-    'scc-31': ['ENTREGAS DE QUALIDADE', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
-    'scc-32': ['TECNOLOGIA E SOLUÇÕES INOVADORAS', 'ENTREGAS DE QUALIDADE'],
-    'scc-33': ['ENTREGAS DE QUALIDADE'],
-    'scc-41': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
-    'scc-42': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
+    # Cada objetivo do CADASTRO pertence a UM objetivo da mandala (o dono).
+    # Antes dois objetivos da mandala puxavam o mesmo objetivo do cadastro e o
+    # indicador era contado duas vezes (1.1 com 42 e o setor com 122).
+    # Ordem de leitura: Mandala SCC -> Rádios -> DITEC.
+    'scc-11': ['AUMENTAR FATURAMENTO'],
+    'scc-12': ['TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'scc-13': ['ENTREGAS DE QUALIDADE'],
+    'scc-21': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
+    'scc-22': ['RENTABILIDADE', 'EBITDA'],
+    'scc-31': ['SUSTENTABILIDADE DO NEGÓCIO'],
+    'scc-32': [],
+    'scc-33': [],
+    'scc-41': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+    'scc-42': [],
     'scc-43': ['ATRAIR E RETER TALENTOS'],
-    'scc-44': ['DESENVOLVIMENTO DE COMPETENCIAS'],
-    # Mandala RADIOS
-    'radios-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
-    'radios-12': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE', 'TECNOLOGIA E SOLUÇÕES INOVADORAS'],
-    'radios-21': ['SUSTENTABILIDADE DO NEGÓCIO', 'MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
-    'radios-22': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS', 'RENTABILIDADE'],
+    'scc-44': [],
+    # Mandala RÁDIOS (os mesmos objetivos do cadastro, por empresa)
+    'radios-11': ['AUMENTAR FATURAMENTO'],
+    'radios-12': ['TECNOLOGIA E SOLUÇÕES INOVADORAS'],
+    'radios-21': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
+    'radios-22': ['RENTABILIDADE', 'EBITDA'],
     'radios-31': ['ENTREGAS DE QUALIDADE'],
-    'radios-32': ['ENTREGAS DE QUALIDADE', 'AUMENTAR FATURAMENTO'],
-    'radios-41': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
-    'radios-42': ['DESENVOLVIMENTO DE COMPETENCIAS', 'ATRAIR E RETER TALENTOS'],
+    'radios-32': ['SUSTENTABILIDADE DO NEGÓCIO'],
+    'radios-41': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+    'radios-42': ['ATRAIR E RETER TALENTOS'],
     # Mandala DITEC
-    'ditec-11': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
+    'ditec-11': ['AUMENTAR FATURAMENTO'],
     'ditec-12': ['ENTREGAS DE QUALIDADE'],
-    'ditec-13': ['RENTABILIDADE', 'AUMENTAR FATURAMENTO'],
+    'ditec-13': ['RENTABILIDADE', 'EBITDA'],
     'ditec-14': ['TECNOLOGIA E SOLUÇÕES INOVADORAS'],
     'ditec-21': ['MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS'],
-    'ditec-31': ['AUMENTAR FATURAMENTO', 'RENTABILIDADE'],
-    'ditec-32': ['AUMENTAR FATURAMENTO'],
-    'ditec-41': ['SUSTENTABILIDADE DO NEGÓCIO'],
-    'ditec-42': ['ATRAIR E RETER TALENTOS', 'DESENVOLVIMENTO DE COMPETENCIAS'],
-    'ditec-43': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+    'ditec-31': ['SUSTENTABILIDADE DO NEGÓCIO'],
+    'ditec-32': [],
+    'ditec-41': [],
+    'ditec-42': ['DESENVOLVIMENTO DE COMPETENCIAS'],
+    'ditec-43': ['ATRAIR E RETER TALENTOS'],
 }
 
 
@@ -871,6 +874,75 @@ def ligar(app, ctx):
             m['orgaos'] = [str(x) for x in c['orgaos']]
         gravar(d)
         return jsonify({'ok': True, 'mandala': m})
+
+
+    @app.route('/api/mandala/<mid>/ligar-objetivos', methods=['POST'])
+    def ligar_objetivos(mid):
+        """Liga aos objetivos da mandala os indicadores que JÁ existem no
+        cadastro, pelo mapa objetivo-da-mandala -> objetivo-do-cadastro.
+
+        Não inventa nada: indicador que não tem objetivo correspondente
+        fica de fora e é devolvido na resposta como 'sem par'."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        d = carregar()
+        m = next((x for x in d['mandalas'] if x['id'] == mid), None)
+        if not m:
+            return erro('mandala não encontrada', 404)
+        cad = ler_json(os.path.join(PASTA, 'cadastros.json'), {}) or {}
+        todos = [i for i in (cad.get('indicadores') or []) if i.get('ativo') != 0]
+        empresas_m = set(m.get('empresas') or [])
+        corpo = request.get_json(silent=True)
+        alvo = str((corpo if isinstance(corpo, dict) else {}).get('empresa') or '')
+        if alvo:
+            empresas_m = {alvo}
+        ligados, sem_par = 0, []
+        for q in m['quadrantes']:
+            for o in q['objetivos']:
+                nomes = MAPA_OBJETIVO.get(o['id']) or []
+                if not nomes:
+                    sem_par.append({'objetivo': o['num'], 'motivo': 'sem mapa para o cadastro'})
+                    continue
+                # POR EMPRESA: o mesmo nome de objetivo no cadastro é usado
+                # por várias empresas ("AUMENTAR FATURAMENTO" existe na Ditec
+                # e no Clube), então cada empresa recebe só os seus.
+                por_emp = {}
+                for i in todos:
+                    if str(i.get('objetivo') or '').strip() not in nomes:
+                        continue
+                    emp = i.get('empresa')
+                    if emp not in empresas_m:
+                        continue
+                    por_emp.setdefault(emp, []).append(str(i.get('id')))
+                if not por_emp:
+                    sem_par.append({'objetivo': o['num'], 'motivo': 'nenhum indicador do cadastro nesses objetivos'})
+                    continue
+                fcs = o.get('fcs') or []
+                if not fcs:
+                    fcs = [{'id': o['id'] + '-f1', 'nome': o['nome'][:80],
+                            'acoes': [], 'indicadores': [], 'por_empresa': {}}]
+                f = fcs[0]
+                f.setdefault('acoes', [])
+                f.setdefault('por_empresa', {})
+                for emp, cods in por_emp.items():
+                    b = f['por_empresa'].setdefault(emp, {'indicadores': [], 'acoes': []})
+                    b['indicadores'] = cods
+                    ligados += len(cods)
+                if alvo:
+                    f['indicadores'] = por_emp.get(alvo, [])
+                    f['efetivos'] = por_emp.get(alvo, [])
+                else:
+                    todos_cods = []
+                    for v in por_emp.values():
+                        todos_cods += v
+                    f['indicadores'] = todos_cods
+                    f['efetivos'] = todos_cods
+                o['fcs'] = fcs
+        gravar(d)
+        return jsonify({'ok': True, 'ligados': ligados, 'sem_par': sem_par})
 
     @app.route('/api/mandala/<mid>/texto', methods=['PUT'])
     def mandala_texto(mid):
