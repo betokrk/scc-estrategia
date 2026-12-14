@@ -771,6 +771,20 @@ h3{font-size:14px;font-weight:700;margin:0}
   border-radius:6px;padding:9px 13px;margin-bottom:12px;font-size:11px;line-height:1.5;color:#6B4E00}
 .avano b{white-space:nowrap;font-weight:800}
 .avano span{color:#7A5C10}
+
+/* seletor de ano: um campo só, com a seta */
+.ano-sel{position:relative;display:inline-flex;align-items:center}
+.ano-sel select{
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  font-family:var(--f);font-size:12px;font-weight:700;color:#1d3a2a;
+  background:#fff;border:1px solid var(--line);border-radius:6px;
+  padding:6px 28px 6px 11px;cursor:pointer;outline:0;
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.ano-sel select:hover{border-color:#2f9e5a}
+.ano-sel select:focus{border-color:#2f9e5a;box-shadow:0 0 0 2px rgba(47,158,90,.14)}
+.ano-car{position:absolute;right:8px;width:13px;height:13px;pointer-events:none;
+  fill:none;stroke:#5c7a68;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1215,16 +1229,8 @@ function filtroBarra(opts){
   });
   h+='</div></div>';
 
-  /* ano */
-  if(opts.ano!==false){
-    h+='<div class="fb-g"><span class="fb-l">Ano</span><div class="fb-pills">';
-    anosDisponiveis().forEach(function(a){
-      var medido=indicadoresDoAno().length && Number(SES.ano)!==a;
-      h+='<button class="fbp '+(Number(SES.ano||2026)===a?'on':'')+'" data-ano="'+a+'">'+a
-       +(a===2027?'<span style="opacity:.6;font-weight:600;margin-left:3px;font-size:9px">plano</span>':'')+'</button>';
-    });
-    h+='</div></div>';
-  }
+  /* ano: um seletor */
+  if(opts.ano!==false)h+=seletorAno();
 
   /* período */
   if(opts.periodo!==false){
@@ -1246,6 +1252,21 @@ function filtroBarra(opts){
 
   h+='<div class="fb-info">'+esc(nomePeriodo())+'</div>';
   h+='</div>';
+  return h;
+}
+
+
+/* o ano é UM seletor, não um botão por ano: em dez anos não vira uma fila */
+function seletorAno(){
+  var atual=Number(SES.ano||2026);
+  var anos=anosDisponiveis();
+  var h='<div class="fb-g"><span class="fb-l">Ano</span>'
+   +'<div class="ano-sel"><select data-anosel="1" aria-label="Ano">';
+  anos.forEach(function(a){
+    h+='<option value="'+a+'"'+(a===atual?' selected':'')+'>'+a
+     +(a===2027?' · plano':'')+'</option>';
+  });
+  h+='</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div></div>';
   return h;
 }
 
@@ -2679,13 +2700,8 @@ function viewMandala(){
     });
     h+='</div></div>';
   }
-  /* ano: o mesmo recorte das outras telas */
-  h+='<div class="fb-g"><span class="fb-l">Ano</span><div class="fb-pills">';
-  anosDisponiveis().forEach(function(a){
-    h+='<button class="fbp '+(Number(SES.ano||2026)===a?'on':'')+'" data-ano="'+a+'">'+a
-     +(a===2027?'<span style="opacity:.6;font-weight:600;margin-left:3px;font-size:9px">plano</span>':'')+'</button>';
-  });
-  h+='</div></div>';
+  /* ano: o mesmo seletor das outras telas */
+  h+=seletorAno();
   h+='<span class="fb-info">'+esc(nomePeriodo())+'</span></div>';
 
   /* ================= FOLHA DO PLANEJAMENTO ================= */
@@ -3630,9 +3646,6 @@ document.addEventListener('click',function(e){
   if(tg){var k=tg.dataset.tg;ABERTO[k]=!(ABERTO[k]!==false);render();return}
 
   var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
-  var an=t.closest('[data-ano]');
-  if(an){SES.ano=parseInt(an.dataset.ano,10);sav();
-    apiCarregar(function(){render()});return}
   var per=t.closest('[data-per]');if(per){SES.periodo=per.dataset.per;FIL.periodo=per.dataset.per;sav();render();return}
   var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
@@ -3777,6 +3790,18 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape')fecha();
   if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){
     e.preventDefault();var b=$('#busca');if(b)b.focus();
+  }
+});
+document.addEventListener('change',function(e){
+  var sel=e.target.closest&&e.target.closest('[data-anosel]');
+  if(sel){
+    var a=parseInt(sel.value,10);
+    if(a&&a!==Number(SES.ano||2026)){
+      SES.ano=a;sav();
+      /* recarrega a série daquele ano e redesenha */
+      apiCarregar(function(){render()});
+    }
+    return;
   }
 });
 document.addEventListener('input',function(e){
