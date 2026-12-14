@@ -82,7 +82,7 @@ PILAR_OBJETIVO = {
 
 # ---------------------------------------------------------------- mandalas
 MANDALA_SCC = {
-    'id': 'scc', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
+    'id': 'scc', 'versao_estrutura': '2027-1', 'nome': 'Mandala SCC Serra', 'empresas': ['RCL', 'RMS', 'RGL', 'RNL'],
     'subtitulo': 'Diretrizes da Holding SCC alinhadas à Mandala Estratégica',
     'missao': 'Encantar famílias e organizações com mídia de credibilidade, '
               'desenvolvendo conteúdo e negócios inovadores, contribuindo para uma '
@@ -173,7 +173,7 @@ MANDALA_SCC = {
 }
 
 MANDALA_DITEC = {
-    'id': 'ditec', 'nome': 'Mandala DITEC', 'empresas': ['DTL'],
+    'id': 'ditec', 'versao_estrutura': '2027-1', 'nome': 'Mandala DITEC', 'empresas': ['DTL'],
     'subtitulo': 'Diretrizes da DITEC alinhadas à Mandala Estratégica',
     'missao': 'Oferecer soluções tecnológicas confiáveis e acessíveis em comunicação, '
               'garantindo segurança, proteção e integração para pessoas e organizações, '
@@ -303,11 +303,17 @@ def ligar(app, ctx):
                 mudou = True
                 continue
             m = alvo[0]
-            # textos que vêm do documento
-            for k in ('nome', 'subtitulo', 'missao', 'visao', 'valores', 'empresas'):
-                if k in sm and m.get(k) != sm[k]:
-                    m[k] = sm[k]
-                    mudou = True
+            # a estrutura vem do documento na PRIMEIRA vez (versao_estrutura);
+            # depois disso o texto é do cliente e NÃO se sobrescreve
+            primeira = m.get('versao_estrutura') != sm.get('versao_estrutura')
+            if primeira:
+                for k in ('nome', 'subtitulo', 'missao', 'visao', 'valores', 'empresas'):
+                    if k in sm and m.get(k) != sm[k]:
+                        m[k] = sm[k]
+                        mudou = True
+            if m.get('versao_estrutura') != sm.get('versao_estrutura'):
+                m['versao_estrutura'] = sm.get('versao_estrutura')
+                mudou = True
             # FCS que já existiam, por id de objetivo
             antigos_fcs = {}
             for q in m.get('quadrantes') or []:
@@ -317,7 +323,8 @@ def ligar(app, ctx):
                         antigos_fcs[o['id']] = fcs
                     else:
                         antigos_fcs.setdefault(o['id'], [])
-            # quadrantes e objetivos do documento
+            # quadrantes e objetivos do documento (também só na primeira vez
+            # de cada estrutura, para não apagar o que o cliente editou)
             novos_q = []
             for sq in sm['quadrantes']:
                 nq = json.loads(json.dumps(sq))
@@ -389,6 +396,8 @@ def ligar(app, ctx):
                         f.setdefault('por_empresa', {})
             return m
         d = {'mandalas': [prep(MANDALA_SCC), prep(MANDALA_DITEC)], 'criado': agora()}
+        for m in d['mandalas']:
+            m['versao_estrutura'] = m.get('versao_estrutura') or '2027-1'
         gravar(d)
         return d
 
@@ -813,6 +822,40 @@ def ligar(app, ctx):
                             b = (f.get('por_empresa') or {}).get(emp) or {'indicadores': [], 'acoes': []}
                             return jsonify({'fator': f['nome'], 'empresa': emp, 'plano': b})
         return erro('fator não encontrado', 404)
+
+
+    @app.route('/api/mandala/<mid>/texto', methods=['PUT'])
+    def mandala_texto(mid):
+        """Edita o texto da mandala: missão, visão, valores e nome dos quadrantes."""
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        d = carregar()
+        alvo = next((m for m in d['mandalas'] if m['id'] == mid), None)
+        if not alvo:
+            return erro('mandala não encontrada', 404)
+        antes = {k: alvo.get(k) for k in ('missao', 'visao', 'valores', 'subtitulo')}
+        for k in ('missao', 'visao', 'subtitulo'):
+            if k in c:
+                alvo[k] = str(c.get(k) or '')
+        if 'valores' in c:
+            v = c.get('valores')
+            if isinstance(v, str):
+                v = [x.strip() for x in v.split('\n') if x.strip()]
+            if isinstance(v, list):
+                alvo['valores'] = [str(x).strip() for x in v if str(x).strip()]
+        if 'quadrante' in c and 'curto' in c:
+            num = str(c.get('quadrante'))
+            for q in alvo['quadrantes']:
+                if str(q.get('num')) == num:
+                    q['curto'] = str(c.get('curto') or '')
+                    if 'nome' in c:
+                        q['nome'] = str(c.get('nome') or '')
+        gravar(d)
+        return jsonify({'ok': True, 'mandala': alvo})
 
     @app.route('/api/mandala/saude')
     def mandala_saude():

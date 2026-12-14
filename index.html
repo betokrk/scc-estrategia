@@ -2512,7 +2512,8 @@ function viewMandala(){
   h+=blocoTexto('visao', m, 'VISÃO', 'visao');
   h+='<div class="fl-bloco" data-editavel="valores"><div class="fl-lb">'
    +'<svg viewBox="0 0 24 24" class="fl-ic"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1a5.5 5.5 0 10-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 000-7.8z"/></svg>'
-   +'VALORES</div><div class="fl-vals">';
+   +'VALORES'+(podeCadastrar()?'<button class="fl-edi" data-mandaedit="valores" title="Editar">✎</button>':'')
+   +'</div><div class="fl-vals">';
   var CORESV=['#2f9e5a','#7b4fa8','#2f6fa8','#d97b20','#1f4e8c','#7b4fa8','#2f6fa8','#d97b20','#2f9e5a'];
   (m.valores||[]).forEach(function(v,ix){
     h+='<div class="fl-val"><i style="background:'+CORESV[ix%CORESV.length]+'"></i>'+esc(v)+'</div>';
@@ -2609,6 +2610,69 @@ function cardObjetivoV2(m,q,o){
   return h+'</div>';
 }
 
+/* ============ edição do texto da mandala ============ */
+function editarTextoMandala(chave){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var nomes={missao:'Missão',visao:'Visão',valores:'Valores',subtitulo:'Subtítulo'};
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Editar</div>'
+   +'<h2>'+esc(nomes[chave]||chave)+'</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'
+   +esc(m.nome)+' · o texto é salvo no servidor</div></div>';
+  h+='<div class="sb">';
+  if(chave==='valores'){
+    h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px">Um valor por linha</label>'
+     +'<textarea id="mt_val" rows="11" style="width:100%;border:1px solid var(--line);border-radius:7px;'
+     +'padding:9px 11px;font-family:var(--f);font-size:12px;line-height:1.6;outline:0;resize:vertical">'
+     +esc((m.valores||[]).join('\n'))+'</textarea>';
+  } else {
+    h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px">Texto</label>'
+     +'<textarea id="mt_val" rows="7" style="width:100%;border:1px solid var(--line);border-radius:7px;'
+     +'padding:9px 11px;font-family:var(--f);font-size:12.5px;line-height:1.6;outline:0;resize:vertical">'
+     +esc(m[chave]||'')+'</textarea>';
+  }
+  h+='<button class="btn pri" data-salvarmt="'+esc(chave)+'" style="width:100%;justify-content:center;margin-top:10px">Salvar</button>';
+  h+='</div>';
+  abre(h);
+}
+function salvarTextoMandala(chave){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var v=val('mt_val');
+  var corpo={};
+  if(chave==='valores')corpo.valores=v.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  else corpo[chave]=v;
+  api('PUT','/api/mandala/'+m.id+'/texto',corpo,function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não gravou');return}
+    aviso('Texto salvo');
+    manCarregar(function(){fecha();render()});
+  });
+}
+/* nome do quadrante */
+function editarQuadranteMandala(num){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  var q=(m.quadrantes||[]).filter(function(x){return String(x.num)===String(num)})[0];
+  if(!q)return;
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Quadrante '+num+'</div>'
+   +'<h2>Nome do quadrante</h2></div>';
+  h+='<div class="sb">';
+  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px">Nome completo</label>'
+   +'<textarea id="mq_nome" rows="3" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-family:var(--f);font-size:12px;outline:0">'
+   +esc(q.nome)+'</textarea>';
+  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 5px">Nome curto (no círculo)</label>'
+   +'<input id="mq_curto" value="'+esc(q.curto||'')+'" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-family:var(--f);font-size:12px;outline:0">';
+  h+='<button class="btn pri" data-salvarq="'+esc(num)+'" style="width:100%;justify-content:center;margin-top:10px">Salvar</button>';
+  h+='</div>';
+  abre(h);
+}
+function salvarQuadrante(num){
+  var m=mandalaDe(MAN_EMP||null); if(!m)return;
+  api('PUT','/api/mandala/'+m.id+'/texto',
+    {quadrante:num,nome:val('mq_nome'),curto:val('mq_curto')},function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não gravou');return}
+    aviso('Quadrante salvo');
+    manCarregar(function(){fecha();render()});
+  });
+}
+
 /* ================= MANDALA GRANDE ================= */
 /* Cada setor recebe um PAINEL retangular totalmente dentro da fatia:
    nome do quadrante e os objetivos, um por linha, com o número em selo.
@@ -2644,6 +2708,7 @@ function mandalaGrande(m){
     /* nome do quadrante, na primeira linha do painel */
     var linhas=quebraTexto(q.curto||q.nome,26,2);
     var eTopo=(a0===270||a0===0);
+    s+='<g data-quadedit="'+q.num+'" style="cursor:pointer"><title>'+esc(q.nome)+'</title>';
     if(eTopo){
       linhas.forEach(function(l,k){
         s+='<text x="'+x0+'" y="'+(y0+13+k*13)+'" fill="#fff" font-size="12.6" font-weight="800" '
@@ -2656,6 +2721,7 @@ function mandalaGrande(m){
          +'font-weight="800" text-anchor="start" letter-spacing=".01em">'+esc(l.toUpperCase())+'</text>';
       });
     }
+    s+='</g>';
 
     /* objetivos */
     var yObjIni = eTopo ? (y0+ALT_NOME+8) : (y0+8);
@@ -2983,6 +3049,10 @@ document.addEventListener('click',function(e){
   var go=t.closest('[data-go]');if(go){ir(go.dataset.go);return}
   var em=t.closest('[data-emp]');if(em){SES.empresa=em.dataset.emp;MAN_SEL=null;sav();render();return}
   var ms=t.closest('[data-mansel]');if(ms){MAN_SEL=ms.dataset.mansel;render();return}
+  var me=t.closest('[data-mandaedit]');if(me){editarTextoMandala(me.dataset.mandaedit);return}
+  var smt=t.closest('[data-salvarmt]');if(smt){salvarTextoMandala(smt.dataset.salvarmt);return}
+  var eq=t.closest('[data-quadedit]');if(eq){editarQuadranteMandala(eq.dataset.quadedit);return}
+  var sq=t.closest('[data-salvarq]');if(sq){salvarQuadrante(sq.dataset.salvarq);return}
   var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
   if(t.closest('#usrbox')){trocarUser();return}
 
