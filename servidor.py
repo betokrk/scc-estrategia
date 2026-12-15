@@ -41,6 +41,33 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 PASTA = os.environ.get('FCA_PASTA', os.path.join(RAIZ, 'dados'))
 ANEXOS = os.path.join(PASTA, 'anexos')
 DB_FCA = os.path.join(PASTA, 'fca.json')
+
+MARCA_EXERCICIO = os.path.join(PASTA, 'exercicio.txt')
+
+
+def semear_exercicio():
+    """Primeira subida do exercício 2027.
+
+    O volume é efêmero e o volume que existia guardava o cadastro de 2026
+    (291 indicadores de 2026, 9 objetivos de 2026). O ambiente agora é o de
+    2027, e o seed vem do repositório — uma vez só, marcado por arquivo,
+    para não sobrescrever o que o cliente editar depois.
+    """
+    try:
+        os.makedirs(PASTA, exist_ok=True)
+        if os.path.isfile(MARCA_EXERCICIO):
+            if open(MARCA_EXERCICIO, encoding='utf-8').read().strip() == '2027':
+                return
+        for nome in ('cadastros', 'mandala'):
+            src = os.path.join(RAIZ, nome + '2027.json')
+            if os.path.isfile(src):
+                shutil.copyfile(src, os.path.join(PASTA, nome + '.json'))
+        open(MARCA_EXERCICIO, 'w', encoding='utf-8').write('2027')
+    except Exception as e:
+        print('semear_exercicio:', e)
+
+
+semear_exercicio()
 DB_USU = os.path.join(PASTA, 'usuarios.json')
 LIMITE_MB = int(os.environ.get('FCA_LIMITE_MB', '25'))
 SESSAO_HORAS = int(os.environ.get('SCC_SESSAO_HORAS', '12'))

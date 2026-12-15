@@ -1,0 +1,5483 @@
+{
+ "catalogo": {
+  "152": {
+   "cod": "152",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Margem Operacional Bruta (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1650": {
+   "cod": "1650",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Ações no Digital e Promoções",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "UNI"
+  },
+  "1787": {
+   "cod": "1787",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Faturamento Bruto ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1788": {
+   "cod": "1788",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Faturamento Liquido ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1793": {
+   "cod": "1793",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Inadimplência (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "1794": {
+   "cod": "1794",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Ebitda Rádio Urubici  Ltda   (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "1795": {
+   "cod": "1795",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Despesas Gerais",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "1797": {
+   "cod": "1797",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Faturamento Bruto ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1798": {
+   "cod": "1798",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Faturamento Liquido ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1808": {
+   "cod": "1808",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Despesas Pessoal (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1809": {
+   "cod": "1809",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Margem Operacional Bruta (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1904": {
+   "cod": "1904",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Faturamento Bruto R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1905": {
+   "cod": "1905",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Faturamento Líquido (R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1907": {
+   "cod": "1907",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "VENDAS TOTAIS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1908": {
+   "cod": "1908",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas ACAERT",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1909": {
+   "cod": "1909",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "EST - Classifone",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1910": {
+   "cod": "1910",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "DIRETOR",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1912": {
+   "cod": "1912",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Despesas Pessoal (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1914": {
+   "cod": "1914",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Despesas Gerais",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "1915": {
+   "cod": "1915",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Despesas Pessoal %",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1916": {
+   "cod": "1916",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Margem Operacional Bruta (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1924": {
+   "cod": "1924",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Ebitida Ditec (%)",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "1925": {
+   "cod": "1925",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Inadimplência Geral",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "1928": {
+   "cod": "1928",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Ebitda Rádio Araucaria  Ltda   (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "1929": {
+   "cod": "1929",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Inadimplência (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "1932": {
+   "cod": "1932",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Faturamento Bruto ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1933": {
+   "cod": "1933",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Faturamento Liquido ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "1948": {
+   "cod": "1948",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Ebitda Rádio Clube  Ltda   (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "1949": {
+   "cod": "1949",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Inadimplência (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "1956": {
+   "cod": "1956",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Total  Despesas Gerais",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "1957": {
+   "cod": "1957",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Despesas Pessoal (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1958": {
+   "cod": "1958",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Margem Operacional Bruta (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "1965": {
+   "cod": "1965",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "ATRAIR E RETER TALENTOS",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "1968": {
+   "cod": "1968",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "VENDAS TOTAIS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1969": {
+   "cod": "1969",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "VENDAS TOTAIS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1970": {
+   "cod": "1970",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "EQUIPE COMERCIAL",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1971": {
+   "cod": "1971",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Executivo Adilson Pereira",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1972": {
+   "cod": "1972",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Executivo Douglas Moraes",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1974": {
+   "cod": "1974",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas Gerente Comercial",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1975": {
+   "cod": "1975",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Executivo Éder Goulart",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1976": {
+   "cod": "1976",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "REPRESENTANTES",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1977": {
+   "cod": "1977",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Representante DPA",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1978": {
+   "cod": "1978",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Representante SE",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1980": {
+   "cod": "1980",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "DIRETOR",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1982": {
+   "cod": "1982",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas ACAERT",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1984": {
+   "cod": "1984",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas ACAERT Governo",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1986": {
+   "cod": "1986",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas Programas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1988": {
+   "cod": "1988",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Executivo Adilson Silveira",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1990": {
+   "cod": "1990",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Classifone",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "1992": {
+   "cod": "1992",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Executivo José Florencio",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2089": {
+   "cod": "2089",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Percentual de Disponibilidade de serviço Monitorados",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2091": {
+   "cod": "2091",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "VENDAS TOTAIS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2092": {
+   "cod": "2092",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "DIRETOR",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2094": {
+   "cod": "2094",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas Importação",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2098": {
+   "cod": "2098",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Áurea Pereira - Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2099": {
+   "cod": "2099",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Representante DPA",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2117": {
+   "cod": "2117",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Produtos novos",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "Quantidade"
+  },
+  "2121": {
+   "cod": "2121",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Produtos novos",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "Nº"
+  },
+  "2142": {
+   "cod": "2142",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Executivo Marionei Fioravante",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2143": {
+   "cod": "2143",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Recorrência (Público)",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2146": {
+   "cod": "2146",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Recorrência (Privado)",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2148": {
+   "cod": "2148",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Faturamento Vendas (Público/Privado)",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2154": {
+   "cod": "2154",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Percentual de Disponibilidade de Serviços Não Monitorados",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2155": {
+   "cod": "2155",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Percentual de Chamados Atendidos dentro do SLA",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2156": {
+   "cod": "2156",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Percentual SLA Propostas",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2157": {
+   "cod": "2157",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Assertividade Orçamentos Propostos X Fechado",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2158": {
+   "cod": "2158",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Percentual SLA Pedido e Entrega",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2172": {
+   "cod": "2172",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Despesas Operacionais",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2173": {
+   "cod": "2173",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Giro de Estoque",
+   "objetivo": "MELHORAR A EFICIÊNCIA POR MEIO DA INTEGRAÇÃO DE SISTEMAS, PROCESSOS E PESSOAS",
+   "unidade": "numero"
+  },
+  "2174": {
+   "cod": "2174",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Total das Despesas Operacionais (R$)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2176": {
+   "cod": "2176",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Total das Despesas Operacionais (R$)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2177": {
+   "cod": "2177",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Total das Despesas Operacionais (R$)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2203": {
+   "cod": "2203",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Número de Visitas Equipe Comercial",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2207": {
+   "cod": "2207",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Número de Participações no Ar",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2209": {
+   "cod": "2209",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Participação em Eventos e Ativação da Marca",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2246": {
+   "cod": "2246",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Contratos Cancelados",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2247": {
+   "cod": "2247",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Número de Visitas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "quantidade"
+  },
+  "2248": {
+   "cod": "2248",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Curadoria Musical",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2250": {
+   "cod": "2250",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Promoções",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2251": {
+   "cod": "2251",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Campanhas Solidárias - Ações Sociais",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Nº"
+  },
+  "2252": {
+   "cod": "2252",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Participação em Eventos e Ativação da Marca",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2255": {
+   "cod": "2255",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Controle de Estoque",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "%"
+  },
+  "2256": {
+   "cod": "2256",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Contratos Cancelados",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2258": {
+   "cod": "2258",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Assinaturas Digitais",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2259": {
+   "cod": "2259",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Número de Visitas x Contratos Fechados",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2262": {
+   "cod": "2262",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Treinamentos Digital e jornalismo",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "quantidade"
+  },
+  "2264": {
+   "cod": "2264",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Treinamentos",
+   "objetivo": "DESENVOLVIMENTO DE COMPETENCIAS",
+   "unidade": "%"
+  },
+  "2345": {
+   "cod": "2345",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas Prefeituras",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2347": {
+   "cod": "2347",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2348": {
+   "cod": "2348",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas ACAERT  Importação",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2350": {
+   "cod": "2350",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2351": {
+   "cod": "2351",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "VENDAS TOTAIS DA EQUIPE",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2352": {
+   "cod": "2352",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas Prefeituras",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2353": {
+   "cod": "2353",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "REPRESENTANTES",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2354": {
+   "cod": "2354",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Representante SE",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2355": {
+   "cod": "2355",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas Acaert",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2363": {
+   "cod": "2363",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2364": {
+   "cod": "2364",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas Prefeituras",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2367": {
+   "cod": "2367",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Ebitda Rádio Clube  Ltda   (R$)",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "2369": {
+   "cod": "2369",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Seguidores/Utilizadores - aumentar o número em 10%",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2370": {
+   "cod": "2370",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Ebitda Rádio Araucaria  Ltda   (R$)",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "2373": {
+   "cod": "2373",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Seguidores/Utilizadores - aumentar o número em 10%",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2375": {
+   "cod": "2375",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Ebitda Rádio Urubici  Ltda   (R$)",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "2376": {
+   "cod": "2376",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Ebitida Ditec (R$)",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "2378": {
+   "cod": "2378",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Executivo Pedro Arruda",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2402": {
+   "cod": "2402",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "SLA Entrega equipe de gestão",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2403": {
+   "cod": "2403",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Tempo de formalização contratual",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2463": {
+   "cod": "2463",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Despesas Pessoal  (R$)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2473": {
+   "cod": "2473",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Despesas Pessoal  (R$ )",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2522": {
+   "cod": "2522",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Despesas Gerais (R$)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2526": {
+   "cod": "2526",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Produtos novos",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "Quantidade"
+  },
+  "2530": {
+   "cod": "2530",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Interação nas Redes sociais  (Soma geral)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2584": {
+   "cod": "2584",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Seguidores/Utilizadores - aumentar o número em 10%",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2589": {
+   "cod": "2589",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Despesas Pessoal  (R$ )",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2596": {
+   "cod": "2596",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "ATRAIR E RETER TALENTOS",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "2602": {
+   "cod": "2602",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas Totais da Equipe",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2603": {
+   "cod": "2603",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Participação em Eventos e Ativação da Marca",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2612": {
+   "cod": "2612",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Ebitda Rádio Nevasca Ltda   (R$)",
+   "objetivo": "EBITDA",
+   "unidade": "R$"
+  },
+  "2613": {
+   "cod": "2613",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Ebitda Rádio Navasca  Ltda   (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "2614": {
+   "cod": "2614",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Inadimplência (%)",
+   "objetivo": "EBITDA",
+   "unidade": "%"
+  },
+  "2618": {
+   "cod": "2618",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Promoções",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2619": {
+   "cod": "2619",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Seguidores das Redes sociais",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2620": {
+   "cod": "2620",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Curadoria Musical",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "MInutos"
+  },
+  "2623": {
+   "cod": "2623",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Faturamento Bruto ( R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "2625": {
+   "cod": "2625",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Total das Despesas Operacionais (R$)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2626": {
+   "cod": "2626",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Despesas Pessoal  (R$ )",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "2627": {
+   "cod": "2627",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Despesas Pessoal (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "2628": {
+   "cod": "2628",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Despesas Gerais",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2629": {
+   "cod": "2629",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Margem Operacional Bruta (%)",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "%"
+  },
+  "2632": {
+   "cod": "2632",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "ATRAIR E RETER TALENTOS",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "2635": {
+   "cod": "2635",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "VENDAS TOTAIS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2637": {
+   "cod": "2637",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Diretor",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2638": {
+   "cod": "2638",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Vendas Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2639": {
+   "cod": "2639",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Vendas Acaert",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2641": {
+   "cod": "2641",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Vendas Totais da Equipe",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2642": {
+   "cod": "2642",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Executivo Adilson Alves",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2647": {
+   "cod": "2647",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Executivo Weslei Esquio",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2648": {
+   "cod": "2648",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Controle de Estoque",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "%"
+  },
+  "2650": {
+   "cod": "2650",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Contratos Cancelados",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2651": {
+   "cod": "2651",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Número de Visitas x Contratos Fechados",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "2661": {
+   "cod": "2661",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Participação em Eventos e Ativação da Marca",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2662": {
+   "cod": "2662",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Treinamentos Digital e jornalismo",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "quantidade"
+  },
+  "2663": {
+   "cod": "2663",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Ações no Digital",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "UNI"
+  },
+  "2665": {
+   "cod": "2665",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Número de Participações no Ar",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2719": {
+   "cod": "2719",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Despesas Pessoal R$",
+   "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+   "unidade": "R$"
+  },
+  "2725": {
+   "cod": "2725",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Executivo Regional Litoral Sul (ÁREAS 48 E 51) - SC E RS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2726": {
+   "cod": "2726",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Executivo Regional Litoral Norte (ÁREAS 47 E 41) SC E PR",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2727": {
+   "cod": "2727",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Executivo Regional Serras (ÁREAS 49 E 54) SC E RS",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2728": {
+   "cod": "2728",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Outras Regiões",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2777": {
+   "cod": "2777",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Avaliar a satisfação através de pesquisa das Unidades de negócios",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2779": {
+   "cod": "2779",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Avaliar a satisfação através de pesquisa das Unidades de negócios",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2780": {
+   "cod": "2780",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Avaliar a satisfação através de pesquisa das Unidades de negócios",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2781": {
+   "cod": "2781",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Avaliar a satisfação através de pesquisa das Unidades de negócios",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "%"
+  },
+  "2786": {
+   "cod": "2786",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Quantidade de Atendimento FM RUL (Inoperante)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2787": {
+   "cod": "2787",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Quantidade de Atendimento FM RCL (Inoperante)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2788": {
+   "cod": "2788",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Quantidade de Atendimento FM RAL (Inoperante)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "quantidade"
+  },
+  "2790": {
+   "cod": "2790",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Quantidade de Atendimento FM Nevasca (Inoperante)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2791": {
+   "cod": "2791",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Streamings (Indisponibilidade)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2792": {
+   "cod": "2792",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Streamings (Indisponibilidade)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2794": {
+   "cod": "2794",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Streamings (Indisponibilidade)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2795": {
+   "cod": "2795",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Streamings (Indisponibilidade)",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Quantidade"
+  },
+  "2796": {
+   "cod": "2796",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Áurea - Importação",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2799": {
+   "cod": "2799",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Promoções",
+   "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+   "unidade": "Quantidade"
+  },
+  "2800": {
+   "cod": "2800",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Campanhas Solidárias - Ações Sociais",
+   "objetivo": "ENTREGAS DE QUALIDADE",
+   "unidade": "Nº"
+  },
+  "2819": {
+   "cod": "2819",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Vendas Prefeituras",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2820": {
+   "cod": "2820",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Executivo Ramiris Hinckel",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2832": {
+   "cod": "2832",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas Prefeituras - Diretor Joacir",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2833": {
+   "cod": "2833",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas Prefeituras - Executivo Marionei",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2834": {
+   "cod": "2834",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas Prefeituras - Executivo Ramiris",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2848": {
+   "cod": "2848",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Guilherme Melo - Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2849": {
+   "cod": "2849",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Executivo Luiz Agnaldo",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2854": {
+   "cod": "2854",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Fabio Augusto - Diretas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2862": {
+   "cod": "2862",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Classifone",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2865": {
+   "cod": "2865",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas Exportação",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2988": {
+   "cod": "2988",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Guilherme Melo - Importação",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "2989": {
+   "cod": "2989",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Fabio Augusto - Importação",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3032": {
+   "cod": "3032",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Marlon Arruda",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3038": {
+   "cod": "3038",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Número de Propostas no mercado",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "3039": {
+   "cod": "3039",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Número de Negócios Fechados",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "%"
+  },
+  "3042": {
+   "cod": "3042",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Número de proposta lançadas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "quantidade"
+  },
+  "3046": {
+   "cod": "3046",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Executiva Áurea Total",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3047": {
+   "cod": "3047",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Executivo Guilherme Total",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3048": {
+   "cod": "3048",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Executivo Fabio Total",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3050": {
+   "cod": "3050",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Contas Corporativas",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3083": {
+   "cod": "3083",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Turnover Ditec",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "3084": {
+   "cod": "3084",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Turnover Rádio Clube",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "3085": {
+   "cod": "3085",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Turnover Rádio Araucária",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "3087": {
+   "cod": "3087",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Turnover Rádio Urubici",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "3088": {
+   "cod": "3088",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Turnover Rádio Nevasca",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "3095": {
+   "cod": "3095",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Faturamento Liquido (R$)",
+   "objetivo": "RENTABILIDADE",
+   "unidade": "R$"
+  },
+  "3130": {
+   "cod": "3130",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Executivo Lucas Aguirre",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "3132": {
+   "cod": "3132",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Executivo Jullyan Salmoria",
+   "objetivo": "AUMENTAR FATURAMENTO",
+   "unidade": "R$"
+  },
+  "343": {
+   "cod": "343",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "ATRAIR E RETER TALENTOS",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "444": {
+   "cod": "444",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "ATRAIR E RETER TALENTOS",
+   "objetivo": "ATRAIR E RETER TALENTOS",
+   "unidade": "%"
+  },
+  "i00af9cc674": {
+   "cod": "i00af9cc674",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Receita de projetos especiais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i026a403662": {
+   "cod": "i026a403662",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Crescimento de seguidores (Instagram/Facebook/Tik Tok/Youtube)",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i0ad4036cb6": {
+   "cod": "i0ad4036cb6",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Número de clientes novos/ativados no ano",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "i10d51a9048": {
+   "cod": "i10d51a9048",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Retenção de conhecimento organizacional",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i116ea9738d": {
+   "cod": "i116ea9738d",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Novos clientes conquistados",
+   "objetivo": "3. Fidelizar e expandir a base de clientes com credibilidade e rentabilidade",
+   "unidade": "Nº"
+  },
+  "i13c6c7cd51": {
+   "cod": "i13c6c7cd51",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Receita de projetos especiais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i14015349e5": {
+   "cod": "i14015349e5",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Receita de projetos especiais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i158706017a": {
+   "cod": "i158706017a",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas governo",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i17069dbe88": {
+   "cod": "i17069dbe88",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Crescimento de seguidores (Instagram/Facebook/Tik Tok/Youtube)",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i189b89eabe": {
+   "cod": "i189b89eabe",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas operacionais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i19fb64ad6b": {
+   "cod": "i19fb64ad6b",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Receita de produtos multiplataforma",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i1b2f73f0a4": {
+   "cod": "i1b2f73f0a4",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "EBITDA (%)",
+   "objetivo": "1. Crescer com sustentabilidade",
+   "unidade": "%"
+  },
+  "i2f48b93e43": {
+   "cod": "i2f48b93e43",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Eventos próprios e ativações de marca realizados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i2fada30fd5": {
+   "cod": "i2fada30fd5",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Índice de engajamento e clima organizacional - GPTW",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i2fcd5cc0e2": {
+   "cod": "i2fcd5cc0e2",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Novas soluções homologadas para o portfólio (cross-selling)",
+   "objetivo": "3. Fidelizar e expandir a base de clientes com credibilidade e rentabilidade",
+   "unidade": "Nº"
+  },
+  "i2fec9f0375": {
+   "cod": "i2fec9f0375",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Ganho de eficiência com processos otimizados",
+   "objetivo": "2. Excelência na gestão",
+   "unidade": "Nº"
+  },
+  "i30d6ed4c31": {
+   "cod": "i30d6ed4c31",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Novos produtos/conteúdos lançados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i3174e4ad11": {
+   "cod": "i3174e4ad11",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Novas soluções para up-selling",
+   "objetivo": "3. Fidelizar e expandir a base de clientes com credibilidade e rentabilidade",
+   "unidade": "Nº"
+  },
+  "i31e40fcc8a": {
+   "cod": "i31e40fcc8a",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Crescimento das participações dos ouvintes no ar",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i31f7aa9b4c": {
+   "cod": "i31f7aa9b4c",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Receita de projetos especiais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i39f690477e": {
+   "cod": "i39f690477e",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Índice de engajamento e clima organizacional - GPTW",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i3cc320adea": {
+   "cod": "i3cc320adea",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Retenção de conhecimento organizacional",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i3f3cb826ae": {
+   "cod": "i3f3cb826ae",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Execução do plano de capacitação",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i41ea0b8b3c": {
+   "cod": "i41ea0b8b3c",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Receita bruta com soluções novas (cross-selling e up-selling)",
+   "objetivo": "3. Fidelizar e expandir a base de clientes com credibilidade e rentabilidade",
+   "unidade": "R$"
+  },
+  "i42193acae2": {
+   "cod": "i42193acae2",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Receita de produtos multiplataforma",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i44a7063c3e": {
+   "cod": "i44a7063c3e",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Campanhas solidárias / ações sociais",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i47620d3d52": {
+   "cod": "i47620d3d52",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Taxa de renovação de contratos",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "i4a5191da2e": {
+   "cod": "i4a5191da2e",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Visitas comerciais realizadas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "i4d64b3f0f5": {
+   "cod": "i4d64b3f0f5",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Crescimento de seguidores (Instagram/Facebook/Tik Tok/Youtube)",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i52b5f4c1cb": {
+   "cod": "i52b5f4c1cb",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Novos produtos/conteúdos lançados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i534e9d8fb6": {
+   "cod": "i534e9d8fb6",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Número de clientes novos/ativados no ano",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "i5838a290c8": {
+   "cod": "i5838a290c8",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Eventos próprios e ativações de marca realizados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i5d169a9223": {
+   "cod": "i5d169a9223",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Leads qualificados gerados pelo Marketing",
+   "objetivo": "1. Crescer com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "i612bc9f6e8": {
+   "cod": "i612bc9f6e8",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Promoções realizadas",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i622447476f": {
+   "cod": "i622447476f",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Vendas operacionais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "i64a14e7eb6": {
+   "cod": "i64a14e7eb6",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Colaboradores capacitados / com PDI",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i6591709451": {
+   "cod": "i6591709451",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Taxa de engajamento nas redes sociais",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i65f47b903c": {
+   "cod": "i65f47b903c",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Taxa de renovação de contratos",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "i66ac4e3731": {
+   "cod": "i66ac4e3731",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Taxa de conversão de propostas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "i687456a605": {
+   "cod": "i687456a605",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Taxa de engajamento nas redes sociais",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i6973b3f802": {
+   "cod": "i6973b3f802",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Execução do plano de capacitação",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i6ad15fcefe": {
+   "cod": "i6ad15fcefe",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Audiência (share em pesquisa) (Clube/Massa)",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "i6b5ca8657a": {
+   "cod": "i6b5ca8657a",
+   "direcao": "down",
+   "empresa": "RCL",
+   "nome": "Rotatividade voluntária (turnover)",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i6c625799a4": {
+   "cod": "i6c625799a4",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Redução do prazo médio de entrega ao cliente",
+   "objetivo": "2. Excelência na gestão",
+   "unidade": "%"
+  },
+  "i70da00df56": {
+   "cod": "i70da00df56",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Execução do plano de capacitação",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i778d7bc9a3": {
+   "cod": "i778d7bc9a3",
+   "direcao": "down",
+   "empresa": "RUL",
+   "nome": "Rotatividade voluntária (turnover)",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i7a19b9404b": {
+   "cod": "i7a19b9404b",
+   "direcao": "down",
+   "empresa": "RAL",
+   "nome": "Rotatividade voluntária (turnover)",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i7a2997758a": {
+   "cod": "i7a2997758a",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Taxa de retenção da receita recorrente",
+   "objetivo": "3. Fidelizar e expandir a base de clientes com credibilidade e rentabilidade",
+   "unidade": "%"
+  },
+  "i7e8bdc9656": {
+   "cod": "i7e8bdc9656",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Novos produtos/conteúdos lançados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i82a10f7634": {
+   "cod": "i82a10f7634",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Net Promoter Score (NPS) – Clientes Ditec",
+   "objetivo": "1. Crescer com sustentabilidade",
+   "unidade": "PONTOS"
+  },
+  "i862df6b55b": {
+   "cod": "i862df6b55b",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Ganho de eficiência com processos otimizados",
+   "objetivo": "2. Excelência na gestão",
+   "unidade": "Nº"
+  },
+  "i8a3c13f9dd": {
+   "cod": "i8a3c13f9dd",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Taxa de renovação de contratos",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "i8c5051a749": {
+   "cod": "i8c5051a749",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Casos de uso de IA/automação implantados",
+   "objetivo": "2. Excelência na gestão",
+   "unidade": "Nº"
+  },
+  "i8d18c8d68a": {
+   "cod": "i8d18c8d68a",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Promoções realizadas",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i951ffba4da": {
+   "cod": "i951ffba4da",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Índice de engajamento e clima organizacional - GPTW",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "i98f996e61b": {
+   "cod": "i98f996e61b",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Eventos próprios e ativações de marca realizados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "i9b828a954f": {
+   "cod": "i9b828a954f",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Número de clientes novos/ativados no ano",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "ia41d448db2": {
+   "cod": "ia41d448db2",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Taxa de renovação de contratos",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "ia6aa09a6ac": {
+   "cod": "ia6aa09a6ac",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Retenção de conhecimento organizacional",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "ia77ac56718": {
+   "cod": "ia77ac56718",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Despesas de pessoal (R$)",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ia7c580fa1f": {
+   "cod": "ia7c580fa1f",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Ganho de eficiência com processos otimizados",
+   "objetivo": "2. Excelência na gestão",
+   "unidade": "Nº"
+  },
+  "iac3d64aa35": {
+   "cod": "iac3d64aa35",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Inadimplência (+30 dias)",
+   "objetivo": "1. Crescer com sustentabilidade",
+   "unidade": "%"
+  },
+  "iac7cc80a11": {
+   "cod": "iac7cc80a11",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Colaboradores capacitados / com PDI",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "iad964ea77a": {
+   "cod": "iad964ea77a",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Promoções realizadas",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "iafb44bd4e5": {
+   "cod": "iafb44bd4e5",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Taxa de engajamento nas redes sociais",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "ib0490c0787": {
+   "cod": "ib0490c0787",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Execução do plano de capacitação",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "ib34a0cfcfb": {
+   "cod": "ib34a0cfcfb",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Vendas operacionais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ib490c76876": {
+   "cod": "ib490c76876",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Crescimento de seguidores (Instagram/Facebook/Tik Tok/Youtube)",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "ib5418cc76e": {
+   "cod": "ib5418cc76e",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Audiência (share em pesquisa) (Clube/Massa)",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "ib9adf9d348": {
+   "cod": "ib9adf9d348",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas operacionais",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ibc1652d451": {
+   "cod": "ibc1652d451",
+   "direcao": "down",
+   "empresa": "DTL",
+   "nome": "Rotatividade voluntária (turnover)",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas e sociedade",
+   "unidade": "%"
+  },
+  "ibcacafafd3": {
+   "cod": "ibcacafafd3",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Visitas comerciais realizadas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "ic1257ef205": {
+   "cod": "ic1257ef205",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Receita de produtos multiplataforma",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ic39c798f0e": {
+   "cod": "ic39c798f0e",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Número de clientes novos/ativados no ano",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "ic5380ee277": {
+   "cod": "ic5380ee277",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Vendas governo",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ic584557001": {
+   "cod": "ic584557001",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Retenção de conhecimento organizacional",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "ic5b5ebf3ca": {
+   "cod": "ic5b5ebf3ca",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Colaboradores capacitados / com PDI",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "ic9eea1a94d": {
+   "cod": "ic9eea1a94d",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Promoções realizadas",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "ica4bf5aefc": {
+   "cod": "ica4bf5aefc",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Taxa de conversão de propostas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "icd0a182cc3": {
+   "cod": "icd0a182cc3",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Crescimento das participações dos ouvintes no ar",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "ice03978af2": {
+   "cod": "ice03978af2",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Campanhas solidárias / ações sociais",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "icf4367f474": {
+   "cod": "icf4367f474",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Taxa de engajamento nas redes sociais",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "%"
+  },
+  "id0805dcfd4": {
+   "cod": "id0805dcfd4",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Taxa de conversão de propostas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "id461c72ec1": {
+   "cod": "id461c72ec1",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Treinamentos técnicos de portfólio realizados",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas e sociedade",
+   "unidade": "Nº"
+  },
+  "id7ec6ebd4a": {
+   "cod": "id7ec6ebd4a",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Eventos próprios e ativações de marca realizados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "idc5b156272": {
+   "cod": "idc5b156272",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Ganho de eficiência com processos otimizados",
+   "objetivo": "2. Excelência na gestão",
+   "unidade": "Nº"
+  },
+  "ie071f2484c": {
+   "cod": "ie071f2484c",
+   "direcao": "down",
+   "empresa": "RNL",
+   "nome": "Rotatividade voluntária (turnover)",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "ie0aa5d019d": {
+   "cod": "ie0aa5d019d",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Visitas comerciais realizadas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "ie21a21e384": {
+   "cod": "ie21a21e384",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Índice de engajamento e clima organizacional - GPTW",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "ie9d8d9201c": {
+   "cod": "ie9d8d9201c",
+   "direcao": "up",
+   "empresa": "RUL",
+   "nome": "Receita de produtos multiplataforma",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ieb1684555c": {
+   "cod": "ieb1684555c",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Colaboradores capacitados / com PDI",
+   "objetivo": "4. Atrair, desenvolver e cuidar das pessoas",
+   "unidade": "%"
+  },
+  "iedbd847070": {
+   "cod": "iedbd847070",
+   "direcao": "up",
+   "empresa": "RCL",
+   "nome": "Visitas comerciais realizadas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "Nº"
+  },
+  "iee922a7d3c": {
+   "cod": "iee922a7d3c",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Vendas governo",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "ief88eede07": {
+   "cod": "ief88eede07",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Novos produtos/conteúdos lançados",
+   "objetivo": "3. Fortalecer a marca e a audiência com credibilidade",
+   "unidade": "Nº"
+  },
+  "if1048aac3e": {
+   "cod": "if1048aac3e",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "EBITDA (R$)",
+   "objetivo": "1. Crescer com sustentabilidade",
+   "unidade": "R$"
+  },
+  "if476d71b8a": {
+   "cod": "if476d71b8a",
+   "direcao": "up",
+   "empresa": "RAL",
+   "nome": "Vendas governo",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "R$"
+  },
+  "if545d47d88": {
+   "cod": "if545d47d88",
+   "direcao": "up",
+   "empresa": "RNL",
+   "nome": "Taxa de conversão de propostas",
+   "objetivo": "1. Crescer em vendas e faturamento com sustentabilidade",
+   "unidade": "%"
+  },
+  "ifb7f195cd0": {
+   "cod": "ifb7f195cd0",
+   "direcao": "up",
+   "empresa": "DTL",
+   "nome": "Faturamento Bruto (Por região) (R$)",
+   "objetivo": "1. Crescer com sustentabilidade",
+   "unidade": "R$"
+  }
+ },
+ "mandalas": [
+  {
+   "empresas": [
+    "RCL",
+    "RMS",
+    "RGL",
+    "RNL"
+   ],
+   "id": "scc",
+   "missao": "Encantar famílias e organizações com mídia de credibilidade, desenvolvendo conteúdo e negócios inovadores, contribuindo para uma sociedade melhor.",
+   "nome": "Mandala SCC Serra",
+   "quadrantes": [
+    {
+     "cor": "#1C904F",
+     "curto": "Crescer com Sustentabilidade, Inovação e Rentabilidade",
+     "nome": "Crescer com Sustentabilidade, Inovação e Rentabilidade",
+     "num": 1,
+     "objetivos": [
+      {
+       "fcs": [
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-11-f1",
+         "indicadores": [],
+         "meta": "Renovação acima de 85%",
+         "nome": "Carteira de anunciantes ativa",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-11-f2",
+         "indicadores": [],
+         "meta": "40% da receita em pacotes",
+         "nome": "Produtos integrados vendidos",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        }
+       ],
+       "id": "scc-11",
+       "nome": "Expandir negócios e fontes de receita.",
+       "num": "1.1",
+       "pilar": "fin",
+       "pilar_cor": "#377d47",
+       "pilar_nome": "Resultado financeiro",
+       "sugeridos": [
+        {
+         "cod": "1968",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "VENDAS TOTAIS",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1969",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "VENDAS TOTAIS",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1980",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "DIRETOR",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2347",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas Diretas",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2345",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas Prefeituras",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1986",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas Programas",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1982",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas ACAERT",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1984",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas ACAERT Governo",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2348",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas ACAERT  Importação",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1970",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "EQUIPE COMERCIAL",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1971",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Executivo Adilson Pereira",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1988",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Executivo Adilson Silveira",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1972",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Executivo Douglas Moraes",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1975",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Executivo Éder Goulart",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1992",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Executivo José Florencio",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2378",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Executivo Pedro Arruda",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "3032",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Marlon Arruda",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1974",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Vendas Gerente Comercial",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1976",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "REPRESENTANTES",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1977",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Representante DPA",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1978",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Representante SE",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1990",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Classifone",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2246",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Contratos Cancelados",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "%"
+        },
+        {
+         "cod": "2247",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Número de Visitas",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "3042",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Número de proposta lançadas",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2635",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "VENDAS TOTAIS",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2637",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Diretor",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2638",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Vendas Diretas",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2639",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Vendas Acaert",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2819",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Vendas Prefeituras",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2641",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Vendas Totais da Equipe",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2642",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Executivo Adilson Alves",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2849",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Executivo Luiz Agnaldo",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2647",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Executivo Weslei Esquio",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2862",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Classifone",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2651",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Número de Visitas x Contratos Fechados",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "%"
+        },
+        {
+         "cod": "2650",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Contratos Cancelados",
+         "objetivo": "AUMENTAR FATURAMENTO",
+         "unidade": "%"
+        }
+       ]
+      },
+      {
+       "fcs": [
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-12-f1",
+         "indicadores": [],
+         "meta": "3 frentes novas no ano",
+         "nome": "Novas linhas de receita",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-12-f2",
+         "indicadores": [],
+         "meta": "Acima de 30%",
+         "nome": "Margem das novas frentes",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        }
+       ],
+       "id": "scc-12",
+       "nome": "Desenvolver novos produtos, serviços e soluções.",
+       "num": "1.2",
+       "pilar": "mer",
+       "pilar_cor": "#2f6fa8",
+       "pilar_nome": "Mercado e receita",
+       "sugeridos": [
+        {
+         "cod": "2117",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Produtos novos",
+         "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+         "unidade": "Quantidade"
+        },
+        {
+         "cod": "2663",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Ações no Digital",
+         "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+         "unidade": "UNI"
+        },
+        {
+         "cod": "2662",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Treinamentos Digital e jornalismo",
+         "objetivo": "TECNOLOGIA E SOLUÇÕES INOVADORAS",
+         "unidade": "quantidade"
+        }
+       ]
+      },
+      {
+       "fcs": [
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-13-f1",
+         "indicadores": [],
+         "meta": "1 por trimestre",
+         "nome": "Oportunidades mapeadas",
+         "por_empresa": {},
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-13-f2",
+         "indicadores": [],
+         "meta": "10% do total",
+         "nome": "Receita de novas oportunidades",
+         "por_empresa": {},
+         "acoes_ids": []
+        }
+       ],
+       "id": "scc-13",
+       "nome": "Identificar e aproveitar novas oportunidades de mercado.",
+       "num": "1.3",
+       "pilar": "",
+       "pilar_cor": "#6b7c72",
+       "pilar_nome": "",
+       "sugeridos": [
+        {
+         "cod": "2787",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Quantidade de Atendimento FM RCL (Inoperante)",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2369",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Seguidores/Utilizadores - aumentar o número em 10%",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "%"
+        },
+        {
+         "cod": "2248",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Curadoria Musical",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2250",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Promoções",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2251",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Campanhas Solidárias - Ações Sociais",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "Nº"
+        },
+        {
+         "cod": "2252",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Participação em Eventos e Ativação da Marca",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2780",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Avaliar a satisfação através de pesquisa das Unidades de negócios",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "%"
+        },
+        {
+         "cod": "2795",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Streamings (Indisponibilidade)",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "Quantidade"
+        },
+        {
+         "cod": "2777",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Avaliar a satisfação através de pesquisa das Unidades de negócios",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "%"
+        },
+        {
+         "cod": "2791",
+         "direcao": "down",
+         "empresa": "RNL",
+         "nome": "Streamings (Indisponibilidade)",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "Quantidade"
+        },
+        {
+         "cod": "2790",
+         "direcao": "down",
+         "empresa": "RNL",
+         "nome": "Quantidade de Atendimento FM Nevasca (Inoperante)",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "Quantidade"
+        },
+        {
+         "cod": "2618",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Promoções",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2619",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Seguidores das Redes sociais",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2620",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Curadoria Musical",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "MInutos"
+        },
+        {
+         "cod": "2665",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Número de Participações no Ar",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        },
+        {
+         "cod": "2661",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Participação em Eventos e Ativação da Marca",
+         "objetivo": "ENTREGAS DE QUALIDADE",
+         "unidade": "quantidade"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#6E3FBF",
+     "curto": "Excelência na Gestão",
+     "nome": "Excelência na Gestão",
+     "num": 2,
+     "objetivos": [
+      {
+       "id": "scc-q2-o1",
+       "num": "2",
+       "nome": "Excelência na gestão",
+       "pilar": "pro",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "scc-q2-f1",
+         "nome": "2.1 Otimizar processos e recursos de forma sustentável a médio e longo prazo",
+         "indicadores": [
+          "SCC-151",
+          "SCC-152",
+          "SCC-153",
+          "SCC-154",
+          "SCC-155",
+          "SCC-156",
+          "SCC-157",
+          "SCC-158",
+          "SCC-159",
+          "SCC-160",
+          "SCC-161",
+          "SCC-162",
+          "SCC-163",
+          "SCC-164",
+          "SCC-165",
+          "SCC-166",
+          "SCC-167",
+          "SCC-168",
+          "SCC-169",
+          "SCC-170",
+          "SCC-171",
+          "SCC-172",
+          "SCC-173",
+          "SCC-174"
+         ],
+         "efetivos": [
+          "SCC-151",
+          "SCC-152",
+          "SCC-153",
+          "SCC-154",
+          "SCC-155",
+          "SCC-156",
+          "SCC-157",
+          "SCC-158",
+          "SCC-159",
+          "SCC-160",
+          "SCC-161",
+          "SCC-162",
+          "SCC-163",
+          "SCC-164",
+          "SCC-165",
+          "SCC-166",
+          "SCC-167",
+          "SCC-168",
+          "SCC-169",
+          "SCC-170",
+          "SCC-171",
+          "SCC-172",
+          "SCC-173",
+          "SCC-174"
+         ],
+         "acoes": [],
+         "acoes_ids": [],
+         "por_empresa": {
+          "SCC": {
+           "indicadores": [
+            "SCC-151",
+            "SCC-152",
+            "SCC-153",
+            "SCC-154",
+            "SCC-155",
+            "SCC-156",
+            "SCC-157",
+            "SCC-158",
+            "SCC-159",
+            "SCC-160",
+            "SCC-161",
+            "SCC-162",
+            "SCC-163",
+            "SCC-164",
+            "SCC-165",
+            "SCC-166",
+            "SCC-167",
+            "SCC-168",
+            "SCC-169",
+            "SCC-170",
+            "SCC-171",
+            "SCC-172",
+            "SCC-173",
+            "SCC-174"
+           ],
+           "acoes_ids": [],
+           "acoes": "0 ações",
+           "area": "Corporate"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "SCC"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#1D81CF",
+     "curto": "Aumentar o Número de Utilizadores dos Produtos Novos e Atuais",
+     "nome": "Aumentar o Número de Utilizadores dos Produtos Novos e Atuais",
+     "num": 3,
+     "objetivos": [
+      {
+       "fcs": [
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [
+          "RCL",
+          "RMS",
+          "RGL",
+          "RNL"
+         ],
+         "id": "scc-31-f1",
+         "indicadores": [],
+         "meta": "+25% no ano",
+         "nome": "Audiência digital",
+         "por_empresa": {},
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [
+          "RCL",
+          "RMS",
+          "RGL",
+          "RNL"
+         ],
+         "id": "scc-31-f2",
+         "indicadores": [],
+         "meta": "Acima de 45 min",
+         "nome": "Tempo médio de escuta",
+         "por_empresa": {},
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-31-f1",
+         "indicadores": [],
+         "meta": "Mínimo 6 matérias por dia",
+         "nome": "Conteúdo local produzido",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-31-f2",
+         "indicadores": [],
+         "meta": "2 no ano",
+         "nome": "Prêmios e reconhecimentos",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        }
+       ],
+       "id": "scc-31",
+       "nome": "Aumentar o número de utilizadores seja com audiência nas nossas plataformas ou usuários dos nossos serviços.",
+       "num": "3.1",
+       "pilar": "mer",
+       "pilar_cor": "#2f6fa8",
+       "pilar_nome": "Mercado e receita",
+       "sugeridos": [
+        {
+         "cod": "1956",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Total  Despesas Gerais",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2174",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Total das Despesas Operacionais (R$)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1957",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Despesas Pessoal (%)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "%"
+        },
+        {
+         "cod": "2463",
+         "direcao": "down",
+         "empresa": "RCL",
+         "nome": "Despesas Pessoal  (R$)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "1958",
+         "direcao": "up",
+         "empresa": "RCL",
+         "nome": "Margem Operacional Bruta (%)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "%"
+        },
+        {
+         "cod": "2628",
+         "direcao": "down",
+         "empresa": "RNL",
+         "nome": "Despesas Gerais",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2625",
+         "direcao": "down",
+         "empresa": "RNL",
+         "nome": "Total das Despesas Operacionais (R$)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "R$"
+        },
+        {
+         "cod": "2626",
+         "direcao": "down",
+         "empresa": "RNL",
+         "nome": "Despesas Pessoal  (R$ )",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "%"
+        },
+        {
+         "cod": "2627",
+         "direcao": "down",
+         "empresa": "RNL",
+         "nome": "Despesas Pessoal (%)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "%"
+        },
+        {
+         "cod": "2629",
+         "direcao": "up",
+         "empresa": "RNL",
+         "nome": "Margem Operacional Bruta (%)",
+         "objetivo": "SUSTENTABILIDADE DO NEGÓCIO",
+         "unidade": "%"
+        }
+       ]
+      },
+      {
+       "fcs": [
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [
+          "RCL",
+          "RMS",
+          "RGL",
+          "RNL"
+         ],
+         "id": "scc-32-f1",
+         "indicadores": [],
+         "meta": "4 lançamentos",
+         "nome": "Produtos lançados no ano",
+         "por_empresa": {},
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [
+          "RCL",
+          "RMS",
+          "RGL",
+          "RNL"
+         ],
+         "id": "scc-32-f2",
+         "indicadores": [],
+         "meta": "Meta por produto",
+         "nome": "Adoção dos novos produtos",
+         "por_empresa": {},
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-32-f1",
+         "indicadores": [],
+         "meta": "+25% no ano",
+         "nome": "Audiência digital",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-32-f2",
+         "indicadores": [],
+         "meta": "Acima de 45 min",
+         "nome": "Tempo médio de escuta",
+         "por_empresa": {},
+         "prazo": "",
+         "responsavel": "",
+         "acoes_ids": []
+        }
+       ],
+       "id": "scc-32",
+       "nome": "Criar e desenvolver novos produtos e serviços.",
+       "num": "3.2",
+       "pilar": "mer",
+       "pilar_cor": "#2f6fa8",
+       "pilar_nome": "Mercado e receita",
+       "sugeridos": []
+      },
+      {
+       "fcs": [
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-33-f1",
+         "indicadores": [],
+         "meta": "Mínimo 6 matérias por dia",
+         "nome": "Conteúdo local produzido",
+         "por_empresa": {},
+         "acoes_ids": []
+        },
+        {
+         "acoes": [],
+         "auto": [],
+         "efetivos": [],
+         "empresas_plano": [],
+         "id": "scc-33-f2",
+         "indicadores": [],
+         "meta": "2 no ano",
+         "nome": "Prêmios e reconhecimentos",
+         "por_empresa": {},
+         "acoes_ids": []
+        }
+       ],
+       "id": "scc-33",
+       "nome": "Entregar produtos com credibilidade, rentabilidade e relevância.",
+       "num": "3.3",
+       "pilar": "",
+       "pilar_cor": "#6b7c72",
+       "pilar_nome": "",
+       "sugeridos": []
+      }
+     ]
+    },
+    {
+     "cor": "#E5921C",
+     "curto": "Atrair, Desenvolver e Cuidar das Pessoas e Sociedade",
+     "nome": "Atrair, Desenvolver e Cuidar das Pessoas e Sociedade",
+     "num": 4,
+     "objetivos": [
+      {
+       "id": "scc-q4-o1",
+       "num": "4",
+       "nome": "Atrair, desenvolver e cuidar das pessoas",
+       "pilar": "pes",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "scc-q4-f1",
+         "nome": "4.1 Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos",
+         "indicadores": [
+          "SCC-144",
+          "SCC-145",
+          "SCC-146",
+          "SCC-147",
+          "SCC-149",
+          "SCC-150"
+         ],
+         "efetivos": [
+          "SCC-144",
+          "SCC-145",
+          "SCC-146",
+          "SCC-147",
+          "SCC-149",
+          "SCC-150"
+         ],
+         "acoes": [],
+         "acoes_ids": [],
+         "por_empresa": {
+          "SCC": {
+           "indicadores": [
+            "SCC-144",
+            "SCC-145",
+            "SCC-146",
+            "SCC-147",
+            "SCC-149",
+            "SCC-150"
+           ],
+           "acoes_ids": [],
+           "acoes": "0 ações",
+           "area": "Ditec"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "SCC"
+         ]
+        },
+        {
+         "id": "scc-q4-f2",
+         "nome": "4.2 Fortalecer a cultura de excelência e o engajamento das equipes",
+         "indicadores": [
+          "SCC-148"
+         ],
+         "efetivos": [
+          "SCC-148"
+         ],
+         "acoes": [],
+         "acoes_ids": [],
+         "por_empresa": {
+          "SCC": {
+           "indicadores": [
+            "SCC-148"
+           ],
+           "acoes_ids": [],
+           "acoes": "0 ações",
+           "area": "Rádios"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "SCC"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitulo": "Diretrizes da Holding SCC alinhadas à Mandala Estratégica",
+   "valores": [
+    "Família",
+    "Credibilidade",
+    "Empreendedorismo",
+    "Responsabilidade social e ambiental",
+    "Comprometimento",
+    "Ética",
+    "Excelência",
+    "Pessoas",
+    "Entender para atender"
+   ],
+   "versao_estrutura": "2027-3",
+   "visao": "Ser o principal ecossistema de comunicação da Serra Catarinense e referência em tecnologia para missão crítica."
+  },
+  {
+   "empresas": [
+    "DTL"
+   ],
+   "id": "ditec",
+   "missao": "Oferecer soluções tecnológicas confiáveis e acessíveis em comunicação, garantindo segurança, proteção e integração para pessoas e organizações, com inovação e credibilidade.",
+   "nome": "Mandala DITEC",
+   "quadrantes": [
+    {
+     "cor": "#1C904F",
+     "curto": "Crescer com Sustentabilidade",
+     "nome": "Crescer com Sustentabilidade",
+     "num": 1,
+     "objetivos": [
+      {
+       "id": "ditec-q1-o1",
+       "num": "1",
+       "nome": "Crescer com sustentabilidade",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "ditec-q1-f1",
+         "nome": "1.1 Aumentar faturamento com sustentabilidade",
+         "indicadores": [
+          "DTL-121",
+          "DTL-122",
+          "DTL-123",
+          "DTL-124",
+          "DTL-125",
+          "DTL-126",
+          "DTL-127",
+          "DTL-128",
+          "DTL-129",
+          "DTL-130"
+         ],
+         "efetivos": [
+          "DTL-121",
+          "DTL-122",
+          "DTL-123",
+          "DTL-124",
+          "DTL-125",
+          "DTL-126",
+          "DTL-127",
+          "DTL-128",
+          "DTL-129",
+          "DTL-130"
+         ],
+         "acoes": [],
+         "acoes_ids": [],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-121",
+            "DTL-122",
+            "DTL-123",
+            "DTL-124",
+            "DTL-125",
+            "DTL-126",
+            "DTL-127",
+            "DTL-128",
+            "DTL-129",
+            "DTL-130"
+           ],
+           "acoes_ids": [],
+           "acoes": "0 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        },
+        {
+         "id": "ditec-q1-f2",
+         "nome": "1.2 Posicionamento de marca e MKT",
+         "indicadores": [
+          "DTL-131"
+         ],
+         "efetivos": [
+          "DTL-131"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A271",
+          "A272",
+          "A273",
+          "A274",
+          "A275",
+          "A276",
+          "A277",
+          "A278",
+          "A279",
+          "A280",
+          "A281",
+          "A282",
+          "A283",
+          "A284",
+          "A285"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-131"
+           ],
+           "acoes_ids": [
+            "A271",
+            "A272",
+            "A273",
+            "A274",
+            "A275",
+            "A276",
+            "A277",
+            "A278",
+            "A279",
+            "A280",
+            "A281",
+            "A282",
+            "A283",
+            "A284",
+            "A285"
+           ],
+           "acoes": "15 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        },
+        {
+         "id": "ditec-q1-f3",
+         "nome": "1.3 Ter portfólio competitivo com soluções integradas, inovadoras, escaláveis e rentáveis",
+         "indicadores": [],
+         "efetivos": [],
+         "acoes": [],
+         "acoes_ids": [
+          "A294",
+          "A295",
+          "A296",
+          "A297",
+          "A298",
+          "A299",
+          "A300",
+          "A301",
+          "A302",
+          "A303",
+          "A304",
+          "A305",
+          "A306",
+          "A307",
+          "A308",
+          "A309"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A294",
+            "A295",
+            "A296",
+            "A297",
+            "A298",
+            "A299",
+            "A300",
+            "A301",
+            "A302",
+            "A303",
+            "A304",
+            "A305",
+            "A306",
+            "A307",
+            "A308",
+            "A309"
+           ],
+           "acoes": "16 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        },
+        {
+         "id": "ditec-q1-f4",
+         "nome": "1.4 Nosso cliente deve perceber valor agregado e qualidade dos nossos produtos e soluções",
+         "indicadores": [
+          "DTL-132"
+         ],
+         "efetivos": [
+          "DTL-132"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A286",
+          "A287",
+          "A288",
+          "A289",
+          "A290",
+          "A291",
+          "A292",
+          "A293"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-132"
+           ],
+           "acoes_ids": [
+            "A286",
+            "A287",
+            "A288",
+            "A289",
+            "A290",
+            "A291",
+            "A292",
+            "A293"
+           ],
+           "acoes": "8 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#6E3FBF",
+     "curto": "Excelência na Gestão",
+     "nome": "Excelência na Gestão",
+     "num": 2,
+     "objetivos": [
+      {
+       "id": "ditec-q2-o1",
+       "num": "2",
+       "nome": "Excelência na gestão",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "ditec-q2-f1",
+         "nome": "2.1 Impulsionar a excelência da gestão por meio da inovação e iniciativas de melhoria dos processos",
+         "indicadores": [
+          "DTL-133",
+          "DTL-134"
+         ],
+         "efetivos": [
+          "DTL-133",
+          "DTL-134"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A310",
+          "A311",
+          "A312",
+          "A313",
+          "A314",
+          "A315",
+          "A316",
+          "A317",
+          "A318",
+          "A319",
+          "A320",
+          "A321",
+          "A322",
+          "A323",
+          "A324",
+          "A325",
+          "A326",
+          "A327",
+          "A328",
+          "A329",
+          "A330",
+          "A331",
+          "A332",
+          "A333",
+          "A334",
+          "A335",
+          "A336",
+          "A337",
+          "A338",
+          "A339",
+          "A340",
+          "A341",
+          "A342",
+          "A343",
+          "A344",
+          "A345",
+          "A346",
+          "A347",
+          "A348",
+          "A349",
+          "A350",
+          "A351",
+          "A352",
+          "A353",
+          "A354",
+          "A355",
+          "A356",
+          "A357",
+          "A358",
+          "A359",
+          "A360",
+          "A361"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-133",
+            "DTL-134"
+           ],
+           "acoes_ids": [
+            "A310",
+            "A311",
+            "A312",
+            "A313",
+            "A314",
+            "A315",
+            "A316",
+            "A317",
+            "A318",
+            "A319",
+            "A320",
+            "A321",
+            "A322",
+            "A323",
+            "A324",
+            "A325",
+            "A326",
+            "A327",
+            "A328",
+            "A329",
+            "A330",
+            "A331",
+            "A332",
+            "A333",
+            "A334",
+            "A335",
+            "A336",
+            "A337",
+            "A338",
+            "A339",
+            "A340",
+            "A341",
+            "A342",
+            "A343",
+            "A344",
+            "A345",
+            "A346",
+            "A347",
+            "A348",
+            "A349",
+            "A350",
+            "A351",
+            "A352",
+            "A353",
+            "A354",
+            "A355",
+            "A356",
+            "A357",
+            "A358",
+            "A359",
+            "A360",
+            "A361"
+           ],
+           "acoes": "52 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#1D81CF",
+     "curto": "Fidelizar e Expandir com Credibilidade e Rentabilidade",
+     "nome": "Fidelizar e Expandir com Credibilidade e Rentabilidade",
+     "num": 3,
+     "objetivos": [
+      {
+       "id": "ditec-q3-o1",
+       "num": "3",
+       "nome": "Fidelizar e expandir a base de clientes com credibilidade e rentabilidade",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "ditec-q3-f1",
+         "nome": "3.1 Ter estratégias para fidelização dos clientes atuais",
+         "indicadores": [
+          "DTL-135",
+          "DTL-136",
+          "DTL-137",
+          "DTL-138",
+          "DTL-139",
+          "DTL-140"
+         ],
+         "efetivos": [
+          "DTL-135",
+          "DTL-136",
+          "DTL-137",
+          "DTL-138",
+          "DTL-139",
+          "DTL-140"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A362",
+          "A363",
+          "A364",
+          "A365",
+          "A366",
+          "A367",
+          "A368",
+          "A369",
+          "A370",
+          "A371",
+          "A372",
+          "A373",
+          "A374",
+          "A375",
+          "A376",
+          "A377",
+          "A378",
+          "A379"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-135",
+            "DTL-136",
+            "DTL-137",
+            "DTL-138",
+            "DTL-139",
+            "DTL-140"
+           ],
+           "acoes_ids": [
+            "A362",
+            "A363",
+            "A364",
+            "A365",
+            "A366",
+            "A367",
+            "A368",
+            "A369",
+            "A370",
+            "A371",
+            "A372",
+            "A373",
+            "A374",
+            "A375",
+            "A376",
+            "A377",
+            "A378",
+            "A379"
+           ],
+           "acoes": "18 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        },
+        {
+         "id": "ditec-q3-f2",
+         "nome": "3.2 Ter estratégias de atração de novos clientes",
+         "indicadores": [
+          "DTL-141"
+         ],
+         "efetivos": [
+          "DTL-141"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A380",
+          "A381",
+          "A382",
+          "A383",
+          "A384",
+          "A385"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-141"
+           ],
+           "acoes_ids": [
+            "A380",
+            "A381",
+            "A382",
+            "A383",
+            "A384",
+            "A385"
+           ],
+           "acoes": "6 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#E5921C",
+     "curto": "Atrair, Desenvolver e Cuidar das Pessoas e Sociedade",
+     "nome": "Atrair, Desenvolver e Cuidar das Pessoas e Sociedade",
+     "num": 4,
+     "objetivos": [
+      {
+       "id": "ditec-q4-o1",
+       "num": "4",
+       "nome": "Atrair, desenvolver e cuidar das pessoas e sociedade",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "ditec-q4-f1",
+         "nome": "4.1 Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos",
+         "indicadores": [
+          "DTL-142",
+          "DTL-143"
+         ],
+         "efetivos": [
+          "DTL-142",
+          "DTL-143"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A386",
+          "A387",
+          "A388",
+          "A389",
+          "A390",
+          "A391",
+          "A392",
+          "A393",
+          "A394",
+          "A395",
+          "A396",
+          "A397",
+          "A398",
+          "A399"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [
+            "DTL-142",
+            "DTL-143"
+           ],
+           "acoes_ids": [
+            "A386",
+            "A387",
+            "A388",
+            "A389",
+            "A390",
+            "A391",
+            "A392",
+            "A393",
+            "A394",
+            "A395",
+            "A396",
+            "A397",
+            "A398",
+            "A399"
+           ],
+           "acoes": "14 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        },
+        {
+         "id": "ditec-q4-f2",
+         "nome": "4.2 Fortalecer a cultura de excelência e o engajamento das equipes",
+         "indicadores": [],
+         "efetivos": [],
+         "acoes": [],
+         "acoes_ids": [
+          "A400"
+         ],
+         "por_empresa": {
+          "DTL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A400"
+           ],
+           "acoes": "1 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "DTL"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitulo": "Diretrizes da DITEC alinhadas à Mandala Estratégica",
+   "valores": [
+    "Família",
+    "Credibilidade",
+    "Empreendedorismo",
+    "Responsabilidade social e ambiental",
+    "Comprometimento",
+    "Ética",
+    "Excelência",
+    "Pessoas",
+    "Entender para atender"
+   ],
+   "versao_estrutura": "2027-3",
+   "visao": "Ser a melhor empresa em soluções de comunicação crítica de voz e imagens na região sul do Brasil, expandindo nossos negócios com sustentabilidade, inovação e rentabilidade."
+  },
+  {
+   "centro": [
+    "RESULTADO",
+    "CLIENTE",
+    "VALOR"
+   ],
+   "empresas": [
+    "RCL",
+    "RMS",
+    "RGL",
+    "RNL"
+   ],
+   "id": "radios",
+   "missao": "Informar com responsabilidade e credibilidade, gerar entretenimento, conexão na sociedade onde atua e resultado ao cliente anunciante.",
+   "nome": "Mandala Rádios",
+   "quadrantes": [
+    {
+     "cor": "#1C904F",
+     "curto": "Crescer em Vendas e Faturamento com Sustentabilidade",
+     "foco": "★ FOCO  Crescimento · Vendas · Faturamento · Rentabilidade",
+     "nome": "Crescer em Vendas e Faturamento com Sustentabilidade",
+     "num": 1,
+     "objetivos": [
+      {
+       "id": "radios-q1-o1",
+       "num": "1",
+       "nome": "Crescer em vendas e faturamento com sustentabilidade",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "radios-q1-f1",
+         "nome": "1.1 Crescer o faturamento anual em relação ao ano anterior",
+         "indicadores": [
+          "RCL-001",
+          "RCL-002",
+          "RCL-003",
+          "RCL-004",
+          "RCL-005",
+          "RCL-006",
+          "RCL-007",
+          "RCL-008",
+          "RCL-009",
+          "RCL-010",
+          "RCL-011",
+          "RCL-012",
+          "RCL-013",
+          "RCL-014",
+          "RCL-015",
+          "RGL-092",
+          "RGL-093",
+          "RGL-094",
+          "RGL-095",
+          "RGL-096",
+          "RGL-097",
+          "RGL-098",
+          "RGL-099",
+          "RGL-100",
+          "RGL-101",
+          "RGL-102",
+          "RGL-103",
+          "RGL-104",
+          "RGL-105",
+          "RGL-106",
+          "RMS-031",
+          "RMS-032",
+          "RMS-033",
+          "RMS-034",
+          "RMS-035",
+          "RMS-036",
+          "RMS-037",
+          "RMS-038",
+          "RMS-039",
+          "RMS-040",
+          "RMS-041",
+          "RMS-042",
+          "RMS-043",
+          "RMS-044",
+          "RMS-045",
+          "RNL-062",
+          "RNL-063",
+          "RNL-064",
+          "RNL-065",
+          "RNL-066",
+          "RNL-067",
+          "RNL-068",
+          "RNL-069",
+          "RNL-070",
+          "RNL-071",
+          "RNL-072",
+          "RNL-073",
+          "RNL-074",
+          "RNL-075",
+          "RNL-076"
+         ],
+         "efetivos": [
+          "RCL-001",
+          "RCL-002",
+          "RCL-003",
+          "RCL-004",
+          "RCL-005",
+          "RCL-006",
+          "RCL-007",
+          "RCL-008",
+          "RCL-009",
+          "RCL-010",
+          "RCL-011",
+          "RCL-012",
+          "RCL-013",
+          "RCL-014",
+          "RCL-015",
+          "RGL-092",
+          "RGL-093",
+          "RGL-094",
+          "RGL-095",
+          "RGL-096",
+          "RGL-097",
+          "RGL-098",
+          "RGL-099",
+          "RGL-100",
+          "RGL-101",
+          "RGL-102",
+          "RGL-103",
+          "RGL-104",
+          "RGL-105",
+          "RGL-106",
+          "RMS-031",
+          "RMS-032",
+          "RMS-033",
+          "RMS-034",
+          "RMS-035",
+          "RMS-036",
+          "RMS-037",
+          "RMS-038",
+          "RMS-039",
+          "RMS-040",
+          "RMS-041",
+          "RMS-042",
+          "RMS-043",
+          "RMS-044",
+          "RMS-045",
+          "RNL-062",
+          "RNL-063",
+          "RNL-064",
+          "RNL-065",
+          "RNL-066",
+          "RNL-067",
+          "RNL-068",
+          "RNL-069",
+          "RNL-070",
+          "RNL-071",
+          "RNL-072",
+          "RNL-073",
+          "RNL-074",
+          "RNL-075",
+          "RNL-076"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A001",
+          "A002",
+          "A003",
+          "A004",
+          "A005",
+          "A006",
+          "A007",
+          "A008",
+          "A009",
+          "A010",
+          "A011",
+          "A057",
+          "A058",
+          "A059",
+          "A060",
+          "A061",
+          "A062",
+          "A063",
+          "A064",
+          "A065",
+          "A066",
+          "A067",
+          "A068",
+          "A069",
+          "A133",
+          "A134",
+          "A135",
+          "A136",
+          "A137",
+          "A138",
+          "A139",
+          "A140",
+          "A141",
+          "A142",
+          "A143",
+          "A144",
+          "A145",
+          "A146",
+          "A147",
+          "A148",
+          "A149",
+          "A150",
+          "A151",
+          "A152",
+          "A153",
+          "A208",
+          "A209",
+          "A210",
+          "A211",
+          "A212",
+          "A213",
+          "A214",
+          "A215",
+          "A216",
+          "A217",
+          "A218",
+          "A219",
+          "A220",
+          "A221",
+          "A222",
+          "A223",
+          "A224"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-001",
+            "RCL-002",
+            "RCL-003",
+            "RCL-004",
+            "RCL-005",
+            "RCL-006",
+            "RCL-007",
+            "RCL-008",
+            "RCL-009",
+            "RCL-010",
+            "RCL-011",
+            "RCL-012",
+            "RCL-013",
+            "RCL-014",
+            "RCL-015"
+           ],
+           "acoes_ids": [
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A007",
+            "A008",
+            "A009",
+            "A010",
+            "A011"
+           ],
+           "acoes": "11 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-031",
+            "RMS-032",
+            "RMS-033",
+            "RMS-034",
+            "RMS-035",
+            "RMS-036",
+            "RMS-037",
+            "RMS-038",
+            "RMS-039",
+            "RMS-040",
+            "RMS-041",
+            "RMS-042",
+            "RMS-043",
+            "RMS-044",
+            "RMS-045"
+           ],
+           "acoes_ids": [
+            "A057",
+            "A058",
+            "A059",
+            "A060",
+            "A061",
+            "A062",
+            "A063",
+            "A064",
+            "A065",
+            "A066",
+            "A067",
+            "A068",
+            "A069"
+           ],
+           "acoes": "13 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-062",
+            "RNL-063",
+            "RNL-064",
+            "RNL-065",
+            "RNL-066",
+            "RNL-067",
+            "RNL-068",
+            "RNL-069",
+            "RNL-070",
+            "RNL-071",
+            "RNL-072",
+            "RNL-073",
+            "RNL-074",
+            "RNL-075",
+            "RNL-076"
+           ],
+           "acoes_ids": [
+            "A133",
+            "A134",
+            "A135",
+            "A136",
+            "A137",
+            "A138",
+            "A139",
+            "A140",
+            "A141",
+            "A142",
+            "A143",
+            "A144",
+            "A145",
+            "A146",
+            "A147",
+            "A148",
+            "A149",
+            "A150",
+            "A151",
+            "A152",
+            "A153"
+           ],
+           "acoes": "21 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-092",
+            "RGL-093",
+            "RGL-094",
+            "RGL-095",
+            "RGL-096",
+            "RGL-097",
+            "RGL-098",
+            "RGL-099",
+            "RGL-100",
+            "RGL-101",
+            "RGL-102",
+            "RGL-103",
+            "RGL-104",
+            "RGL-105",
+            "RGL-106"
+           ],
+           "acoes_ids": [
+            "A208",
+            "A209",
+            "A210",
+            "A211",
+            "A212",
+            "A213",
+            "A214",
+            "A215",
+            "A216",
+            "A217",
+            "A218",
+            "A219",
+            "A220",
+            "A221",
+            "A222",
+            "A223",
+            "A224"
+           ],
+           "acoes": "17 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        },
+        {
+         "id": "radios-q1-f2",
+         "nome": "1.2 Desenvolver novas oportunidades de crescimento com rentabilidade do SCC Serra",
+         "indicadores": [
+          "RCL-016",
+          "RCL-017",
+          "RGL-107",
+          "RGL-108",
+          "RMS-046",
+          "RMS-047",
+          "RNL-077",
+          "RNL-078"
+         ],
+         "efetivos": [
+          "RCL-016",
+          "RCL-017",
+          "RGL-107",
+          "RGL-108",
+          "RMS-046",
+          "RMS-047",
+          "RNL-077",
+          "RNL-078"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A012",
+          "A013",
+          "A014",
+          "A015",
+          "A016",
+          "A017",
+          "A070",
+          "A071",
+          "A072",
+          "A073",
+          "A074",
+          "A075",
+          "A076",
+          "A077",
+          "A154",
+          "A155",
+          "A156",
+          "A157",
+          "A158",
+          "A159",
+          "A160",
+          "A225",
+          "A226",
+          "A227",
+          "A228",
+          "A229",
+          "A230",
+          "A231"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-016",
+            "RCL-017"
+           ],
+           "acoes_ids": [
+            "A012",
+            "A013",
+            "A014",
+            "A015",
+            "A016",
+            "A017"
+           ],
+           "acoes": "6 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-046",
+            "RMS-047"
+           ],
+           "acoes_ids": [
+            "A070",
+            "A071",
+            "A072",
+            "A073",
+            "A074",
+            "A075",
+            "A076",
+            "A077"
+           ],
+           "acoes": "8 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-077",
+            "RNL-078"
+           ],
+           "acoes_ids": [
+            "A154",
+            "A155",
+            "A156",
+            "A157",
+            "A158",
+            "A159",
+            "A160"
+           ],
+           "acoes": "7 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-107",
+            "RGL-108"
+           ],
+           "acoes_ids": [
+            "A225",
+            "A226",
+            "A227",
+            "A228",
+            "A229",
+            "A230",
+            "A231"
+           ],
+           "acoes": "7 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#6E3FBF",
+     "curto": "Excelência na Gestão",
+     "foco": "★ FOCO  Eficiência · Processos · Custos · Gestão · Resultados",
+     "nome": "Excelência na Gestão",
+     "num": 2,
+     "objetivos": [
+      {
+       "id": "radios-q2-o1",
+       "num": "2",
+       "nome": "Excelência na gestão",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "radios-q2-f1",
+         "nome": "2.1 Otimizar processos e recursos de forma sustentável a médio e longo prazo",
+         "indicadores": [
+          "RCL-018",
+          "RGL-109",
+          "RMS-048",
+          "RNL-079"
+         ],
+         "efetivos": [
+          "RCL-018",
+          "RGL-109",
+          "RMS-048",
+          "RNL-079"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A018",
+          "A019",
+          "A020",
+          "A021",
+          "A022",
+          "A078",
+          "A079",
+          "A080",
+          "A081",
+          "A082",
+          "A083",
+          "A084",
+          "A085",
+          "A161",
+          "A162",
+          "A163",
+          "A164",
+          "A165",
+          "A166",
+          "A167",
+          "A168",
+          "A232",
+          "A233",
+          "A234",
+          "A235",
+          "A236",
+          "A237"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-018"
+           ],
+           "acoes_ids": [
+            "A018",
+            "A019",
+            "A020",
+            "A021",
+            "A022"
+           ],
+           "acoes": "5 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-048"
+           ],
+           "acoes_ids": [
+            "A078",
+            "A079",
+            "A080",
+            "A081",
+            "A082",
+            "A083",
+            "A084",
+            "A085"
+           ],
+           "acoes": "8 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-079"
+           ],
+           "acoes_ids": [
+            "A161",
+            "A162",
+            "A163",
+            "A164",
+            "A165",
+            "A166",
+            "A167",
+            "A168"
+           ],
+           "acoes": "8 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-109"
+           ],
+           "acoes_ids": [
+            "A232",
+            "A233",
+            "A234",
+            "A235",
+            "A236",
+            "A237"
+           ],
+           "acoes": "6 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        },
+        {
+         "id": "radios-q2-f2",
+         "nome": "2.2 Fortalecer a gestão por metas e indicadores com foco em eficiência e rentabilidade do SCC Serra",
+         "indicadores": [],
+         "efetivos": [],
+         "acoes": [],
+         "acoes_ids": [
+          "A023",
+          "A024",
+          "A025",
+          "A026",
+          "A027",
+          "A028",
+          "A086",
+          "A087",
+          "A088",
+          "A089",
+          "A090",
+          "A091",
+          "A169",
+          "A170",
+          "A171",
+          "A172",
+          "A173",
+          "A174",
+          "A175",
+          "A238",
+          "A239",
+          "A240",
+          "A241",
+          "A242",
+          "A243"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A023",
+            "A024",
+            "A025",
+            "A026",
+            "A027",
+            "A028"
+           ],
+           "acoes": "6 ações"
+          },
+          "RAL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A086",
+            "A087",
+            "A088",
+            "A089",
+            "A090",
+            "A091"
+           ],
+           "acoes": "6 ações"
+          },
+          "RNL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A169",
+            "A170",
+            "A171",
+            "A172",
+            "A173",
+            "A174",
+            "A175"
+           ],
+           "acoes": "7 ações"
+          },
+          "RUL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A238",
+            "A239",
+            "A240",
+            "A241",
+            "A242",
+            "A243"
+           ],
+           "acoes": "6 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#1D81CF",
+     "curto": "Fortalecer a Marca e a Audiência com Credibilidade",
+     "foco": "★ FOCO  Audiência · Credibilidade · Conteúdo · Marca · Alcance · Engajamento",
+     "nome": "Fortalecer a Marca e a Audiência com Credibilidade",
+     "num": 3,
+     "objetivos": [
+      {
+       "id": "radios-q3-o1",
+       "num": "3",
+       "nome": "Fortalecer a marca e a audiência com credibilidade",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "radios-q3-f1",
+         "nome": "3.1 Produzir conteúdo relevante e de qualidade, fortalecendo a credibilidade e a confiança",
+         "indicadores": [
+          "RCL-019",
+          "RCL-020",
+          "RCL-021",
+          "RCL-022",
+          "RCL-023",
+          "RGL-110",
+          "RGL-111",
+          "RGL-112",
+          "RGL-113",
+          "RMS-049",
+          "RMS-050",
+          "RMS-051",
+          "RMS-052",
+          "RMS-053",
+          "RNL-080",
+          "RNL-081",
+          "RNL-082",
+          "RNL-083"
+         ],
+         "efetivos": [
+          "RCL-019",
+          "RCL-020",
+          "RCL-021",
+          "RCL-022",
+          "RCL-023",
+          "RGL-110",
+          "RGL-111",
+          "RGL-112",
+          "RGL-113",
+          "RMS-049",
+          "RMS-050",
+          "RMS-051",
+          "RMS-052",
+          "RMS-053",
+          "RNL-080",
+          "RNL-081",
+          "RNL-082",
+          "RNL-083"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A029",
+          "A030",
+          "A031",
+          "A032",
+          "A033",
+          "A092",
+          "A093",
+          "A094",
+          "A095",
+          "A096",
+          "A097",
+          "A098",
+          "A099",
+          "A100",
+          "A101",
+          "A102",
+          "A103",
+          "A104",
+          "A105",
+          "A176",
+          "A177",
+          "A178",
+          "A179",
+          "A180",
+          "A181",
+          "A182",
+          "A183",
+          "A184",
+          "A185",
+          "A186",
+          "A187",
+          "A188",
+          "A189",
+          "A244",
+          "A245",
+          "A246",
+          "A247",
+          "A248",
+          "A249"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-019",
+            "RCL-020",
+            "RCL-021",
+            "RCL-022",
+            "RCL-023"
+           ],
+           "acoes_ids": [
+            "A029",
+            "A030",
+            "A031",
+            "A032",
+            "A033"
+           ],
+           "acoes": "5 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-049",
+            "RMS-050",
+            "RMS-051",
+            "RMS-052",
+            "RMS-053"
+           ],
+           "acoes_ids": [
+            "A092",
+            "A093",
+            "A094",
+            "A095",
+            "A096",
+            "A097",
+            "A098",
+            "A099",
+            "A100",
+            "A101",
+            "A102",
+            "A103",
+            "A104",
+            "A105"
+           ],
+           "acoes": "14 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-080",
+            "RNL-081",
+            "RNL-082",
+            "RNL-083"
+           ],
+           "acoes_ids": [
+            "A176",
+            "A177",
+            "A178",
+            "A179",
+            "A180",
+            "A181",
+            "A182",
+            "A183",
+            "A184",
+            "A185",
+            "A186",
+            "A187",
+            "A188",
+            "A189"
+           ],
+           "acoes": "14 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-110",
+            "RGL-111",
+            "RGL-112",
+            "RGL-113"
+           ],
+           "acoes_ids": [
+            "A244",
+            "A245",
+            "A246",
+            "A247",
+            "A248",
+            "A249"
+           ],
+           "acoes": "6 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        },
+        {
+         "id": "radios-q3-f2",
+         "nome": "3.2 Ampliar a audiência e o engajamento multiplataforma",
+         "indicadores": [
+          "RCL-024",
+          "RCL-025",
+          "RGL-114",
+          "RGL-115",
+          "RMS-054",
+          "RMS-055",
+          "RMS-056",
+          "RNL-084",
+          "RNL-085",
+          "RNL-086"
+         ],
+         "efetivos": [
+          "RCL-024",
+          "RCL-025",
+          "RGL-114",
+          "RGL-115",
+          "RMS-054",
+          "RMS-055",
+          "RMS-056",
+          "RNL-084",
+          "RNL-085",
+          "RNL-086"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A034",
+          "A035",
+          "A036",
+          "A037",
+          "A038",
+          "A106",
+          "A107",
+          "A108",
+          "A109",
+          "A110",
+          "A111",
+          "A112",
+          "A113",
+          "A114",
+          "A190",
+          "A191",
+          "A192",
+          "A193",
+          "A250",
+          "A251",
+          "A252",
+          "A253",
+          "A254",
+          "A255"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-024",
+            "RCL-025"
+           ],
+           "acoes_ids": [
+            "A034",
+            "A035",
+            "A036",
+            "A037",
+            "A038"
+           ],
+           "acoes": "5 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-054",
+            "RMS-055",
+            "RMS-056"
+           ],
+           "acoes_ids": [
+            "A106",
+            "A107",
+            "A108",
+            "A109",
+            "A110",
+            "A111",
+            "A112",
+            "A113",
+            "A114"
+           ],
+           "acoes": "9 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-084",
+            "RNL-085",
+            "RNL-086"
+           ],
+           "acoes_ids": [
+            "A190",
+            "A191",
+            "A192",
+            "A193"
+           ],
+           "acoes": "4 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-114",
+            "RGL-115"
+           ],
+           "acoes_ids": [
+            "A250",
+            "A251",
+            "A252",
+            "A253",
+            "A254",
+            "A255"
+           ],
+           "acoes": "6 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cor": "#E5921C",
+     "curto": "Atrair, Desenvolver e Cuidar das Pessoas e Sociedade",
+     "foco": "★ FOCO  Pessoas · Desenvolvimento · Capacitação · Cultura · Engajamento · Talentos",
+     "nome": "Atrair, Desenvolver e Cuidar das Pessoas e Sociedade",
+     "num": 4,
+     "objetivos": [
+      {
+       "id": "radios-q4-o1",
+       "num": "4",
+       "nome": "Atrair, desenvolver e cuidar das pessoas",
+       "pilar": "fin",
+       "pilar_cor": null,
+       "pilar_nome": null,
+       "fcs": [
+        {
+         "id": "radios-q4-f1",
+         "nome": "4.1 Fortalecer políticas de atração, desenvolvimento de competências e retenção de talentos",
+         "indicadores": [
+          "RCL-026",
+          "RCL-027",
+          "RCL-028",
+          "RCL-029",
+          "RGL-116",
+          "RGL-117",
+          "RGL-118",
+          "RGL-119",
+          "RMS-057",
+          "RMS-058",
+          "RMS-059",
+          "RMS-060",
+          "RNL-087",
+          "RNL-088",
+          "RNL-089",
+          "RNL-090"
+         ],
+         "efetivos": [
+          "RCL-026",
+          "RCL-027",
+          "RCL-028",
+          "RCL-029",
+          "RGL-116",
+          "RGL-117",
+          "RGL-118",
+          "RGL-119",
+          "RMS-057",
+          "RMS-058",
+          "RMS-059",
+          "RMS-060",
+          "RNL-087",
+          "RNL-088",
+          "RNL-089",
+          "RNL-090"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A039",
+          "A040",
+          "A041",
+          "A042",
+          "A043",
+          "A044",
+          "A045",
+          "A046",
+          "A047",
+          "A048",
+          "A049",
+          "A050",
+          "A115",
+          "A116",
+          "A117",
+          "A118",
+          "A119",
+          "A194",
+          "A195",
+          "A196",
+          "A197",
+          "A198",
+          "A199",
+          "A200",
+          "A201",
+          "A202",
+          "A203",
+          "A256",
+          "A257",
+          "A258",
+          "A259",
+          "A260",
+          "A261",
+          "A262",
+          "A263",
+          "A264",
+          "A265"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-026",
+            "RCL-027",
+            "RCL-028",
+            "RCL-029"
+           ],
+           "acoes_ids": [
+            "A039",
+            "A040",
+            "A041",
+            "A042",
+            "A043",
+            "A044",
+            "A045",
+            "A046",
+            "A047",
+            "A048",
+            "A049",
+            "A050"
+           ],
+           "acoes": "12 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-057",
+            "RMS-058",
+            "RMS-059",
+            "RMS-060"
+           ],
+           "acoes_ids": [
+            "A115",
+            "A116",
+            "A117",
+            "A118",
+            "A119"
+           ],
+           "acoes": "5 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-087",
+            "RNL-088",
+            "RNL-089",
+            "RNL-090"
+           ],
+           "acoes_ids": [
+            "A194",
+            "A195",
+            "A196",
+            "A197",
+            "A198",
+            "A199",
+            "A200",
+            "A201",
+            "A202",
+            "A203"
+           ],
+           "acoes": "10 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-116",
+            "RGL-117",
+            "RGL-118",
+            "RGL-119"
+           ],
+           "acoes_ids": [
+            "A256",
+            "A257",
+            "A258",
+            "A259",
+            "A260",
+            "A261",
+            "A262",
+            "A263",
+            "A264",
+            "A265"
+           ],
+           "acoes": "10 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        },
+        {
+         "id": "radios-q4-f2",
+         "nome": "4.2 Fortalecer a cultura de excelência e o engajamento das equipes",
+         "indicadores": [
+          "RCL-030",
+          "RGL-120",
+          "RMS-061",
+          "RNL-091"
+         ],
+         "efetivos": [
+          "RCL-030",
+          "RGL-120",
+          "RMS-061",
+          "RNL-091"
+         ],
+         "acoes": [],
+         "acoes_ids": [
+          "A051",
+          "A052",
+          "A053",
+          "A054",
+          "A055",
+          "A056",
+          "A120",
+          "A121",
+          "A122",
+          "A123",
+          "A124",
+          "A125",
+          "A204",
+          "A205",
+          "A206",
+          "A207",
+          "A266",
+          "A267",
+          "A268",
+          "A269",
+          "A270"
+         ],
+         "por_empresa": {
+          "RCL": {
+           "indicadores": [
+            "RCL-030"
+           ],
+           "acoes_ids": [
+            "A051",
+            "A052",
+            "A053",
+            "A054",
+            "A055",
+            "A056"
+           ],
+           "acoes": "6 ações"
+          },
+          "RAL": {
+           "indicadores": [
+            "RMS-061"
+           ],
+           "acoes_ids": [
+            "A120",
+            "A121",
+            "A122",
+            "A123",
+            "A124",
+            "A125"
+           ],
+           "acoes": "6 ações"
+          },
+          "RNL": {
+           "indicadores": [
+            "RNL-091"
+           ],
+           "acoes_ids": [
+            "A204",
+            "A205",
+            "A206",
+            "A207"
+           ],
+           "acoes": "4 ações"
+          },
+          "RUL": {
+           "indicadores": [
+            "RGL-120"
+           ],
+           "acoes_ids": [
+            "A266",
+            "A267",
+            "A268",
+            "A269",
+            "A270"
+           ],
+           "acoes": "5 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL",
+          "RCL",
+          "RNL",
+          "RUL"
+         ]
+        },
+        {
+         "id": "radios-q4-f3",
+         "nome": "4.3 Fortalecer políticas de retenção de talentos",
+         "indicadores": [],
+         "efetivos": [],
+         "acoes": [],
+         "acoes_ids": [
+          "A126",
+          "A127",
+          "A128",
+          "A129",
+          "A130",
+          "A131",
+          "A132"
+         ],
+         "por_empresa": {
+          "RAL": {
+           "indicadores": [],
+           "acoes_ids": [
+            "A126",
+            "A127",
+            "A128",
+            "A129",
+            "A130",
+            "A131",
+            "A132"
+           ],
+           "acoes": "7 ações"
+          }
+         },
+         "auto": [],
+         "empresas_plano": [
+          "RAL"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitulo": "Diretrizes do SCC Serra alinhadas à Mandala Estratégica",
+   "valores": [
+    "Família",
+    "Credibilidade",
+    "Empreendedorismo",
+    "Responsabilidade social e ambiental",
+    "Comprometimento",
+    "Ética",
+    "Excelência",
+    "Pessoas",
+    "Entender para atender"
+   ],
+   "versao_estrutura": "2027-3",
+   "visao": "Ser o maior e melhor ecossistema de comunicação da Serra Catarinense e referência entre os ecossistemas regionais do Brasil."
+  }
+ ],
+ "pilares": [
+  {
+   "cor": "#377d47",
+   "id": "fin",
+   "nome": "Resultado financeiro"
+  },
+  {
+   "cor": "#2f6fa8",
+   "id": "mer",
+   "nome": "Mercado e receita"
+  },
+  {
+   "cor": "#b8790a",
+   "id": "pro",
+   "nome": "Processos e entrega"
+  },
+  {
+   "cor": "#7b5ea7",
+   "id": "pes",
+   "nome": "Pessoas e cultura"
+  }
+ ],
+ "por_empresa": {
+  "DTL": "ditec",
+  "RAL": "radios",
+  "RCL": "radios",
+  "RGL": "radios",
+  "RMS": "radios",
+  "RNL": "radios",
+  "RUL": "radios"
+ },
+ "recorte": "",
+ "objetivos_antigos": {},
+ "_atualizado": "2026-12-15 14:26"
+}
