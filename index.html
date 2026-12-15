@@ -738,6 +738,36 @@ h3{font-size:14px;font-weight:700;margin:0}
 .mo-sem span{font-size:11.5px;color:var(--muted);line-height:1.55}
 
 
+
+/* ---- tela cheia: só a tabela de indicadores, sem menu e sem filtros ---- */
+#app.cheia{grid-template-columns:1fr}
+#app.cheia .side{display:none}
+#app.cheia .top{display:none}
+#app.cheia .wrap{max-width:none;padding:12px 16px}
+#app.cheia .fbar{display:none}
+#app.cheia .cfbar{display:none}
+.cheia-btn{position:fixed;top:10px;right:14px;z-index:60;appearance:none;border:1px solid var(--line);
+  background:#fff;color:var(--ink2);font-family:var(--f);font-size:11.5px;font-weight:600;
+  padding:6px 11px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 1px 3px rgba(20,40,30,.07)}
+.cheia-btn:hover{border-color:#9dbfae;color:var(--ink)}
+.cheia-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.cheia .fbar,body.cheia .cfbar{display:none}
+/* em tela cheia só a tabela interessa: os cartões de resumo, o aviso do ano,
+   os chips de pilar e a busca saem, e a tabela ocupa a altura toda */
+body.cheia .dash,body.cheia .avano,body.cheia .pfbar,body.cheia #busca,
+body.cheia .sect{display:none!important}
+/* a barra do topo fica só com o botão de sair, flutuando */
+body.cheia .pfbar{display:none!important}
+body.cheia .cheia-so{display:inline-flex}
+body.cheia .wrap{padding:8px 12px 8px}
+body.cheia .card{max-height:calc(100dvh - 56px)!important;border-radius:0}
+body.cheia .tbl thead th{position:sticky;top:0;z-index:2;background:var(--surface2)}
+body.cheia .tbl thead th::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line)}
+/* botão flutuante de sair, sempre visível no canto */
+.cheia-sair{position:fixed;top:10px;right:12px;z-index:80;display:none}
+body.cheia .cheia-sair{display:inline-flex}
+
 /* botão discreto de cadastro: cinza, sem peso visual, não compete com o dado */
 .discreto{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);
   font-family:var(--f);font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:6px;
@@ -1336,7 +1366,6 @@ var IC={
 var TABS=[
  {id:'mand',t:'Mandala'},
  {id:'dash',t:'Painel executivo'},
- {id:'mapa',t:'Mapa de alinhamento'},
  {id:'ind',t:'Indicadores'},
  {id:'proj',t:'Planos de Ação'},
  {id:'reuniao',t:'Reunião mensal'},
@@ -1400,8 +1429,22 @@ function usrBox(){
   $('#uav').textContent=ini(u.nome);
   $('#mSub').textContent='Plano 2027';
 }
+/* liga e desliga o modo tela cheia. Sem menu lateral, sem barra de filtros:
+   a tabela de indicadores usa a tela toda. Sai com o mesmo botão ou Esc. */
+function aplicarCheia(){
+  var app=$('#app');
+  if(!app)return;
+  if(CHEIA)app.classList.add('cheia');else app.classList.remove('cheia');
+  document.body.classList.toggle('cheia',!!CHEIA);
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&CHEIA){CHEIA=0;aplicarCheia();render()}
+});
+
 function ir(v){
   if(!pode(v))v='dash';
+  if(v!=='ind')CHEIA=0;
+  aplicarCheia();
   V=v;
   /* se já existe cadastro carregado, aplica antes de desenhar */
   if(CAD)aplicarCadastro(CAD);
@@ -1931,6 +1974,7 @@ function tabelaEmpresasMapa(){
 var FIL={pilar:'',busca:'',periodo:null};
 var VISTA_IND='l';
 var IND_TAB='painel';   /* painel de acompanhamento | cadastro de indicadores */
+var CHEIA=0;            /* tela cheia: só a tabela, sem menu e sem filtros */
 function viewInd(){
   /* os FCAs alimentam o selo e o cartão de hover: carrega se ainda não veio */
   if(!FCA_DADOS)carregarTodosFCA(function(){if(V==='ind')render()});
@@ -1979,7 +2023,10 @@ function viewInd(){
       return voltaBarra('Indicadores')+'<div class="card pad"><div class="empty">Carregando os cadastros…</div></div>';}
     return voltaBarra('Indicadores')+cadInd();
   }
-  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
+  h+='<button class="cheia-btn cheia-sair" data-cheia="0">'
+   +'<svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4M15 3h4a2 2 0 012 2v4M9 21H5a2 2 0 01-2-2v-4M15 21h4a2 2 0 002-2v-4"/></svg>'
+   +'Sair da tela cheia</button>';
+  h+='<div class="pfbar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
   /* o ANO manda no que é Real e Meta em toda a tela: 2026 é o ciclo medido,
      2027 é o plano (só meta, o realizado ainda não começou) */
   h+=seletorAno();
@@ -1989,6 +2036,7 @@ function viewInd(){
   h+='<div style="margin-left:auto;display:flex;gap:6px;align-items:center">'
    +'<button class="chip '+(VISTA_IND==='m'?'on':'')+'" data-vind="m">Mês a mês</button>'
    +'<button class="chip '+(VISTA_IND!=='m'?'on':'')+'" data-vind="l">Lista</button>'
+   +'<button class="chip cheia-so" data-cheia="'+CHEIA+'" title="Só esta tabela, no tamanho todo da tela">⛶ Tela cheia</button>'
    +(podeCadastrar()?'<span style="width:1px;height:18px;background:var(--line);margin:0 2px"></span>'
       +'<button class="discreto" data-indtab="cad">Cadastrar indicador</button>':'')
    +'</div>';
@@ -3952,7 +4000,7 @@ function render(){
     if(!MAN)manCarregar(function(){if(V==='mand')render()})}
   else if(V==='dash'){titulo='Painel executivo';sub='o que precisa de decisão';h=viewDash()}
   else if(V==='plano'){titulo='Plano';sub='pilar › objetivo › indicador';h=viewPlano()}
-  else if(V==='mapa'){titulo='Mapa de alinhamento';sub='causa e efeito';h=viewMapa();
+  else if(V==='mapa'){titulo='Mapa de alinhamento';sub='o mesmo dado da Mandala e do Painel';h=viewMapa();
     if(!MAN)manCarregar(function(){if(V==='mapa')render()})}
   else if(V==='ind'){titulo='Indicadores';sub='';h=viewInd()}
   else if(V==='proj'){titulo='Planos de Ação';sub='o que a empresa executa em 2027';h=viewProj();}
@@ -4172,6 +4220,8 @@ document.addEventListener('click',function(e){
 
   /* cadastros */
   var ct=t.closest('[data-cadtab]');if(ct){CAD_TAB=ct.dataset.cadtab;CAD_BUSCA='';render();return}
+  var ch=t.closest('[data-cheia]');
+  if(ch){CHEIA=CHEIA?0:1;aplicarCheia();render();return}
   var vt=t.closest('[data-volta]');
   if(vt){
     /* volta para o painel do próprio módulo (Indicadores ou Planos) */
