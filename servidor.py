@@ -112,7 +112,8 @@ def confere_senha(senha, sal, alvo):
 
 # ---------------------------------------------------------------- base
 EMPRESAS = ['DTL', 'RCL', 'RAL', 'RUL', 'RNL', 'RMS', 'RGL']
-TELAS = ['mand', 'painel', 'mapa', 'indicadores', 'projetos', 'fca', 'reuniao', 'cad', 'admin']
+TELAS = ['mand', 'painel', 'mapa', 'indicadores', 'projetos', 'fca', 'reuniao', 'cad',
+         'cfg', 'admin']
 
 SEMENTE = [
     ('u1', 'roberto', 'Roberto Amaral', 'CEO', 'admin', EMPRESAS, TELAS),
@@ -142,6 +143,14 @@ def usuarios():
                 mudou = True
             elif not quer and tem:
                 u['mod'] = [m for m in u['mod'] if m != 'cad']
+                mudou = True
+            # Configurações: tela de quem administra; o executor não vê
+            temc = 'cfg' in (u.get('mod') or [])
+            if quer and not temc:
+                u.setdefault('mod', []).append('cfg')
+                mudou = True
+            elif not quer and temc:
+                u['mod'] = [m for m in u['mod'] if m != 'cfg']
                 mudou = True
         if mudou:
             gravar_json(DB_USU, d)
@@ -737,6 +746,14 @@ CAD = _cad.ligar(app, {
     'exigir': exigir, 'usuario_do_pedido': usuario_do_pedido,
     'PASTA': PASTA, 'RAIZ': RAIZ, 'EMPRESAS': EMPRESAS, 'TELAS': TELAS,
     'carregar_dados': carregar_dados,
+})
+
+# Mandalas oficiais: o cliente anexa a imagem em Configurações e a tela mostra
+# exatamente esse arquivo — nada é redesenhado.
+import mandalas_oficiais as _mof
+MOF = _mof.ligar(app, {
+    'ler_json': ler_json, 'gravar_json': gravar_json, 'agora': agora,
+    'exigir': exigir, 'PASTA': PASTA, 'RAIZ': RAIZ,
 })
 
 # Mandala Estratégica 2027: o início do planejamento.

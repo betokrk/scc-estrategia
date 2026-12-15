@@ -726,6 +726,41 @@ h3{font-size:14px;font-weight:700;margin:0}
 .mo-ind-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#41544a}
 .mo-vazio{font-size:10px;color:var(--muted2);padding:4px 0 4px 12px}
 
+/* a mandala oficial na tela: a imagem, sem redesenho */
+.man-oficial{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mo-img{max-width:100%;max-height:min(74vh,720px);object-fit:contain;cursor:zoom-in;
+  border-radius:8px;background:#fff}
+.mo-pe{font-size:9.5px;color:var(--muted2);text-align:center;line-height:1.4;word-break:break-word}
+.mo-link{color:#2f6b48;text-decoration:underline;cursor:pointer}
+.mo-sem{border:1px dashed #cfded4;border-radius:10px;background:#fbfdfc;padding:26px 20px;
+  max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mo-sem b{font-size:13px;color:var(--ink)}
+.mo-sem span{font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* ================= CONFIGURAÇÕES › MANDALAS ================= */
+.mof-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.mof-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;min-width:0}
+.mof-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;
+  font-size:13px;color:var(--ink)}
+.mof-ok{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1f9254;
+  background:#e9f6ee;border-radius:4px;padding:2px 6px}
+.mof-falta{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b26a00;
+  background:#fcf4df;border-radius:4px;padding:2px 6px}
+.mof-prev{border:1px dashed #d9e4dd;border-radius:8px;background:#fbfdfc;
+  min-height:170px;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
+.mof-prev img{max-width:100%;max-height:240px;object-fit:contain;cursor:zoom-in;border-radius:4px}
+.mof-vazio{font-size:11.5px;color:var(--muted2);text-align:center;line-height:1.5;padding:10px}
+.mof-pdf{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px}
+.mof-pdf svg{width:26px;height:26px;fill:none;stroke:#c62828;stroke-width:1.6}
+.mof-rod{margin-top:7px;min-height:15px}
+.mof-meta{font-size:9.5px;color:var(--muted2);line-height:1.4;word-break:break-word}
+.mof-acts{display:flex;gap:6px;margin-top:9px}
+.mof-up{margin:0;cursor:pointer;font-size:11px;justify-content:center;flex:1}
+.mof-del{font-size:11px;color:#c62828;border-color:#f0d6d6}
+.mof-del:hover{background:#fdf2f2}
+@media(max-width:1080px){.mof-gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mof-gr{grid-template-columns:1fr}}
+
 /* ================= PLANEJAMENTO 2027 ================= */
 .p27-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:10px}
 .p27-card{border:1px solid #e2eae5;border-radius:7px;padding:12px 14px;background:#fff;
@@ -1020,6 +1055,10 @@ USUARIOS.forEach(function(u){
   if(!podeCad&&tem)u.mod.splice(u.mod.indexOf('cad'),1);
   /* a mandala é o início do planejamento: todos veem */
   if(u.mod.indexOf('mand')<0)u.mod.unshift('mand');
+  /* Configurações (mandalas oficiais): só quem administra */
+  var temCfg=u.mod.indexOf('cfg')>=0;
+  if(podeCad&&!temCfg)u.mod.push('cfg');
+  if(!podeCad&&temCfg)u.mod.splice(u.mod.indexOf('cfg'),1);
 });
 var SES={usuario:USUARIOS[0],empresa:'todas',mes:9,periodo:'ano',ano:2026};
 var LSK='scc_v4';
@@ -1205,7 +1244,8 @@ var IC={
  reuniao:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
  acessos:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M17 8h4M19 6v4"/>',
  p2027:'<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/><circle cx="6.5" cy="6.5" r="1"/>',
- mand:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/>', cad:'<path d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z"/>'
+ mand:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/>',
+ cfg:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.7 1.7 0 007 19.4a1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H1a2 2 0 110-4h.1A1.7 1.7 0 002.6 9a1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 007 4.6h.1A1.7 1.7 0 008.1 3V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.7 1.7 0 0019.4 9v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>', cad:'<path d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z"/>'
 };
 var TABS=[
  {id:'mand',t:'Mandala'},
@@ -1217,6 +1257,7 @@ var TABS=[
  {id:'proj',t:'Projetos'},
  {id:'reuniao',t:'Reunião mensal'},
  {id:'cad',t:'Cadastros'},
+ {id:'cfg',t:'Configurações'},
  {id:'acessos',t:'Acessos'}
 ];
 var V='dash';
@@ -2906,19 +2947,16 @@ function viewMandala(){
   h+='</div></div>';
   h+='</div>';
 
-  /* ---- coluna direita: a mandala ---- */
-  h+='<div class="fl-dir" style="flex-direction:column;align-items:center">'
-   +mandalaGrande(m)
-   +(podeCadastrar()?'<div style="align-self:flex-end;display:flex;gap:6px;margin-top:-4px">'
-     +'<button class="fl-edi" data-editquadrantes="1" title="Editar os títulos dos quadrantes">✎ títulos</button>'
-     +'<button class="fl-edi" data-editcentro="1" title="Editar as palavras do centro">✎ centro</button></div>':'')
+  /* ---- coluna direita: a IMAGEM OFICIAL anexada em Configurações ---- */
+  h+='<div class="fl-dir" style="flex-direction:column;align-items:center;gap:6px">'
+   +mofNaTela(m)
    +'</div>';
 
   h+='</div>';  /* fl-corpo */
 
-  /* rodapé com a legenda */
-  h+='<div class="fl-pe"><div class="man-legenda2">'+legendaBolhas()+'</div>'
-   +'<div class="fl-rodape">'+esc(m.nome)+' · toque num objetivo para abrir o plano</div></div>';
+  /* rodapé */
+  h+='<div class="fl-pe"><div class="fl-rodape">'+esc(m.nome)
+   +' · a imagem é a oficial, anexada em Configurações › Mandalas Estratégicas</div></div>';
 
   h+='</div>';  /* folha */
 
@@ -2949,41 +2987,45 @@ function blocoTexto(chave, m, rotulo, campo){
 }
 
 /* ============ helpers da mandala (separados para não se perderem) ============ */
-function quebraTexto(t,n,max){
-  var out=[],atual='';
-  String(t||'').split(/\s+/).forEach(function(w){
-    if((atual+' '+w).trim().length>n&&atual){out.push(atual.trim());atual=w}
-    else atual=(atual+' '+w).trim();
-  });
-  if(atual)out.push(atual);
-  max=max||99;
-  if(out.length>max){
-    var resto=out.slice(max-1).join(' ');
-    out=out.slice(0,max-1);
-    out.push(resto);
-  }
-  return out;
-}
-function escurecer(hex,p){
-  hex=String(hex||'#377d47').replace('#','');
-  if(hex.length===3)hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
-  var r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
-  var f=1-(p||15)/100;
-  var h2=function(v){v=Math.max(0,Math.min(255,Math.round(v*f)));return ('0'+v.toString(16)).slice(-2)};
-  return '#'+h2(r)+h2(g)+h2(b);
-}
+
+
 var PILAR_CURTO={'fin':'Financeiro','mer':'Mercado','pro':'Processos','pes':'Pessoas'};
 function pilarCurto(o){
   if(!o)return '';
   return PILAR_CURTO[o.pilar] || String(o.pilar_nome||'pilar').split(' ')[0];
 }
-function legendaBolhas(){
-  var it=[['#ffffff','100%+ da meta'],['#e9fff2','90–99%'],['#ffd9d6','abaixo de 90%'],
-          ['#e3ebe6','sem medição'],['#d3dfd8','sem indicador']];
-  return it.map(function(x){
-    return '<span><i style="background:'+x[0]+';box-shadow:0 0 0 1px rgba(0,0,0,.16)"></i>'+x[1]+'</span>';
-  }).join('');
+/* A mandala NA TELA é o arquivo anexado em Configurações › Mandalas Estratégicas.
+   Nada é desenhado, interpretado ou recriado aqui. */
+function mofNaTela(m){
+  var slot=m.id;   /* scc, ditec, radios — o mesmo identificador do anexo */
+  var it=(MOF&&MOF.slots||[]).filter(function(x){return x.slot===slot})[0];
+  var h='<div class="man-oficial">';
+  if(!MOF){
+    mofCarregar(function(){if(V==='mand')render()});
+    h+='<div class="mo-sem"><b>Carregando a mandala oficial…</b></div>';
+  } else if(!it||!it.tem||!it.url){
+    h+='<div class="mo-sem">'
+     +'<b>Mandala oficial não anexada</b>'
+     +'<span>A imagem de <b>'+esc(m.nome.replace('Mandala ',''))+'</b> ainda não foi enviada. '
+     +'Anexe em <b>Configurações › Mandalas Estratégicas</b> e ela aparece aqui.</span>'
+     +(podeCadastrar()?'<button class="btn pri" data-go="cfg" style="margin-top:8px;justify-content:center">Anexar a mandala oficial</button>':'')
+     +'</div>';
+  } else {
+    var ehPdf=/\.pdf$/i.test(it.arquivo||'');
+    if(ehPdf){
+      h+='<div class="mo-sem"><b>'+esc(it.arquivo)+'</b>'
+       +'<span>O arquivo anexado é um PDF.</span>'
+       +'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener" style="margin-top:8px">Abrir a mandala em PDF</a></div>';
+    } else {
+      h+='<img class="mo-img" src="'+esc(it.url)+'" alt="'+esc(m.nome)+'" data-zoom="'+esc(it.url)+'">';
+      h+='<div class="mo-pe">'+esc(it.arquivo||'')+(it.quando?' · enviada em '+esc(it.quando):'')
+       +' · <span data-go="cfg" class="mo-link">trocar</span></div>';
+    }
+  }
+  return h+'</div>';
 }
+
+
 function cardObjetivoV2(m,q,o){
   var d=objDesempenho(m,o);
   var cor=d.estado==='ok'?'#1f6fd0':d.estado==='risco'?'#1f9254':d.estado==='fora'?'#c62828':'#b0bcb4';
@@ -3129,88 +3171,7 @@ function salvarQuadrante(num){
    nome do quadrante e os objetivos, um por linha, com o número em selo.
    O painel é posicionado na bissetriz do setor, a uma distância que
    garante que os cantos fiquem dentro do círculo. */
-function mandalaGrande(m){
-  /* posição pelo NÚMERO, como no documento: 1 topo-dir · 2 baixo-dir · 3 baixo-esq · 4 topo-esq */
-  /* polar: 0=topo, 90=direita, 180=baixo, 270=esquerda. O setor vai de a0 a a0+90.
-     Oficial: 1 verde topo-DIR (0) · 4 laranja topo-ESQ (270) · 2 roxo baixo-DIR (90) · 3 azul baixo-ESQ (180) */
-  var A0={1:0, 4:270, 2:90, 3:180};
-  var W=1000,H=1000,cx=500,cy=500,R=430;
-  var rMarg=R*0.90, rAE=R*0.86, rAI=R*0.76, rCI=R*0.245;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" class="man-svg-2" role="img" aria-label="Mandala estratégica">';
-  s+='<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">'
-   +'<feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-opacity=".14"/></filter></defs>';
 
-  m.quadrantes.forEach(function(q,ix){
-    var num=q.num||(ix+1);
-    var cor=q.cor||MAN_CORES[num]||'#1C904F';
-    var tinta=MAN_TINT[num]||'#EFEFEF';
-    var a0=(A0[num]!==undefined)?A0[num]:[270,180,90,0][ix];
-    var a1=a0+90, meio=a0+45;
-
-    s+='<path data-quad-path="'+num+'" d="'+setorPath(cx,cy,rCI,rAI,a0,a1)
-     +'" fill="'+tinta+'" stroke="#ffffff" stroke-width="2.5"/>';
-    s+='<path d="'+setorPath(cx,cy,rAI,rAE,a0,a1)
-     +'" fill="'+cor+'" stroke="#ffffff" stroke-width="2.5"/>';
-
-    if(q.foco){
-      s+=arcoTexto(cx,cy,(rAI+rAE)/2-0.5,a0+5,a1-5,q.foco,'#ffffff',11.2,700);
-      /* o nome do quadrante vai no corpo, em até 2 linhas curvas */
-      var ln=quebraTexto((q.curto||q.nome).toUpperCase(),34,2);
-      ln.forEach(function(l,k){
-        s+=arcoTexto(cx,cy,rAI-13-k*11,a0+5,a1-5,l,'#25333C',8.8,800);
-      });
-    } else {
-      var ln2=quebraTexto((q.curto||q.nome).toUpperCase(),34,3);
-      var linhas=ln2.length;
-      ln2.forEach(function(l,k){
-        var rr=(rAI+rAE)/2-1+(k-(linhas-1)/2)*10.5;
-        s+=arcoTexto(cx,cy,rr,a0+4,a1-4,l,'#ffffff',10.6,800);
-      });
-    }
-
-    /* selo do número: dentro do corpo do setor, logo abaixo do anel */
-    var pn=polar(cx,cy,rAI-(q.foco?44:24),meio);
-    s+='<circle cx="'+pn.x+'" cy="'+pn.y+'" r="13" fill="#ffffff" filter="url(#sombra)"/>';
-    s+='<text x="'+pn.x+'" y="'+(pn.y+1)+'" fill="'+cor+'" font-size="14" font-weight="800" '
-     +'text-anchor="middle" dominant-baseline="middle">'+num+'</text>';
-
-    var n=q.objetivos.length;
-    var largQ=206;
-    var altL=Math.min(38,(rAI-rCI-56)/Math.max(n,1));
-    var base=(rCI+rAI)/2+(q.foco?14:8);
-    var ctr=polar(cx,cy,base,meio);
-    var x0=Math.round(ctr.x-largQ/2), y0=Math.round(ctr.y-(n*altL)/2);
-
-    q.objetivos.forEach(function(o,k){
-      var y=y0+k*altL;
-      s+='<g class="mo-linha" data-objm="'+esc(o.id)+'" data-mid="'+esc(m.id)+'" style="cursor:pointer">';
-      s+='<circle cx="'+(x0+7)+'" cy="'+(y+5)+'" r="7.4" fill="'+cor+'"/>';
-      s+='<text x="'+(x0+7)+'" y="'+(y+6)+'" fill="#ffffff" font-size="6.4" font-weight="800" '
-       +'text-anchor="middle" dominant-baseline="middle">'+esc(o.num)+'</text>';
-      var txt=quebraTexto(o.nome,31,3);
-      txt.forEach(function(l,li){
-        s+='<text x="'+(x0+19)+'" y="'+(y+2+li*8.4)+'" fill="#2C3A44" font-size="7.8" '
-         +'font-weight="500" text-anchor="start">'+esc(l)+'</text>';
-      });
-      s+='</g>';
-    });
-  });
-
-  [0,90,180,270].forEach(function(a){
-    var p1=polar(cx,cy,rCI,a),p2=polar(cx,cy,rMarg,a);
-    s+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="#ffffff" stroke-width="3"/>';
-  });
-
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rCI+'" fill="#ffffff" filter="url(#sombra)"/>';
-  var c=(m.centro&&m.centro.length)?m.centro:['RESULTADO','CLIENTE','VALOR'];
-  s+='<text x="'+cx+'" y="'+(cy-13)+'" fill="#4A5A63" font-size="14" font-weight="600" '
-   +'text-anchor="middle" letter-spacing=".15em">'+esc(c[0]||'RESULTADO')+'</text>';
-  s+='<text x="'+cx+'" y="'+(cy+11)+'" fill="#1B2C38" font-size="24" font-weight="800" '
-   +'text-anchor="middle" letter-spacing=".05em">'+esc(c[1]||'CLIENTE')+'</text>';
-  s+='<text x="'+cx+'" y="'+(cy+33)+'" fill="#4A5A63" font-size="14" font-weight="600" '
-   +'text-anchor="middle" letter-spacing=".15em">'+esc(c[2]||'VALOR')+'</text>';
-  return s+'</svg>';
-}
 
 var P27_U='todas';      /* unidade em foco no Planejamento 2027 */
 var P27_G='';           /* gestor em foco */
@@ -3385,14 +3346,7 @@ var MAN_TINT={1:'#E7F4EB',2:'#F1EAFA',3:'#E9F7FF',4:'#FCF4DF'};
 
 /* largura real do texto, medida no canvas com a mesma fonte da tela */
 var _cvM=null;
-function larguraTexto(txt,tam,peso){
-  try{
-    if(!_cvM)_cvM=document.createElement('canvas').getContext('2d');
-    var fam=(getComputedStyle(document.body).fontFamily)||'sans-serif';
-    _cvM.font=(peso||700)+' '+tam+'px '+fam;
-    return _cvM.measureText(String(txt||'')).width;
-  }catch(e){return String(txt||'').length*tam*0.6}
-}
+
 var ARCO_ID=0;
 function setorPath(cx,cy,r0,r1,a0,a1){
   var p0=polar(cx,cy,r1,a0),p1=polar(cx,cy,r1,a1);
@@ -3401,24 +3355,7 @@ function setorPath(cx,cy,r0,r1,a0,a1){
        +' L'+p2.x+' '+p2.y+' A'+r0+' '+r0+' 0 0 0 '+p3.x+' '+p3.y+' Z';
 }
 /* texto acompanhando o arco, sempre na leitura (não de cabeça para baixo) */
-function arcoTexto(cx,cy,r,a0,a1,texto,cor,tam,peso){
-  ARCO_ID++;
-  var id='at'+ARCO_ID;
-  var meio=(a0+a1)/2, inv=(meio>90&&meio<270);
-  var comp=Math.abs(a1-a0)*Math.PI/180*r;
-  var t=tam||12;
-  var alvo=comp*0.93;
-  /* mede o texto de verdade (canvas), não por estimativa: é o que garante
-     que o título não seja cortado nas pontas do arco */
-  var w=larguraTexto(texto,t,peso);
-  if(w>alvo&&w>0)t=Math.max(5.8,t*alvo/w);
-  else if(w<alvo*0.72&&w>0)t=Math.min(t*1.35,t*alvo/w*0.96);
-  var ini=polar(cx,cy,r,inv?a1:a0), fim=polar(cx,cy,r,inv?a0:a1);
-  return '<path id="'+id+'" d="M'+ini.x+' '+ini.y+' A'+r+' '+r+' 0 0 '+(inv?0:1)+' '
-   +fim.x+' '+fim.y+'" fill="none"/>'
-   +'<text fill="'+cor+'" font-size="'+t.toFixed(1)+'" font-weight="'+peso+'" letter-spacing=".02em">'
-   +'<textPath href="#'+id+'" startOffset="50%" text-anchor="middle">'+esc(texto)+'</textPath></text>';
-}
+
 
 /* ============ edição de objetivo, pilar e centro ============ */
 function editarObjetivoMandala(oid){
@@ -3790,11 +3727,128 @@ function render(){
   else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}
   else if(V==='cad'){titulo='Cadastros';sub='tudo que o sistema usa';h=viewCad();
     if(!CAD)apiCarregar(function(){if(V==='cad')render()})}
+  else if(V==='cfg'){titulo='Configurações';sub='o que o sistema usa';h=viewCfg()}
   else if(V==='acessos'){titulo='Acessos';sub=USUARIOS.length+' usuários';h=viewAcessos()}
 
   topBar(titulo,sub,extra);
   $('#view').innerHTML='<div class="fade">'+h+'</div>';
   nav();empBox();
+}
+
+/* ================= CONFIGURAÇÕES ================= */
+var CFG_TAB='mandalas';
+var MOF=null, MOF_ERRO=null;
+
+function viewCfg(){
+  var h='';
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">';
+  h+='<button class="chip '+(CFG_TAB==='mandalas'?'on':'')+'" data-cfgtab="mandalas">Mandalas Estratégicas</button>';
+  h+='</div>';
+  if(!CFG_OK_ERRO()){ h+=cfgMandalas(); }
+  return h;
+}
+function CFG_OK_ERRO(){return false}
+
+function mofCarregar(cb){
+  fetch('/api/mandalas-oficiais',{headers:{'Accept':'application/json'},credentials:'same-origin'})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+      if(x.ok){MOF=x.j;MOF_ERRO=null}
+      else{MOF=null;MOF_ERRO=(x.j&&x.j.erro)||'falha ao ler as mandalas'}
+      cb&&cb();
+    })
+    .catch(function(e){MOF=null;MOF_ERRO='sem conexão com o servidor';cb&&cb()});
+}
+
+/* ---------- aba Mandalas Estratégicas ---------- */
+function cfgMandalas(){
+  if(!MOF){
+    if(MOF_ERRO)return '<div class="card pad"><div class="empty">'+esc(MOF_ERRO)+'</div></div>';
+    mofCarregar(function(){if(V==='cfg')render()});
+    return '<div class="card pad"><div class="empty">Carregando as mandalas oficiais…</div></div>';
+  }
+  var podeEdit=!!MOF.pode_editar;
+  var h='<div class="card pad" style="margin-bottom:12px">'
+   +'<div style="font-size:12.5px;line-height:1.6;color:var(--ink2)">'
+   +'A tela <b>Mandala</b> mostra exatamente a imagem anexada aqui — o sistema não redesenha, '
+   +'não interpreta e não recria nada. Para trocar, anexe o novo arquivo: a visualização '
+   +'atualiza sozinha.<br><span style="color:var(--muted);font-size:11.5px">Formatos aceitos: '
+   +esc(MOF.formatos||'imagem')+' · até '+MOF.limite_mb+' MB</span></div>'
+   +(podeEdit?'':'<div class="st st-stale" style="margin-top:9px;display:inline-flex"><span class="d"></span>só o administrador troca a mandala oficial</div>')
+   +'</div>';
+
+  h+='<div class="mof-gr">';
+  (MOF.slots||[]).forEach(function(sl){ h+=mofCard(sl,podeEdit); });
+  h+='</div>';
+  return h;
+}
+
+function mofCard(sl,podeEdit){
+  var h='<div class="mof-card">';
+  h+='<div class="mof-cab"><b>'+esc(sl.nome)+'</b>'
+   +(sl.tem?'<span class="mof-ok">anexada</span>':'<span class="mof-falta">sem arquivo</span>')+'</div>';
+
+  h+='<div class="mof-prev" data-slot="'+sl.slot+'">';
+  if(sl.tem&&sl.url){
+    var ehPdf=/\.pdf$/i.test(sl.arquivo||'');
+    if(ehPdf){
+      h+='<div class="mof-pdf"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>'
+       +'<a href="'+esc(sl.url)+'" target="_blank" rel="noopener">'+esc(sl.arquivo)+'</a></div>';
+    } else {
+      h+='<img src="'+esc(sl.url)+'" alt="'+esc(sl.nome)+'" loading="lazy" '
+       +'data-zoom="'+esc(sl.url)+'">';
+    }
+  } else {
+    h+='<div class="mof-vazio">Nenhuma imagem anexada<div style="font-size:11px;color:var(--muted2);margin-top:3px">'
+     +'a tela Mandala mostra o aviso de que falta o arquivo</div></div>';
+  }
+  h+='</div>';
+
+  h+='<div class="mof-rod">';
+  if(sl.tem)h+='<div class="mof-meta">'+esc(sl.arquivo||'')+' · '+fmtBytes(sl.bytes)
+   +(sl.quando?' · '+esc(sl.quando):'')+(sl.por?' · '+esc(sl.por):'')+'</div>';
+  else h+='<div class="mof-meta">—</div>';
+  h+='</div>';
+
+  if(podeEdit){
+    h+='<div class="mof-acts">'
+     +'<label class="btn pri mof-up">'+(sl.tem?'Substituir imagem':'Anexar imagem')
+     +'<input type="file" hidden accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.pdf" '
+     +'data-mofup="'+sl.slot+'"></label>'
+     +(sl.tem?'<button class="btn mof-del" data-mofdel="'+sl.slot+'">Remover</button>':'')
+     +'</div>';
+  }
+  return h+'</div>';
+}
+
+function fmtBytes(n){
+  n=Number(n||0);
+  if(n<1024)return n+' B';
+  if(n<1048576)return (n/1024).toFixed(0)+' KB';
+  return (n/1048576).toFixed(1)+' MB';
+}
+
+function mofEnviar(slot, file){
+  if(!file)return;
+  var fd=new FormData();
+  fd.append('arquivo',file);
+  var card=document.querySelector('.mof-card [data-slot="'+slot+'"]');
+  if(card)card.innerHTML='<div class="mof-vazio">Enviando '+esc(file.name)+'…</div>';
+  fetch('/api/mandalas-oficiais/'+slot,{method:'POST',body:fd,credentials:'same-origin'})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok){alert('Não foi possível salvar: '+((x.j&&x.j.erro)||'erro'));}
+      mofCarregar(function(){render()});
+    })
+    .catch(function(e){alert('Falha no envio: '+e);mofCarregar(function(){render()})});
+}
+
+function mofApagar(slot,nome){
+  if(!confirm('Remover a mandala oficial de '+nome+'?\nA tela Mandala passa a avisar que o arquivo não está anexado.'))return;
+  fetch('/api/mandalas-oficiais/'+slot,{method:'DELETE',credentials:'same-origin'})
+    .then(function(r){return r.json()})
+    .then(function(){mofCarregar(function(){render()})})
+    .catch(function(){mofCarregar(function(){render()})});
 }
 
 /* desenha só o corpo da tela atual — usado no boot, quando o cadastro chega */
@@ -3809,11 +3863,26 @@ function viewAtual(){
   if(V==='proj')return viewProj();
   if(V==='reuniao')return viewReuniao();
   if(V==='cad')return viewCad();
+  if(V==='cfg')return viewCfg();
   if(V==='acessos')return viewAcessos();
   return '';
 }
 
 /* ================= eventos ================= */
+document.addEventListener('change',function(e){
+  var up=e.target.closest?e.target.closest('[data-mofup]'):null;
+  if(up&&e.target.files&&e.target.files[0]){mofEnviar(up.dataset.mofup,e.target.files[0])}
+});
+
+/* imagem da mandala em tamanho grande */
+function abrirZoom(url){
+  var h='<div style="position:relative">'
+   +'<button class="x" data-x style="position:absolute;right:0;top:-4px;z-index:2">✕</button>'
+   +'<img src="'+esc(url)+'" style="max-width:min(1100px,92vw);max-height:84vh;object-fit:contain;display:block;margin:0 auto;background:#fff;border-radius:6px">'
+   +'</div>';
+  abre(h);
+}
+
 document.addEventListener('click',function(e){
   var t=e.target;
 
@@ -3871,6 +3940,13 @@ document.addEventListener('click',function(e){
 
   /* cadastros */
   var ct=t.closest('[data-cadtab]');if(ct){CAD_TAB=ct.dataset.cadtab;CAD_BUSCA='';render();return}
+  var cf=t.closest('[data-cfgtab]');if(cf){CFG_TAB=cf.dataset.cfgtab;
+    if(CFG_TAB==='mandalas'&&!MOF)mofCarregar(function(){if(V==='cfg')render()});
+    render();return}
+  var md=t.closest('[data-mofdel]');if(md){
+    var sl=(MOF&&MOF.slots||[]).filter(function(x){return x.slot===md.dataset.mofdel})[0];
+    mofApagar(md.dataset.mofdel,sl?sl.nome:md.dataset.mofdel);return}
+  var zm=t.closest('[data-zoom]');if(zm){abrirZoom(zm.dataset.zoom);return}
   var cn=t.closest('[data-cadnovo]');if(cn){CAD_DIR='up';CAD_TIPO='bruto';abrirCad(cn.dataset.cadnovo,null);return}
   var ce=t.closest('[data-cadedit]');
   if(ce){
@@ -4028,6 +4104,10 @@ if(!pode(V))V='dash';
    do servidor chega — é ele que manda */
 render();
 /* espera o cadastro do servidor e desenha DE NOVO com ele aplicado */
+mofCarregar(function(){
+  var t3=$('#view');
+  try{if(V==='mand')t3.innerHTML='<div class="fade">'+viewMandala()+'</div>'}catch(e){window.__IMG_ERRO=String(e)}
+});
 manCarregar(function(){
   var t2=$('#view');
   try{if(V==='mand')t2.innerHTML='<div class="fade">'+viewMandala()+'</div>'}catch(e){window.__MAN_ERRO2=String(e)}
