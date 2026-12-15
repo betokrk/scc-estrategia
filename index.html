@@ -737,6 +737,17 @@ h3{font-size:14px;font-weight:700;margin:0}
 .mo-sem b{font-size:13px;color:var(--ink)}
 .mo-sem span{font-size:11.5px;color:var(--muted);line-height:1.55}
 
+/* atalhos para o que saiu do menu lateral */
+.atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.atalho{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px;cursor:pointer;
+  font-family:var(--f);transition:.14s;min-width:0}
+.atalho:hover{border-color:#bcd3c4;box-shadow:0 2px 9px rgba(30,70,45,.08)}
+.atalho b{font-size:12px;color:var(--ink);font-weight:650}
+.atalho span{font-size:10.5px;color:var(--muted);line-height:1.35}
+@media(max-width:1000px){.atalhos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.atalhos{grid-template-columns:1fr}}
+
 /* ================= CONFIGURAÇÕES › MANDALAS ================= */
 .mof-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .mof-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;min-width:0}
@@ -1247,19 +1258,19 @@ var IC={
  reuniao:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
  acessos:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M17 8h4M19 6v4"/>',
  p2027:'<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/><circle cx="6.5" cy="6.5" r="1"/>',
+ proj:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/>',
+ plano:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ cad:'<path d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z"/>',
  mand:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/>',
  cfg:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.7 1.7 0 007 19.4a1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H1a2 2 0 110-4h.1A1.7 1.7 0 002.6 9a1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 007 4.6h.1A1.7 1.7 0 008.1 3V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.7 1.7 0 0019.4 9v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>', cad:'<path d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z"/>'
 };
 var TABS=[
  {id:'mand',t:'Mandala'},
- {id:'p2027',t:'Planejamento 2027'},
  {id:'dash',t:'Painel executivo'},
- {id:'plano',t:'Plano'},
  {id:'mapa',t:'Mapa de alinhamento'},
  {id:'ind',t:'Indicadores'},
- {id:'proj',t:'Projetos'},
+ {id:'proj',t:'Planos de Ação'},
  {id:'reuniao',t:'Reunião mensal'},
- {id:'cad',t:'Cadastros'},
  {id:'cfg',t:'Configurações'},
  {id:'acessos',t:'Acessos'}
 ];
@@ -1410,8 +1421,25 @@ function avisoAno(){
    +' ainda não começou. Os percentuais aparecem quando houver lançamento — aqui não há zero.</span></div>';
 }
 
+function viewAtalhos(){
+  /* o menu foi simplificado: Planejamento 2027, Plano e Cadastros saíram.
+     Nada ficou inacessível — estes atalhos levam ao mesmo conteúdo. */
+  var h='<div class="atalhos">';
+  h+='<button class="atalho" data-go="p2027"><b>Planejamento 2027</b>'
+   +'<span>cada unidade e cada gestor medidos</span></button>';
+  h+='<button class="atalho" data-go="plano"><b>Plano por pilar</b>'
+   +'<span>pilar › objetivo › indicador</span></button>';
+  h+='<button class="atalho" data-indtab="cad" data-vai="ind"><b>Cadastro de indicadores</b>'
+   +'<span>criar, editar e gerenciar</span></button>';
+  h+='<button class="atalho" data-projtab="cad" data-vai="proj"><b>Cadastro de planos</b>'
+   +'<span>planos de ação e responsáveis</span></button>';
+  return h+'</div>';
+}
+
 function viewDash(){
   var M=SES.mes,a=inds(),ms=mesesPeriodo();
+  /* os atalhos do antigo menu ficam aqui, onde todo mundo começa */
+  var ATALHOS=viewAtalhos();
   var ok=0,risk=0,off=0,stale=0;
   a.forEach(function(i){
     var n=statusPeriodo(i,ms);
@@ -1420,7 +1448,7 @@ function viewDash(){
   var tot=a.length;
   var ap=acertoPeriodo(a,ms),acOk=ap.ok,acTot=ap.tot;
 
-  var h=filtroBarra({mes:true});
+  var h=ATALHOS+filtroBarra({mes:true});
   h+=avisoAno();
   h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">';
   h+=kpiCard(tot,'Indicadores',nomePeriodo(),'',null);
@@ -1816,6 +1844,7 @@ function tabelaEmpresasMapa(){
    tela passou a dar "FIL is not defined" e "VISTA_IND is not defined". */
 var FIL={pilar:'',busca:'',periodo:null};
 var VISTA_IND='l';
+var IND_TAB='painel';   /* painel de acompanhamento | cadastro de indicadores */
 function viewInd(){
   /* os FCAs alimentam o selo e o cartão de hover: carrega se ainda não veio */
   if(!FCA_DADOS)carregarTodosFCA(function(){if(V==='ind')render()});
@@ -1856,6 +1885,17 @@ function viewInd(){
      +'. O realizado ainda não começou — por isso o percentual aparece vazio, não zerado.</span></div>';
   }
 
+  /* duas abas dentro do módulo: o painel de acompanhamento e o cadastro.
+     O menu lateral não tem mais "Cadastros": ele vive aqui. */
+  h+='<div class="seg" style="margin-bottom:11px">'
+   +'<button class="'+(IND_TAB==='painel'?'on':'')+'" data-indtab="painel">Acompanhamento</button>'
+   +'<button class="'+(IND_TAB==='cad'?'on':'')+'" data-indtab="cad">Cadastro de indicadores</button>'
+   +'</div>';
+  if(IND_TAB==='cad'){
+    if(!CAD){apiCarregar(function(){if(V==='ind')render()});
+      return '<div class="card pad"><div class="empty">Carregando os cadastros…</div></div>';}
+    return cadInd();
+  }
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
   /* o ANO manda no que é Real e Meta em toda a tela: 2026 é o ciclo medido,
      2027 é o plano (só meta, o realizado ainda não começou) */
@@ -1893,13 +1933,29 @@ function viewInd(){
   return h;
 }
 
-/* ================= PROJETOS ================= */
+/* ================= PLANOS DE AÇÃO ================= */
 var VISTA='lista';
+var PROJ_TAB='painel';   /* planos e ações | cadastro de planos */
+var PROJ_BUSCA='';
 function viewProj(){
   var ps=projs();
-  var h=filtroBarra({});
+  var h='<div class="seg" style="margin-bottom:11px">'
+   +'<button class="'+(PROJ_TAB==='painel'?'on':'')+'" data-projtab="painel">Planos e ações</button>'
+   +'<button class="'+(PROJ_TAB==='cad'?'on':'')+'" data-projtab="cad">Cadastro de planos</button>'
+   +'</div>';
+  if(PROJ_TAB==='cad'){
+    if(!CAD){apiCarregar(function(){if(V==='proj')render()});
+      return h+'<div class="card pad"><div class="empty">Carregando os cadastros…</div></div>';}
+    return h+'<div class="card pad" style="margin-bottom:10px">'
+     +'<div style="font-size:12px;color:var(--ink2);line-height:1.6">'
+     +'Cada ação pertence a um <b>fator crítico da mandala</b> — é o vínculo que liga o que se '
+     +'executa ao objetivo estratégico. Para criar, abra <b>Mandala → objetivo → fator crítico → +</b>; '
+     +'aqui na lista você acompanha e abre cada plano.</div></div>'
+     +cadProjetos();
+  }
+  h+=filtroBarra({});
   h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
-   +kpiCard(ps.length,'Projetos 2027','','')
+   +kpiCard(ps.length,'Planos de ação 2027','','')
    +kpiCard(ps.reduce(function(a,p){return a+(parseInt(p.ac)||0)},0),'Ações','','')
    +kpiCard(ps.filter(function(p){return p.st.indexOf('Andamento')>=0}).length,'Em andamento','',"var(--ok)")
    +kpiCard(ps.filter(function(p){return p.st.indexOf('Não')>=0}).length,'Não iniciados','',"var(--stale)")+'</div>';
@@ -1969,6 +2025,42 @@ function viewProj(){
   });
   return h;
 }
+/* cadastro dos planos de ação: lista com editar/criar, ligado à mandala */
+function cadProjetos(){
+  var ps=projs();
+  var h='';
+  h+='<div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap">';
+  h+='<input id="pbusca" placeholder="Buscar plano, objetivo ou responsável" value="'+esc(PROJ_BUSCA||'')+'" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-family:var(--f);font-size:12px;min-width:260px;outline:0">';
+  h+='<div class="spacer"></div>';
+  if(podeCadastrar())h+='<button class="btn pri" data-novoplano="1">+ Nova ação num fator crítico</button>';
+  h+='</div>';
+  var lista=ps.slice();
+  if(PROJ_BUSCA)lista=lista.filter(function(p){
+    return (p.n+' '+p.obj+' '+p.coord+' '+p.div).toLowerCase().indexOf(PROJ_BUSCA.toLowerCase())>=0});
+  h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 300px)"><table class="tbl"><thead><tr>'
+   +'<th>Plano de ação</th><th>Objetivo (mandala)</th><th>Unidade</th><th>Responsável</th>'
+   +'<th>Início</th><th>Fim</th><th class="num">Ações</th><th>Status</th><th></th></tr></thead><tbody>';
+  lista.forEach(function(p){
+    var e=empDe(p.div);
+    h+='<tr>'
+     +'<td style="font-weight:600;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.n)+'</td>'
+     +'<td style="color:var(--muted);font-size:11.5px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.obj||'—')+'</td>'
+     +'<td style="font-size:11.5px"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:5px;height:5px;border-radius:50%;background:'+e.cor+'"></span>'+esc(e.curto)+'</span></td>'
+     +'<td style="font-size:11.5px">'+esc((p.coord||'—').split(',')[0])+'</td>'
+     +'<td style="font-size:11px;color:var(--muted);white-space:nowrap">'+esc(p.pi||'—')+'</td>'
+     +'<td style="font-size:11px;color:var(--muted);white-space:nowrap">'+esc(p.pf||'—')+'</td>'
+     +'<td class="num">'+esc(p.ac||'0')+'</td>'
+     +'<td>'+badge(p.st.indexOf('Andamento')>=0?'ok':'stale',p.st)+'</td>'
+     +'<td style="text-align:right;white-space:nowrap">'
+       +'<button class="btn" style="padding:3px 8px;font-size:11px" data-proj="'+p._id+'">Abrir</button>'
+     +'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="sub" style="margin-top:8px">'+lista.length+' plano(s) de ação. '
+   +'As ações de cada plano ficam no fator crítico da mandala.</div>';
+  return h;
+}
+
 function parseDate(s){if(!s)return null;var p=String(s).split('/');if(p.length<3)return null;var d=new Date(+p[2],+p[1]-1,+p[0]);return isNaN(d)?null:d}
 
 /* ================= REUNIÃO ================= */
@@ -3760,7 +3852,7 @@ function render(){
   else if(V==='mapa'){titulo='Mapa de alinhamento';sub='causa e efeito';h=viewMapa();
     if(!MAN)manCarregar(function(){if(V==='mapa')render()})}
   else if(V==='ind'){titulo='Indicadores';sub='';h=viewInd()}
-  else if(V==='proj'){titulo='Projetos';sub='plano 2027';h=viewProj()}
+  else if(V==='proj'){titulo='Planos de Ação';sub='o que a empresa executa em 2027';h=viewProj();}
   else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}
   else if(V==='cad'){titulo='Cadastros';sub='tudo que o sistema usa';h=viewCad();
     if(!CAD)apiCarregar(function(){if(V==='cad')render()})}
@@ -3892,7 +3984,7 @@ function mofApagar(slot,nome){
 function viewAtual(){
   var M=SES.mes;
   if(V==='mand')return viewMandala();
-  if(V==='p2027')return viewPlano2027();
+  if(V==='p2027')return viewPlano2027();   /* fora do menu: ver a Mandala e o Mapa */
   if(V==='dash')return viewDash();
   if(V==='plano')return viewPlano();
   if(V==='mapa')return viewMapa();
@@ -3977,6 +4069,19 @@ document.addEventListener('click',function(e){
 
   /* cadastros */
   var ct=t.closest('[data-cadtab]');if(ct){CAD_TAB=ct.dataset.cadtab;CAD_BUSCA='';render();return}
+  if(t.closest('[data-novoplano]')){ir('mand');return}
+  var vai=t.closest('[data-vai]');
+  if(vai){
+    if(vai.dataset.indtab)IND_TAB=vai.dataset.indtab;
+    if(vai.dataset.projtab)PROJ_TAB=vai.dataset.projtab;
+    ir(vai.dataset.vai);return;
+  }
+  var it=t.closest('[data-indtab]');if(it){IND_TAB=it.dataset.indtab;
+    if(IND_TAB==='cad'&&!CAD)apiCarregar(function(){if(V==='ind')render()});
+    render();return}
+  var pt=t.closest('[data-projtab]');if(pt){PROJ_TAB=pt.dataset.projtab;
+    if(PROJ_TAB==='cad'&&!CAD)apiCarregar(function(){if(V==='proj')render()});
+    render();return}
   var cf=t.closest('[data-cfgtab]');if(cf){CFG_TAB=cf.dataset.cfgtab;
     if(CFG_TAB==='mandalas'&&!MOF)mofCarregar(function(){if(V==='cfg')render()});
     render();return}
@@ -4111,6 +4216,8 @@ document.addEventListener('change',function(e){
   }
 });
 document.addEventListener('input',function(e){
+  if(e.target.id==='pbusca'){PROJ_BUSCA=e.target.value;var pp=e.target.selectionStart;render();
+    var bp=$('#pbusca');if(bp){bp.focus();bp.setSelectionRange(pp,pp)}return}
   if(e.target.id==='busca'){FIL.busca=e.target.value;var p=e.target.selectionStart;render();var b=$('#busca');if(b){b.focus();b.setSelectionRange(p,p)}}
   if(e.target.id==='vbusca'){
     var q2=e.target.value.toLowerCase();
