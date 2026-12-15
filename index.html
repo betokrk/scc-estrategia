@@ -739,6 +739,94 @@ h3{font-size:14px;font-weight:700;margin:0}
 
 
 
+
+/* ================= INDICADORES · FILTROS E BLOCOS ================= */
+.fx{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.fx-l{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;padding:7px 0;border-bottom:1px solid #f0f4f1}
+.fx-l:last-of-type{border-bottom:0}
+.fx-c{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fx-c.fx-dir{margin-left:auto}
+.fx-c.fx-busca{flex:1;min-width:220px}
+.fx-r{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.fx-p{display:flex;gap:0;flex-wrap:wrap}
+/* botões conectados: um bloco só, sem espaço entre eles */
+.fxb{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font-family:var(--f);font-size:11.5px;font-weight:600;padding:5px 10px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;margin-left:-1px;transition:.12s;white-space:nowrap}
+.fxb:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.fxb:last-child{border-radius:0 6px 6px 0}
+.fxb:hover{background:#f7faf8;color:var(--ink);z-index:1}
+.fxb.on{background:var(--brand);border-color:var(--brand);color:#fff;z-index:2}
+.fxb.on b{color:#fff!important}
+.fxd{width:6px;height:6px;border-radius:50%;flex:none}
+.fxm{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:var(--f);
+  font-size:11px;font-weight:600;padding:5px 9px;cursor:pointer;margin-left:-1px;transition:.12s}
+.fxm:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.fxm:last-child{border-radius:0 6px 6px 0}
+.fxm.acu{background:#e8f2eb;border-color:#c6dccf;color:#2c6b40}
+.fxm.sel{background:var(--brand);border-color:var(--brand);color:#fff;z-index:2}
+.fxm:disabled{opacity:.38;cursor:not-allowed;background:#fafcfb}
+.fx-c input{width:100%;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;
+  font-family:var(--f);font-size:12px;outline:0}
+.fx-c input:focus{border-color:#9dbfae}
+.fx-f{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding-top:9px;margin-top:4px;border-top:1px solid #f0f4f1}
+.fxt{display:inline-flex;align-items:center;gap:5px;background:#eef3f0;border-radius:20px;
+  padding:3px 9px;font-size:10.5px;font-weight:600;color:var(--ink2)}
+.fxt button{appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font-size:13px;line-height:1;padding:0 0 0 1px}
+.fxt button:hover{color:#c62828}
+.fxl{appearance:none;border:0;background:transparent;color:var(--ink2);font-family:var(--f);
+  font-size:11px;font-weight:600;cursor:pointer;padding:3px 5px;border-radius:4px;text-decoration:underline;
+  text-decoration-color:#cfdcd4;text-underline-offset:2px}
+.fxl:hover{color:var(--brand)}
+
+/* ---- cards por empresa ---- */
+.emp-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:13px}
+@media(max-width:1200px){.emp-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.emp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.emp-card{appearance:none;text-align:left;background:#fff;border:1px solid var(--line);
+  border-top:3px solid var(--c);border-radius:9px;padding:10px 12px;cursor:pointer;font-family:var(--f);
+  transition:.14s;min-width:0}
+.emp-card:hover{box-shadow:0 3px 12px rgba(20,50,35,.09)}
+.ec-nome{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-sub{font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-tot{font-size:10.5px;color:var(--ink2);margin-top:6px}
+.ec-tot b{font-size:19px;font-weight:750;color:var(--ink);letter-spacing:-.02em}
+.ec-bar{height:5px;border-radius:3px;background:#eef1ef;margin:7px 0 5px;overflow:hidden}
+.ec-bar i{display:block;height:100%;background:var(--c)}
+.ec-leg{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted)}
+
+/* ---- blocos agrupados ---- */
+.grp-lista{display:flex;flex-direction:column;gap:9px}
+.grp{background:#fff;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:9px;overflow:hidden}
+.grp-h{appearance:none;width:100%;text-align:left;background:#fbfdfc;border:0;border-bottom:1px solid transparent;
+  display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;font-family:var(--f);flex-wrap:wrap}
+.grp-h:hover{background:#f6faf7}
+.grp-ar{color:var(--muted);font-size:11px;width:11px;flex:none}
+.grp-nm{font-size:13px;font-weight:750}
+.grp-sub{font-size:10.5px;color:var(--muted)}
+.grp-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.grp-tags i{font-style:normal;font-size:10px;font-weight:650;background:#eef3f0;color:var(--ink2);
+  border-radius:11px;padding:2px 8px}
+.grp-tags i.ok{background:#e4f2e9;color:#2c6b40}
+.grp-tags i.no{background:#fdf1dc;color:#8a5b00}
+.grp-tags i.pq{background:transparent;padding:2px 4px;font-weight:750}
+.grp-real{margin-left:auto;font-size:10px;color:var(--muted)}
+.grp-real b{font-size:11.5px;color:var(--ink2)}
+.grp-pl{font-size:9.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 13px 4px;background:#fafcfb}
+.grp-t{margin:0}
+.grp-t td:first-child{padding-left:13px}
+.grp-b{padding-bottom:2px}
+/* status: sem meta é laranja, sem dado é cinza — não são a mesma coisa */
+.stp{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:650;
+  padding:2px 7px;border-radius:11px;white-space:nowrap}
+.stp .d{width:5px;height:5px;border-radius:50%;background:currentColor}
+.stp.st-semmeta{background:#fdf1dc;color:#8a5b00}
+.stp.st-stale{background:#eef1ef;color:#6b7c72}
+.stp.st-ok{background:#e4f2e9;color:#2c6b40}
+.stp.st-off{background:#fce9e9;color:#b3261e}
+
 /* ---- tela cheia: só a tabela de indicadores, sem menu e sem filtros ---- */
 #app.cheia{grid-template-columns:1fr}
 #app.cheia .side{display:none}
@@ -1001,7 +1089,12 @@ function empDe(id){return EMP[id]||{id:id,curto:id,nome:id,cor:'#95a69c'}}
 function ini(n){var p=String(n||'?').trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()}
 function fmtN(v,un){
   if(v==null)return '—';
-  if(un==='%')return Math.round(v*10)/10+'%';
+  /* percentual com a precisão que o número precisa: 0,32% não pode virar
+     "0,3%" (some a meta) nem "0%" (parece vazio). Até 2 casas, sem zero à toa. */
+  if(un==='%'){
+    var p=Math.round(v*100)/100;
+    return String(p).replace('.',',')+'%';
+  }
   var a=Math.abs(v);
   if(a>=1e6)return (v/1e6).toFixed(2).replace('.',',')+' mi';
   if(a>=1e3)return Math.round(v/1e3).toLocaleString('pt-BR')+' mil';
@@ -1971,100 +2064,336 @@ function tabelaEmpresasMapa(){
 /* filtros e modo de exibição da tela de Indicadores (pilar + busca, lista ou
    mês a mês). Estas duas declarações se perderam numa reescrita do bloco e a
    tela passou a dar "FIL is not defined" e "VISTA_IND is not defined". */
-var FIL={pilar:'',busca:'',periodo:null};
-var VISTA_IND='l';
-var IND_TAB='painel';   /* painel de acompanhamento | cadastro de indicadores */
-var CHEIA=0;            /* tela cheia: só a tabela, sem menu e sem filtros */
-function viewInd(){
-  /* os FCAs alimentam o selo e o cartão de hover: carrega se ainda não veio */
-  if(!FCA_DADOS)carregarTodosFCA(function(){if(V==='ind')render()});
-  var M=SES.mes,a=inds(FIL.pilar||null);
-  if(FIL.busca)a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(FIL.busca.toLowerCase())>=0});
-  var ok=0,risk=0,off=0,stale=0;
-  a.forEach(function(i){var s=statusDe(i,M);if(s==='ok')ok++;else if(s==='risk')risk++;else if(s==='off')off++;else stale++});
-  /* quantos têm meta no ano escolhido — para não confundir "sem dado" com
-     "não tem meta cadastrada neste ano" */
-  var comMeta=0,semMeta=0;
-  a.forEach(function(i){
-    if(temSerieNoAno(i))comMeta++;else semMeta++;
+/* ================= INDICADORES · ESTADO ================= */
+/* Filtros da tela. Um objeto só: tudo que a tela filtra vive aqui, para os
+   cards, os blocos e as contagens usarem exatamente o mesmo recorte. */
+var FIL={
+  empresa:'todas',      /* 'todas' ou a sigla do bloco (RCL, RAL, RUL…) */
+  pilar:'',             /* '' (todos) ou 'q1'..'q4' */
+  periodo:'ano',        /* ano | anoInt | mes */
+  tri:0,                /* 0 = nenhum · 1..4 */
+  sem:0,                /* 0 = nenhum · 1..2 */
+  mes:9,                /* mês de referência (0..11) */
+  status:'',            /* '' | meta | abaixo | semdado | semmeta */
+  busca:'',
+  agrupar:'empresa'     /* empresa | pilar */
+};
+var IND_TAB='painel';
+var CHEIA=0;
+var IND_ABERTO={};      /* blocos abertos/fechados na lista agrupada */
+
+/* As seis empresas (o par Araucária=Massa e Urubici=Gralha vira um bloco só) */
+function blocosEmpresa(){
+  var out=[];
+  ['DTL','RCL','RAL','RUL','RNL','SCC'].forEach(function(sig){
+    if(perm().indexOf(sig)<0&&perm().indexOf(sig==='RAL'?'RMS':sig)<0)return;
+    var e=empDe(sig);
+    var nome2={DTL:'Ditec Telecom',RAL:'Massa 92,1',RUL:'Gralha',RCL:'Clube 98,3',
+               RNL:'Nevasca',SCC:'Holding · 13 áreas'}[sig]||'';
+    out.push({sig:sig,nome:e.curto,nome2:nome2,cor:e.cor});
   });
+  return out;
+}
 
-  var h;
-  if(anoSoMeta()){
-    /* ano do plano: não existe "no azul" nem "abaixo" sem realizado. O que
-       interessa é quanto do plano já tem meta e quanto ainda falta. */
-    h='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
-     +kpiCard(a.length,'Indicadores',esc(String(SES.ano||2027)),'')
-     +kpiCard(comMeta+'','Com meta no ano','de '+a.length+' indicadores','#1f6fd0')
-     +kpiCard(semMeta+'','Sem meta no ano','falta cadastrar','#a06a00')
-     +kpiCard(comMeta?'—':'—','Realizado','ainda não começou','var(--stale)')+'</div>';
-  } else {
-    h='<div class="dash" style="grid-template-columns:repeat(5,1fr)">'
-     +kpiCard(a.length,'Indicadores',esc(nomePeriodo()),'')
-     +kpiCard(ok+'','No azul (100%+)','de '+a.length+' indicadores','#1f6fd0')
-     +kpiCard(risk,'Faixa verde','90 a 99%','#1f9254')
-     +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')
-     +kpiCard(stale,'Sem dado','sem medição','var(--stale)')+'</div>';
-  }
+/* mês de referência efetivo e os meses que o período cobre */
+function mesesDoFiltro(){
+  var ms=[];
+  if(FIL.periodo==='mes')return [FIL.mes];
+  if(FIL.periodo==='anoInt'){for(var m=0;m<12;m++)ms.push(m);return ms}
+  /* ano até o mês: do começo do ano até o mês de referência */
+  for(var k=0;k<=FIL.mes;k++)ms.push(k);
+  return ms;
+}
+function rotuloPeriodo(){
+  if(FIL.tri)return FIL.tri+'º trimestre';
+  if(FIL.sem)return FIL.sem+'º semestre';
+  if(FIL.periodo==='mes')return MESL[FIL.mes];
+  if(FIL.periodo==='anoInt')return 'ano inteiro';
+  return 'acumulado jan–'+MESES[FIL.mes];
+}
 
-  /* ano do plano: o realizado não existe ainda — avisa em vez de mostrar zero */
-  if(anoSoMeta()){
-    h+='<div class="avano"><b>'+esc(String(SES.ano||2026))+' é o ano do plano</b>'
-     +'<span>'+comMeta+' de '+a.length+' indicadores com meta neste ano'
-     +(semMeta?('; '+semMeta+' sem meta cadastrada para '+esc(String(SES.ano||2026))):'')
-     +'. O realizado ainda não começou — por isso o percentual aparece vazio, não zerado.</span></div>';
-  }
+/* um indicador pertence a este bloco de empresa? (o par conta junto) */
+function indDaEmpresa(i,sig){
+  if(sig==='RAL')return i.div==='RAL'||i.div==='RMS';
+  if(sig==='RUL')return i.div==='RUL'||i.div==='RGL';
+  return i.div===sig;
+}
 
-  /* O cadastro vive DENTRO deste módulo, atrás de um botão discreto —
-     nada de barra de abas no topo, e nada dos KPIs do acompanhamento
-     acima da tabela de cadastro (era o que confundia as duas telas). */
+/* status de recorte: separa "sem meta" de "sem dado" — são coisas diferentes */
+function statusDoInd(i,ms){
+  if(!temSerieNoAno(i))return 'semmeta';
+  var temR=false;
+  ms.forEach(function(m){if(i.r&&i.r[m]!=null)temR=true});
+  if(!temR)return 'semdado';
+  var p=pctPeriodo(i,ms);
+  if(p==null)return 'semdado';
+  var fa=faixasDe(i);
+  if(p>=fa.verde)return 'meta';
+  return 'abaixo';
+}
+
+/* aplica TODOS os filtros de uma vez — é a única porta do recorte */
+function indsFiltrados(){
+  var ms=mesesDoFiltro();
+  var a=DB.inds.filter(indOk);
+  if(FIL.empresa!=='todas')a=a.filter(function(i){return indDaEmpresa(i,FIL.empresa)});
+  if(FIL.pilar)a=a.filter(function(i){return pilarDoInd(i)===FIL.pilar});
+  if(FIL.busca){var q=FIL.busca.toLowerCase();
+    a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(q)>=0})}
+  if(FIL.status)a=a.filter(function(i){return statusDoInd(i,ms)===FIL.status});
+  return a;
+}
+function viewInd(){
+  if(!FCA_DADOS)carregarTodosFCA(function(){if(V==='ind')render()});
+  var ms=mesesDoFiltro(), M=FIL.mes;
+
+  /* ---- 1) o recorte: uma vez só, e tudo abaixo sai dele ---- */
+  var a=indsFiltrados();
+
+  /* ---- 2) cabeçalho: título vem do render(); aqui só o botão principal ---- */
   if(IND_TAB==='cad'){
     if(!CAD){apiCarregar(function(){if(V==='ind')render()});
       return voltaBarra('Indicadores')+'<div class="card pad"><div class="empty">Carregando os cadastros…</div></div>';}
     return voltaBarra('Indicadores')+cadInd();
   }
-  h+='<button class="cheia-btn cheia-sair" data-cheia="0">'
-   +'<svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4M15 3h4a2 2 0 012 2v4M9 21H5a2 2 0 01-2-2v-4M15 21h4a2 2 0 002-2v-4"/></svg>'
-   +'Sair da tela cheia</button>';
-  h+='<div class="pfbar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
-  /* o ANO manda no que é Real e Meta em toda a tela: 2026 é o ciclo medido,
-     2027 é o plano (só meta, o realizado ainda não começou) */
-  h+=seletorAno();
-  h+='<span style="width:1px;height:20px;background:var(--line);margin:0 4px"></span>';
-  h+='<button class="chip '+(FIL.pilar===''?'on':'')+'" data-pf="">Todos os pilares</button>';
-  PILARES.forEach(function(p){h+='<button class="chip '+(FIL.pilar===p.id?'on':'')+'" data-pf="'+p.id+'">'+esc(p.nome)+'</button>'});
-  h+='<div style="margin-left:auto;display:flex;gap:6px;align-items:center">'
-   +'<button class="chip '+(VISTA_IND==='m'?'on':'')+'" data-vind="m">Mês a mês</button>'
-   +'<button class="chip '+(VISTA_IND!=='m'?'on':'')+'" data-vind="l">Lista</button>'
-   +'<button class="chip cheia-so" data-cheia="'+CHEIA+'" title="Só esta tabela, no tamanho todo da tela">⛶ Tela cheia</button>'
-   +(podeCadastrar()?'<span style="width:1px;height:18px;background:var(--line);margin:0 2px"></span>'
-      +'<button class="discreto" data-indtab="cad">Cadastrar indicador</button>':'')
-   +'</div>';
-  h+='</div>';
-  h+='<input id="busca" placeholder="Buscar indicador, objetivo ou responsável" value="'+esc(FIL.busca)+'" style="width:100%;margin-bottom:10px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-family:var(--f);font-size:12px;outline:0">';
 
-  if(VISTA_IND==='m'){
-    h+=matrizMeses();
-    return h;
-  }
-  h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 300px)"><table class="tbl"><thead><tr>'
-   +'<th>Indicador</th><th class="hideM">Objetivo</th><th>Empresa</th><th class="hideM">Responsável</th>'
-   +'<th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th>Status</th><th></th></tr></thead><tbody>';
-  a.forEach(function(i){
-    var st=statusDe(i,M),p=calcPct(i,M),e=empDe(i.div);
-    h+='<tr data-ind="'+i.cod+'">'
-     +'<td style="font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+'</td>'
-     +'<td class="hideM" style="color:var(--muted);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px">'+esc(i.obj)+'</td>'
-     +'<td><span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px"><span style="width:5px;height:5px;border-radius:50%;background:'+e.cor+'"></span>'+esc(e.curto)+'</span></td>'
-     +'<td class="hideM"><div class="who"><div class="av">'+esc(ini(i.resp))+'</div><div class="nm">'+esc(i.resp.split(',')[0])+'</div></div></td>'
-     +'<td class="num">'+(i.r[M]==null?'<span class="mut">—</span>':fmtN(i.r[M],i.un))+'</td>'
-     +'<td class="num mut">'+fmtN(i.m[M],i.un)+'</td>'
-     +'<td class="num" style="color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</td>'
-     +'<td>'+badge(st,p==null?'sem dado':null)+'</td>'
-     +'<td style="width:44px">'+bar(p,40)+'</td></tr>';
-  });
-  h+='</tbody></table></div>';
+  var semMetaN=a.filter(function(i){return !temSerieNoAno(i)}).length;
+  var comMeta=a.length-semMetaN;
+
+  var h='';
+  /* ---- 3) cards de resumo ---- */
+  h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
+   +kpiCard(a.length,'Indicadores',esc(String(SES.ano||2027)),'')
+   +kpiCard(comMeta,'Com meta no ano','de '+a.length+' indicadores','#1f6fd0')
+   +kpiCard(semMetaN,'Sem meta no ano','falta cadastrar','#a06a00')
+   +kpiCard('—','Realizado','ainda não começou','var(--stale)')
+   +'</div>';
+
+  /* ---- 4) aviso do ano do plano ---- */
+  h+='<div class="avano"><b>'+esc(String(SES.ano||2027))+' é o ano do plano</b>'
+   +'<span>'+comMeta+' de '+a.length+' indicadores com meta anual'
+   +(semMetaN?(' · '+semMetaN+' sem meta cadastrada para '+esc(String(SES.ano||2027))):'')
+   +'. O realizado ainda não começou.</span></div>';
+
+  /* ---- 5) painel de filtros ---- */
+  h+=painelFiltros(a);
+
+  /* ---- 6) cards por empresa ---- */
+  h+=cardsEmpresa(a,ms);
+
+  /* ---- 7) lista agrupada ---- */
+  h+=listaAgrupada(a,ms);
+
   return h;
+}
+
+/* ================= PAINEL DE FILTROS ================= */
+function painelFiltros(a){
+  var h='<div class="fx">';
+
+  /* ---------- linha 1: empresa · ano · agrupar ---------- */
+  h+='<div class="fx-l">';
+  h+='<div class="fx-c"><span class="fx-r">Empresa</span><div class="fx-p">';
+  h+='<button class="fxb '+(FIL.empresa==='todas'?'on':'')+'" data-femp="todas">'
+    +'<span class="fxd" style="background:#95a69c"></span>Todas</button>';
+  blocosEmpresa().forEach(function(b){
+    h+='<button class="fxb '+(FIL.empresa===b.sig?'on':'')+'" data-femp="'+b.sig+'" title="'+esc(b.nome)+'">'
+     +'<span class="fxd" style="background:'+b.cor+'"></span>'+esc(b.nome)+'</button>';
+  });
+  h+='</div></div>';
+  h+='<div class="fx-c fx-curto"><span class="fx-r">Ano</span>'
+    +'<div class="ano-sel" style="width:88px"><select data-anosel="1" aria-label="Ano">'
+    +anosDisponiveis().filter(function(x){return x>=2027}).map(function(x){
+       return '<option value="'+x+'"'+(Number(SES.ano)===x?' selected':'')+'>'+x+'</option>'}).join('')
+    +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div></div>';
+  h+='<div class="fx-c fx-dir"><span class="fx-r">Agrupar por</span><div class="fx-p">'
+    +'<button class="fxb '+(FIL.agrupar==='empresa'?'on':'')+'" data-fagr="empresa">Empresa</button>'
+    +'<button class="fxb '+(FIL.agrupar==='pilar'?'on':'')+'" data-fagr="pilar">Pilar</button>'
+    +'</div></div>';
+  h+='</div>';
+
+  /* ---------- linha 2: período · mês de referência ---------- */
+  h+='<div class="fx-l">';
+  h+='<div class="fx-c"><span class="fx-r">Período</span><div class="fx-p">'
+    +'<button class="fxb '+(FIL.periodo==='ano'&&!FIL.tri&&!FIL.sem?'on':'')+'" data-fper="ano">Ano até o mês</button>'
+    +'<button class="fxb '+(FIL.periodo==='anoInt'&&!FIL.tri&&!FIL.sem?'on':'')+'" data-fper="anoInt">Ano inteiro</button>'
+    +'<button class="fxb '+(FIL.periodo==='mes'&&!FIL.tri&&!FIL.sem?'on':'')+'" data-fper="mes">Mês</button>'
+    +'<div class="ano-sel" style="width:104px"><select data-ftri="1" aria-label="Trimestre">'
+    +'<option value="0">Trimestre</option>'
+    +[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(FIL.tri===t?' selected':'')+'>'+t+'º tri</option>'}).join('')
+    +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div>'
+    +'<div class="ano-sel" style="width:100px"><select data-fsem="1" aria-label="Semestre">'
+    +'<option value="0">Semestre</option>'
+    +[1,2].map(function(t){return '<option value="'+t+'"'+(FIL.sem===t?' selected':'')+'>'+t+'º sem</option>'}).join('')
+    +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div>'
+    +'</div></div>';
+  /* mês de referência: o escolhido em verde, os acumulados em verde claro,
+     os futuros desabilitados */
+  h+='<div class="fx-c"><span class="fx-r">Mês de referência · '+esc(rotuloPeriodo())+'</span><div class="fx-p">';
+  for(var m=0;m<12;m++){
+    var cls='fxm';
+    var fut=!FIL.tri&&!FIL.sem&&FIL.periodo!=='mes'&&m>FIL.mes;
+    if(m===FIL.mes)cls+=' sel';
+    else if(!fut&&!FIL.tri&&!FIL.sem&&FIL.periodo==='ano'&&m<FIL.mes)cls+=' acu';
+    h+='<button class="'+cls+'" data-fmes="'+m+'"'+(fut?' disabled':'')+'>'+MESES[m]+'</button>';
+  }
+  h+='</div></div>';
+  h+='</div>';
+
+  /* ---------- linha 3: pilar · status · busca ---------- */
+  h+='<div class="fx-l">';
+  h+='<div class="fx-c"><span class="fx-r">Pilar da Mandala</span><div class="fx-p">'
+    +'<button class="fxb '+(FIL.pilar===''?'on':'')+'" data-fpil="">Todos</button>';
+  PILARES.forEach(function(p){
+    h+='<button class="fxb '+(FIL.pilar===p.id?'on':'')+'" data-fpil="'+p.id+'">'
+     +'<b style="color:'+p.cor+'">'+p.num+'</b> '+esc(p.nome.replace(/^\d+\.\s*/,'').split(',')[0])+'</button>';
+  });
+  h+='</div></div>';
+  h+='<div class="fx-c fx-curto"><span class="fx-r">Status</span>'
+    +'<div class="ano-sel" style="width:150px"><select data-fsta="1" aria-label="Status">'
+    +'<option value="">Todos os status</option>'
+    +'<option value="meta"'+(FIL.status==='meta'?' selected':'')+'>Na meta</option>'
+    +'<option value="abaixo"'+(FIL.status==='abaixo'?' selected':'')+'>Abaixo da meta</option>'
+    +'<option value="semdado"'+(FIL.status==='semdado'?' selected':'')+'>Sem dado</option>'
+    +'<option value="semmeta"'+(FIL.status==='semmeta'?' selected':'')+'>Sem meta</option>'
+    +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div></div>';
+  h+='<div class="fx-c fx-busca"><span class="fx-r">Buscar</span>'
+    +'<input id="busca" placeholder="Buscar indicador, objetivo ou responsável" value="'+esc(FIL.busca)+'"></div>';
+  h+='</div>';
+
+  /* ---------- rodapé: filtros ativos ---------- */
+  var tags=[];
+  if(FIL.empresa!=='todas'){var b=blocosEmpresa().filter(function(x){return x.sig===FIL.empresa})[0];tags.push([b?b.nome:FIL.empresa,'femp'])}
+  if(FIL.pilar){var p=PILARES.filter(function(x){return x.id===FIL.pilar})[0];tags.push([p?p.num+' '+p.nome.replace(/^\d+\.\s*/,''):FIL.pilar,'fpil'])}
+  if(FIL.status)tags.push([{meta:'Na meta',abaixo:'Abaixo da meta',semdado:'Sem dado',semmeta:'Sem meta'}[FIL.status],'fsta']);
+  if(FIL.busca)tags.push(['“'+FIL.busca+'”','fbus']);
+  if(FIL.empresa==='todas')tags.push(['Todas as empresas','']);
+  tags.push([String(SES.ano||2027),'']);
+  tags.push([rotuloPeriodo(),'']);
+  h+='<div class="fx-f"><span class="fx-r">Filtros ativos</span>';
+  tags.forEach(function(t){
+    h+='<span class="fxt">'+esc(t[0])+(t[1]?'<button data-ftag="'+t[1]+'" title="Remover">×</button>':'')+'</span>';
+  });
+  h+='<div class="spacer"></div>'
+    +'<button class="fxl" data-fabrir="1">Expandir todas</button>'
+    +'<button class="fxl" data-fechar="1">Recolher todas</button>'
+    +'<button class="fxl" data-flimpar="1">Limpar filtros</button>';
+  h+='</div>';
+
+  return h+'</div>';
+}
+
+/* ================= CARDS POR EMPRESA ================= */
+function cardsEmpresa(a,ms){
+  var blocos=blocosEmpresa().filter(function(b){
+    return FIL.empresa==='todas'||FIL.empresa===b.sig;
+  });
+  var h='<div class="emp-cards">';
+  blocos.forEach(function(b){
+    var doBloco=a.filter(function(i){return indDaEmpresa(i,b.sig)});
+    var cm=doBloco.filter(function(i){return temSerieNoAno(i)}).length;
+    var sm=doBloco.length-cm;
+    var pct=doBloco.length?Math.round(cm/doBloco.length*100):0;
+    h+='<button class="emp-card" data-irbloco="'+b.sig+'" style="--c:'+b.cor+'">'
+     +'<div class="ec-nome">'+esc(b.nome)+'</div>'
+     +'<div class="ec-sub">'+esc(b.nome2)+'</div>'
+     +'<div class="ec-tot"><b>'+doBloco.length+'</b> indicadores</div>'
+     +'<div class="ec-bar"><i style="width:'+pct+'%"></i></div>'
+     +'<div class="ec-leg"><span>'+cm+' com meta</span><span>'+sm+' sem meta</span></div>'
+     +'</button>';
+  });
+  return h+'</div>';
+}
+
+/* ================= LISTA AGRUPADA ================= */
+function listaAgrupada(a,ms){
+  var porEmpresa=FIL.agrupar==='empresa';
+  var grupos=[];
+  if(porEmpresa){
+    blocosEmpresa().forEach(function(b){
+      if(FIL.empresa!=='todas'&&FIL.empresa!==b.sig)return;
+      var itens=a.filter(function(i){return indDaEmpresa(i,b.sig)});
+      if(!itens.length)return;
+      grupos.push({id:b.sig,cor:b.cor,nome:b.nome,sub:b.nome2,
+                   itens:itens,subDe:function(i){return pilarDoInd(i)}});
+    });
+  } else {
+    PILARES.forEach(function(p){
+      if(FIL.pilar&&FIL.pilar!==p.id)return;
+      var itens=a.filter(function(i){return pilarDoInd(i)===p.id});
+      if(!itens.length)return;
+      grupos.push({id:p.id,cor:p.cor,nome:p.nome,sub:'',
+                   itens:itens,subDe:function(i){return i.div}});
+    });
+  }
+  if(!grupos.length)return '<div class="card pad"><div class="empty">Nenhum indicador com esses filtros.</div></div>';
+
+  var h='<div class="grp-lista">';
+  grupos.forEach(function(g){
+    var aberto=IND_ABERTO[g.id]!==false;
+    var cm=g.itens.filter(function(i){return temSerieNoAno(i)}).length;
+    var sm=g.itens.length-cm;
+    /* contagem por pilar (ou por empresa, quando agrupa por pilar) */
+    var q={};
+    if(porEmpresa){
+      g.itens.forEach(function(i){var p=pilarDoInd(i)||'?';q[p]=(q[p]||0)+1});
+    }
+    h+='<div class="grp" id="grp-'+g.id+'" style="--c:'+g.cor+'">';
+    h+='<button class="grp-h" data-tgbloco="'+g.id+'">'
+     +'<span class="grp-ar">'+(aberto?'▾':'▸')+'</span>'
+     +'<span class="grp-nm" style="color:'+g.cor+'">'+esc(g.nome)+'</span>'
+     +(g.sub?'<span class="grp-sub">'+esc(g.sub)+'</span>':'')
+     +'<span class="grp-tags">'
+       +'<i>'+g.itens.length+' indicadores</i>'
+       +'<i class="ok">'+cm+' com meta</i>'
+       +(sm?'<i class="no">'+sm+' sem meta</i>':'')
+       +(porEmpresa?PILARES.map(function(p){return q[p.id]?'<i class="pq" style="color:'+p.cor+'">P'+p.num+' '+q[p.id]+'</i>':''}).join(''):'')
+     +'</span>'
+     +'<span class="grp-real">Realizado <b>—</b></span>'
+     +'</button>';
+
+    if(aberto){
+      h+='<div class="grp-b">';
+      if(porEmpresa){
+        /* um grupo por pilar, com o subtítulo na cor do pilar */
+        PILARES.forEach(function(p){
+          var doP=g.itens.filter(function(i){return pilarDoInd(i)===p.id});
+          if(!doP.length)return;
+          h+=linhasDe(doP,ms,p.nome,p.cor,g.cor);
+        });
+      } else {
+        h+=linhasDe(g.itens,ms,'','',g.cor);
+      }
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+
+function linhasDe(itens,ms,titulo,cor,tcor){
+  var h='';
+  if(titulo){
+    h+='<div class="grp-pl" style="color:'+cor+'">'+esc(titulo)+'</div>';
+  }
+  h+='<table class="tbl grp-t"><thead><tr>'
+   +'<th>Indicador</th><th class="hideM">Objetivo</th><th class="hideM">Responsável</th>'
+   +'<th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th>Status</th></tr></thead><tbody>';
+  itens.forEach(function(i){
+    var st=statusDe(i,FIL.mes),p=pctPeriodo(i,ms);
+    var sp=statusDoInd(i,ms);
+    var lbl=sp==='semmeta'?'sem meta':sp==='semdado'?'sem dado':(p==null?'sem dado':null);
+    var cl=sp==='semmeta'?'st-semmeta':sp==='semdado'?'st-stale':(p!=null&&p>=100?'st-ok':'st-off');
+    h+='<tr data-ind="'+i.cod+'" style="border-left:3px solid '+tcor+'">'
+     +'<td style="font-weight:600;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+'</td>'
+     +'<td class="hideM" style="color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px">'+esc(i.obj)+'</td>'
+     +'<td class="hideM"><div class="who"><div class="av">'+esc(ini(i.resp))+'</div><div class="nm">'+esc((i.resp||'').split(',')[0]||'—')+'</div></div></td>'
+     +'<td class="num">'+(i.r&&i.r[FIL.mes]!=null?fmtN(i.r[FIL.mes],i.un):'<span class="mut">—</span>')+'</td>'
+     +'<td class="num mut">'+(i.m&&i.m[FIL.mes]!=null?fmtN(i.m[FIL.mes],i.un):'<span class="mut">—</span>')+'</td>'
+     +'<td class="num" style="font-weight:700;color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</td>'
+     +'<td><span class="stp '+cl+'"><span class="d"></span>'+esc(lbl||(p>=100?'na meta':'abaixo'))+'</span></td></tr>';
+  });
+  return h+'</tbody></table>';
 }
 
 /* ================= PLANOS DE AÇÃO ================= */
@@ -4002,7 +4331,9 @@ function render(){
   else if(V==='plano'){titulo='Plano';sub='pilar › objetivo › indicador';h=viewPlano()}
   else if(V==='mapa'){titulo='Mapa de alinhamento';sub='o mesmo dado da Mandala e do Painel';h=viewMapa();
     if(!MAN)manCarregar(function(){if(V==='mapa')render()})}
-  else if(V==='ind'){titulo='Indicadores';sub='';h=viewInd()}
+  else if(V==='ind'){titulo='Indicadores';sub='acompanhamento de metas por empresa e pilar';
+    if(IND_TAB!=='cad'&&podeCadastrar())extra='<button class="btn pri" data-indtab="cad">+ Cadastrar indicador</button>';
+    h=viewInd()}
   else if(V==='proj'){titulo='Planos de Ação';sub='o que a empresa executa em 2027';h=viewProj();}
   else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}
   else if(V==='cad'){titulo='Cadastros';sub='tudo que o sistema usa';h=viewCad();
@@ -4285,6 +4616,32 @@ document.addEventListener('click',function(e){
   if(ca){apagarCad(ca.dataset.cadapagar);return}
   if(t.id==='ulan'){lancarValor();return}
 
+  /* ---- filtros da tela de Indicadores ---- */
+  var fe=t.closest('[data-femp]');if(fe){FIL.empresa=fe.dataset.femp;render();return}
+  var fp=t.closest('[data-fper]');if(fp){FIL.periodo=fp.dataset.fper;FIL.tri=0;FIL.sem=0;render();return}
+  var fm=t.closest('[data-fmes]');if(fm){FIL.mes=parseInt(fm.dataset.fmes,10);render();return}
+  var fpi=t.closest('[data-fpil]');if(fpi){FIL.pilar=fpi.dataset.fpil;render();return}
+  var fa=t.closest('[data-fagr]');if(fa){FIL.agrupar=fa.dataset.fagr;render();return}
+  var ft=t.closest('[data-ftag]');
+  if(ft){var k=ft.dataset.ftag;
+    if(k==='femp')FIL.empresa='todas';
+    else if(k==='fpil')FIL.pilar='';
+    else if(k==='fsta')FIL.status='';
+    else if(k==='fbus')FIL.busca='';
+    render();return}
+  var tg=t.closest('[data-tgbloco]');
+  if(tg){var id=tg.dataset.tgbloco;IND_ABERTO[id]=(IND_ABERTO[id]===false);render();return}
+  var ib=t.closest('[data-irbloco]');
+  if(ib){var alvo=$('#grp-'+ib.dataset.irbloco);
+    if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'});
+    return}
+  var ab=t.closest('[data-fabrir]');
+  if(ab){IND_ABERTO={};render();return}
+  var fc=t.closest('[data-fechar]');
+  if(fc){var z={};blocosEmpresa().forEach(function(b){z[b.sig]=false});
+    PILARES.forEach(function(p){z[p.id]=false});IND_ABERTO=z;render();return}
+  var fl=t.closest('[data-flimpar]');
+  if(fl){FIL={empresa:'todas',pilar:'',periodo:'ano',tri:0,sem:0,mes:9,status:'',busca:'',agrupar:'empresa'};render();return}
   var pf=t.closest('[data-pf]');if(pf){FIL.pilar=pf.dataset.pf;render();return}
   var vs=t.closest('[data-vista]');if(vs){VISTA=vs.dataset.vista;render();return}
   var p27=t.closest('[data-p27u]');
@@ -4364,6 +4721,12 @@ document.addEventListener('keydown',function(e){
   }
 });
 document.addEventListener('change',function(e){
+  var tri=e.target.closest&&e.target.closest('[data-ftri]');
+  if(tri){FIL.tri=parseInt(tri.value,10)||0;if(FIL.tri){FIL.sem=0;FIL.periodo='ano'}render();return}
+  var sem=e.target.closest&&e.target.closest('[data-fsem]');
+  if(sem){FIL.sem=parseInt(sem.value,10)||0;if(FIL.sem){FIL.tri=0;FIL.periodo='ano'}render();return}
+  var sta=e.target.closest&&e.target.closest('[data-fsta]');
+  if(sta){FIL.status=sta.value;render();return}
   var sel=e.target.closest&&e.target.closest('[data-anosel]');
   if(sel){
     var a=parseInt(sel.value,10);
