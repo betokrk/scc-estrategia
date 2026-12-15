@@ -160,6 +160,12 @@ def usuarios():
     mudou = False
     if isinstance(d, dict) and isinstance(d.get('usuarios'), list):
         for u in d['usuarios']:
+            # 2027 tem planejamento da Holding (áreas de SCC). Sem a sigla SCC
+            # na lista de empresas, os 31 indicadores das áreas sumiam da tela
+            # e o painel mostrava 143 em vez de 174.
+            if 'SCC' not in (u.get('emp') or []):
+                u.setdefault('emp', []).append('SCC')
+                mudou = True
             if 'mand' not in (u.get('mod') or []):
                 u.setdefault('mod', []).insert(0, 'mand')
                 mudou = True
