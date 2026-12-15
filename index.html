@@ -1830,12 +1830,23 @@ function viewInd(){
     if(temSerieNoAno(i))comMeta++;else semMeta++;
   });
 
-  var h='<div class="dash" style="grid-template-columns:repeat(5,1fr)">'
-   +kpiCard(a.length,'Indicadores',esc(nomePeriodo()),'')
-   +kpiCard(ok+'','No azul (100%+)','de '+a.length+' indicadores','#1f6fd0')
-   +kpiCard(risk,'Faixa verde','90 a 99%','#1f9254')
-   +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')
-   +kpiCard(stale,'Sem dado',anoSoMeta()?('sem meta em '+esc(String(SES.ano||2026))):'sem medição','var(--stale)')+'</div>';
+  var h;
+  if(anoSoMeta()){
+    /* ano do plano: não existe "no azul" nem "abaixo" sem realizado. O que
+       interessa é quanto do plano já tem meta e quanto ainda falta. */
+    h='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
+     +kpiCard(a.length,'Indicadores',esc(String(SES.ano||2026))+' · plano','')
+     +kpiCard(comMeta+'','Com meta no ano','de '+a.length+' indicadores','#1f6fd0')
+     +kpiCard(semMeta+'','Sem meta no ano','falta cadastrar','#a06a00')
+     +kpiCard(comMeta?'—':'—','Realizado','ainda não começou','var(--stale)')+'</div>';
+  } else {
+    h='<div class="dash" style="grid-template-columns:repeat(5,1fr)">'
+     +kpiCard(a.length,'Indicadores',esc(nomePeriodo()),'')
+     +kpiCard(ok+'','No azul (100%+)','de '+a.length+' indicadores','#1f6fd0')
+     +kpiCard(risk,'Faixa verde','90 a 99%','#1f9254')
+     +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')
+     +kpiCard(stale,'Sem dado','sem medição','var(--stale)')+'</div>';
+  }
 
   /* ano do plano: o realizado não existe ainda — avisa em vez de mostrar zero */
   if(anoSoMeta()){
