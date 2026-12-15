@@ -823,6 +823,33 @@ h3{font-size:14px;font-weight:700;margin:0}
 .upd2 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .upd2 input,.upd2 textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:7px;
   padding:7px 9px;font-family:var(--f);font-size:12.5px;outline:0}
+/* distribuição da meta no cadastro de indicador */
+.dmeta{margin:10px 0 2px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fafcfb}
+.dmeta-h{display:flex;flex-direction:column;gap:2px;margin-bottom:9px}
+.dmeta-h b{font-size:12px;font-weight:750}
+.dmeta-h span{font-size:11px;color:var(--muted);line-height:1.45}
+.dmeta-tot{display:flex;align-items:flex-end;gap:8px}
+.dmeta-trav{font-size:10px;color:var(--muted2);padding-bottom:8px;white-space:nowrap}
+.dmeta-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+.dmeta-g.m12{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px}
+.dmeta-g.m1{grid-template-columns:1fr}
+.dmeta-c{min-width:0}
+.dmeta-c .cl{margin-bottom:3px;font-size:9px}
+.dmeta-c input{width:100%;height:32px;border:1px solid var(--line);background:#fff;border-radius:6px;
+  padding:0 7px;font-family:var(--f);font-size:11.5px;color:var(--ink);outline:0;text-align:right;
+  font-variant-numeric:tabular-nums}
+.dmeta-c input:focus{border-color:#9dbfae}
+.dmeta-a{display:flex;align-items:center;gap:10px;margin-top:9px}
+.dmeta-a .btn{font-size:11px;padding:4px 9px}
+.dmeta-s{font-size:10.5px;color:var(--muted);margin-left:auto;text-align:right}
+.dmeta-av{font-size:10.5px;margin-top:5px;min-height:0}
+.dmeta-av.ok{color:#1f9254}
+.dmeta-av.dif{color:#b4690e}
+@media(max-width:520px){
+  .dmeta-g.m12{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dmeta-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 .upd2 textarea{min-height:48px;line-height:1.5}
 
 /* ================= INDICADORES · FILTROS E BLOCOS ================= */
@@ -2765,7 +2792,10 @@ function abre(h){
       +'<svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M15 18l-6-6 6-6"/></svg>'
       +'Voltar</button><button class="x" data-x>');
   }
-  $('#side').innerHTML=h;$('#side').classList.add('on');$('#veil').classList.add('on')}
+  $('#side').innerHTML=h;$('#side').classList.add('on');$('#veil').classList.add('on');
+  /* o bloco de distribuição da meta depende do que já está na tela:
+     periodicidade, ano e a série do exercício */
+  if($('#blMeta'))desenharMeta();}
 function fecha(){$('#side').classList.remove('on');$('#veil').classList.remove('on')}
 
 function abrirInd(cod){
@@ -3362,7 +3392,10 @@ function formInd(id){
   ],i.direcao==='down'?'down':'up');
   h+=selRot('ci_freq','Periodicidade de acompanhamento',
     [{id:'mensal',nome:'Mensal'},{id:'trimestral',nome:'Trimestral'},
-     {id:'semestral',nome:'Semestral'},{id:'anual',nome:'Anual'}],i.frequencia||'Mensal');
+     {id:'semestral',nome:'Semestral'},{id:'anual',nome:'Anual'}],freqDe(i));
+
+  /* ---------- 3b. DISTRIBUIÇÃO DA META (nasce da periodicidade) ---------- */
+  h+='<div id="blMeta"></div>';
 
   /* ---------- 4. VINCULAÇÃO POR EXERCÍCIO ---------- */
   h+=bloco('Exercício');
@@ -3430,6 +3463,146 @@ function formInd(id){
   }
   h+='</div>';
   return h;
+}
+
+/* ============ DISTRIBUIÇÃO DA META ============
+   A periodicidade diz de quanto em quanto tempo o indicador é medido; a meta
+   do ano é repartida nesses períodos. O bloco só existe quando há meta a
+   distribuir: meta total (ou já distribuída) + a grade do período escolhido. */
+
+var MESES_CURTO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+/* só reescreve a meta quando ELE mexeu na distribuição. Sem isso, abrir um
+   indicador e salvar o nome redistribuiria meses que ele deixou diferentes. */
+var DM_DIRTY=false;
+
+function freqDe(i){
+  var f=String((i&&i.frequencia)||'').toLowerCase();
+  return (f==='trimestral'||f==='semestral'||f==='anual')?f:'mensal';
+}
+/* a grade da periodicidade: quais meses cada período cobre */
+function gradeDaFreq(freq){
+  if(freq==='trimestral')return [
+    {rot:'1º tri',meses:[0,1,2]},{rot:'2º tri',meses:[3,4,5]},
+    {rot:'3º tri',meses:[6,7,8]},{rot:'4º tri',meses:[9,10,11]}];
+  if(freq==='semestral')return [
+    {rot:'1º sem',meses:[0,1,2,3,4,5]},{rot:'2º sem',meses:[6,7,8,9,10,11]}];
+  if(freq==='anual')return [{rot:'2027',meses:[0,1,2,3,4,5,6,7,8,9,10,11]}];
+  return MESES.map(function(m,i){return {rot:m,meses:[i]}});
+}
+/* a meta que já está gravada naquele exercício (série mensal) */
+function metaDaSerie(i,ano){
+  var a=(i&&i.anos)?i.anos[String(ano)]:null;
+  if(a&&a.meta)a=a.meta;
+  else if(i&&i.meta)a=i.meta;
+  else a=[];
+  return a.slice(0,12);
+}
+function somaSerie(a){
+  var t=0,tem=false;
+  (a||[]).forEach(function(x){if(x!=null){t+=Number(x)||0;tem=true}});
+  return tem?t:null;
+}
+/* desenha o bloco (chamado toda vez que a periodicidade muda) */
+function desenharMeta(){
+  var box=document.getElementById('blMeta');
+  if(!box)return;
+  DM_DIRTY=false;
+  var freq=val('ci_freq')||'mensal';
+  var ano=numDe(val('ci_ano'))||SES.ano||2027;
+  var i={};
+  if(CAD_ED&&CAD_ED.id){
+    i=(CAD.indicadores||[]).filter(function(x){return x.id===CAD_ED.id})[0]||{};
+  }
+  var serie=metaDaSerie(i,ano);
+  var totalAtual=somaSerie(serie);
+  var grade=gradeDaFreq(freq);
+  var h='';
+  h+='<div class="dmeta">';
+  h+='<div class="dmeta-h"><b>Distribuição da meta · '+esc(String(ano))+'</b>'
+   +'<span>A periodicidade é <b>'+esc(freq)+'</b>: a meta do ano é repartida em '
+   +grade.length+' período'+(grade.length>1?'s':'')+'.</span></div>';
+  /* meta total do ano */
+  h+='<div class="dmeta-tot">'
+   +'<div style="flex:1;min-width:0"><label class="cl">Meta do ano</label>'
+   +'<div class="fbc" style="height:34px"><input id="dm_total" inputmode="decimal" '
+   +'placeholder="meta do exercício" value="'+(totalAtual!=null?fmtNum(totalAtual):'')+'"></div></div>';
+  if(serie.some(function(x){return x!=null}))
+    h+='<span class="dmeta-trav" title="valor que está gravado no exercício">gravada no exercício</span>';
+  h+='</div>';
+  /* a grade, um campo por período */
+  h+='<div class="dmeta-g '+(grade.length===12?'m12':grade.length===1?'m1':'')+'">';
+  grade.forEach(function(g,ix){
+    var v=null;
+    g.meses.forEach(function(m){if(serie[m]!=null)v=(v||0)+Number(serie[m])});
+    h+='<div class="dmeta-c"><label class="cl">'+esc(g.rot)+'</label>'
+     +'<input class="dm" data-ix="'+ix+'" inputmode="decimal" value="'+(v!=null?fmtNum(v):'')+'" placeholder="—"></div>';
+  });
+  h+='</div>';
+  /* atalhos de preenchimento */
+  h+='<div class="dmeta-a">'
+   +'<button class="btn" data-dmpar="1">Repartir igual</button>'
+   +'<span class="dmeta-s" id="dm_soma">—</span>'
+   +'</div>';
+  h+='<div class="dmeta-av" id="dm_av"></div>';
+  h+='</div>';
+  box.innerHTML=h;
+  atualizarSomaMeta();
+}
+/* confere, enquanto digita, se a soma dos períodos fecha com a meta do ano */
+function atualizarSomaMeta(){
+  var soma=0,n=0;
+  document.querySelectorAll('#blMeta .dm').forEach(function(e){
+    var v=vnum(e.value); if(v!=null){soma+=v;n++}
+  });
+  var totEl=document.getElementById('dm_total');
+  var tot=totEl?vnum(totEl.value):null;
+  var s=document.getElementById('dm_soma');
+  if(s)s.textContent=n?(n+(n>1?' períodos':' período')+' · soma '+fmtNum(soma)):'sem distribuição';
+  var av=document.getElementById('dm_av');
+  if(av){
+    if(tot==null||!n){av.textContent='';av.className='dmeta-av';}
+    else{
+      var dif=Math.round((soma-tot)*100)/100;
+      if(Math.abs(dif)<0.01){av.textContent='fecha com a meta do ano';av.className='dmeta-av ok'}
+      else{av.textContent=(dif>0?'excede ':'falta ')+fmtNum(Math.abs(dif))+' em relação à meta do ano';
+           av.className='dmeta-av dif'}
+    }
+  }
+}
+/* a meta do formulário, achatada nos 12 meses (é o que a rota grava) */
+function metaDoFormulario(){
+  var freq=val('ci_freq')||'mensal';
+  var grade=gradeDaFreq(freq);
+  var campos=document.querySelectorAll('#blMeta .dm');
+  if(!campos.length)return null;
+  var algum=false,meta=[];
+  for(var k=0;k<12;k++)meta.push(null);
+  grade.forEach(function(g,ix){
+    var e=campos[ix];if(!e)return;
+    var v=vnum(e.value);
+    if(v==null)return;
+    algum=true;
+    /* o valor digitado é a meta DO PERÍODO (o trimestre inteiro), mas o que
+       se grava é a série mensal: divide entre os meses do período e põe o
+       resto no último, para a soma do período fechar no centavo. Gravar o
+       valor inteiro em cada mês multiplicaria a meta por 3 ou por 6. */
+    var n=g.meses.length;
+    var base=Math.floor(v*100/n)/100;
+    var acum=0;
+    g.meses.forEach(function(m,k2){
+      var parte=(k2===n-1)?Math.round((v-acum)*100)/100:base;
+      acum+=parte;
+      meta[m]=parte;
+    });
+  });
+  return algum?meta:null;
+}
+
+function fmtNum(v){
+  if(v==null||!isFinite(v))return '';
+  var n=Number(v);
+  if(Math.abs(n)>=1000)return n.toLocaleString('pt-BR',{maximumFractionDigits:2});
+  return String(Math.round(n*100)/100).replace('.',',');
 }
 
 /* ---------- apoio do formulário ---------- */
@@ -3606,6 +3779,12 @@ function salvarCad(tipo){
       /* o objetivo (FCS) sai do quadrante escolhido: primeiro FCS daquele pilar */
       objetivo:fcsDoPilar(numDe(val('ci_pil')))
     };
+    /* a meta distribuída vai junto SÓ quando ele mexeu nela: é o mesmo array
+       mensal que as telas leem, e não pode ser reescrito por abrir e salvar. */
+    if(DM_DIRTY){
+      var metaDist=metaDoFormulario();
+      if(metaDist)corpo.meta=metaDist;
+    }
     if(!corpo.nome){aviso('Informe o nome do indicador');return}
     if(!corpo.empresa){aviso('Escolha a unidade vinculada');return}
     var id=CAD_ED&&CAD_ED.id;
@@ -4935,6 +5114,26 @@ document.addEventListener('click',function(e){
     else abrirCad('ind',cod);
     return;
   }
+  /* distribuição da meta */
+  var dmp=t.closest('[data-dmpar]');
+  if(dmp){
+    DM_DIRTY=true;
+    var totEl=$('#dm_total');
+    var tot=totEl?vnum(totEl.value):null;
+    var cs=document.querySelectorAll('#blMeta .dm');
+    if(tot==null||!cs.length){aviso('Informe a meta do ano para repartir');return}
+    var n=cs.length;
+    /* divisão inteira com o resto na última casa, para fechar no centavo */
+    var base=Math.floor(tot*100/n)/100;
+    var acum=0;
+    cs.forEach(function(e,ix){
+      var v=(ix===n-1)?Math.round((tot-acum)*100)/100:base;
+      acum+=v;
+      e.value=fmtNum(v);
+    });
+    atualizarSomaMeta();
+    return;
+  }
   var rn=t.closest('[data-renovar]');
   if(rn){renovarIndicador(rn.dataset.renovar);return}
   if(t.id==='ulan'){lancarValor();return}
@@ -5060,6 +5259,12 @@ document.addEventListener('change',function(e){
   if(sem){FIL.sem=parseInt(sem.value,10)||0;if(FIL.sem){FIL.tri=0;FIL.periodo='ano'}render();return}
   var pers=e.target.closest&&e.target.closest('[data-persel]');
   if(pers){SES.periodo=pers.value;sav();render();return}
+  /* ---- cadastro de indicador: periodicidade e ano mudam a distribuição ---- */
+  if(e.target.id==='ci_freq'||e.target.id==='ci_ano'){desenharMeta();return}
+  if(e.target.closest&&e.target.closest('#blMeta')){
+    var tn=e.target.closest('#blMeta');
+    atualizarSomaMeta();return;
+  }
   var sta=e.target.closest&&e.target.closest('[data-fsta]');
   if(sta){FIL.status=sta.value;render();return}
   var sel=e.target.closest&&e.target.closest('[data-anosel]');
@@ -5074,6 +5279,7 @@ document.addEventListener('change',function(e){
   }
 });
 document.addEventListener('input',function(e){
+  if(e.target.closest&&e.target.closest('#blMeta')){DM_DIRTY=true;atualizarSomaMeta();return}
   if(e.target.id==='pbusca'){PROJ_BUSCA=e.target.value;var pp=e.target.selectionStart;render();
     var bp=$('#pbusca');if(bp){bp.focus();bp.setSelectionRange(pp,pp)}return}
   if(e.target.id==='busca'){FIL.busca=e.target.value;var p=e.target.selectionStart;render();var b=$('#busca');if(b){b.focus();b.setSelectionRange(p,p)}}
