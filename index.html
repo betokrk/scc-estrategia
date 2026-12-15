@@ -818,6 +818,7 @@ h3{font-size:14px;font-weight:700;margin:0}
 .grp-t{margin:0}
 .grp-t td:first-child{padding-left:13px}
 .grp-b{padding-bottom:2px}
+.grp-f{padding:7px 13px 9px;border-top:1px solid #f0f4f1}
 /* status: sem meta é laranja, sem dado é cinza — não são a mesma coisa */
 .stp{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:650;
   padding:2px 7px;border-radius:11px;white-space:nowrap}
@@ -2365,6 +2366,10 @@ function listaAgrupada(a,ms){
         h+=linhasDe(g.itens,ms,'','',g.cor);
       }
       h+='</div>';
+      /* rodapé do bloco: quando o agrupamento é por pilar, leva de volta
+         à empresa; quando é por empresa, mostra o total do recorte */
+      h+='<div class="grp-f"><button class="fxl" data-irbloco="'+g.id+'">'
+       +'Ver todos os '+g.itens.length+' indicadores de '+esc(g.nome)+'</button></div>';
     }
     h+='</div>';
   });
