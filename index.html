@@ -1128,6 +1128,9 @@ function nomePeriodo(p){
   p=p||SES.periodo||'ano';
   var f=PERIODOS.filter(function(x){return x.id===p})[0];
   var A=String(SES.ano||2026);
+  /* no ano do PLANO não existe "ano até outubro": o realizado não começou.
+     Dizer "ano até out de 2027" sugere medição que não há. */
+  if(anoSoMeta())return String(A)+' · plano';
   if(p==='mes')return MESL[SES.mes]+' de '+A;
   if(p==='ano')return 'ano até '+MESES[SES.mes]+' de '+A;
   if(p==='anoInt')return 'ano inteiro de '+A;
@@ -1820,15 +1823,33 @@ function viewInd(){
   if(FIL.busca)a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(FIL.busca.toLowerCase())>=0});
   var ok=0,risk=0,off=0,stale=0;
   a.forEach(function(i){var s=statusDe(i,M);if(s==='ok')ok++;else if(s==='risk')risk++;else if(s==='off')off++;else stale++});
+  /* quantos têm meta no ano escolhido — para não confundir "sem dado" com
+     "não tem meta cadastrada neste ano" */
+  var comMeta=0,semMeta=0;
+  a.forEach(function(i){
+    if(temSerieNoAno(i))comMeta++;else semMeta++;
+  });
 
   var h='<div class="dash" style="grid-template-columns:repeat(5,1fr)">'
    +kpiCard(a.length,'Indicadores',esc(nomePeriodo()),'')
    +kpiCard(ok+'','No azul (100%+)','de '+a.length+' indicadores','#1f6fd0')
    +kpiCard(risk,'Faixa verde','90 a 99%','#1f9254')
    +kpiCard(off,'Abaixo (vermelho)','abaixo de 90%','#c62828')
-   +kpiCard(stale,'Sem dado','sem medição','var(--stale)')+'</div>';
+   +kpiCard(stale,'Sem dado',anoSoMeta()?('sem meta em '+esc(String(SES.ano||2026))):'sem medição','var(--stale)')+'</div>';
+
+  /* ano do plano: o realizado não existe ainda — avisa em vez de mostrar zero */
+  if(anoSoMeta()){
+    h+='<div class="avano"><b>'+esc(String(SES.ano||2026))+' é o ano do plano</b>'
+     +'<span>'+comMeta+' de '+a.length+' indicadores com meta neste ano'
+     +(semMeta?('; '+semMeta+' sem meta cadastrada para '+esc(String(SES.ano||2026))):'')
+     +'. O realizado ainda não começou — por isso o percentual aparece vazio, não zerado.</span></div>';
+  }
 
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">';
+  /* o ANO manda no que é Real e Meta em toda a tela: 2026 é o ciclo medido,
+     2027 é o plano (só meta, o realizado ainda não começou) */
+  h+=seletorAno();
+  h+='<span style="width:1px;height:20px;background:var(--line);margin:0 4px"></span>';
   h+='<button class="chip '+(FIL.pilar===''?'on':'')+'" data-pf="">Todos os pilares</button>';
   PILARES.forEach(function(p){h+='<button class="chip '+(FIL.pilar===p.id?'on':'')+'" data-pf="'+p.id+'">'+esc(p.nome)+'</button>'});
   h+='<div style="margin-left:auto;display:flex;gap:5px">'
