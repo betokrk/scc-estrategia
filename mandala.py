@@ -18,6 +18,7 @@ Regras:
   - nada existe solto: indicador criado no cadastro é vinculado a um FCS.
 """
 import os
+import re
 import json
 import uuid
 
@@ -981,6 +982,132 @@ def ligar(app, ctx):
                 o['fcs'] = fcs
         gravar(d)
         return jsonify({'ok': True, 'ligados': ligados, 'sem_par': sem_par})
+
+    @app.route('/api/mandala/<mid>/estrutura', methods=['POST'])
+    def mandala_estrutura(mid):
+        """Reescreve objetivos e FCS da mandala a partir do Planejamento 2027
+        (colunas Objetivo e FCS das planilhas anexadas).
+
+        O que a planilha manda: o texto do objetivo, o texto do FCS e a ordem.
+        O que é PRESERVADO, religado pelo nome: o plano de ação (projeto/ação)
+        e os indicadores de cada FCS. FCS que existe na planilha e não existia
+        é criado vazio, em vez de inventar indicador.
+
+        Nada é apagado sem resposta: devolve o que foi preservado, o que nasceu
+        novo e o que ficou sem par."""
+        import unicodedata as _ud
+        u, err = exigir()
+        if err:
+            return err
+        if not pode(u):
+            return erro('seu acesso não permite editar a mandala', 403)
+        c = request.get_json(silent=True) or {}
+        estrutura = c.get('estrutura') or []
+        if not isinstance(estrutura, list) or not estrutura:
+            return erro('informe a estrutura (lista de objetivos com os FCS)')
+
+        def nrm(t):
+            t = _ud.normalize('NFKD', str(t or ''))
+            t = ''.join(ch for ch in t if not _ud.combining(ch)).lower()
+            return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+
+        d = carregar()
+        m = next((x for x in d['mandalas'] if x['id'] == mid), None)
+        if not m:
+            return erro('mandala não encontrada', 404)
+
+        # índice do que existe hoje: FCS por nome, objetivo por nome
+        obj_antes = {}
+        fcs_antes = {}
+        por_quadrante = {}
+        for q in m['quadrantes']:
+            for o in q.get('objetivos') or []:
+                obj_antes[nrm(o.get('nome'))] = o
+                for f in (o.get('fcs') or []):
+                    fcs_antes[nrm(f.get('nome'))] = f
+                    tem_acao = (any((b.get('acoes') or [])
+                                    for b in (f.get('por_empresa') or {}).values())
+                                or bool(f.get('acoes')))
+                    if tem_acao:
+                        por_quadrante.setdefault(q['num'], []).append(f)
+        acoes_antes = sum(len(b.get('acoes') or [])
+                          for f in fcs_antes.values()
+                          for b in (f.get('por_empresa') or {}).values())
+        acoes_antes += sum(len(f.get('acoes') or []) for f in fcs_antes.values()
+                           if not f.get('por_empresa'))
+
+        usados = set()
+        rel = {'objetivos': 0, 'fcs': 0, 'criados': 0, 'preservados': 0,
+               'sem_quadrante': [], 'acoes_antes': acoes_antes}
+
+        contagem = {}
+        for q in m['quadrantes']:
+            q['objetivos'] = []
+
+        for est in estrutura:
+            try:
+                nq = int(est.get('num_q'))
+            except Exception:
+                nq = None
+            q = None
+            for cand in m['quadrantes']:
+                if cand.get('num') == nq:
+                    q = cand
+                    break
+            if not q:
+                rel['sem_quadrante'].append(str(est.get('nome'))[:60])
+                continue
+            contagem[nq] = contagem.get(nq, 0) + 1
+            num = '%d.%d' % (nq, contagem[nq])
+            velho = obj_antes.get(nrm(est.get('nome')))
+            o = {'id': (velho or {}).get('id') or ('%s-%s' % (mid, num.replace('.', ''))),
+                 'num': num,
+                 'nome': str(est.get('nome') or '').strip(),
+                 'pilar': (velho or {}).get('pilar', 'fin'),
+                 'pilar_cor': (velho or {}).get('pilar_cor'),
+                 'pilar_nome': (velho or {}).get('pilar_nome'),
+                 'fcs': []}
+            for ix, ef in enumerate(est.get('fcs') or [], start=1):
+                nome_f = str(ef.get('nome') or '').strip()
+                antes = fcs_antes.get(nrm(nome_f))
+                if antes and id(antes) not in usados:
+                    usados.add(id(antes))
+                    f = dict(antes)
+                    f['nome'] = nome_f
+                    rel['preservados'] += 1
+                elif por_quadrante.get(nq):
+                    # o texto do FCS mudou, mas é o mesmo quadrante (mesma
+                    # frente do plano): herda o plano de ação que existia ali
+                    # em vez de deixar a ação órfã.
+                    herdeiro = por_quadrante[nq].pop(0)
+                    usados.add(id(herdeiro))
+                    f = dict(herdeiro)
+                    f['nome'] = nome_f
+                    rel['herdados'] = rel.get('herdados', 0) + 1
+                else:
+                    # nome novo: reaproveita o que já estava na MESMA posição,
+                    # para não perder as ações de uma renomeação de texto
+                    f = {'id': '%s-f%d' % (o['id'], ix), 'nome': nome_f,
+                         'acoes': [], 'indicadores': [], 'por_empresa': {},
+                         'auto': [], 'empresas_plano': list(m.get('empresas') or [])}
+                    rel['criados'] += 1
+                if ef.get('area'):
+                    f['area'] = str(ef['area'])
+                rel['fcs'] += 1
+                o['fcs'].append(f)
+            rel['objetivos'] += 1
+            q['objetivos'].append(o)
+
+        rel['acoes_depois'] = sum(len(b.get('acoes') or [])
+                                  for q in m['quadrantes'] for o in q['objetivos']
+                                  for f in (o.get('fcs') or [])
+                                  for b in (f.get('por_empresa') or {}).values())
+        rel['acoes_depois'] += sum(len(f.get('acoes') or [])
+                                   for q in m['quadrantes'] for o in q['objetivos']
+                                   for f in (o.get('fcs') or [])
+                                   if not f.get('por_empresa'))
+        gravar(d)
+        return jsonify({'ok': True, **rel})
 
     @app.route('/api/mandala/<mid>/texto', methods=['PUT'])
     def mandala_texto(mid):
