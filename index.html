@@ -1159,6 +1159,10 @@ function indicadoresDoAno(){
   return DB.inds;
 }
 function temSerieNoAno(i){
+  /* tem meta no ano quem tem meta MENSAL ou meta ANUAL. Antes eu só olhava a
+     série mensal, e 33 indicadores que vieram da planilha só com a meta do ano
+     apareciam como "sem meta" — o painel dizia 90 de 174 quando são 101. */
+  if(i.meta_ano!=null)return true;
   var a=String(SES.ano||2027);
   var s=(i.anosSeries||{})[a];
   if(!s)return false;
@@ -1199,7 +1203,8 @@ function nomePeriodo(p){
   var A=String(SES.ano||2026);
   /* no ano do PLANO não existe "ano até outubro": o realizado não começou.
      Dizer "ano até out de 2027" sugere medição que não há. */
-  if(anoSoMeta())return String(A)+' · plano';
+  /* o ano, só o numeral: o aviso amarelo já explica que 2027 é o plano */
+  if(anoSoMeta())return String(A);
   if(p==='mes')return MESL[SES.mes]+' de '+A;
   if(p==='ano')return 'ano até '+MESES[SES.mes]+' de '+A;
   if(p==='anoInt')return 'ano inteiro de '+A;
@@ -1455,7 +1460,7 @@ function seletorAno(){
    +'<div class="ano-sel"><select data-anosel="1" aria-label="Ano">';
   anos.forEach(function(a){
     h+='<option value="'+a+'"'+(a===atual?' selected':'')+'>'+a
-     +(a===2027?' · plano':'')+'</option>';
+     +'</option>';
   });
   h+='</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div></div>';
   return h;
@@ -1495,20 +1500,8 @@ function voltaBarra(onde){
    +'<span class="sep">/</span><span class="onde">'+esc(onde)+'</span></div>';
 }
 
-function viewAtalhos(){
-  /* no Painel ficam só os dois atalhos de cadastro; "Planejamento 2027" e
-     "Plano por pilar" saíram de vez (eram os mesmos dados da Mandala e do
-     Painel, mostrados de outro jeito). */
-  var h='<div class="atalhos2">';
-  h+='<button class="lin" data-indtab="cad" data-vai="ind">Cadastro de indicadores</button>';
-  h+='<button class="lin" data-projtab="cad" data-vai="proj">Cadastro de planos</button>';
-  return h+'</div>';
-}
-
 function viewDash(){
   var M=SES.mes,a=inds(),ms=mesesPeriodo();
-  /* os atalhos do antigo menu ficam aqui, onde todo mundo começa */
-  var ATALHOS=viewAtalhos();
   var ok=0,risk=0,off=0,stale=0;
   a.forEach(function(i){
     var n=statusPeriodo(i,ms);
@@ -1517,14 +1510,28 @@ function viewDash(){
   var tot=a.length;
   var ap=acertoPeriodo(a,ms),acOk=ap.ok,acTot=ap.tot;
 
-  var h=ATALHOS+filtroBarra({mes:true});
+  var h=filtroBarra({mes:true});
   h+=avisoAno();
-  h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">';
-  h+=kpiCard(tot,'Indicadores',nomePeriodo(),'',null);
-  h+=kpiCard((acTot?Math.round(acOk/acTot*100):0)+'%','Na meta',acOk+' de '+acTot+' medições','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
-  h+=kpiCard(off,'Abaixo da meta','vermelho no período','#c62828','off');
-  h+=kpiCard(stale,'Sem dado','sem medição','var(--stale)','stale');
-  h+='</div>';
+  if(anoSoMeta()){
+    /* No ano do plano não existe "na meta" nem "abaixo": sem lançamento,
+       esses cartões mostrariam 0 de 0 — número que não quer dizer nada.
+       Aqui o que interessa é quanto do plano tem meta e quanto falta. */
+    var cM=0,sM=0;
+    a.forEach(function(i){if(temSerieNoAno(i))cM++;else sM++});
+    h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">';
+    h+=kpiCard(tot,'Indicadores',esc(String(SES.ano||2027)),'',null);
+    h+=kpiCard(cM,'Com meta',cM+' de '+tot,'#1f6fd0',tot?Math.round(cM/tot*100):0);
+    h+=kpiCard(sM,'Sem meta','falta cadastrar','#a06a00');
+    h+=kpiCard('—','Realizado','ainda não começou','var(--stale)');
+    h+='</div>';
+  } else {
+    h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">';
+    h+=kpiCard(tot,'Indicadores',nomePeriodo(),'',null);
+    h+=kpiCard((acTot?Math.round(acOk/acTot*100):0)+'%','Na meta',acOk+' de '+acTot+' medições','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
+    h+=kpiCard(off,'Abaixo da meta','vermelho no período','#c62828','off');
+    h+=kpiCard(stale,'Sem dado','sem medição','var(--stale)','stale');
+    h+='</div>';
+  }
 
   /* fora do trilho — prioridade */
   var fora=a.map(function(i){return {i:i,p:calcPct(i,M),s:statusDe(i,M)}})
@@ -1936,7 +1943,7 @@ function viewInd(){
     /* ano do plano: não existe "no azul" nem "abaixo" sem realizado. O que
        interessa é quanto do plano já tem meta e quanto ainda falta. */
     h='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
-     +kpiCard(a.length,'Indicadores',esc(String(SES.ano||2026))+' · plano','')
+     +kpiCard(a.length,'Indicadores',esc(String(SES.ano||2027)),'')
      +kpiCard(comMeta+'','Com meta no ano','de '+a.length+' indicadores','#1f6fd0')
      +kpiCard(semMeta+'','Sem meta no ano','falta cadastrar','#a06a00')
      +kpiCard(comMeta?'—':'—','Realizado','ainda não começou','var(--stale)')+'</div>';
@@ -2516,6 +2523,7 @@ function aplicarCadastro(d){
     return {cod:i.id,idCad:i.id,n:i.nome,obj:i.objetivo,div:i.empresa,un:i.unidade||'R$',
             pol:i.direcao||'up',resp:i.responsavel||'',coord:i.coordenador||'',
             q:i.q, quadrante:i.quadrante||'', area:i.area||'',
+            meta_ano:(i.meta_ano!=null?i.meta_ano:null),
             anos:i.anos_disponiveis||[2027],
             anosSeries:i.anos||{},
             r:(i.real||[]).slice(0,12),m:(i.meta||[]).slice(0,12),
@@ -3144,7 +3152,7 @@ function viewMandala(){
   h+='<div class="fl-topo">'
    +'<div><div class="fl-tit">PLANEJAMENTO ESTRATÉGICO 2027</div>'
    +'<div class="fl-sub">'+esc(m.subtitulo||'Diretrizes alinhadas à Mandala Estratégica')+'</div></div>'
-   +'<div class="fl-logo">GRUPO<span>SCC</span></div></div>';
+   +'</div>';
 
   h+=avisoAno();
   h+='<div class="fl-corpo">';
