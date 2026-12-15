@@ -1485,9 +1485,16 @@ function avisoAno(){
      +'.</span></div>';
   }
   if(!anoSoMeta())return '';
+  /* o aviso tem de contar o que TEM meta, não o total: antes dizia "são 174
+     indicadores com meta cadastrada" quando só 123 tinham. */
+  var comM=0;
+  indicadoresDoAno().forEach(function(i){if(temSerieNoAno(i))comM++});
+  var sem=n-comM;
   return '<div class="avano"><b>'+a+' é o ano do plano</b>'
-   +'<span>São '+n+' indicadores com meta cadastrada; o realizado de '+a
-   +' ainda não começou. Os percentuais aparecem quando houver lançamento — aqui não há zero.</span></div>';
+   +'<span>'+comM+' de '+n+' indicadores já têm meta cadastrada'
+   +(sem?('; '+sem+' ainda sem meta'):'')
+   +'. O realizado de '+a+' ainda não começou — os percentuais aparecem quando houver '
+   +'lançamento, não há zero.</span></div>';
 }
 
 /* barra de voltar de uma subtela: mostra onde a pessoa está e devolve ao
