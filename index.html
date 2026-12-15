@@ -1808,6 +1808,11 @@ function tabelaEmpresasMapa(){
   return h+'</tbody></table></div>';
 }
 
+/* filtros e modo de exibição da tela de Indicadores (pilar + busca, lista ou
+   mês a mês). Estas duas declarações se perderam numa reescrita do bloco e a
+   tela passou a dar "FIL is not defined" e "VISTA_IND is not defined". */
+var FIL={pilar:'',busca:'',periodo:null};
+var VISTA_IND='l';
 function viewInd(){
   /* os FCAs alimentam o selo e o cartão de hover: carrega se ainda não veio */
   if(!FCA_DADOS)carregarTodosFCA(function(){if(V==='ind')render()});
