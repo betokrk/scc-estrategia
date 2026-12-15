@@ -2719,7 +2719,14 @@ function abrirInd(cod){
   h+='<div class="drow"><span>Responsável</span><b>'+esc(i.resp||'—')+'</b></div>';
   h+='<div class="drow"><span>Coordenador</span><b>'+esc(i.coord||'—')+'</b></div>';
   h+='<div class="drow"><span>Direção</span><b>'+(i.pol==='down'?'menor é melhor':'maior é melhor')+'</b></div>';
-  h+='<div class="drow"><span>Última atualização</span><b>'+(i.r[M]!=null?MESES[M]+' 2026':'— desatualizado')+'</b></div>';
+  h+='<div class="drow"><span>Última atualização</span><b>'
+   +(i.r[M]!=null?MESES[M]+' de '+esc(String(SES.ano||2027)):'— desatualizado')+'</b></div>';
+  /* daqui se vai ao cadastro completo (nome, descrição, pilar, unidade,
+     responsável, medida, polaridade e o exercício com a renovação) */
+  if(podeCadastrar()){
+    h+='<button class="btn pri" data-editarcad="'+esc(i.cod)+'" '
+     +'style="width:100%;justify-content:center;margin-top:14px">Editar cadastro</button>';
+  }
   h+='</div>';
   abre(h);
   carregarFCA(cod);
@@ -4791,6 +4798,14 @@ document.addEventListener('click',function(e){
   if(cs){salvarCad(cs.dataset.cadsalvar);return}
   var ca=t.closest('[data-cadapagar]');
   if(ca){apagarCad(ca.dataset.cadapagar);return}
+  var ec=t.closest('[data-editarcad]');
+  if(ec){
+    var cod=ec.dataset.editarcad;
+    fecha();
+    if(!CAD){apiCarregar(function(){abrirCad('ind',cod)})}
+    else abrirCad('ind',cod);
+    return;
+  }
   var rn=t.closest('[data-renovar]');
   if(rn){renovarIndicador(rn.dataset.renovar);return}
   if(t.id==='ulan'){lancarValor();return}
