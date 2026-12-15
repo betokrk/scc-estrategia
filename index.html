@@ -2467,6 +2467,7 @@ function aplicarCadastro(d){
   DB.inds=d.indicadores.filter(function(i){return i.ativo!==0}).map(function(i){
     return {cod:i.id,idCad:i.id,n:i.nome,obj:i.objetivo,div:i.empresa,un:i.unidade||'R$',
             pol:i.direcao||'up',resp:i.responsavel||'',coord:i.coordenador||'',
+            q:i.q, quadrante:i.quadrante||'', area:i.area||'',
             anos:i.anos_disponiveis||[2027],
             anosSeries:i.anos||{},
             r:(i.real||[]).slice(0,12),m:(i.meta||[]).slice(0,12),
