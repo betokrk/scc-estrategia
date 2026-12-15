@@ -142,6 +142,21 @@ def ligar(app, ctx):
         if err:
             return err
         d = semear()
+        # faxina: série de exercício anterior que ficou VAZIA (sem meta e sem
+        # realizado) não é histórico — é sobra de cadastro antigo. Some daqui.
+        _mudou = False
+        for _i in d.get('indicadores') or []:
+            _anos = _i.get('anos') if isinstance(_i.get('anos'), dict) else {}
+            for _k in [k for k in _anos
+                       if int(k) < 2027
+                       and not any(x is not None for x in (_anos[k].get('meta') or []))
+                       and not any(x is not None for x in (_anos[k].get('real') or []))]:
+                _anos.pop(_k, None)
+                _mudou = True
+            if _anos:
+                _i['anos_disponiveis'] = sorted(int(x) for x in _anos)
+        if _mudou:
+            gravar(d)
         for i in d.get('indicadores') or []:
             if not i.get('tipo'):
                 i['tipo'] = 'percentual' if i.get('unidade') == '%' else 'bruto'
@@ -176,7 +191,8 @@ def ligar(app, ctx):
     # ------------------------------------------------------------ INDICADOR
     CAMPOS_IND = ('nome', 'objetivo', 'empresa', 'unidade', 'responsavel', 'coordenador',
                   'direcao', 'frequencia', 'fonte', 'categoria', 'nota',
-                  'tipo', 'faixa_vermelho', 'faixa_verde', 'faixa_azul', 'modo')
+                  'tipo', 'faixa_vermelho', 'faixa_verde', 'faixa_azul', 'modo',
+                  'descricao', 'formula', 'pilar', 'area')
 
     def normaliza_ind(c, base=None):
         b = dict(base or {})
@@ -204,21 +220,25 @@ def ligar(app, ctx):
                 _ano = int(str(c.get('ano')).strip()[:4])
             except Exception:
                 _ano = None
-        if ('real' in c and isinstance(c['real'], list)) or ('meta' in c and isinstance(c['meta'], list)):
+        # A SÉRIE DO EXERCÍCIO existe sempre que o ano é informado — mesmo sem
+        # real/meta. Antes ela só nascia quando vinham os arrays, e o indicador
+        # criado pelo formulário ficava sem 2027: caía em 2026 e aparecia como
+        # "sem meta no ano" no painel.
+        if _ano or (('real' in c and isinstance(c['real'], list))
+                    or ('meta' in c and isinstance(c['meta'], list))):
             anos = b.get('anos') if isinstance(b.get('anos'), dict) else {}
             b['anos'] = anos
-            k = str(_ano or 2026)
+            k = str(_ano or 2027)
             b_ = anos.setdefault(k, {'real': [None] * 12, 'meta': [None] * 12})
             if 'real' in c and isinstance(c['real'], list):
                 b_['real'] = [None if v in (None, '') else float(v) for v in c['real']][:12]
             if 'meta' in c and isinstance(c['meta'], list):
                 b_['meta'] = [None if v in (None, '') else float(v) for v in c['meta']][:12]
-            # 2026 continua espelhado nos campos antigos (compatibilidade)
-            if k == '2026':
-                if 'real' in c:
-                    b['real'] = b_['real']
-                if 'meta' in c:
-                    b['meta'] = b_['meta']
+            # o espelho antigo de 2026 saiu: o ambiente é só de 2027, e o
+            # 'real'/'meta' de topo passa a ser o do ano pedido (o GET já faz)
+            b['real'] = b_.get('real') or [None] * 12
+            b['meta'] = b_.get('meta') or [None] * 12
+            b['anos_disponiveis'] = sorted(int(x) for x in anos.keys())
         for k in ('real', 'meta'):
             b.setdefault(k, [None] * 12)
             while len(b[k]) < 12:
@@ -243,6 +263,22 @@ def ligar(app, ctx):
             return erro('esta empresa não é do seu acesso', 403)
         d = semear()
         novo = normaliza_ind(c)
+        # o quadrante vem do objetivo (FCS) escolhido: é ele que amarra o
+        # indicador novo à mandala. Sem isso o indicador nasce solto.
+        q = c.get('q')
+        if q is None:
+            obj_nome = str(c.get('objetivo') or '').strip()
+            achou = next((o for o in d.get('objetivos') or []
+                          if o.get('nome') == obj_nome), None)
+            if achou:
+                q = achou.get('q')
+                if not novo.get('pilar'):
+                    novo['pilar'] = achou.get('pilar') or ''
+        if q is not None:
+            try:
+                novo['q'] = int(q)
+            except Exception:
+                pass
         novo['id'] = 'i' + uuid.uuid4().hex[:10]
         novo['cod'] = novo.get('cod') or novo['id']
         novo['ativo'] = 1
@@ -283,6 +319,51 @@ def ligar(app, ctx):
         gravar(d)
         auditar(u, 'editar', 'indicador:' + iid, antes, {k: upd.get(k) for k in CAMPOS_IND})
         return jsonify(upd)
+
+
+    @app.route('/api/indicador/<iid>/renovar', methods=['POST'])
+    def ind_renova(iid):
+        """Cria a continuidade do indicador no exercício seguinte.
+
+        REGRA: o ano anterior NÃO é tocado. A renovação cria a série do novo
+        ano ao lado (anos['2028'] = {real: vazio, meta: vazia}) e devolve o
+        indicador com o histórico intacto. Se a série do ano novo já existir,
+        não sobrescreve: devolve ela como está.
+        """
+        u, err = exigir()
+        if err:
+            return err
+        if not pode_gravar(u):
+            return erro('seu acesso é de lançamento, não de cadastro', 403)
+        c = request.get_json(silent=True) or {}
+        try:
+            de = int(str(c.get('de') or '').strip()[:4])
+            para = int(str(c.get('para') or '').strip()[:4])
+        except Exception:
+            return erro('informe o ano de origem e o ano novo')
+        if para <= de:
+            return erro('o ano novo tem de ser depois de %d' % de)
+        d = semear()
+        alvo = [i for i in d['indicadores'] if i.get('id') == iid]
+        if not alvo:
+            return erro('indicador não encontrado', 404)
+        a = alvo[0]
+        if not empresa_permitida(u, a.get('empresa')):
+            return erro('este indicador não é da sua empresa', 403)
+        anos = a.get('anos') if isinstance(a.get('anos'), dict) else {}
+        a['anos'] = anos
+        criado = False
+        if str(para) not in anos:
+            anos[str(para)] = {'real': [None] * 12, 'meta': [None] * 12}
+            criado = True
+        a.setdefault('anos_disponiveis', sorted(int(k) for k in anos))
+        a['anos_disponiveis'] = sorted(int(k) for k in anos)
+        a['atualizado'] = agora()
+        a['atualizado_por'] = u.get('nome')
+        gravar(d)
+        auditar(u, 'renovar', 'indicador:' + iid,
+                {'anos': sorted(anos)}, {'novo_ano': para, 'criado': criado})
+        return jsonify(a), (201 if criado else 200)
 
     @app.route('/api/indicador/<iid>', methods=['DELETE'])
     def ind_apaga(iid):

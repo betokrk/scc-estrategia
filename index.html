@@ -740,6 +740,36 @@ h3{font-size:14px;font-weight:700;margin:0}
 
 
 
+
+/* ================= FORMULÁRIO DE INDICADOR ================= */
+.cl{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;margin-bottom:4px}
+.bl{margin:16px 0 2px;padding-top:2px;border-top:1px solid #eef1ef}
+.bl:first-child{border-top:0;margin-top:0}
+.bl-t{font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);
+  margin:12px 0 9px}
+.anos{position:relative}
+.anos select{width:100%;appearance:none;border:1px solid var(--line);background:#fff;border-radius:7px;
+  padding:8px 30px 8px 10px;font-family:var(--f);font-size:13px;color:var(--ink);outline:0;cursor:pointer}
+.anos select:focus{border-color:#9dbfae}
+.anos .ano-car{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;
+  stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.exerc{background:#f6faf7;border:1px solid #dbe9e0;border-radius:8px;padding:11px 12px;margin-top:4px}
+.ex-t b{display:block;font-size:12px;color:var(--ink)}
+.ex-t span{display:block;font-size:10.5px;color:var(--ink2);line-height:1.5;margin-top:3px}
+.ex-row{display:flex;gap:8px;align-items:center;margin-top:9px}
+.hist{display:flex;flex-direction:column;gap:5px}
+.hist-l{display:flex;gap:10px;align-items:center;font-size:11.5px;color:var(--ink2);
+  padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.hist-l.on{border-color:#9dbfae;background:#f4faf6}
+.hist-l b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.hist-l i{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;color:var(--brand);
+  background:#e4f2e9;border-radius:10px;padding:2px 7px}
+.upd2 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.upd2 input,.upd2 textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:7px;
+  padding:7px 9px;font-family:var(--f);font-size:12.5px;outline:0}
+.upd2 textarea{min-height:48px;line-height:1.5}
+
 /* ================= INDICADORES · FILTROS E BLOCOS ================= */
 .fx{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .fx-l{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;padding:7px 0;border-bottom:1px solid #f0f4f1}
@@ -2989,7 +3019,7 @@ function cadInd(){
   h+='<div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap">';
   h+='<input id="cadbusca" placeholder="Buscar indicador" value="'+esc(busca)+'" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-family:var(--f);font-size:12px;min-width:220px;outline:0">';
   h+='<div class="spacer"></div>';
-  if(podeCadastrar())h+='<button class="discreto" data-indtab="cad">Cadastrar indicador</button>';
+  if(podeCadastrar())h+='<button class="discreto" data-cadnovo="ind">+ Novo indicador</button>';
   h+='</div>';
 
   h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 250px)"><table class="tbl"><thead><tr>'
@@ -3145,82 +3175,196 @@ function formInd(id){
   var i=id?CAD.indicadores.filter(function(x){return x.id===id})[0]:{};
   i=i||{};
   var novo=!id;
-  var empOpts=CAD.empresas.filter(function(e){return perm().indexOf(e.id)>=0});
-  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">'+(novo?'Novo indicador':'Editar indicador')+'</div>'
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">'
+   +(novo?'Novo indicador':'Editar indicador')+'</div>'
    +'<h2>'+(novo?'Cadastrar indicador':esc(i.nome))+'</h2></div>';
   h+='<div class="sb">';
 
-  /* lançamento rápido do mês */
+  /* ---------- 1. INFORMAÇÕES DO INDICADOR ---------- */
+  h+=bloco('Informações do indicador');
+  h+=inp('ci_nome','Nome do indicador',i.nome,'ex: Faturamento Bruto');
+  h+='<div style="margin-bottom:10px"><label class="cl">Descrição</label>'
+   +'<textarea id="ci_desc" placeholder="o que este indicador mede e para que serve" '
+   +'style="width:100%;min-height:58px;border:1px solid var(--line);background:#fff;border-radius:7px;'
+   +'padding:8px 10px;font-family:var(--f);font-size:12.5px;outline:0;line-height:1.5">'
+   +esc(i.descricao||'')+'</textarea></div>';
+
+  /* ---------- 2. VINCULAÇÕES ESTRATÉGICAS ---------- */
+  h+=bloco('Vinculações estratégicas');
+
+  /* pilar = quadrante da mandala (1..4) */
+  var pils=quadrantesDaMandala();
+  h+=selRot('ci_pil','Pilar vinculado',pils.map(function(p){
+    return {id:String(p.num),nome:p.num+'. '+p.nome};
+  }),i.q!=null?String(i.q):'');
+
+  /* unidade = empresa ou área da Holding, na ordem do planejamento */
+  var unids=unidadesDoPlanejamento();
+  h+=selRot('ci_emp','Unidade vinculada',unids.map(function(x){
+    return {id:x.id,nome:x.nome};
+  }),i.empresa||'');
+
+  /* área (só faz sentido na Holding) */
+  h+=selRot('ci_area','Área (Holding)',[{'id':'','nome':'— não é área da Holding —'}]
+    .concat(areasDaHolding().map(function(a){return {id:a,nome:a}})),i.area||'');
+
+  /* responsável: os gestores já cadastrados, sem duplicar */
+  var pes={};
+  (CAD.pessoas||[]).forEach(function(p){if(p.nome)pes[p.nome]=1});
+  DB.inds.forEach(function(x){if(x.resp)String(x.resp).split(',').forEach(function(n){
+    n=n.trim();if(n)pes[n]=1})});
+  var listaPes=Object.keys(pes).sort();
+  h+=selRot('ci_resp','Responsável',listaPes.map(function(n){return {id:n,nome:n}}),i.responsavel||'');
+
+  /* ---------- 3. CONFIGURAÇÕES DE MEDIÇÃO ---------- */
+  h+=bloco('Configurações de medição');
+  h+=selRot('ci_un','Medida',[{id:'R$',nome:'R$ (valor)'},{id:'%',nome:'% (percentual)'}],
+            (i.unidade==='%'?'%':'R$'));
+  h+=selRot('ci_dir','Polaridade',[
+    {id:'up',nome:'Melhor: quanto maior, melhor o desempenho'},
+    {id:'down',nome:'Pior: quanto menor, melhor o desempenho'}
+  ],i.direcao==='down'?'down':'up');
+  h+=selRot('ci_freq','Periodicidade de acompanhamento',
+    [{id:'mensal',nome:'Mensal'},{id:'trimestral',nome:'Trimestral'},
+     {id:'semestral',nome:'Semestral'},{id:'anual',nome:'Anual'}],i.frequencia||'Mensal');
+
+  /* ---------- 4. VINCULAÇÃO POR EXERCÍCIO ---------- */
+  h+=bloco('Exercício');
+  var anosDisp=anosDoIndicador(i);
+  h+=selRot('ci_ano','Ano',anosDisp.map(function(a){return {id:String(a),nome:String(a)}}),
+            String(SES.ano||2027));
+  h+='<div class="exerc">'
+   +'<div class="ex-t"><b>Renovar para o próximo ano</b>'
+   +'<span>Cria a série do ano seguinte ao lado, sem tocar no que já foi lançado. '
+   +'Cada exercício mantém o seu histórico, as suas metas e os seus resultados.</span></div>';
   if(!novo){
-    h+='<div class="upd"><div class="h">Lançar '+MESES[SES.mes]+'</div>'
-     +'<div class="row"><div><label>Valor</label><input id="uv" inputmode="decimal" value="'+(i.real&&i.real[SES.mes]!=null?i.real[SES.mes]:'')+'" placeholder="valor do mês"></div>'
-     +'<div><label>Meta</label><input id="um" inputmode="decimal" value="'+(i.meta&&i.meta[SES.mes]!=null?i.meta[SES.mes]:'')+'" placeholder="meta"></div></div>'
-     +'<label>Como está?</label><div class="stpick" id="upick"><button data-st="ok">No trilho</button><button data-st="risk">Em risco</button><button data-st="off">Fora</button></div>'
-     +'<label>Comentário</label><textarea id="uc" placeholder="o que muda e por quê"></textarea>'
+    h+='<div class="ex-row">'
+     +'<div class="ano-sel" style="width:104px"><select id="ci_renova" aria-label="Ano novo">'
+     +anosDisp.filter(function(a){return a>=(SES.ano||2027)}).map(function(a){
+        return '<option value="'+(a+1)+'">'+(a+1)+'</option>'}).join('')
+     +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div>'
+     +'<button class="btn" data-renovar="'+esc(i.id)+'" style="font-size:11.5px">Renovar para próximo ano</button>'
+     +'</div>';
+  } else {
+    h+='<div class="ex-row"><span style="font-size:11px;color:var(--muted)">'
+     +'Aparece depois que o indicador existir.</span></div>';
+  }
+  h+='</div>';
+
+  /* ---------- histórico por exercício ---------- */
+  if(!novo&&i.anos&&Object.keys(i.anos).length){
+    h+=bloco('Histórico por exercício');
+    h+='<div class="hist">';
+    Object.keys(i.anos).sort().forEach(function(a){
+      var b=i.anos[a]||{};
+      var cm=(b.meta||[]).filter(function(x){return x!=null}).length;
+      var cr=(b.real||[]).filter(function(x){return x!=null}).length;
+      h+='<div class="hist-l'+(String(a)===String(SES.ano)?' on':'')+'">'
+       +'<b>'+a+'</b><span>'+cm+' meses com meta</span>'
+       +'<span>'+cr+' com realizado</span>'
+       +(String(a)===String(SES.ano)?'<i>em uso</i>':'')+'</div>';
+    });
+    h+='</div>';
+  }
+
+  /* ---------- lançamento rápido do mês (só ao editar) ---------- */
+  if(!novo){
+    h+=bloco('Lançar '+MESES[SES.mes]);
+    h+='<div class="upd2"><div class="row">'
+     +'<div><label class="cl">Valor</label><input id="uv" inputmode="decimal" value="'
+       +(i.real&&i.real[SES.mes]!=null?i.real[SES.mes]:'')+'" placeholder="valor do mês"></div>'
+     +'<div><label class="cl">Meta</label><input id="um" inputmode="decimal" value="'
+       +(i.meta&&i.meta[SES.mes]!=null?i.meta[SES.mes]:'')+'" placeholder="meta"></div>'
+     +'</div>'
+     +'<label class="cl">Como está?</label><div class="stpick" id="upick">'
+     +'<button data-st="ok">No trilho</button><button data-st="risk">Em risco</button>'
+     +'<button data-st="off">Fora</button></div>'
+     +'<label class="cl">Comentário</label><textarea id="uc" placeholder="o que muda e por quê"></textarea>'
      +'<button class="go" id="ulan" style="margin-top:9px">Salvar lançamento</button></div>';
   }
 
-  h+=inp('ci_nome','Nome do indicador',i.nome,'ex: Faturamento Bruto');
-  h+=sel('ci_obj','Objetivo',CAD.objetivos,i.objetivo);
-  h+=sel('ci_emp','Empresa',empOpts.map(function(e){return {id:e.id,nome:(e.curto||e.nome)+' · '+e.id}}),i.empresa);
-  /* tipo do indicador: percentual ou valor bruto */
-  var tp=i.tipo||(i.unidade==='%'?'percentual':'bruto');
-  h+='<div style="margin-bottom:10px"><label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Tipo</label>'
-   +'<div id="ci_tipo" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
-   +'<button class="btn '+(tp==='percentual'?'pri':'')+'" data-tipo="percentual" style="justify-content:center">Percentual (%)</button>'
-   +'<button class="btn '+(tp==='bruto'?'pri':'')+'" data-tipo="bruto" style="justify-content:center">Valor bruto (R$)</button></div></div>';
-
-  /* como o número se comporta no ano */
-  var md=i.modo||'mes';
-  h+='<div style="margin-bottom:10px"><label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">O valor lançado é</label>'
-   +'<div id="ci_modo" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
-   +'<button class="btn '+(md==='mes'?'pri':'')+'" data-modo="mes" style="justify-content:center;font-size:11px">Do mês</button>'
-   +'<button class="btn '+(md==='acum'?'pri':'')+'" data-modo="acum" style="justify-content:center;font-size:11px">Acumulado no ano</button></div>'
-   +'<div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.45">'
-   +(md==='acum'
-      ?'O número de cada mês já é o total do ano até ali (receita acumulada).'
-      :'O número é o do mês fechado; o ano é a soma dos meses.')
-   +'</div></div>';
-
-  h+=inp('ci_un','Unidade',i.unidade||'R$','R$, %, quantidade');
-  h+=sel('ci_resp','Responsável',CAD.pessoas.map(function(p){return {id:p.nome,nome:p.nome}}),i.responsavel);
-  h+=inp('ci_coord','Coordenador',i.coordenador,'quem cobra a atualização');
-
-  h+='<div style="margin-bottom:10px"><label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Direção</label>'
-   +'<div id="ci_dir" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
-   +'<button class="btn '+(i.direcao!=='down'?'pri':'')+'" data-dir="up" style="justify-content:center">Maior é melhor</button>'
-   +'<button class="btn '+(i.direcao==='down'?'pri':'')+'" data-dir="down" style="justify-content:center">Menor é melhor</button></div></div>';
-
-  /* faixas de cor: 0–vermelho, vermelho–verde, verde+ azul */
-  var fr=i.faixa_vermelho!=null?i.faixa_vermelho:'90';
-  var fv=i.faixa_verde!=null?i.faixa_verde:'99';
-  var fa=i.faixa_azul!=null?i.faixa_azul:'100';
-  h+='<div style="margin-bottom:10px">'
-   +'<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Faixas de cor (% da meta)</label>'
-   +'<div class="fx-row">'
-   +'<div class="fx"><span class="fx-t" style="background:#c62828">Vermelho</span>'
-   +'<span class="fx-a">abaixo de</span><input id="ci_fr" inputmode="numeric" value="'+esc(String(fr))+'" class="fx-i"></div>'
-   +'<div class="fx"><span class="fx-t" style="background:#1f9254">Verde</span>'
-   +'<span class="fx-a">de</span><input id="ci_fv" inputmode="numeric" value="'+esc(String(fv))+'" class="fx-i">'
-   +'<span class="fx-a">até</span><input id="ci_fa" inputmode="numeric" value="'+esc(String(fa))+'" class="fx-i"></div>'
-   +'<div class="fx"><span class="fx-t" style="background:#1f6fd0">Azul</span>'
-   +'<span class="fx-a">de</span><span class="fx-b">'+esc(String(fa))+'% ou mais</span></div>'
-   +'</div>'
-   +'<div class="fx-ex">Padrão: 0 a 90% vermelho · 90 a 99% verde · 100% ou mais azul.</div></div>';
-
-  h+=sel('ci_freq','Frequência de atualização',[{id:'semanal',nome:'Semanal'},{id:'mensal',nome:'Mensal'},{id:'trimestral',nome:'Trimestral'}],i.frequencia||'mensal');
-  h+=sel('ci_cat','Categoria',CAD.categorias.map(function(c){return {id:c.id,nome:c.nome}}),i.categoria);
-  h+=sel('ci_fonte','Fonte do número',[{id:'manual',nome:'Manual'},{id:'integracao',nome:'Integração automática'}],i.fonte||'manual');
-
   if(podeCadastrar()){
-    h+='<button class="btn pri" data-cadsalvar="ind" style="width:100%;justify-content:center;margin-top:6px">'+(novo?'Cadastrar indicador':'Salvar alterações')+'</button>';
+    h+='<button class="btn pri" data-cadsalvar="ind" style="width:100%;justify-content:center;margin-top:8px">'
+     +(novo?'Cadastrar indicador':'Salvar alterações')+'</button>';
     if(!novo&&SES.usuario.nivel==='admin')
-      h+='<button class="btn" data-cadapagar="ind:'+esc(i.id)+'" style="width:100%;justify-content:center;margin-top:6px;color:var(--off);border-color:#f0cfcd">Apagar este indicador</button>';
+      h+='<button class="btn" data-cadapagar="ind:'+esc(i.id)+'" style="width:100%;justify-content:center;'
+       +'margin-top:6px;color:var(--off);border-color:#f0cfcd">Apagar este indicador</button>';
   } else {
     h+='<div class="empty">Seu acesso é de lançamento: você registra o valor, não altera o cadastro.</div>';
   }
   h+='</div>';
   return h;
+}
+
+/* ---------- apoio do formulário ---------- */
+/* o FCS do pilar escolhido: é ele que liga o indicador ao objetivo da mandala */
+function fcsDoPilar(q){
+  if(!q)return '';
+  var cand=DB.inds.filter(function(i){return parseInt(i.q,10)===q&&i.obj});
+  if(!cand.length)return '';
+  /* o FCS mais comum entre os indicadores daquele quadrante */
+  var c={};
+  cand.forEach(function(i){c[i.obj]=(c[i.obj]||0)+1});
+  return Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0];
+}
+
+function bloco(t){
+  return '<div class="bl"><div class="bl-t">'+esc(t)+'</div>';
+}
+/* rótulo pequeno + select; mantém o estilo das outras telas */
+function selRot(id,rot,arr,sel){
+  var h='<div style="margin-bottom:10px"><label class="cl">'+esc(rot)+'</label>'
+   +'<div class="anos"><select id="'+id+'">';
+  var achou=false;
+  (arr||[]).forEach(function(x){
+    var v=(x.id!=null?x.id:x.nome);
+    var on=String(sel)===String(v);
+    if(on)achou=true;
+    h+='<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(x.nome||v)+'</option>';
+  });
+  if(!achou&&sel)h+='<option value="'+esc(sel)+'" selected>'+esc(sel)+'</option>';
+  h+='</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div></div>';
+  return h;
+}
+
+/* os quadrantes (pilares) da mandala que o usuário enxerga */
+function quadrantesDaMandala(){
+  var porNum={};
+  (DB.inds||[]).forEach(function(i){
+    var q=parseInt(i.q,10);
+    if(!q)return;
+    if(!porNum[q])porNum[q]={num:q,nome:i.quadrante||'',n:0};
+    porNum[q].n++;
+  });
+  var out=Object.keys(porNum).map(function(k){return porNum[k]}).sort(function(a,b){return a.num-b.num});
+  /* completa com o nome do pilar quando a base não trouxe */
+  out.forEach(function(p){
+    if(!p.nome){var pl=PILARES.filter(function(x){return x.num===p.num})[0];p.nome=pl?pl.nome.replace(/^\d+\.\s*/,''):''}
+  });
+  return out;
+}
+/* unidades do planejamento: as empresas que têm plano + a Holding */
+function unidadesDoPlanejamento(){
+  var out=[];
+  DB.empresas.forEach(function(e){
+    if(perm().indexOf(e.id)<0)return;
+    var tem=DB.inds.some(function(i){return i.div===e.id});
+    if(tem)out.push({id:e.id,nome:e.curto+' · '+e.id});
+  });
+  return out;
+}
+function areasDaHolding(){
+  var a={};
+  DB.inds.forEach(function(i){if(i.div==='SCC'&&i.area)a[i.area]=1});
+  return Object.keys(a).sort();
+}
+/* anos que o indicador tem (ou o ano corrente, para um novo) */
+function anosDoIndicador(i){
+  var a=(i.anos_disponiveis||[]).map(Number).filter(function(x){return x>=2027});
+  if(!a.length)a=[2027];
+  var cur=Number(SES.ano||2027);
+  if(a.indexOf(cur)<0)a.push(cur);
+  return a.sort();
 }
 
 function formObj(id){
@@ -3291,16 +3435,43 @@ function formLista(tipo){
 function val(id){var e=$('#'+id);return e?e.value:''}
 function numDe(s){if(s==null)return null;s=String(s).trim().replace(/\./g,'').replace(',','.');var v=parseFloat(s);return isFinite(v)?v:null}
 
+/* Renovar para o próximo ano: cria a série do ano novo AO LADO da antiga.
+   O ano anterior não é tocado — cada exercício guarda o seu histórico. */
+function renovarIndicador(id){
+  var sel=$('#ci_renova');
+  var para=sel?parseInt(sel.value,10):0;
+  var de=Number(SES.ano||2027);
+  if(!para||para<=de){aviso('Escolha um ano maior que '+de);return}
+  if(!confirm('Criar a continuidade de '+para+'?\n\nO histórico de '+de+' fica como está: metas e resultados de '+de+' não são alterados.'))return;
+  api('POST','/api/indicador/'+encodeURIComponent(id)+'/renovar',{de:de,para:para},function(ok,j){
+    if(!ok){aviso((j&&j.erro)||'não foi possível renovar');return}
+    aviso('Série de '+para+' criada');
+    apiCarregar(function(){
+      if(CAD)aplicarCadastro(CAD);
+      /* reabre o mesmo indicador já no ano novo */
+      SES.ano=para;sav();
+      apiCarregar(function(){if(CAD)aplicarCadastro(CAD);abrirCad('ind',id);render()});
+    });
+  });
+}
+
 function salvarCad(tipo){
   if(tipo==='ind'){
+    var med=val('ci_un')==='%'?'%':'R$';
     var corpo={
-      nome:val('ci_nome'),objetivo:val('ci_obj'),empresa:val('ci_emp'),
-      unidade:val('ci_un'),responsavel:val('ci_resp'),coordenador:val('ci_coord'),
-      direcao:CAD_DIR,frequencia:val('ci_freq'),categoria:val('ci_cat'),
-      fonte:val('ci_fonte'),tipo:CAD_TIPO,modo:CAD_MODO,ano:(SES.ano||2026),
-      faixa_vermelho:val('ci_fr'),faixa_verde:val('ci_fv'),faixa_azul:val('ci_fa')
+      nome:val('ci_nome'),descricao:val('ci_desc'),
+      empresa:val('ci_emp'),area:val('ci_area'),
+      pilar:'q'+val('ci_pil'),q:numDe(val('ci_pil')),
+      unidade:med,responsavel:val('ci_resp'),
+      direcao:val('ci_dir'),frequencia:val('ci_freq'),
+      tipo:(med==='%'?'percentual':'bruto'),modo:'mes',
+      ano:(numDe(val('ci_ano'))||SES.ano||2027),
+      faixa_vermelho:'90',faixa_verde:'99',faixa_azul:'100',
+      /* o objetivo (FCS) sai do quadrante escolhido: primeiro FCS daquele pilar */
+      objetivo:fcsDoPilar(numDe(val('ci_pil')))
     };
-    if(!corpo.nome||!corpo.empresa){aviso('Preencha nome e empresa');return}
+    if(!corpo.nome){aviso('Informe o nome do indicador');return}
+    if(!corpo.empresa){aviso('Escolha a unidade vinculada');return}
     var id=CAD_ED&&CAD_ED.id;
     if(id)api('PUT','/api/indicador/'+encodeURIComponent(id),corpo,done);
     else api('POST','/api/indicador',corpo,done);
@@ -4337,7 +4508,8 @@ function render(){
   else if(V==='mapa'){titulo='Mapa de alinhamento';sub='o mesmo dado da Mandala e do Painel';h=viewMapa();
     if(!MAN)manCarregar(function(){if(V==='mapa')render()})}
   else if(V==='ind'){titulo='Indicadores';sub='acompanhamento de metas por empresa e pilar';
-    if(IND_TAB!=='cad'&&podeCadastrar())extra='<button class="btn pri" data-indtab="cad">+ Cadastrar indicador</button>';
+    if(podeCadastrar())extra='<button class="discreto" data-indtab="cad" style="margin-right:8px">Lista de cadastro</button>'
+      +'<button class="btn pri" data-cadnovo="ind">+ Cadastrar indicador</button>';
     h=viewInd()}
   else if(V==='proj'){titulo='Planos de Ação';sub='o que a empresa executa em 2027';h=viewProj();}
   else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}
@@ -4619,6 +4791,8 @@ document.addEventListener('click',function(e){
   if(cs){salvarCad(cs.dataset.cadsalvar);return}
   var ca=t.closest('[data-cadapagar]');
   if(ca){apagarCad(ca.dataset.cadapagar);return}
+  var rn=t.closest('[data-renovar]');
+  if(rn){renovarIndicador(rn.dataset.renovar);return}
   if(t.id==='ulan'){lancarValor();return}
 
   /* ---- filtros da tela de Indicadores ---- */
