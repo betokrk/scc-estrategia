@@ -2779,7 +2779,9 @@ function matrizMeses(lista,meses){
     /* período = realizado somado ÷ meta somada (não é média de %) */
     var med=pctPeriodo(i,ms);
     var medCor=med==null?'var(--muted2)':corSt(statusPorPct(med));
-    h+='<td class="mx-t" style="color:'+medCor+'">'+(med==null?'—':med+'%')+'</td>';
+    h+='<td class="mx-t" style="color:'+medCor+'" data-tiptot="'+esc(i.cod)+'" '
+     +'data-tipms="'+esc(ms.join(','))+'" data-tipper="'+esc(FIL.periodo||'ano')+'">'
+     +(med==null?'—':med+'%')+'</td>';
     h+='</tr>';
   });
   h+='</tbody></table></div>';
@@ -7944,14 +7946,27 @@ function aviso(msg){
 
 /* hover da matriz: mostra o cartão do indicador na célula */
 document.addEventListener('mouseover',function(e){
-  var c=e.target.closest&&e.target.closest('[data-tipind]');
+  if(!e.target.closest)return;
+  /* coluna Total: mostra o agregado do período */
+  var tot=e.target.closest('[data-tiptot]');
+  if(tot){
+    var i2=DB.inds.filter(function(x){return x.cod===tot.dataset.tiptot})[0];
+    if(!i2)return;
+    var ms=(tot.dataset.tipms||'').split(',').filter(function(x){return x!==''})
+      .map(function(x){return parseInt(x,10)});
+    if(!ms.length)ms=mesesDoFiltro();
+    mostrarTip(i2,null,e.clientX,e.clientY,ms);
+    return;
+  }
+  var c=e.target.closest('[data-tipind]');
   if(!c)return;
   var i=DB.inds.filter(function(x){return x.cod===c.dataset.tipind})[0];
   if(!i)return;
   mostrarTip(i,parseInt(c.dataset.tipmes,10),e.clientX,e.clientY);
 });
 document.addEventListener('mousemove',function(e){
-  var c=e.target.closest&&e.target.closest('[data-tipind]');
+  if(!e.target.closest){esconderTip();return}
+  var c=e.target.closest('[data-tipind]')||e.target.closest('[data-tiptot]');
   if(!c){esconderTip();return}
   if(TIP_EL&&TIP_EL.classList.contains('on')){
     var r=TIP_EL.getBoundingClientRect();
@@ -8139,9 +8154,75 @@ function tipConteudo(i,m){
   h+='<div class="ti-go">Clique para abrir e registrar o FCA</div>';
   return h;
 }
-function mostrarTip(i,m,x,y){
+/* Cartão do PERÍODO (coluna Total): soma o realizado e a meta dos meses do
+   recorte e mostra o atingimento — mesma leitura do cartão do mês, mas
+   agregada. A meta somada é a do período escolhido (trimestre, até o mês ou
+   ano inteiro), nunca a mesma coisa para recortes diferentes. */
+function tipTotalConteudo(i,meses){
+  var emp=empDe(i.div);
+  var somaR=0,somaM=0,temR=false,temM=false,nR=0;
+  (meses||[]).forEach(function(m){
+    if(i.r[m]!=null){somaR+=i.r[m];temR=true;nR++}
+    if(i.m[m]!=null){somaM+=i.m[m];temM=true}
+  });
+  var pct=pctPeriodo(i,meses);
+  var st=statusPorPct(pct);
+  var cor=corSt(st);
+  var fc=(mapaFCA()[i.cod])||null;
+
+  /* rótulo do recorte: "1º trimestre", "acumulado jan–jul", "ano"… */
+  var rot=rotuloRecorteMatriz(meses);
+
+  var h='<div class="ti-h"><span class="ti-dot" style="background:'+emp.cor+'"></span>'
+   +'<span class="ti-e">'+esc(emp.curto)+'</span>'
+   +'<span class="ti-m">'+esc(rot)+'</span></div>';
+  h+='<div class="ti-n">'+esc(i.n)+'</div>';
+  h+='<div class="ti-obj">'+esc(i.obj||'sem objetivo')+'</div>';
+
+  h+='<div class="ti-num">';
+  h+='<div><span class="ti-lb">Realizado</span><b>'
+   +(temR?fmtFull(somaR,i.un):'—')+'</b></div>';
+  h+='<div><span class="ti-lb">Meta</span><b>'
+   +(temM?fmtFull(somaM,i.un):'—')+'</b></div>';
+  h+='<div><span class="ti-lb">Atingido</span><b style="color:'+cor+'">'
+   +(pct==null?'—':pct+'%')+'</b></div>';
+  h+='</div>';
+
+  /* quantos meses entraram na conta — é o que explica o número */
+  var faixa=(meses.length===1)
+    ? (MESL[meses[0]]||'')
+    : (MESES[meses[0]]||'')+' a '+(MESES[meses[meses.length-1]]||'');
+  h+='<div class="ti-lb2"><b>'+esc(faixa)+'</b>'
+   +'<span>· '+nR+' de '+meses.length+' '+(meses.length===1?'mês':'meses')+' lançado'+(nR===1?'':'s')+'</span></div>';
+
+  h+='<div class="ti-lb2">Responsável <b>'+esc((i.resp||'—').split(',')[0])+'</b>'
+   +'<span>· '+esc(i.direcao==='down'||i.pol==='down'?'menor é melhor':'maior é melhor')+'</span></div>';
+  h+='<div class="ti-fca '+(fc?'tem':'nao')+'">'
+   +(fc?'<b>'+fc.total+'</b> FCA'+(fc.total>1?'s':'')+' · '+fc.abertos+' em aberto'
+        :'sem FCA registrado')+'</div>';
+  h+='<div class="ti-go">Clique para abrir o indicador</div>';
+  return h;
+}
+
+/* nome do recorte a partir dos próprios meses (não do estado global) */
+function rotuloRecorteMatriz(meses){
+  if(!meses||!meses.length)return 'período';
+  var n=meses.length;
+  var per=FIL.periodo||'ano';
+  if(n===1)return MESL[meses[0]]||'';
+  if(n===3&&meses[0]%3===0)return (meses[0]/3+1)+'º trimestre';
+  if(n===6&&meses[0]===0)return '1º semestre';
+  if(n===6&&meses[0]===6)return '2º semestre';
+  /* doze meses: "ano inteiro" só quando o recorte é o ano completo; o
+     recorte "ano até o mês" que chegou em dezembro é acumulado do ano. */
+  if(n===12)return per==='anoInt'?'ano inteiro':'acumulado jan–dez';
+  if(meses[0]===0)return 'acumulado jan–'+(MESES[meses[n-1]]||'');
+  return (MESES[meses[0]]||'')+' a '+(MESES[meses[n-1]]||'');
+}
+
+function mostrarTip(i,m,x,y,meses){
   var el=garantirTip();
-  el.innerHTML=tipConteudo(i,m);
+  el.innerHTML=meses?tipTotalConteudo(i,meses):tipConteudo(i,m);
   el.classList.add('on');
   var r=el.getBoundingClientRect();
   var px=x+14, py=y+14;
