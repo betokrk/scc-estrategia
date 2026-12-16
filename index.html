@@ -416,6 +416,34 @@ h3{font-size:14px;font-weight:700;margin:0}
 .sh{padding:15px 18px 13px;border-bottom:1px solid var(--line);position:relative}
 .sh h2{font-size:16px;line-height:1.3;padding-right:30px;letter-spacing:-.01em}
 .x{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;line-height:1}
+/* expandir/recolher a subtela: o painel cresce para a tela inteira */
+.exp{position:absolute;top:12px;right:44px;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.exp:hover{background:var(--surface2);color:var(--ink)}
+.exp svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sh h2{padding-right:60px}
+.sh.cheio .exp{background:var(--surface2);color:var(--ink)}
+#side.cheia{width:100%;border-left:0}
+#side.cheia .sh{padding:16px 30px 14px;max-width:1560px;width:100%;margin:0 auto}
+#side.cheia .sh h2{font-size:19px}
+#side.cheia .sb{max-width:1560px;width:100%;margin:0 auto;padding:20px 30px 56px;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 22px;align-content:start}
+/* na tela inteira o conteúdo se espalha em colunas em vez de esticar um campo só */
+#side.cheia .sb>*{grid-column:1/-1;min-width:0}
+#side.cheia .sb>.pr2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#side.cheia .sb>.bl{grid-column:1/-1}
+#side.cheia .sb .tbl{width:100%}
+#side.cheia .sb .atata,#side.cheia .sb textarea{min-height:110px}
+#side.cheia .sb .pr2>div,#side.cheia .sb>div[style*="margin-bottom"]{min-width:0}
+#side.cheia .sb .drow{font-size:13px}
+#side.cheia .sb .mmt{font-size:12px}
+@media(min-width:1200px){
+  /* formulários de plano/ação: duas colunas de campos em vez de uma faixa */
+  #side.cheia .sb.col2{grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
+  #side.cheia .sb.col2>*{grid-column:auto}
+  #side.cheia .sb.col2>.bl,#side.cheia .sb.col2>.pr2,
+  #side.cheia .sb.col2>.atabt,#side.cheia .sb.col2>.hint2,
+  #side.cheia .sb.col2>.histac,#side.cheia .sb.col2>.cancelbox{grid-column:1/-1}
+}
 .x:hover{background:var(--surface2);color:var(--ink)}
 .sb{padding:16px 18px 40px;overflow-y:auto;flex:1}
 .drow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f3f1;font-size:12.5px;gap:12px}
@@ -492,6 +520,9 @@ h3{font-size:14px;font-weight:700;margin:0}
   .itm .hideM{display:none}
   .upd .row{grid-template-columns:1fr}
   #side{width:100%}
+  /* no celular o painel já ocupa a tela inteira: não há o que expandir */
+  .exp{display:none}
+  .sh h2{padding-right:34px}
   .tl .row{grid-template-columns:110px 1fr}
   .seg button{padding:5px 8px;font-size:11px}
 }
@@ -4363,11 +4394,47 @@ function abre(h){
       +'<svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M15 18l-6-6 6-6"/></svg>'
       +'Voltar</button><button class="x" data-x>');
   }
+  /* toda subtela abre em painel; o botão expande para a tela inteira */
+  if(h.indexOf('class="exp"')<0&&h.indexOf('<button class="x" data-x>')>=0){
+    h=h.replace(/<button class="x" data-x>/,
+      '<button class="exp" data-exp title="Tela inteira (Esc volta)">'
+      +icoExp()+'</button><button class="x" data-x>');
+  }
+  /* trocar de aba dentro do painel (ou abrir a ata de outra reunião) mantém
+     a tela inteira: só uma abertura NOVA volta ao painel lateral */
+  var jaAberto=$('#side').classList.contains('on');
+  if(!jaAberto)SIDE_CHEIA=false;
+  $('#side').classList.remove('cheia');
   $('#side').innerHTML=h;$('#side').classList.add('on');$('#veil').classList.add('on');
+  if(SIDE_CHEIA){
+    $('#side').classList.add('cheia');
+    var eb=$('#side').querySelector('.exp');
+    if(eb){eb.innerHTML=icoExp();eb.title='Voltar ao painel lateral (Esc)'}
+  }
+  /* formulário com blocos: em tela inteira os campos vão em duas colunas */
+  var sb=$('#side').querySelector('.sb');
+  if(sb&&sb.querySelector('.bl'))sb.classList.add('col2');
   /* o bloco de distribuição da meta depende do que já está na tela:
      periodicidade, ano e a série do exercício */
   if($('#blMeta'))desenharMeta();}
+/* tela inteira do painel lateral */
+var SIDE_CHEIA=false;
+function icoExp(){
+  /* fora = expandir; dentro = recolher */
+  return SIDE_CHEIA
+    ? '<svg viewBox="0 0 24 24"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M3 9V3h6"/><path d="M21 15v6h-6"/><path d="M15 3h6v6"/><path d="M9 21H3v-6"/></svg>';
+}
+function alternarCheia(){
+  SIDE_CHEIA=!SIDE_CHEIA;
+  var sd=$('#side');
+  sd.classList.toggle('cheia',SIDE_CHEIA);
+  var b=sd.querySelector('.exp');
+  if(b){b.innerHTML=icoExp();b.title=SIDE_CHEIA?'Voltar ao painel lateral (Esc)':'Tela inteira (Esc volta)'}
+}
+
 function fecha(){
+  SIDE_CHEIA=false;$('#side').classList.remove('cheia');
   $('#side').classList.remove('on');$('#veil').classList.remove('on');
   /* o recorte do painel morre com ele: o próximo indicador abre no filtro da tela */
   IND_MANTER=false;IND_COD=null;
@@ -6994,6 +7061,7 @@ document.addEventListener('click',function(e){
   var tn=t.closest('[data-tgn]');
   if(tn){var u3=USUARIOS.filter(function(x){return x.id===tn.dataset.u})[0];u3.nivel=tn.dataset.tgn;abrirUsuario(u3.id);render();return}
 
+  if(t.closest('[data-exp]')){alternarCheia();return}
   if(t.closest('[data-x]')){fecha();return}
   if(t.id==='veil')fecha();
 });
@@ -7038,7 +7106,9 @@ document.addEventListener('mouseleave',esconderTip);
 window.addEventListener('scroll',esconderTip,true);
 
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape')fecha();
+  if(e.key==='Escape'){
+    if(SIDE_CHEIA){alternarCheia();return}
+    fecha();return}
   if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){
     e.preventDefault();var b=$('#busca');if(b)b.focus();
   }
