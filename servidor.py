@@ -294,14 +294,7 @@ HTML_LOGIN = """<!doctype html>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070C0D;
  color:#E6EEF0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:22px}
 .caixa{width:100%;max-width:372px}
-body.com-fundo .caixa{padding:26px 24px 20px;border-radius:14px;
- background:rgba(8,14,16,.72);border:1px solid rgba(255,255,255,.10);
- box-shadow:0 18px 60px rgba(0,0,0,.55);backdrop-filter:blur(9px) saturate(115%);
- -webkit-backdrop-filter:blur(9px) saturate(115%)}
-body.com-fundo input{background:rgba(4,9,10,.82);border-color:rgba(255,255,255,.20)}
-body.com-fundo input:focus{border-color:#41E287;box-shadow:0 0 0 3px rgba(55,214,122,.22)}
-@media(max-width:520px){body.com-fundo .caixa{padding:22px 18px 16px}
- body.com-fundo{background-attachment:scroll}}
+
 .marca{display:flex;align-items:center;gap:11px;margin-bottom:26px}
 .selo{width:34px;height:34px;border-radius:9px;background:#37D67A;display:grid;place-items:center;
  font-weight:900;color:#05130B;font-size:17px}
@@ -321,11 +314,11 @@ button:hover{background:#41E287}
 .erro{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.34);color:#FFB3B3;
  font-size:12px;padding:9px 11px;border-radius:7px;margin-bottom:13px;line-height:1.45}
 .pe{margin-top:20px;font-size:10.5px;color:#5E7076;line-height:1.6;text-align:center}
-/* Personalização do Login (16/12): com imagem anexada, o fundo cobre a tela
-   inteira em qualquer tamanho. O cartão de entrada ganha um véu próprio para
-   os campos continuarem legíveis sobre qualquer foto. */
+/* Imagem de Fundo do Login (16/12): SÓ a imagem de fundo é trocada. O layout
+   da tela de entrada — posição, tamanho, cores e os campos — é o mesmo de
+   sempre; a regra abaixo é a única coisa injetada. */
 {CSS_FUNDO}
-</style></head><body class="{CLASSE_FUNDO}">
+</style></head><body>
 <form class="caixa" method="post" action="/entrar">
   <div class="marca"><div class="selo">S</div>
     <div><b>SCC Estratégia</b><span>Grupo SCC</span></div></div>
@@ -367,7 +360,7 @@ def entrar():
         css_fundo = ''
     html = (HTML_LOGIN
             .replace('{CSS_FUNDO}', css_fundo)
-            .replace('{CLASSE_FUNDO}', 'com-fundo' if css_fundo else '')
+
             .replace('{ERRO}', erro)
             .replace('{LOGIN}', login.replace('"', '')))
     return Response(html, mimetype='text/html',
