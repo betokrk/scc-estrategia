@@ -4032,6 +4032,19 @@ function reunCarregar(cb){
 function reus(){return (REU_DADOS&&REU_DADOS.reunioes)||[]}
 function acoesReu(){return (REU_DADOS&&REU_DADOS.acoes)||[]}
 function reuPorId(id){return reus().filter(function(r){return r.id===id})[0]}
+/* Reuniões JÁ LANÇADAS (realizada ou ata finalizada) — as únicas que podem
+   receber ação encaminhada. Reunião futura ainda agendada não entra: a pauta
+   dela se fecha depois. Exclui a própria reunião de origem. */
+function reunioesLancadas(r){
+  if(!r)return [];
+  return reus().filter(function(x){
+    if(x.id===r.id)return false;
+    if(x.empresa!==r.empresa||x.area!==r.area)return false;
+    return x.status==='realizada'||((x.ata||{}).status==='finalizada');
+  }).sort(function(a,b){
+    return String(a.data||'').localeCompare(String(b.data||''));
+  });
+}
 function acoesDaReu(id){
   return acoesReu().filter(function(a){
     return a.reuniao_origem===id||(a.acompanhamentos||[]).some(function(x){return x.reuniao_id===id})
@@ -4614,12 +4627,29 @@ function abaAcoes(r){
     });
     h+='</tbody></table></div>';
 
+    var cand=reunioesLancadas(r);
     h+='<div class="encbox">'
-     +'<div><b>Encaminhar para próxima reunião</b>'
-     +'<span>Selecione as ações que devem ser acompanhadas na próxima reunião desta área.</span></div>'
-     +'<button class="btn" data-ruencaminhar="'+esc(r.id)+'"'
-     +(REU_SEL.length?'':' disabled')+'>Encaminhar '+(REU_SEL.length?'('+REU_SEL.length+')':'')+'</button>'
+     +'<div style="flex:1;min-width:0"><b>Encaminhar as ações marcadas</b>'
+     +'<span>Escolha a reunião <b>já lançada</b> (realizada ou com a ata finalizada) '
+     +'que vai acompanhar estas ações.</span></div>'
+     +'<select class="fb-sel" id="enc_dest" style="width:250px;flex:none" '
+     +(cand.length?'':'disabled')+'>'
+     +(cand.length
+       ? '<option value="">Escolha a reunião…</option>'
+         +cand.map(function(x){
+            return '<option value="'+esc(x.id)+'">'+esc(brData(x.data))
+             +(x.inicio?' · '+esc(x.inicio):'')+' · '+esc(x.area||'')+'</option>'}).join('')
+       : '<option value="">nenhuma reunião lançada</option>')
+     +'</select>'
+     +'<button class="btn pri" data-ruencaminhar="'+esc(r.id)+'"'
+     +(REU_SEL.length&&cand.length?'':' disabled')+'>Encaminhar'
+     +(REU_SEL.length?' ('+REU_SEL.length+')':'')+'</button>'
      +'</div>';
+    if(!cand.length){
+      h+='<div class="hint2" style="margin-top:6px">Nenhuma outra reunião desta empresa e área '
+       +'está lançada (realizada ou ata finalizada). Marque a reunião como realizada para '
+       +'poder receber ações encaminhadas.</div>';
+    }
   }
   return h;
 }
@@ -4737,12 +4767,20 @@ function mudarStatusAcao(id,st){
 }
 function encaminharSelecionadas(){
   if(!REU_SEL.length){aviso('Marque ao menos uma ação');return}
+  var sel=document.getElementById('enc_dest');
+  var destino=sel?sel.value:'';
+  if(!destino){
+    aviso('Escolha a reunião já lançada que vai acompanhar estas ações');
+    if(sel)sel.focus();
+    return;
+  }
   var ids=REU_SEL.slice();
   var sem=0,ok=0,erro='';
   var fila=ids.reduce(function(p,id){
     return p.then(function(){
       return fetch('/api/acoes/'+encodeURIComponent(id)+'/encaminhar',{method:'POST',
-        credentials:'same-origin'})
+        credentials:'same-origin',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({destino:destino})})
       .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
       .then(function(x){
         if(x.s===409){sem++;erro=x.j.erro}
@@ -4754,10 +4792,10 @@ function encaminharSelecionadas(){
   fila.then(function(){
     if(sem&&!ok){
       abre('<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Encaminhamento</div>'
-       +'<h2>Não existe próxima reunião</h2></div><div class="sb">'
+       +'<h2>Não deu para encaminhar</h2></div><div class="sb">'
        +'<div class="empty" style="text-align:left;margin:0 0 12px">'+esc(erro)+'</div>'
        +'<button class="btn pri" data-runova="1" style="width:100%;justify-content:center">'
-       +'Agendar a próxima reunião</button>'
+       +'Agendar uma reunião</button>'
        +'<div class="hint2">As ações continuam registradas nesta reunião — nada se perde.</div>'
        +'</div>');
       return;

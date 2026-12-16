@@ -506,24 +506,47 @@ def ligar(app, ctx):
         if err:
             return err
         d = carregar()
+        c = request.get_json(silent=True) or {}
         a = acha_acao(d, aid)
         if not a:
             return erro('ação não encontrada', 404)
         if not emp_ok(u, a.get('empresa')):
             return erro('esta ação não é da sua empresa', 403)
         if a.get('status') == 'concluida':
-            return erro('ação concluída não vai como pendência para a próxima reunião')
-        hoje = date.today().isoformat()
-        proximas = [r for r in d['reunioes']
-                    if r.get('empresa') == a.get('empresa') and r.get('area') == a.get('area')
-                    and r.get('status') == 'agendada' and r.get('data') >= hoje
-                    and r.get('id') != a.get('reuniao_origem')]
-        if not proximas:
-            return jsonify({'sem_reuniao': True,
-                            'erro': 'Não existe uma próxima reunião agendada para esta área. '
-                                    'Agende a próxima reunião para encaminhar esta ação.'}), 409
-        proximas.sort(key=lambda x: (x.get('data'), x.get('inicio')))
-        prox = proximas[0]
+            return erro('ação concluída não vai como pendência para outra reunião')
+
+        # A reunião de destino é ESCOLHIDA, e só entre as JÁ LANÇADAS
+        # (realizada ou com a ata finalizada). Antes o sistema pegava sozinho
+        # a próxima reunião agendada — a escolha é do gestor.
+        def lancada(r):
+            return (r.get('status') == 'realizada'
+                    or (r.get('ata') or {}).get('status') == 'finalizada')
+
+        candidatas = [r for r in d['reunioes']
+                      if r.get('empresa') == a.get('empresa')
+                      and r.get('area') == a.get('area')
+                      and lancada(r)
+                      and r.get('id') != a.get('reuniao_origem')]
+        candidatas.sort(key=lambda x: (x.get('data') or '', x.get('inicio') or ''))
+
+        destino = str(c.get('destino') or '').strip()
+        if not destino:
+            return jsonify({
+                'escolher': True,
+                'erro': 'Escolha para qual reunião já lançada esta ação vai.',
+                'candidatas': [{'id': r['id'], 'data': r.get('data'),
+                                'inicio': r.get('inicio'), 'responsavel': r.get('responsavel')}
+                               for r in candidatas]}), 400
+        prox = [r for r in candidatas if r.get('id') == destino]
+        if not prox:
+            return jsonify({
+                'sem_reuniao': True,
+                'erro': 'A reunião escolhida não está lançada para esta empresa e área. '
+                        'Marque a reunião como realizada (ou finalize a ata) para poder '
+                        'encaminhar ações para ela.',
+                'candidatas': [{'id': r['id'], 'data': r.get('data'),
+                                'inicio': r.get('inicio')} for r in candidatas]}), 409
+        prox = prox[0]
         ja = any(x.get('reuniao_id') == prox['id'] for x in (a.get('acompanhamentos') or []))
         if not ja:
             a.setdefault('acompanhamentos', []).append(
