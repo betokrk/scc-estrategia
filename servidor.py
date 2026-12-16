@@ -434,6 +434,8 @@ def saude():
         'usuarios': len(usuarios()['usuarios']),
         'indicadores': len((DADOS or carregar_dados()).get('inds', [])),
         'planos': len((ler_json(os.path.join(PASTA, 'planos.json'), {}) or {}).get('itens', [])),
+        'reunioes': len((ler_json(os.path.join(PASTA, 'reunioes.json'), {}) or {}).get('reunioes', [])),
+        'acoes_reuniao': len((ler_json(os.path.join(PASTA, 'reunioes.json'), {}) or {}).get('acoes', [])),
         'disco_livre_mb': round(disco.free / 1048576),
         'protegido': True, 'login': True,
     })
@@ -803,6 +805,13 @@ CAD = _cad.ligar(app, {
     'exigir': exigir, 'usuario_do_pedido': usuario_do_pedido,
     'PASTA': PASTA, 'RAIZ': RAIZ, 'EMPRESAS': EMPRESAS, 'TELAS': TELAS,
     'carregar_dados': carregar_dados,
+})
+
+# Reunião mensal: calendário, atas digitais e ações/encaminhamentos.
+import reuniao as _reu
+REU = _reu.ligar(app, {
+    'ler_json': ler_json, 'gravar_json': gravar_json, 'agora': agora,
+    'exigir': exigir, 'PASTA': PASTA, 'RAIZ': RAIZ,
 })
 
 # Planos de Ação: a árvore pilar › FCS › objetivo › projeto › subação, com

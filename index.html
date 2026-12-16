@@ -195,6 +195,115 @@ h3{font-size:14px;font-weight:700;margin:0}
 /* o campo de indicador diz de que unidade é a lista */
 .indc{font-size:10px;color:var(--muted);margin-top:3px}
 
+
+/* mês a mês: um cartão por mês do período, aberto, com real, meta e % */
+
+/* mês a mês dentro da reunião */
+.mmt th,.mmt td{padding:6px 7px;font-size:10.5px;white-space:nowrap}
+.mmt th.num,.mmt td.num{text-align:right}
+.mmt tbody tr:hover td{background:var(--surface2)}
+
+/* ================= REUNIÃO MENSAL ================= */
+.reu-barra{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.seg-r button{font-size:11.5px}
+.cal-topo{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cal-nav{display:flex;align-items:center;gap:4px;margin:0 auto}
+.cal-tit{font-size:13.5px;font-weight:700;text-transform:capitalize;min-width:210px;text-align:center}
+.cal-seta{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;
+  font-size:15px;line-height:1;color:var(--ink2);cursor:pointer}
+.cal-seta:hover{border-color:#9dbfae;color:var(--brand)}
+.cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;
+  background:#e6ece8;border:1px solid #e6ece8;border-radius:9px;overflow:hidden}
+.cal-dow{background:var(--surface2);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:800;color:var(--muted);padding:7px 8px;text-align:center}
+.cal-dow.fim{color:var(--off)}
+.cal-cel{background:#fff;min-height:88px;padding:5px 6px;cursor:pointer;transition:.1s;
+  display:flex;flex-direction:column;gap:3px}
+.cal-grade.sem .cal-cel{min-height:250px}
+.cal-cel:hover{background:#f6faf7}
+.cal-cel.fora{background:#fbfcfb}
+.cal-cel.fora .cal-num{color:var(--muted2)}
+.cal-cel.hj{background:#f2f9f4;box-shadow:inset 0 0 0 2px #9dbfae}
+.cal-num{font-size:11px;font-weight:700;color:var(--ink2);display:flex;align-items:baseline;gap:4px}
+.cal-cel.hj .cal-num{color:var(--brand)}
+.cal-num i{font-style:normal;font-size:8.5px;font-weight:600;color:var(--muted);
+  text-transform:capitalize;letter-spacing:0}
+.cal-evs{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cal-ev{border:0;border-left:2.5px solid #377d47;background:#eef6f1;border-radius:3px;
+  font-family:var(--f);font-size:9.5px;line-height:1.4;text-align:left;padding:2px 4px;
+  color:#1d3c2a;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-ev b{font-weight:800}
+.cal-ev:hover{filter:brightness(.96)}
+.cal-ev.rea{border-left-color:#1f6fd0;background:#e9f1fb;color:#173a63}
+.cal-ev.can{border-left-color:#b9c4bf;background:#f2f4f3;color:#7b8a82;text-decoration:line-through}
+.cal-mais{font-size:8.5px;color:var(--muted);padding-left:3px}
+.cal-leg{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.cal-leg i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+.cal-leg i.age{background:#377d47}.cal-leg i.rea{background:#1f6fd0}.cal-leg i.can{background:#b9c4bf}
+.cal-agora{margin-left:auto;font-size:10px}
+/* histórico */
+.hfil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+.hfil .fw,.hfil .fbc{height:34px}
+.tag{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;
+  padding:2px 6px;border-radius:4px;white-space:nowrap}
+.tag.fim{background:#e8f5ec;color:#1f9254}
+.tag.rasc{background:#fdf3e2;color:#b8790a}
+.tag.ag{background:#e8f1fb;color:#1f6fd0}
+.tag.canc{background:#f2f4f3;color:#7b8a82}
+/* detalhe da reunião */
+.reu-cab{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;background:#fafcfb}
+.reu-cab-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.reu-cab-l span{font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;
+  font-weight:800;color:var(--muted)}
+.reu-cab-l b{font-size:12px;font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.reu-acoes-top{display:flex;gap:7px;margin-top:9px}
+.ata-ident{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;background:var(--surface2);margin-bottom:12px}
+.ata-ident>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ata-ident span{font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.ata-ident b{font-size:12px;font-weight:650}
+.ata-ident .wide{grid-column:1/-1}
+.atac{margin-bottom:11px}
+.atata{width:100%;min-height:82px;border:1px solid var(--line);background:#fff;border-radius:7px;
+  padding:9px 11px;font-family:var(--f);font-size:12.5px;line-height:1.6;outline:0;resize:vertical}
+.atata:focus{border-color:#9dbfae}
+.atafim{font-size:10.5px;color:var(--muted);margin:2px 0 10px}
+.atafim.rasc{color:#b8790a}
+.atabt{display:flex;gap:7px;flex-wrap:wrap}
+/* ações da reunião */
+.ac-top{display:flex;align-items:center;gap:18px;margin-bottom:11px;flex-wrap:wrap}
+.ac-k{display:flex;flex-direction:column;line-height:1.1}
+.ac-k b{font-size:19px;font-weight:750;letter-spacing:-.02em}
+.ac-k span{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.actbl td{padding:8px 9px}
+.ac-d{font-size:11.5px;font-weight:600;line-height:1.4}
+.atr{display:inline-block;margin-top:3px;font-size:8.5px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;color:#c62828;background:#fdeceb;padding:1px 5px;border-radius:3px}
+.enc{display:inline-block;margin-top:3px;margin-left:4px;font-size:8.5px;color:var(--muted)}
+.vinc{display:inline-block;font-size:8px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:1px 5px;border-radius:3px;margin-right:3px}
+.vinc.p{background:#eef2ff;color:#3b4bb5}.vinc.i{background:#e8f5ec;color:#1f9254}
+.vinc.o{background:#fdf3e2;color:#b8790a}
+.encbox{display:flex;align-items:center;gap:12px;margin-top:11px;padding:10px 12px;
+  border:1px dashed #c9d8cf;border-radius:8px;background:#fafcfb;flex-wrap:wrap}
+.encbox b{display:block;font-size:11.5px}
+.encbox span{font-size:10.5px;color:var(--muted)}
+.encbox .btn{margin-left:auto}
+.selac{width:14px;height:14px;accent-color:var(--brand);cursor:pointer}
+.cancelbox{display:flex;gap:7px;margin-top:10px}
+.histac{margin-top:14px;border-top:1px solid var(--line);padding-top:9px}
+.histl{font-size:10.5px;color:var(--muted);line-height:1.7}
+.histl b{color:var(--ink2)}
+@media(max-width:820px){
+  .hfil{grid-template-columns:1fr 1fr}
+  .reu-cab{grid-template-columns:1fr}
+  .ata-ident{grid-template-columns:1fr}
+  .cal-cel{min-height:64px}
+  .cal-grade.sem .cal-cel{min-height:110px}
+  .cal-ev{font-size:9px}
+}
+
 /* ===== plano: status selecionável, previsão, + e cadastro ===== */
 .subs-h{display:grid;grid-template-columns:24px minmax(0,1fr) 132px 78px 128px;gap:8px;
   padding:5px 11px 4px;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
@@ -3435,50 +3544,797 @@ function parseDate(s){if(!s)return null;var p=String(s).split('/');if(p.length<3
 
 /* ================= REUNIÃO ================= */
 
-function resumoR(v,rot,cor){
-  return '<div class="reun-k"><b style="color:'+cor+'">'+v+'</b><span>'+rot+'</span></div>';
+/* ================= REUNIÃO MENSAL =================
+   Calendário + Histórico. Dentro da reunião: Ata e Ações.
+   Nada de pauta de indicadores, lista ou anexos — o resultado dos indicadores
+   se vê no Painel Executivo, não aqui. */
+
+var REU_TAB='cal';              /* cal | hist */
+var REU_VISTA='mes';            /* mes | semana */
+var REU_REF=null;               /* data de referência (Date) */
+var REU_DADOS=null, REU_META=null, REU_ABERTA=null, REU_ABA='ata';
+var REU_SEL=[];                 /* ids de ações marcadas p/ encaminhar */
+var REU_FILTRO={empresa:'',area:'',resp:'',part:''};
+var DIAS_SEM=['segunda-feira','terça-feira','quarta-feira','quinta-feira',
+  'sexta-feira','sábado','domingo'];
+var DIAS_CURTO=['seg','ter','qua','qui','sex','sáb','dom'];
+var MESES_LONGO=['janeiro','fevereiro','março','abril','maio','junho','julho',
+  'agosto','setembro','outubro','novembro','dezembro'];
+
+function iso(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'
+    +String(d.getDate()).padStart(2,'0');
 }
-function viewReuniao(){
-  var M=SES.mes,a=inds();
-  var lista=a.map(function(i){return {i:i,p:calcPct(i,M),s:statusDe(i,M)}});
-  var off=lista.filter(function(x){return x.s==='off'}).sort(function(x,y){return (x.p||0)-(y.p||0)});
-  var risk=lista.filter(function(x){return x.s==='risk'}).sort(function(x,y){return (x.p||0)-(y.p||0)});
-  var stale=lista.filter(function(x){return x.s==='stale'});
-  var best=lista.filter(function(x){return x.s==='ok'}).sort(function(x,y){return (y.p||0)-(x.p||0)});
+function deIso(s){
+  if(!s)return null;
+  var p=String(s).split('-');
+  return new Date(+p[0],+p[1]-1,+p[2]);
+}
+function brData(s){          /* aaaa-mm-dd → dd/mm/aaaa */
+  if(!s)return '—';
+  var p=String(s).split('-');
+  return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s;
+}
+function dataLonga(s){
+  var d=deIso(s);if(!d)return '—';
+  return DIAS_SEM[(d.getDay()+6)%7]+', '+d.getDate()+' de '+MESES_LONGO[d.getMonth()]
+    +' de '+d.getFullYear();
+}
+function hojeIso(){return iso(new Date())}
 
-  var h=filtroBarra({tela:'reuniao'});
-  /* os 4 números da pauta, sem repetir empresa/período (já estão na barra) */
-  h+='<div class="reun-topo">';
-  h+=resumoR(off.length,'Fora do trilho','#c62828');
-  h+=resumoR(risk.length,'Faixa verde','#1f9254');
-  h+=resumoR(stale.length,'Sem dado','#7b8a82');
-  h+=resumoR(best.length,'Na meta','#1f6fd0');
-  h+='<div class="reun-acoes"><button class="btn pri" data-print>Baixar a pauta</button>'
-   +'<button class="btn" data-cobrar>Lembrar quem não atualizou</button></div>';
+/* ---- carregar ---- */
+function reunCarregar(cb){
+  fetch('/api/reunioes/meta',{credentials:'same-origin'})
+   .then(function(r){return r.ok?r.json():null}).then(function(m){if(m)REU_META=m})
+   .catch(function(){})
+   .then(function(){
+     return fetch('/api/reunioes',{credentials:'same-origin'})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(d){if(d)REU_DADOS=d})
+      .catch(function(){});
+   }).then(function(){cb&&cb()});
+}
+function reus(){return (REU_DADOS&&REU_DADOS.reunioes)||[]}
+function acoesReu(){return (REU_DADOS&&REU_DADOS.acoes)||[]}
+function reuPorId(id){return reus().filter(function(r){return r.id===id})[0]}
+function acoesDaReu(id){
+  return acoesReu().filter(function(a){
+    return a.reuniao_origem===id||(a.acompanhamentos||[]).some(function(x){return x.reuniao_id===id})
+  });
+}
+function areaDaEmpresa(empId){
+  var e=(REU_META&&REU_META.empresas||[]).filter(function(x){return x.id===empId})[0];
+  return e?(e.areas||[]):[];
+}
+function nomeEmp(id){var e=empDe(id);return e.curto||e.nome||id}
+function atrasada(a){
+  if(a.status==='concluida')return false;
+  var p=deIso(a.prazo);if(!p)return false;
+  var h=new Date();h.setHours(0,0,0,0);
+  return p<h;
+}
+var ST_AC={
+  iniciada:{t:'Iniciada',cor:'#1f6fd0',bg:'#e8f1fb'},
+  em_andamento:{t:'Em andamento',cor:'#b8790a',bg:'#fdf3e2'},
+  concluida:{t:'Concluída',cor:'#1f9254',bg:'#e8f5ec'}
+};
+function stAc(s){return ST_AC[s]||ST_AC.iniciada}
+
+
+/* ---- mês a mês dos indicadores, DENTRO da reunião ----
+   É o que a reunião precisa para discutir resultado: todos os meses do
+   período abertos, um por indicador. Fica só aqui — o painel do indicador
+   nas outras telas não muda. */
+function abrirMesesInd(){
+  var emp=(typeof REU_EMPRESA_REF!=='undefined'&&REU_EMPRESA_REF)||SES.empresa||'todas';
+  var a=DB.inds.filter(function(i){
+    if(!indOk(i))return false;
+    return emp==='todas'||mesmaEmpresa(i.div,emp);
+  });
+  var MS=mesesDoPer('ano',SES.mes==null?0:SES.mes);
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow">Indicadores</div><h2>Mês a mês</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'
+   +esc(emp==='todas'?'Grupo SCC':empDe(emp).curto)+' · acumulado jan–'+MESES[SES.mes||0]
+   +' · '+a.length+' indicador'+(a.length===1?'':'es')+'</div></div>';
+  h+='<div class="sb">';
+  if(!a.length){h+='<div class="empty">Nenhum indicador para esta empresa.</div></div>';abre(h);return}
+  h+='<div style="overflow:auto"><table class="tbl mmt"><thead><tr><th>Indicador</th>';
+  MS.forEach(function(m){h+='<th class="num">'+MESES[m]+'</th>'});
+  h+='<th class="num">Período</th></tr></thead><tbody>';
+  a.sort(function(x,y){return String(x.n).localeCompare(String(y.n))}).forEach(function(i){
+    var per=pctDoRecorte(i,MS);
+    var sP=(per.pct==null)?'stale':(per.pct>=100?'ok':per.pct>=99?'risk':'off');
+    h+='<tr data-ind="'+i.cod+'">'
+     +'<td style="max-width:260px"><b style="font-size:11.5px">'+esc(i.n)+'</b>'
+     +'<span style="display:block;font-size:9.5px;color:var(--muted)">'+esc(empDe(i.div).curto)+'</span></td>';
+    MS.forEach(function(m){
+      var p=calcPct(i,m),s=statusDe(i,m);
+      h+='<td class="num" style="color:'+(p==null?'var(--muted2)':corSt(s))+';'
+       +(p==null?'':'font-weight:700')+'">'+(p==null?'—':p+'%')+'</td>';
+    });
+    h+='<td class="num" style="color:'+corSt(sP)+';font-weight:750">'
+     +(per.pct==null?'—':per.pct+'%')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="hint2">Cada coluna é um mês do período: realizado ÷ meta daquele mês. '
+   +'A última coluna é o período inteiro.</div>';
   h+='</div>';
+  abre(h);
+}
 
-  h+=blocoR('1 · Fora do trilho',off,'off',true);
-  h+=blocoR('2 · Em risco',risk,'risk',true);
-  h+=blocoR('3 · Sem atualização',stale,'stale',true);
-  h+=blocoR('4 · O que sustenta',best.slice(0,8),'ok',true);
+/* ================= TELA ================= */
+function viewReuniao(){
+  if(!REU_DADOS){reunCarregar(function(){if(V==='reuniao')render()});
+    return '<div class="card pad"><div class="empty">Carregando as reuniões…</div></div>';}
+  if(!REU_REF)REU_REF=new Date();
+
+  var h='<div class="reu-barra">'
+   +'<div class="seg"><button class="'+(REU_TAB==='cal'?'on':'')+'" data-rutab="cal">Calendário</button>'
+   +'<button class="'+(REU_TAB==='hist'?'on':'')+'" data-rutab="hist">Histórico</button></div>'
+   +'<div class="spacer"></div>'
+   +'<button class="btn" data-rumeses="1">Indicadores mês a mês</button>'
+   +'<button class="btn pri" data-runova="1">+ Agendar reunião</button>'
+   +'</div>';
+  h+= REU_TAB==='cal'?calendarioReu():historicoReu();
   return h;
 }
-function blocoR(t,itens,st,mostraP){
-  var h='<div class="sect"><h2>'+t+'</h2><div class="rule"></div><span class="cnt">'+itens.length+'</span></div>';
-  if(!itens.length)return h+'<div class="empty">Nada neste bloco.</div>';
-  h+='<div class="card" style="overflow:hidden">';
-  itens.forEach(function(x,ix){
-    var i=x.i;
-    h+='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;'+(ix?'border-top:1px solid #eef1ef':'')+';cursor:pointer" data-ind="'+i.cod+'">'
-     +'<div style="width:6px;height:6px;border-radius:50%;background:'+corSt(st)+';flex:none"></div>'
-     +'<div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+'</div>'
-     +'<div style="font-size:10.5px;color:var(--muted);margin-top:1px">'+esc(empDe(i.div).curto)+' · '+esc(i.resp)+' · '+esc(i.obj)+'</div></div>'
-     +'<div style="font-size:14px;font-weight:750;color:'+corSt(st)+'">'+(x.p==null?'—':x.p+'%')+'</div></div>';
+
+/* ---------- calendário ---------- */
+function calendarioReu(){
+  var h='<div class="card pad">';
+  /* cabeçalho de navegação */
+  h+='<div class="cal-topo">'
+   +'<div class="seg seg-p"><button class="'+(REU_VISTA==='mes'?'on':'')+'" data-rvista="mes">Mês</button>'
+   +'<button class="'+(REU_VISTA==='semana'?'on':'')+'" data-rvista="semana">Semana</button></div>'
+   +'<div class="cal-nav">'
+   +'<button class="cal-seta" data-rnav="-1" aria-label="Anterior">‹</button>'
+   +'<b class="cal-tit">'+tituloCal()+'</b>'
+   +'<button class="cal-seta" data-rnav="1" aria-label="Próxima">›</button>'
+   +'</div>'
+   +'<button class="btn" data-rhoje="1">Hoje</button>'
+   +'</div>';
+
+  var cells=celulasCal();
+  h+='<div class="cal-grade '+(REU_VISTA==='semana'?'sem':'mes')+'">';
+  DIAS_CURTO.forEach(function(d,i){
+    h+='<div class="cal-dow'+(i>4?' fim':'')+'">'+d+'</div>';
   });
-  return h+'</div>';
+  var hj=hojeIso();
+  cells.forEach(function(c){
+    var evs=eventosDoDia(c.iso);
+    h+='<div class="cal-cel'+(c.fora?' fora':'')+(c.iso===hj?' hj':'')+'" data-rdia="'+c.iso+'">'
+     +'<div class="cal-num">'+c.dia+(c.primeiro?' <i>'+MESES_LONGO[c.mes]+'</i>':'')+'</div>'
+     +'<div class="cal-evs">';
+    evs.slice(0,REU_VISTA==='semana'?8:3).forEach(function(r){
+      var cls=r.status==='cancelada'?'can':(r.status==='realizada'?'rea':'age');
+      h+='<button class="cal-ev '+cls+'" data-rureu="'+r.id+'" title="'
+       +esc(nomeEmp(r.empresa)+' · '+r.area+' · '+r.inicio)+'">'
+       +'<b>'+esc(r.inicio)+'</b> '+esc(nomeEmp(r.empresa))+' · '+esc(r.area)+'</button>';
+    });
+    if(evs.length>3&&REU_VISTA!=='semana')
+      h+='<div class="cal-mais">+'+(evs.length-3)+' reunião'+(evs.length-3>1?'ões':'')+'</div>';
+    h+='</div></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="cal-leg">'
+   +'<span><i class="age"></i>Reunião agendada</span>'
+   +'<span><i class="rea"></i>Reunião realizada</span>'
+   +'<span><i class="can"></i>Cancelada</span>'
+   +'<span class="cal-agora">Clique num dia para agendar · clique numa reunião para abrir</span>'
+   +'</div>';
+  h+='</div>';
+  return h;
+}
+function tituloCal(){
+  if(REU_VISTA==='semana'){
+    var i=inicioSemana(REU_REF),f=new Date(i);f.setDate(f.getDate()+6);
+    return i.getDate()+' a '+f.getDate()+' de '+MESES_LONGO[f.getMonth()]+' de '+f.getFullYear();
+  }
+  return MESES_LONGO[REU_REF.getMonth()]+' de '+REU_REF.getFullYear();
+}
+function inicioSemana(d){
+  var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  var off=(x.getDay()+6)%7;
+  x.setDate(x.getDate()-off);
+  return x;
+}
+function celulasCal(){
+  var out=[];
+  if(REU_VISTA==='semana'){
+    var i=inicioSemana(REU_REF);
+    for(var k=0;k<7;k++){
+      var d=new Date(i);d.setDate(d.getDate()+k);
+      out.push({iso:iso(d),dia:d.getDate(),mes:d.getMonth(),primeiro:false,fora:false});
+    }
+    return out;
+  }
+  var prim=new Date(REU_REF.getFullYear(),REU_REF.getMonth(),1);
+  var ini=inicioSemana(prim);
+  for(var n=0;n<42;n++){
+    var dd=new Date(ini);dd.setDate(dd.getDate()+n);
+    out.push({iso:iso(dd),dia:dd.getDate(),mes:dd.getMonth(),
+      primeiro:dd.getDate()===1,fora:dd.getMonth()!==REU_REF.getMonth()});
+  }
+  /* corta a 6ª semana quando ela é toda do mês seguinte */
+  if(out.length===42&&out.slice(35).every(function(c){return c.fora}))out=out.slice(0,35);
+  return out;
+}
+function eventosDoDia(dia){
+  return reus().filter(function(r){return r.data===dia&&r.status!=='cancelada'})
+    .concat(reus().filter(function(r){return r.data===dia&&r.status==='cancelada'}))
+    .sort(function(a,b){return (a.inicio||'').localeCompare(b.inicio||'')});
 }
 
-/* ================= ACESSOS ================= */
+/* ---------- histórico ---------- */
+/* áreas que o filtro oferece: as da empresa escolhida (ou de todas) */
+function areasDoFiltro(){
+  var emps=(REU_META&&REU_META.empresas)||[];
+  var F=REU_FILTRO||{};
+  var set={};
+  emps.forEach(function(e){
+    if(F.empresa&&e.id!==F.empresa)return;
+    (e.areas||[]).forEach(function(a){set[a]=1});
+  });
+  return Object.keys(set).sort();
+}
+
+function historicoReu(){
+  var rs=reus().filter(function(r){
+    return r.status!=='agendada'||(r.ata&&r.ata.status==='finalizada');
+  });
+  var F=REU_FILTRO;
+  if(F.empresa)rs=rs.filter(function(r){return r.empresa===F.empresa});
+  if(F.area)rs=rs.filter(function(r){return r.area===F.area});
+  if(F.resp)rs=rs.filter(function(r){return (r.responsavel||'').indexOf(F.resp)>=0});
+  if(F.part)rs=rs.filter(function(r){
+    return (r.participantes||[]).some(function(p){return p.indexOf(F.part)>=0})});
+  rs=rs.slice().sort(function(a,b){return (b.data+b.inicio).localeCompare(a.data+a.inicio)});
+
+  var emps=(REU_META&&REU_META.empresas)||[];
+  var h='<div class="card pad" style="margin-bottom:11px"><div class="hfil">'
+   +'<div class="fbf"><span class="fb-l">Empresa</span><div class="fw"><select class="fb-sel" data-rfemp>'
+   +'<option value="">Todas</option>'
+   +emps.map(function(e){return '<option value="'+e.id+'"'+(F.empresa===e.id?' selected':'')+'>'
+     +esc(e.curto)+'</option>'}).join('')+'</select></div></div>'
+   +'<div class="fbf"><span class="fb-l">Área</span><div class="fw"><select class="fb-sel" data-rfarea>'
+   +'<option value="">Todas</option>'
+   +areasDoFiltro().map(function(a){return '<option value="'+esc(a)+'"'
+     +(F.area===a?' selected':'')+'>'+esc(a)+'</option>'}).join('')
+   +'</select></div></div>'
+   +'<div class="fbf"><span class="fb-l">Responsável</span><div class="fbc"><input data-rfresp placeholder="nome" value="'+esc(F.resp)+'"></div></div>'
+   +'<div class="fbf"><span class="fb-l">Participante</span><div class="fbc"><input data-rfpart placeholder="nome" value="'+esc(F.part)+'"></div></div>'
+   +'</div></div>';
+
+  h+='<div class="card" style="overflow:auto"><table class="tbl"><thead><tr>'
+   +'<th>Data</th><th>Empresa</th><th>Área</th><th class="hideM">Responsável</th>'
+   +'<th class="hideM">Participantes</th><th class="num">Ações</th><th class="num">Pendentes</th>'
+   +'<th>Ata</th><th></th></tr></thead><tbody>';
+  if(!rs.length)h+='<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:26px">'
+   +'Nenhuma reunião realizada ainda.</td></tr>';
+  rs.forEach(function(r){
+    var ac=acoesDaReu(r.id);
+    var pend=ac.filter(function(a){return a.status!=='concluida'}).length;
+    var f=!r.ata||!r.ata.status||r.ata.status==='rascunho';
+    h+='<tr data-rureu="'+r.id+'">'
+     +'<td style="white-space:nowrap;font-weight:600">'+brData(r.data)+' <span style="color:var(--muted);font-weight:400">'+esc(r.inicio)+'</span></td>'
+     +'<td>'+esc(nomeEmp(r.empresa))+'</td>'
+     +'<td>'+esc(r.area)+'</td>'
+     +'<td class="hideM" style="font-size:11.5px">'+esc(r.responsavel||'—')+'</td>'
+     +'<td class="hideM" style="font-size:11px;color:var(--muted)">'+esc((r.participantes||[]).join(', ')||'—')+'</td>'
+     +'<td class="num">'+ac.length+'</td>'
+     +'<td class="num" style="color:'+(pend?'#b8790a':'var(--muted)')+'">'+pend+'</td>'
+     +'<td>'+(f?'<span class="tag rasc">rascunho</span>':'<span class="tag fim">finalizada</span>')+'</td>'
+     +'<td style="text-align:right"><button class="btn" style="padding:3px 8px;font-size:11px">Abrir</button></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  return h;
+}
+
+/* ================= AGENDAR / EDITAR ================= */
+function formReuniao(id,dataInicial){
+  var r=id?reuPorId(id):null;
+  var emps=(REU_META&&REU_META.empresas)||[];
+  var empSel=r?r.empresa:(emps[0]?emps[0].id:'');
+  var areas=areaDaEmpresa(empSel);
+  var d=r?deIso(r.data):(dataInicial?deIso(dataInicial):(REU_REF||new Date()));
+  var pessoas={};
+  ((CAD&&CAD.pessoas)||[]).forEach(function(p){if(p.nome)pessoas[p.nome]=1});
+  reus().forEach(function(x){if(x.responsavel)pessoas[x.responsavel]=1});
+  var lista=Object.keys(pessoas).sort();
+
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow">'+(r?'Editar reunião':'Nova reunião')+'</div>'
+   +'<h2>'+(r?'Editar agendamento':'Agendar reunião')+'</h2></div>';
+  h+='<div class="sb">';
+
+  h+=bloco('Identificação');
+  h+=selRot('ru_emp','Empresa',emps.map(function(e){return {id:e.id,nome:e.curto}}),empSel);
+  h+='<div id="ru_area_box"></div>';
+
+  h+=bloco('Agendamento');
+  h+='<div class="pr2">'
+   +'<div><label class="cl">Data da reunião</label><div class="fbc" style="height:36px">'
+   +'<input id="ru_data" data-maskdata="1" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" value="'
+   +brData(r?r.data:iso(d))+'"></div></div>'
+   +'<div><label class="cl">Periodicidade</label>'
+   +'<div class="fw"><select class="fb-sel" id="ru_rec" style="height:36px">'
+   +'<option value="unica"'+((!r||r.recorrencia!=='mensal')?' selected':'')+'>Reunião única</option>'
+   +'<option value="mensal"'+((r&&r.recorrencia==='mensal')?' selected':'')+'>Mensal (12 ocorrências)</option>'
+   +'</select></div></div></div>';
+  h+='<div class="pr2">'
+   +'<div><label class="cl">Início</label><div class="fbc" style="height:36px">'
+   +'<input id="ru_ini" inputmode="numeric" maxlength="5" placeholder="hh:mm" value="'+(r?r.inicio:'09:00')+'"></div></div>'
+   +'<div><label class="cl">Término</label><div class="fbc" style="height:36px">'
+   +'<input id="ru_fim" inputmode="numeric" maxlength="5" placeholder="hh:mm" value="'+(r?r.fim:'10:30')+'"></div></div></div>';
+  h+=selRot('ru_resp','Responsável pela reunião',
+    lista.map(function(n){return {id:n,nome:n}}),r?r.responsavel:'');
+
+  h+=bloco('Participantes');
+  h+='<div class="partbox" id="ru_parts">';
+  lista.forEach(function(n){
+    var on=r&&(r.participantes||[]).indexOf(n)>=0;
+    h+='<label class="part'+(on?' on':'')+'"><input type="checkbox" value="'+esc(n)+'"'
+     +(on?' checked':'')+'><span>'+esc(n)+'</span></label>';
+  });
+  if(!lista.length)h+='<div class="empty" style="margin:0">Nenhuma pessoa cadastrada.</div>';
+  h+='</div>';
+  h+='<div class="hint2">Marque uma ou mais pessoas. A reunião pode acontecer sem participante registrado.</div>';
+
+  h+='<button class="btn pri" data-rusalvar="'+(r?esc(r.id):'')+'" '
+   +'style="width:100%;justify-content:center;margin-top:12px">'
+   +(r?'Salvar alterações':'Agendar')+'</button>';
+  if(r){
+    h+='<div class="cancelbox">'
+     +'<button class="btn" data-rucancelar="'+esc(r.id)+'" data-serie="0">Cancelar esta reunião</button>';
+    if(r.recorrencia==='mensal')
+      h+='<button class="btn" data-rucancelar="'+esc(r.id)+'" data-serie="1">Cancelar a série toda</button>';
+    h+='</div>'
+     +'<div class="hint2">Cancelar não apaga: a ata e as ações desta reunião continuam no histórico.</div>';
+  }
+  h+='</div>';
+  abre(h);
+  pintarAreas(empSel,r?r.area:'');
+}
+function pintarAreas(emp,sel){
+  var box=document.getElementById('ru_area_box');
+  if(!box)return;
+  var areas=areaDaEmpresa(emp);
+  box.innerHTML='<div style="margin-bottom:10px"><label class="cl">Área</label>'
+   +'<div class="anos"><select id="ru_area">'
+   +'<option value="">— escolha a área —</option>'
+   +areas.map(function(a){return '<option value="'+esc(a)+'"'+(sel===a?' selected':'')+'>'+esc(a)+'</option>'}).join('')
+   +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div>'
+   +'<div class="hint2" style="margin:3px 0 0">'+(areas.length?areas.length+' área'
+     +(areas.length>1?'s':'')+' desta empresa':'esta empresa não tem área cadastrada')+'</div></div>';
+}
+function salvarReuniao(id){
+  var emp=val('ru_emp'),area=val('ru_area');
+  if(!emp){aviso('Escolha a empresa');return}
+  if(!area){aviso('Escolha a área');return}
+  var data=val('ru_data');
+  if(data.length<10){aviso('Informe a data (dd/mm/aaaa)');return}
+  var ini=val('ru_ini');
+  if(!/^\d{1,2}:\d{2}$/.test(ini)){aviso('Informe o horário de início (hh:mm)');return}
+  var resp=val('ru_resp');
+  if(!resp){aviso('Informe o responsável pela reunião');return}
+  var parts=[];
+  document.querySelectorAll('#ru_parts input:checked').forEach(function(c){parts.push(c.value)});
+  var corpo={empresa:emp,area:area,data:data,inicio:ini,fim:val('ru_fim'),
+    responsavel:resp,participantes:parts,recorrencia:val('ru_rec')};
+  var url=id?'/api/reunioes/'+encodeURIComponent(id):'/api/reunioes';
+  fetch(url,{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},
+    credentials:'same-origin',body:JSON.stringify(corpo)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não foi possível salvar');return}
+    aviso(id?'Reunião atualizada':(x.j.criadas?'Reunião agendada ('+x.j.criadas.length+' ocorrência'
+      +(x.j.criadas.length>1?'s':'')+')':'Reunião agendada'));
+    fecha();reunCarregar(function(){render()});
+  }).catch(function(){aviso('não foi possível salvar')});
+}
+function cancelarReuniao(id,serie){
+  var msg=serie?'Cancelar a série toda?':'Cancelar esta reunião?';
+  if(!confirm(msg+'\n\nA ata e as ações continuam no histórico.'))return;
+  fetch('/api/reunioes/'+encodeURIComponent(id)+'/cancelar',{method:'POST',
+    headers:{'Content-Type':'application/json'},credentials:'same-origin',
+    body:JSON.stringify({serie:serie?1:0})})
+  .then(function(r){return r.json()})
+  .then(function(){aviso('Cancelada');fecha();reunCarregar(function(){render()})})
+  .catch(function(){aviso('não cancelou')});
+}
+
+/* ================= DETALHE DA REUNIÃO ================= */
+function abrirReuniao(id){
+  if(REU_ABERTA!==id){REU_ABA='ata';REU_SEL=[]}
+  REU_ABERTA=id;
+  var r=reuPorId(id);
+  if(!r){aviso('reunião não encontrada');return}
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow" style="color:'+(empDe(r.empresa).cor||'#377d47')+'">'
+   +esc(nomeEmp(r.empresa))+' · '+esc(r.area)+'</div>'
+   +'<h2>'+brData(r.data)+' · '+esc(r.inicio)+(r.fim?'–'+esc(r.fim):'')+'</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'+dataLonga(r.data)+'</div></div>';
+  h+='<div class="sb">';
+
+  /* cabeçalho */
+  h+='<div class="reu-cab">'
+   +'<div class="reu-cab-l"><span>Responsável</span><b>'+esc(r.responsavel||'—')+'</b></div>'
+   +'<div class="reu-cab-l"><span>Participantes</span><b>'+esc((r.participantes||[]).join(', ')||'—')+'</b></div>'
+   +'<div class="reu-cab-l"><span>Situação</span><b>'
+   +(r.status==='realizada'?'<span class="tag fim">realizada</span>'
+     :r.status==='cancelada'?'<span class="tag canc">cancelada</span>'
+     :'<span class="tag ag">agendada</span>')+'</b></div>'
+   +'</div>';
+  h+='<div class="reu-acoes-top">'
+   +'<button class="btn" data-rueditar="'+esc(r.id)+'">Editar reunião</button>'
+   +(r.status!=='cancelada'?'<button class="btn" data-rucancelar="'+esc(r.id)+'" data-serie="0">Cancelar</button>':'')
+   +'</div>';
+
+  /* duas abas */
+  h+='<div class="seg seg-r" style="margin:14px 0 12px">'
+   +'<button class="'+(REU_ABA==='ata'?'on':'')+'" data-ruaba="ata">Ata da reunião</button>'
+   +'<button class="'+(REU_ABA==='acoes'?'on':'')+'" data-ruaba="acoes">Ações e encaminhamentos</button>'
+   +'</div>';
+
+  h+= REU_ABA==='ata'?abaAta(r):abaAcoes(r);
+  h+='</div>';
+  abre(h);
+}
+
+/* ---------- aba 1: ata ---------- */
+function abaAta(r){
+  var a=r.ata||{};
+  var fim=(a.status==='finalizada');
+  var h='<div class="ata-ident">'
+   +'<div><span>Empresa</span><b>'+esc(nomeEmp(r.empresa))+'</b></div>'
+   +'<div><span>Área</span><b>'+esc(r.area)+'</b></div>'
+   +'<div><span>Data</span><b>'+brData(r.data)+'</b></div>'
+   +'<div><span>Horário</span><b>'+esc(r.inicio)+(r.fim?' às '+esc(r.fim):'')+'</b></div>'
+   +'<div><span>Responsável</span><b>'+esc(r.responsavel||'—')+'</b></div>'
+   +'<div class="wide"><span>Participantes</span><b>'+esc((r.participantes||[]).join(', ')||'—')+'</b></div>'
+   +'</div>';
+
+  var campos=[['assuntos','Assuntos discutidos','o que foi tratado na reunião'],
+              ['consideracoes','Considerações e análises','análises, dificuldades e avaliações'],
+              ['decisoes','Decisões tomadas','o que ficou definido']];
+  campos.forEach(function(c){
+    h+='<div class="atac"><label class="cl">'+c[1]+'</label>'
+     +'<textarea id="ata_'+c[0]+'" class="atata" placeholder="'+c[2]+'"'
+     +(fim?' readonly style="background:#f7faf8"':'')+'>'+esc(a[c[0]]||'')+'</textarea></div>';
+  });
+
+  if(fim){
+    h+='<div class="atafim">Ata finalizada em '+esc(a.finalizada_quando||'—')
+     +' por <b>'+esc(a.finalizada_por||'—')+'</b>.</div>';
+  } else if(a.salvo_quando){
+    h+='<div class="atafim rasc">Rascunho salvo em '+esc(a.salvo_quando)
+     +' por '+esc(a.salvo_por||'—')+'.</div>';
+  }
+
+  h+='<div class="atabt">'
+   +'<button class="btn pri" data-ruata="rascunho" data-id="'+esc(r.id)+'">Salvar rascunho</button>'
+   +(fim?'':'<button class="btn" data-ruata="finalizar" data-id="'+esc(r.id)+'">Finalizar ata</button>')
+   +'<button class="btn" data-ruimprimir="'+esc(r.id)+'">Visualizar / imprimir</button>'
+   +(fim&&podeCadastrar()?'<button class="btn" data-ruata="reabrir" data-id="'+esc(r.id)+'">Corrigir ata</button>':'')
+   +'</div>';
+  if(fim&&podeCadastrar())
+    h+='<div class="hint2">Correção depois de finalizada fica registrada no histórico da ata.</div>';
+  return h;
+}
+
+function salvarAta(id,modo){
+  var corpo={};
+  ['assuntos','consideracoes','decisoes'].forEach(function(k){
+    var e=document.getElementById('ata_'+k);
+    if(e)corpo[k]=e.value;
+  });
+  if(modo==='finalizar')corpo.finalizar=1;
+  if(modo==='reabrir')corpo.reabrir=1;
+  fetch('/api/reunioes/'+encodeURIComponent(id)+'/ata',{method:'POST',
+    headers:{'Content-Type':'application/json'},credentials:'same-origin',
+    body:JSON.stringify(corpo)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não gravou');return}
+    aviso(modo==='finalizar'?'Ata finalizada':modo==='reabrir'?'Ata reaberta para correção':'Rascunho salvo');
+    reunCarregar(function(){abrirReuniao(id);render()});
+  }).catch(function(){aviso('não gravou a ata')});
+}
+
+/* documento da ata para imprimir / PDF */
+function imprimirAta(id){
+  var r=reuPorId(id);
+  if(!r){aviso('reunião não encontrada');return}
+  var a=r.ata||{};
+  var ac=acoesDaReu(id);
+  var e=empDe(r.empresa);
+  var hoje=new Date();
+  var doc='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+   +'<title>Ata · '+esc(nomeEmp(r.empresa))+' · '+brData(r.data)+'</title>'
+   +'<style>'
+   +'@page{size:A4;margin:18mm 16mm}'
+   +'*{box-sizing:border-box}'
+   +'body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;'
+   +'color:#1d2b24;margin:0;font-size:11pt;line-height:1.55}'
+   +'.top{display:flex;align-items:flex-start;gap:12px;border-bottom:2.5px solid #377d47;padding-bottom:10px;margin-bottom:16px}'
+   +'.selo{width:34px;height:34px;border-radius:8px;background:#377d47;color:#fff;display:grid;'
+   +'place-items:center;font-weight:900;font-size:15px;flex:none}'
+   +'.top h1{margin:0;font-size:15pt;letter-spacing:-.01em}'
+   +'.top .sub{font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;color:#6b7f74;margin-top:2px}'
+   +'h2{font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:#377d47;'
+   +'margin:18px 0 6px;border-bottom:1px solid #dfe8e3;padding-bottom:4px}'
+   +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px;font-size:10pt}'
+   +'.grid div{display:flex;gap:8px}'
+   +'.grid span{color:#6b7f74;min-width:86px;font-size:8.5pt;text-transform:uppercase;'
+   +'letter-spacing:.05em;padding-top:2px}'
+   +'.grid b{font-weight:600}'
+   +'.blk{white-space:pre-wrap;font-size:10.5pt;min-height:34px}'
+   +'table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:4px}'
+   +'th{text-align:left;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;color:#6b7f74;'
+   +'border-bottom:1px solid #cfdad4;padding:6px 6px}'
+   +'td{border-bottom:1px solid #edf2ef;padding:6px;vertical-align:top}'
+   +'.st{font-size:8pt;font-weight:700;padding:1px 5px;border-radius:3px}'
+   +'.st.i{background:#e8f1fb;color:#1f6fd0}.st.e{background:#fdf3e2;color:#b8790a}'
+   +'.st.c{background:#e8f5ec;color:#1f9254}'
+   +'.pe{display:flex;gap:26px;margin-top:34px;font-size:9pt}'
+   +'.pe div{flex:1;border-top:1px solid #9aaba3;padding-top:5px;color:#6b7f74}'
+   +'.rod{margin-top:22px;font-size:8pt;color:#8a9a92;border-top:1px solid #e6ece8;padding-top:7px}'
+   +'@media print{.noprint{display:none}}'
+   +'</style></head><body>'
+   +'<div class="top"><div class="selo">S</div><div>'
+   +'<h1>Ata de reunião</h1>'
+   +'<div class="sub">SCC Estratégia · '+esc(e.nome)+'</div></div></div>'
+   +'<h2>Identificação</h2><div class="grid">'
+   +'<div><span>Empresa</span><b>'+esc(e.nome)+'</b></div>'
+   +'<div><span>Área</span><b>'+esc(r.area)+'</b></div>'
+   +'<div><span>Data</span><b>'+brData(r.data)+'</b></div>'
+   +'<div><span>Horário</span><b>'+esc(r.inicio)+(r.fim?' às '+esc(r.fim):'')+'</b></div>'
+   +'<div><span>Responsável</span><b>'+esc(r.responsavel||'—')+'</b></div>'
+   +'<div><span>Situação</span><b>'+(a.status==='finalizada'?'finalizada':'rascunho')+'</b></div>'
+   +'<div style="grid-column:1/-1"><span>Participantes</span><b>'
+   +esc((r.participantes||[]).join(', ')||'—')+'</b></div>'
+   +'</div>';
+  [['assuntos','Assuntos discutidos'],['consideracoes','Considerações e análises'],
+   ['decisoes','Decisões tomadas']].forEach(function(c){
+    if(a[c[0]])doc+='<h2>'+c[1]+'</h2><div class="blk">'+esc(a[c[0]])+'</div>';
+  });
+  if(ac.length){
+    doc+='<h2>Ações e encaminhamentos</h2><table><thead><tr>'
+     +'<th style="width:46%">Ação</th><th>Responsável</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>';
+    ac.forEach(function(x){
+      var s=stAc(x.status);
+      var cls=x.status==='concluida'?'c':x.status==='em_andamento'?'e':'i';
+      doc+='<tr><td>'+esc(x.descricao)+'</td><td>'+esc(x.responsavel)+'</td>'
+       +'<td>'+brData(x.prazo)+(atrasada(x)?' <b style="color:#c62828">atrasada</b>':'')+'</td>'
+       +'<td><span class="st '+cls+'">'+s.t+'</span></td></tr>';
+    });
+    doc+='</tbody></table>';
+  }
+  doc+='<div class="pe"><div>Responsável pela reunião</div><div>Direção</div></div>'
+   +'<div class="rod">Documento gerado pelo SCC Estratégia em '
+   +hoje.toLocaleDateString('pt-BR')+' às '
+   +hoje.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
+   +'. '+(a.status==='finalizada'
+     ?'Ata finalizada em '+esc(a.finalizada_quando||'')+' por '+esc(a.finalizada_por||'')
+     :'Ata em rascunho.')+'</div>'
+   +'<div class="noprint" style="margin-top:18px;text-align:center">'
+   +'<button onclick="window.print()" style="padding:9px 20px;border-radius:7px;border:0;'
+   +'background:#377d47;color:#fff;font-size:13px;font-weight:700;cursor:pointer">'
+   +'Imprimir / salvar em PDF</button>'
+   +'<div style="font-size:10px;color:#8a9a92;margin-top:7px">'
+   +'Na janela de impressão, escolha "Salvar como PDF" para exportar.</div></div>'
+   +'</body></html>';
+  var w=window.open('','_blank');
+  if(!w){aviso('O navegador bloqueou a janela: permita pop-ups para imprimir');return}
+  w.document.write(doc);w.document.close();
+}
+
+/* ---------- aba 2: ações ---------- */
+function abaAcoes(r){
+  var ac=acoesDaReu(r.id);
+  var pend=ac.filter(function(a){return a.status!=='concluida'});
+  var atr=ac.filter(atrasada);
+  var h='<div class="ac-top">'
+   +'<div class="ac-k"><b>'+ac.length+'</b><span>ações</span></div>'
+   +'<div class="ac-k"><b style="color:#b8790a">'+pend.length+'</b><span>pendentes</span></div>'
+   +'<div class="ac-k"><b style="color:#c62828">'+atr.length+'</b><span>atrasadas</span></div>'
+   +'<div class="spacer"></div>'
+   +'<button class="btn pri" data-runovaacao="'+esc(r.id)+'">+ Nova ação</button></div>';
+
+  if(!ac.length){
+    h+='<div class="empty" style="margin:6px 0 0">Nenhuma ação registrada nesta reunião.</div>';
+  } else {
+    h+='<div class="card" style="overflow:auto"><table class="tbl actbl"><thead><tr>'
+     +'<th style="width:26px"></th><th>Ação</th><th>Responsável</th><th>Prazo</th>'
+     +'<th>Status</th><th class="hideM">Vinculada a</th><th></th></tr></thead><tbody>';
+    ac.forEach(function(a){
+      var s=stAc(a.status),at=atrasada(a);
+      var vinc=[];
+      if(a.plano_id)vinc.push('<span class="vinc p" title="Plano de ação">plano</span>');
+      if(a.indicador_id)vinc.push('<span class="vinc i" title="Indicador">indicador</span>');
+      if(a.objetivo)vinc.push('<span class="vinc o" title="Objetivo">objetivo</span>');
+      var enc=(a.acompanhamentos||[]).length;
+      h+='<tr>'
+       +'<td>'+(a.status!=='concluida'
+          ?'<input type="checkbox" class="selac" data-selac="'+esc(a.id)+'"'
+            +(REU_SEL.indexOf(a.id)>=0?' checked':'')+'>':'')
+       +'</td>'
+       +'<td style="max-width:300px"><div class="ac-d">'+esc(a.descricao)+'</div>'
+       +(at?'<span class="atr">atrasada</span>':'')
+       +(enc?'<span class="enc" title="Acompanhada em '+enc+' reunião(ões)">acompanhada em '+enc+'</span>':'')
+       +'</td>'
+       +'<td style="font-size:11.5px">'+esc(a.responsavel)+'</td>'
+       +'<td style="font-size:11.5px;white-space:nowrap">'+brData(a.prazo)+'</td>'
+       +'<td><select class="selst" data-acstatus="'+esc(a.id)+'" '
+       +'style="color:'+s.cor+';background:'+s.bg+';border-color:'+s.cor+'33">'
+       +Object.keys(ST_AC).map(function(k){var o=ST_AC[k];
+          return '<option value="'+k+'"'+(k===a.status?' selected':'')+'>'+o.t+'</option>'}).join('')
+       +'</select></td>'
+       +'<td class="hideM">'+(vinc.join(' ')||'<span style="color:var(--muted2)">—</span>')+'</td>'
+       +'<td style="text-align:right;white-space:nowrap">'
+       +'<button class="btn" style="padding:2px 7px;font-size:10.5px" data-ruedacao="'+esc(a.id)+'">Editar</button>'
+       +'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+
+    h+='<div class="encbox">'
+     +'<div><b>Encaminhar para próxima reunião</b>'
+     +'<span>Selecione as ações que devem ser acompanhadas na próxima reunião desta área.</span></div>'
+     +'<button class="btn" data-ruencaminhar="'+esc(r.id)+'"'
+     +(REU_SEL.length?'':' disabled')+'>Encaminhar '+(REU_SEL.length?'('+REU_SEL.length+')':'')+'</button>'
+     +'</div>';
+  }
+  return h;
+}
+
+/* ---------- cadastro de ação ---------- */
+function formAcao(reuniaoId,acaoId){
+  var r=reuPorId(reuniaoId);
+  var a=acaoId?acoesReu().filter(function(x){return x.id===acaoId})[0]:null;
+  var pessoas={};
+  ((CAD&&CAD.pessoas)||[]).forEach(function(p){if(p.nome)pessoas[p.nome]=1});
+  Object.keys(ST_AC).forEach(function(){});
+  acoesReu().forEach(function(x){if(x.responsavel)pessoas[x.responsavel]=1});
+  reus().forEach(function(x){if(x.responsavel)pessoas[x.responsavel]=1});
+  var lista=Object.keys(pessoas).sort();
+  var inds=DB.inds.filter(function(i){return r&&mesmaEmpresa(i.div,r.empresa)})
+    .sort(function(a,b){return String(a.n).localeCompare(String(b.n))});
+  var planos=DB.projs.filter(function(p){
+    return p.tipo==='projeto'&&(!r||mesmaEmpresa(p.div,r.empresa))});
+
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow">'+(a?'Editar ação':'Nova ação')+'</div>'
+   +'<h2>'+(a?'Editar ação':'Ação e encaminhamento')+'</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'
+   +esc(nomeEmp(r.empresa))+' · '+esc(r.area)+' · '+brData(r.data)+'</div></div>';
+  h+='<div class="sb">';
+  h+=bloco('Ação');
+  h+='<div style="margin-bottom:10px"><label class="cl">Descrição da ação</label>'
+   +'<textarea id="aa_desc" placeholder="o que deve ser feito" '
+   +'style="width:100%;min-height:64px;border:1px solid var(--line);background:#fff;border-radius:7px;'
+   +'padding:8px 10px;font-family:var(--f);font-size:12.5px;outline:0;line-height:1.5">'
+   +esc(a?a.descricao:'')+'</textarea></div>';
+  h+=selRot('aa_resp','Responsável',lista.map(function(n){return {id:n,nome:n}}),a?a.responsavel:'');
+  h+='<div class="pr2">'
+   +'<div><label class="cl">Prazo de conclusão</label><div class="fbc" style="height:36px">'
+   +'<input id="aa_prazo" data-maskdata="1" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" value="'
+   +brData(a?a.prazo:'')+'"></div></div>'
+   +'<div><label class="cl">Status</label><div class="fw"><select class="fb-sel" id="aa_status" style="height:36px">'
+   +Object.keys(ST_AC).map(function(k){var o=ST_AC[k];
+      return '<option value="'+k+'"'+(a&&a.status===k?' selected':'')+'>'+o.t+'</option>'}).join('')
+   +'</select></div></div></div>';
+  h+='<div style="margin-bottom:10px"><label class="cl">Observações</label>'
+   +'<textarea id="aa_obs" placeholder="detalhe, combinado ou dependência" '
+   +'style="width:100%;min-height:52px;border:1px solid var(--line);background:#fff;border-radius:7px;'
+   +'padding:8px 10px;font-family:var(--f);font-size:12.5px;outline:0;line-height:1.5">'
+   +esc(a?(a.observacoes||''):'')+'</textarea></div>';
+
+  h+=bloco('Vínculo com o planejamento (opcional)');
+  h+=selRot('aa_plano','Plano de ação',
+    [{id:'',nome:'— nenhum —'}].concat(planos.map(function(p){
+      return {id:p.id,nome:(p.n||'').slice(0,70)}})),a?a.plano_id:'');
+  h+=selRot('aa_ind','Indicador',
+    [{id:'',nome:'— nenhum —'}].concat(inds.map(function(i){
+      return {id:i.idCad||i.cod,nome:String(i.n).slice(0,70)}})),a?a.indicador_id:'');
+  h+='<div class="hint2">Usa os registros que já existem: não cria indicador nem plano novo.</div>';
+
+  h+='<button class="btn pri" data-rasalvar="'+esc(reuniaoId)+'" data-acao="'+(a?esc(a.id):'')+'" '
+   +'style="width:100%;justify-content:center;margin-top:12px">'
+   +(a?'Salvar alterações':'Cadastrar ação')+'</button>';
+  if(a){
+    h+='<div class="histac">';
+    (a.historico||[]).slice().reverse().forEach(function(x){
+      var o=x.campo==='status'?stAc(x.para).t:x.para;
+      h+='<div class="histl"><span>'+esc(x.quando)+' · '+esc(x.por||'')+'</span>'
+       +'<b>'+esc(x.campo==='criada'?'ação criada':x.campo)+'</b>'
+       +(x.campo==='criada'?'':(' '+(x.de?esc(x.de)+' → ':'')+esc(o)))+'</div>';
+    });
+    h+='</div>';
+  }
+  h+='</div>';
+  abre(h);
+}
+function salvarAcao(reuniaoId,acaoId){
+  var desc=val('aa_desc').trim();
+  if(desc.length<3){aviso('Descreva a ação');return}
+  var resp=val('aa_resp');
+  if(!resp){aviso('Informe o responsável');return}
+  var prazo=val('aa_prazo');
+  if(prazo.length<10){aviso('Informe o prazo (dd/mm/aaaa)');return}
+  var corpo={descricao:desc,responsavel:resp,prazo:prazo,
+    observacoes:val('aa_obs'),plano_id:val('aa_plano'),indicador_id:val('aa_ind')};
+  var url=acaoId?'/api/acoes/'+encodeURIComponent(acaoId)
+    :'/api/reunioes/'+encodeURIComponent(reuniaoId)+'/acoes';
+  fetch(url,{method:acaoId?'PUT':'POST',headers:{'Content-Type':'application/json'},
+    credentials:'same-origin',body:JSON.stringify(corpo)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não gravou');return}
+    var st=val('aa_status');
+    var continua=function(){
+      if(acaoId&&st&&st!==(acoesReu().filter(function(y){return y.id===acaoId})[0]||{}).status){
+        return fetch('/api/acoes/'+encodeURIComponent(acaoId)+'/status',{method:'POST',
+          headers:{'Content-Type':'application/json'},credentials:'same-origin',
+          body:JSON.stringify({status:st})}).then(function(r){return r.json()});
+      }
+      return Promise.resolve();
+    };
+    continua().then(function(){
+      aviso(acaoId?'Ação atualizada':'Ação cadastrada');
+      reunCarregar(function(){abrirReuniao(reuniaoId);render()});
+    });
+  }).catch(function(){aviso('não gravou a ação')});
+}
+
+/* ---------- status / encaminhar ---------- */
+function mudarStatusAcao(id,st){
+  fetch('/api/acoes/'+encodeURIComponent(id)+'/status',{method:'POST',
+    headers:{'Content-Type':'application/json'},credentials:'same-origin',
+    body:JSON.stringify({status:st})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não gravou');return}
+    aviso('Status: '+stAc(st).t);
+    reunCarregar(function(){if(REU_ABERTA)abrirReuniao(REU_ABERTA);render()});
+  }).catch(function(){aviso('não gravou o status')});
+}
+function encaminharSelecionadas(){
+  if(!REU_SEL.length){aviso('Marque ao menos uma ação');return}
+  var ids=REU_SEL.slice();
+  var sem=0,ok=0,erro='';
+  var fila=ids.reduce(function(p,id){
+    return p.then(function(){
+      return fetch('/api/acoes/'+encodeURIComponent(id)+'/encaminhar',{method:'POST',
+        credentials:'same-origin'})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(x){
+        if(x.s===409){sem++;erro=x.j.erro}
+        else if(x.s===200){ok++}
+        else erro=x.j.erro||erro;
+      }).catch(function(){});
+    });
+  },Promise.resolve());
+  fila.then(function(){
+    if(sem&&!ok){
+      abre('<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Encaminhamento</div>'
+       +'<h2>Não existe próxima reunião</h2></div><div class="sb">'
+       +'<div class="empty" style="text-align:left;margin:0 0 12px">'+esc(erro)+'</div>'
+       +'<button class="btn pri" data-runova="1" style="width:100%;justify-content:center">'
+       +'Agendar a próxima reunião</button>'
+       +'<div class="hint2">As ações continuam registradas nesta reunião — nada se perde.</div>'
+       +'</div>');
+      return;
+    }
+    aviso(ok+' ação'+(ok>1?'ões':'')+' encaminhada'+(ok>1?'s':'')
+      +(sem?' · '+sem+' sem próxima reunião':''));
+    REU_SEL=[];
+    reunCarregar(function(){if(REU_ABERTA)abrirReuniao(REU_ABERTA);render()});
+  });
+}
+
+
 function viewAcessos(){
   var h='<div class="card pad" style="margin-bottom:12px"><p style="margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)">'
    +'Toque no usuário para definir <b>quais empresas</b> ele enxerga e <b>quais telas</b> pode abrir. No servidor a regra é conferida na resposta: sem a empresa, o número não sai.</p></div>';
@@ -5679,7 +6535,7 @@ function render(){
       +'<button class="btn pri" data-cadnovo="ind">+ Cadastrar indicador</button>';
     h=viewInd()}
   else if(V==='proj'){titulo='Planos de Ação';sub='o que a empresa executa em 2027';h=viewProj();}
-  else if(V==='reuniao'){titulo='Reunião mensal';sub='pauta automática';h=viewReuniao()}
+  else if(V==='reuniao'){titulo='Reunião mensal';sub='agenda, atas e encaminhamentos';h=viewReuniao()}
   else if(V==='cad'){titulo='Cadastros';sub='tudo que o sistema usa';h=viewCad();
     if(!CAD)apiCarregar(function(){if(V==='cad')render()})}
   else if(V==='cfg'){titulo='Configurações';sub='o que o sistema usa';h=viewCfg()}
@@ -6033,6 +6889,48 @@ document.addEventListener('click',function(e){
     status:'',busca:'',agrupar:'empresa'};render();return}
   var pf=t.closest('[data-pf]');if(pf){FIL.pilar=pf.dataset.pf;render();return}
   var vs=t.closest('[data-vista]');if(vs){VISTA=vs.dataset.vista;render();return}
+  /* ================= REUNIÃO MENSAL ================= */
+  var rt=t.closest('[data-rutab]');
+  if(rt){REU_TAB=rt.dataset.rutab;render();return}
+  var rv=t.closest('[data-rvista]');
+  if(rv){REU_VISTA=rv.dataset.rvista;render();return}
+  var rn=t.closest('[data-rnav]');
+  if(rn){
+    var d=new Date(REU_REF.getFullYear(),REU_REF.getMonth(),REU_REF.getDate());
+    if(REU_VISTA==='semana')d.setDate(d.getDate()+(+rn.dataset.rnav)*7);
+    else d.setMonth(d.getMonth()+(+rn.dataset.rnav));
+    REU_REF=d;render();return}
+  if(t.closest('[data-rhoje]')){REU_REF=new Date();render();return}
+  /* a reunião está DENTRO da célula do dia: testar o evento primeiro,
+     senão clicar na reunião abria o formulário de agendamento */
+  var rreu=t.closest('[data-rureu]');
+  if(rreu){abrirReuniao(rreu.dataset.rureu);return}
+  var rdia=t.closest('[data-rdia]');
+  if(rdia){formReuniao(null,rdia.dataset.rdia);return}
+  var rmes=t.closest('[data-rumeses]');
+  if(rmes){abrirMesesInd();return}
+  var rnova=t.closest('[data-runova]');
+  if(rnova){formReuniao(null,null);return}
+  var red=t.closest('[data-rueditar]');
+  if(red){formReuniao(red.dataset.rueditar,null);return}
+  var rsal=t.closest('[data-rusalvar]');
+  if(rsal){salvarReuniao(rsal.dataset.rusalvar);return}
+  var rcancel=t.closest('[data-rucancelar]');
+  if(rcancel){cancelarReuniao(rcancel.dataset.rucancelar,rcancel.dataset.serie==='1');return}
+  var raba=t.closest('[data-ruaba]');
+  if(raba){REU_ABA=raba.dataset.ruaba;REU_SEL=[];abrirReuniao(REU_ABERTA);return}
+  var rata=t.closest('[data-ruata]');
+  if(rata){salvarAta(rata.dataset.id,rata.dataset.ruata);return}
+  var rimp=t.closest('[data-ruimprimir]');
+  if(rimp){imprimirAta(rimp.dataset.ruimprimir);return}
+  var rna=t.closest('[data-runovaacao]');
+  if(rna){formAcao(rna.dataset.runovaacao,null);return}
+  var rea=t.closest('[data-ruedacao]');
+  if(rea){formAcao(REU_ABERTA,rea.dataset.ruedacao);return}
+  var rsac=t.closest('[data-rasalvar]');
+  if(rsac){salvarAcao(rsac.dataset.rasalvar,rsac.dataset.acao);return}
+  var renc=t.closest('[data-ruencaminhar]');
+  if(renc){encaminharSelecionadas();return}
   /* ---- planos de ação: cadastro, status, comentário, anexo ---- */
   var ns=t.closest('[data-novasub]');
   if(ns){formPlano(null,ns.dataset.novasub);return}
@@ -6171,6 +7069,23 @@ document.addEventListener('change',function(e){
     e.target.closest('.fin-tg').classList.toggle('on',e.target.checked);return}
   if(e.target.id==='pl_desp'){$('#pl_vdesp').disabled=!e.target.checked;
     e.target.closest('.fin-tg').classList.toggle('on',e.target.checked);return}
+  /* ---- reunião: empresa muda a lista de áreas ---- */
+  if(e.target.id==='ru_emp'){pintarAreas(e.target.value,'');return}
+  var rac=e.target.closest&&e.target.closest('[data-acstatus]');
+  if(rac){mudarStatusAcao(rac.dataset.acstatus,e.target.value);return}
+  var rsel=e.target.closest&&e.target.closest('[data-selac]');
+  if(rsel){
+    var id=rsel.dataset.selac;
+    var i=REU_SEL.indexOf(id);
+    if(rsel.checked){if(i<0)REU_SEL.push(id)}else if(i>=0)REU_SEL.splice(i,1);
+    var bt=document.querySelector('[data-ruencaminhar]');
+    if(bt){bt.disabled=!REU_SEL.length;
+      bt.textContent='Encaminhar'+(REU_SEL.length?' ('+REU_SEL.length+')':'')}
+    return}
+  if(e.target.closest&&e.target.closest('[data-rfemp]')){
+    REU_FILTRO.empresa=e.target.value;REU_FILTRO.area='';render();return}
+  if(e.target.closest&&e.target.closest('[data-rfarea]')){
+    REU_FILTRO.area=e.target.value;render();return}
   /* ---- plano: trocar a unidade refaz a lista de indicadores dela ---- */
   if(e.target.id==='pl_unidade'){pintarSelIndicador('');return}
   /* ---- anexo do plano ---- */
@@ -6201,6 +7116,15 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('input',function(e){
   if(e.target.dataset&&e.target.dataset.maskdata){mascaraData(e.target);return}
+  /* filtros do histórico: responsável e participante */
+  if(e.target.dataset&&e.target.dataset.rfresp!==undefined){
+    REU_FILTRO.resp=e.target.value;var pos=e.target.selectionStart;
+    render();var el=document.querySelector('[data-rfresp]');
+    if(el){el.focus();el.setSelectionRange(pos,pos)}return}
+  if(e.target.dataset&&e.target.dataset.rfpart!==undefined){
+    REU_FILTRO.part=e.target.value;var pos2=e.target.selectionStart;
+    render();var el2=document.querySelector('[data-rfpart]');
+    if(el2){el2.focus();el2.setSelectionRange(pos2,pos2)}return}
   if(e.target.closest&&e.target.closest('#blMeta')){DM_DIRTY=true;atualizarSomaMeta();return}
   if(e.target.id==='pbusca'){PROJ_BUSCA=e.target.value;var pp=e.target.selectionStart;render();
     var bp=$('#pbusca');if(bp){bp.focus();bp.setSelectionRange(pp,pp)}return}
