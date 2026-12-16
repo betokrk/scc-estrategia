@@ -439,12 +439,10 @@ h3{font-size:14px;font-weight:700;margin:0}
 #side.cheia .sb .drow{font-size:13px}
 #side.cheia .sb .mmt{font-size:12px}
 @media(min-width:1200px){
-  /* formulários de plano/ação: duas colunas de campos em vez de uma faixa */
-  #side.cheia .sb.col2{grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
-  #side.cheia .sb.col2>*{grid-column:auto}
-  #side.cheia .sb.col2>.bl,#side.cheia .sb.col2>.pr2,
-  #side.cheia .sb.col2>.atabt,#side.cheia .sb.col2>.hint2,
-  #side.cheia .sb.col2>.histac,#side.cheia .sb.col2>.cancelbox{grid-column:1/-1}
+  /* formulário de plano/ação: em tela inteira vira uma coluna de leitura
+     confortável em vez de um campo de 1.500px. As TABELAS continuam largas. */
+  #side.cheia .sb.col2{display:block;max-width:1000px;padding-left:0;padding-right:0}
+  #side.cheia .sb.col2>*{max-width:1000px}
 }
 .x:hover{background:var(--surface2);color:var(--ink)}
 .sb{padding:16px 18px 40px;overflow-y:auto;flex:1}
