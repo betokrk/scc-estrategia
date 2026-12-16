@@ -992,6 +992,15 @@ h3{font-size:14px;font-weight:700;margin:0}
 .fca-b.ok{background:#e8eef7;color:#1f6fd0}
 .fca-b.no{background:#f4f6f4;color:#c0cbc4}
 
+
+/* chips da vista (Lista / Mês a mês) na tela de Indicadores */
+.vw{display:flex;gap:6px;align-items:center;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:#fff;font-family:var(--f);font-size:11.5px;
+  font-weight:650;color:var(--muted);padding:5px 12px;border-radius:7px;cursor:pointer;transition:.12s}
+.chip:hover{color:var(--ink);border-color:#cfdbd4}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip .cnt{opacity:.75;font-weight:600;margin-left:3px}
+
 /* ================= MATRIZ MÊS A MÊS ================= */
 .mtx{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
 .mtx thead th{
@@ -1395,22 +1404,6 @@ body.cheia .cheia-sair{display:inline-flex}
 .mof-rod{margin-top:7px;min-height:15px}
 .mof-meta{font-size:9.5px;color:var(--muted2);line-height:1.4;word-break:break-word}
 .mof-acts{display:flex;gap:6px;margin-top:9px}
-/* Imagem de Fundo do Login: a prévia mostra SÓ o arquivo escolhido — aqui
-   não se desenha tela de login nenhuma; a tela real abre em "Ver o login". */
-.lgp-lado{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
-.lgp-prev{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
- background:#070C0D;aspect-ratio:16/9;display:grid;place-items:center}
-.lgp-prev img{width:100%;height:100%;object-fit:cover;display:block}
-.lgp-prev.pend{border-color:#37D67A;border-style:dashed}
-.lgp-vazio{color:var(--muted);font-size:11.5px;text-align:center;padding:26px 12px}
-.lgp-dir{min-width:0}
-.lgp-dir .mof-acts{flex-wrap:wrap;margin-top:0;align-items:flex-start}
-.lgp-dir .mof-acts .btn{width:auto;flex:0 0 auto;white-space:nowrap}
-.lgp-dir .btn[disabled]{opacity:.45;cursor:not-allowed}
-.lgp-selo{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
- padding:2px 6px;border-radius:4px;margin-left:6px}
-.lgp-selo.pend{background:#fff6d6;color:#8a6100}
-@media(max-width:900px){.lgp-lado{grid-template-columns:1fr}.lgp-prev{max-width:420px}}
 .mof-up{margin:0;cursor:pointer;font-size:11px;justify-content:center;flex:1}
 .mof-del{font-size:11px;color:#c62828;border-color:#f0d6d6}
 .mof-del:hover{background:#fdf2f2}
@@ -2684,62 +2677,74 @@ function mapaFCA(){
   });
   return mp;
 }
-function matrizMeses(){
-  var a=inds(FIL.pilar||null);
-  if(FIL.busca)a=a.filter(function(i){return (i.n+' '+i.obj+' '+i.resp).toLowerCase().indexOf(FIL.busca.toLowerCase())>=0});
-  var ms=mesesDoPeriodo(), M=SES.mes;
+function matrizMeses(lista,meses){
+  /* A matriz mês a mês: uma coluna por mês, o farol de cada célula pela
+     REGRA ÚNICA de status (verde/azul/laranja/vermelho) e o cartão de
+     hover com orçado e realizado — sem precisar abrir o indicador.
+     O recorte vem da tela (lista já filtrada + meses do período). */
+  var a=lista||indsFiltrados();
+  var ms=meses||mesesDoFiltro();
+  var M=FIL.mes;
   var fcas=mapaFCA();
 
-  /* resumo do período */
-  var na=0,tt=0;
+  /* resumo do período: quantas medições estão na meta por faixa */
+  var na=0,tt=0,fa={};
+  ['acima','ok','atencao','off'].forEach(function(k){fa[k]=0});
   a.forEach(function(i){
-    ms.forEach(function(m){var p=calcPct(i,m);if(p==null)return;tt++;if(p>=100)na++});
+    ms.forEach(function(m){
+      var p=calcPct(i,m);if(p==null)return;
+      tt++;var st=statusPorPct(p);
+      if(fa[st]!=null)fa[st]++;
+      if(st==='ok'||st==='acima')na++;
+    });
   });
 
-  var h=filtroBarra({mes:true,tela:'proj'});
-
-  h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 330px)">';
+  var h='<div class="card" style="overflow:auto;max-height:calc(100dvh - 320px)">';
   h+='<table class="mtx"><thead><tr>';
-  h+='<th class="mx-n">Indicador</th><th class="mx-f" title="FCA registrado">FCA</th><th class="mx-e">Empresa</th>';
+  h+='<th class="mx-n">Indicador</th><th class="mx-f" title="FCA registrado">FCA</th>';
+  if(FIL.agrupar!=='pilar')h+='<th class="mx-e">Empresa</th>';
   ms.forEach(function(m){
     h+='<th class="mx-m'+(m===M?' sel':'')+'">'+MESES[m]+'</th>';
   });
   h+='<th class="mx-t" title="realizado do período ÷ meta do período">'
-   +(SES.periodo==='ano'?'Ano até '+MESES[SES.mes]:SES.periodo==='anoInt'?'Ano':'Período')+'</th></tr></thead><tbody>';
+   +(SES.periodo==='ano'?'Ano até '+MESES[FIL.mes]:SES.periodo==='anoInt'?'Ano':'Período')+'</th></tr></thead><tbody>';
 
   a.forEach(function(i){
     var e=empDe(i.div);
     var fc=fcas[i.cod];
     h+='<tr data-ind="'+i.cod+'">';
     h+='<td class="mx-n"><b>'+esc(i.n)+'</b><span>'+esc(i.obj||'')+'</span></td>';
-    /* selo: tem FCA (e se ainda está aberto) ou não tem */
     h+='<td class="mx-f">'+(fc
         ? '<span class="fca-b '+(fc.abertos?'ab':'ok')+'" title="'+fc.total+' FCA'+(fc.total>1?'s':'')+' · '+fc.abertos+' em aberto">'
           +fc.total+'</span>'
         : '<span class="fca-b no" title="sem FCA registrado">—</span>')+'</td>';
-    h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'
-     +esc(empNomeGrupo(i.div))+'</td>';
+    if(FIL.agrupar!=='pilar'){
+      h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'
+       +esc(empNomeGrupo(i.div))+'</td>';
+    }
     ms.forEach(function(m){
-      var p=calcPct(i,m),cor=corNivel(i,m);
+      var p=calcPct(i,m),st=statusPorPct(p),cor=corSt(st);
       var v = p==null ? '<span class="mx-x">—</span>'
         : '<span class="mx-v" style="color:'+cor+';background:'+cor+'14">'+p+'</span>';
       h+='<td class="mx-m'+(m===M?' sel':'')+'" data-tipind="'+esc(i.cod)+'" data-tipmes="'+m+'">'+v+'</td>';
     });
-    /* média do período = realizado somado / meta somada (não é média de %,
-       que estoura com indicador de valor negativo ou meta pequena) */
+    /* período = realizado somado ÷ meta somada (não é média de %) */
     var med=pctPeriodo(i,ms);
-    var medCor=med==null?'var(--muted2)':(med>=100?'#1f6fd0':med>=99?'#1f9254':'#c62828');
+    var medCor=med==null?'var(--muted2)':corSt(statusPorPct(med));
     h+='<td class="mx-t" style="color:'+medCor+'">'+(med==null?'—':med+'%')+'</td>';
     h+='</tr>';
   });
   h+='</tbody></table></div>';
 
-  h+='<div class="mx-leg">';
-  h+='<span><i style="background:#c62828"></i>abaixo de '+90+'%</span>';
-  h+='<span><i style="background:#1f9254"></i>'+90+'% a '+99+'%</span>';
-  h+='<span><i style="background:#1f6fd0"></i>100% ou mais</span>';
-  h+='<span style="margin-left:auto;color:var(--muted)">'+(tt?Math.round(na/tt*100):0)+'% das medições do período na meta · '+na+' de '+tt+'</span>';
-  h+='</div>';
+  /* legenda: as MESMAS faixas da regra, não outras */
+  h+='<div class="mx-leg">'
+   +'<span><i style="background:#c62828"></i>mais de 5% abaixo → cobra FCA</span>'
+   +'<span><i style="background:#b8790a"></i>até 5% abaixo</span>'
+   +'<span><i style="background:#1f9254"></i>dentro da meta</span>'
+   +'<span><i style="background:#1f6fd0"></i>acima de 5% da meta</span>'
+   +'<span style="margin-left:auto;color:var(--muted)">'
+   +(tt?Math.round(na/tt*100):0)+'% das medições do período na meta · '+na+' de '+tt+'</span>'
+   +'</div>';
   return h;
 }
 
@@ -2992,6 +2997,7 @@ var FIL={
   agrupar:'empresa'     /* empresa | pilar */
 };
 var IND_TAB='painel';
+var VISTA_IND='l';      /* l = lista agrupada · m = mês a mês (matriz) */
 var CHEIA=0;
 var IND_ABERTO={};      /* blocos abertos/fechados na lista agrupada */
 
@@ -3091,10 +3097,20 @@ function viewInd(){
   /* ---- 5) filtros: a mesma barra padrão de todas as telas ---- */
   h+=filtroBarra({empresa:true,mes:true,tela:'ind'});
 
-  /* ---- 6) cards por empresa ---- */
+  /* ---- 6) vista: Lista agrupada ou Mês a mês (matriz com farol) ---- */
+  h+='<div class="vw">'
+   +'<button class="chip '+(VISTA_IND!=='m'?'on':'')+'" data-vind="l">Lista</button>'
+   +'<button class="chip '+(VISTA_IND==='m'?'on':'')+'" data-vind="m">Mês a mês</button>'
+   +'<span style="margin-left:auto;font-size:11px;color:var(--muted)">'
+   +(VISTA_IND==='m'?'passe o mouse na célula para ver orçado e realizado':'')+'</span>'
+   +'</div>';
+
+  if(VISTA_IND==='m')return h+matrizMeses(a,ms);
+
+  /* ---- 7) cards por empresa ---- */
   h+=cardsEmpresa(a,ms);
 
-  /* ---- 7) lista agrupada ---- */
+  /* ---- 8) lista agrupada ---- */
   h+=listaAgrupada(a,ms);
 
   return h;
@@ -7078,131 +7094,15 @@ function render(){
 /* ================= CONFIGURAÇÕES ================= */
 var CFG_TAB='mandalas';
 var MOF=null, MOF_ERRO=null;
-/* Imagem de Fundo do Login: o que está aplicado e o arquivo escolhido ainda não salvo */
-var LG=null, LG_ERRO=null, LG_ARQ=null;
 
 function viewCfg(){
   var h='';
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">';
   h+='<button class="chip '+(CFG_TAB==='mandalas'?'on':'')+'" data-cfgtab="mandalas">Mandalas Estratégicas</button>';
-  h+='<button class="chip '+(CFG_TAB==='login'?'on':'')+'" data-cfgtab="login">Imagem de Fundo do Login</button>';
   h+='</div>';
-  if(CFG_TAB==='login'){ h+=cfgLogin(); return h; }
   if(!CFG_OK_ERRO()){ h+=cfgMandalas(); }
   return h;
 }
-/* ================= Imagem de Fundo do Login =================
-   Só o CAMPO de anexar: a tela de login não é criada nem redesenhada aqui.
-   O arquivo escolhido aparece na prévia, e é o botão SALVAR que o aplica
-   como fundo da tela de entrada que já existe. Só o administrador troca. */
-function cfgLogin(){
-  if(!LG){
-    if(LG_ERRO)return '<div class="card pad"><div class="empty">'+esc(LG_ERRO)+'</div></div>';
-    lgCarregar(function(){if(V==='cfg')render()});
-    return '<div class="card pad"><div class="empty">Carregando…</div></div>';
-  }
-  var podeEdit=!!LG.pode_editar;
-  var pend=LG_ARQ;                        /* arquivo escolhido, ainda não salvo */
-  var tem=!!LG.tem;
-  var urlPrev = pend ? pend.url : (tem ? LG.url : '');
-
-  var h='<div class="card pad">';
-  h+='<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px">'
-   +'<b style="font-size:13.5px">Imagem de Fundo do Login</b>'
-   +(pend?'<span class="lgp-selo pend">não salva</span>'
-     :tem?'<span class="mof-ok">aplicada</span>'
-     :'<span class="mof-falta">fundo padrão</span>')
-   +'</div>';
-  h+='<div style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">'
-   +'A imagem salva aqui passa a ser o fundo da tela de login que já existe, para todos os usuários. '
-   +'Sem imagem, o login fica no fundo padrão.<br>'
-   +'Formatos: '+esc(LG.formatos||'imagem')+' · até '+LG.limite_mb+' MB · prefira uma foto larga (paisagem).'
-   +'</div>';
-
-  h+='<div class="lgp-lado">';
-
-  /* prévia — apenas o arquivo, sem simular tela de login */
-  h+='<div class="lgp-prev'+(pend?' pend':'')+'">';
-  if(urlPrev){
-    h+='<img src="'+esc(urlPrev)+'" alt="Imagem de fundo do login">';
-  } else {
-    h+='<div class="lgp-vazio">Nenhuma imagem anexada<div style="font-size:10.5px;color:var(--muted2);margin-top:3px">'
-     +'escolha um arquivo do computador</div></div>';
-  }
-  h+='</div>';
-
-  h+='<div class="lgp-dir">';
-  h+='<div class="mof-meta" style="line-height:1.6">'
-   +(pend ? '<b>Escolhido:</b> '+esc(pend.nome)+' · '+fmtBytes(pend.bytes)
-      : tem ? '<b>Anexada:</b> '+esc(LG.nome||'')+' · '+fmtBytes(LG.bytes)
-        +(LG.quando?' · '+esc(LG.quando):'')+(LG.por?' · '+esc(LG.por):'')
-      : 'Nenhum arquivo anexado — o login usa o fundo padrão')
-   +'</div>';
-
-  if(podeEdit){
-    h+='<div class="mof-acts" style="margin-top:12px">'
-     +'<label class="btn">'+(tem||pend?'Substituir imagem':'Escolher imagem')
-     +'<input type="file" hidden accept=".png,.jpg,.jpeg,.webp,.gif" data-lgup></label>'
-     +'<button class="btn pri" data-lgsalvar'+(pend?'':' disabled')+'>Salvar</button>'
-     +(pend?'<button class="btn ghost" data-lgcancela>Cancelar</button>':'')
-     +(tem?'<button class="btn mof-del" data-lgdel>Remover imagem</button>':'')
-     +'<a class="btn ghost" href="/entrar" target="_blank" rel="noopener">Ver o login</a>'
-     +'</div>'
-     +'<div style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5">'
-     +(pend?'Clique em <b>Salvar</b> para aplicar a imagem ao login.'
-      :tem?'A imagem está aplicada. Para trocar, escolha outro arquivo e clique em Salvar.'
-      :'Escolha o arquivo e clique em Salvar.')
-     +'</div>';
-  }
-  h+='</div>';
-
-  h+='</div>';
-  return h+'</div>';
-}
-function lgCarregar(cb){
-  fetch('/api/login-personalizacao',{headers:{'Accept':'application/json'},credentials:'same-origin'})
-    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-    .then(function(x){
-      if(x.ok){LG=x.j;LG_ERRO=null}
-      else{LG=null;LG_ERRO=(x.j&&x.j.erro)||'falha ao ler a imagem do login'}
-      cb&&cb();
-    })
-    .catch(function(){LG=null;LG_ERRO='sem conexão com o servidor';cb&&cb()});
-}
-function lgEscolher(file){
-  if(!file)return;
-  if(LG_ARQ&&LG_ARQ.url)try{URL.revokeObjectURL(LG_ARQ.url)}catch(e){}
-  LG_ARQ={file:file,nome:file.name,bytes:file.size,url:URL.createObjectURL(file)};
-  render();
-}
-function lgCancelar(){
-  if(LG_ARQ&&LG_ARQ.url)try{URL.revokeObjectURL(LG_ARQ.url)}catch(e){}
-  LG_ARQ=null;render();
-}
-function lgSalvar(){
-  if(!LG_ARQ||!LG_ARQ.file)return;
-  var fd=new FormData();
-  fd.append('arquivo',LG_ARQ.file);
-  var bt=document.querySelector('[data-lgsalvar]');
-  if(bt){bt.disabled=true;bt.textContent='Salvando…'}
-  fetch('/api/login-personalizacao',{method:'POST',body:fd,credentials:'same-origin'})
-    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-    .then(function(x){
-      if(!x.ok){alert('Não foi possível salvar: '+((x.j&&x.j.erro)||'erro'));
-        if(bt){bt.disabled=false;bt.textContent='Salvar'}return}
-      lgCancelar();lgCarregar(function(){render()});
-    })
-    .catch(function(e){alert('Falha no envio: '+e);
-      if(bt){bt.disabled=false;bt.textContent='Salvar'}});
-}
-function lgApagar(){
-  if(!confirm('Remover a imagem de fundo do login?\nA tela de entrada volta ao fundo padrão para todos os usuários.'))return;
-  fetch('/api/login-personalizacao',{method:'DELETE',credentials:'same-origin'})
-    .then(function(r){return r.json()})
-    .then(function(){lgCancelar();lgCarregar(function(){render()})})
-    .catch(function(){lgCarregar(function(){render()})});
-}
-
 function CFG_OK_ERRO(){return false}
 
 function mofCarregar(cb){
@@ -7342,8 +7242,6 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   var up=e.target.closest?e.target.closest('[data-mofup]'):null;
   if(up&&e.target.files&&e.target.files[0]){mofEnviar(up.dataset.mofup,e.target.files[0])}
-  var lu=e.target.closest?e.target.closest('[data-lgup]'):null;
-  if(lu&&e.target.files&&e.target.files[0]){lgEscolher(e.target.files[0])}
 });
 
 /* imagem da mandala em tamanho grande */
@@ -7441,11 +7339,7 @@ document.addEventListener('click',function(e){
     render();return}
   var cf=t.closest('[data-cfgtab]');if(cf){CFG_TAB=cf.dataset.cfgtab;
     if(CFG_TAB==='mandalas'&&!MOF)mofCarregar(function(){if(V==='cfg')render()});
-    if(CFG_TAB==='login'&&!LG)lgCarregar(function(){if(V==='cfg')render()});
     render();return}
-  var lgdel=t.closest('[data-lgdel]');if(lgdel){lgApagar();return}
-  if(t.closest('[data-lgsalvar]')){lgSalvar();return}
-  if(t.closest('[data-lgcancela]')){lgCancelar();return}
   var md=t.closest('[data-mofdel]');if(md){
     var sl=(MOF&&MOF.slots||[]).filter(function(x){return x.slot===md.dataset.mofdel})[0];
     mofApagar(md.dataset.mofdel,sl?sl.nome:md.dataset.mofdel);return}
