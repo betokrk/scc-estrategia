@@ -1412,7 +1412,10 @@ body.cheia .cheia-sair{display:inline-flex}
 .lgp-mini span:last-child{height:10px;background:rgba(55,214,122,.72);border-color:transparent;margin-bottom:0}
 .lgp-vazio{color:var(--muted);font-size:11.5px;text-align:center;padding:26px 12px}
 .lgp-dir{min-width:0}
-.lgp-dir .mof-acts{flex-wrap:wrap;margin-top:0}
+.lgp-dir .mof-acts{flex-wrap:wrap;margin-top:0;align-items:flex-start}
+/* o rótulo do anexo é um <label> disfarçado de botão: sem isto ele estica
+   a largura toda da coluna e o texto some no meio de um botão enorme */
+.lgp-dir .mof-acts .btn{width:auto;flex:0 0 auto;white-space:nowrap}
 @media(max-width:900px){.lgp-lado{grid-template-columns:1fr}
  .lgp-prev{aspect-ratio:16/9;max-width:420px}}
 .mof-up{margin:0;cursor:pointer;font-size:11px;justify-content:center;flex:1}
