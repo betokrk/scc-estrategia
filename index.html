@@ -2421,13 +2421,15 @@ function filtroBarra(opts){
   if(opts.mes){
     h+='<div class="fbf c6"><span class="fb-l">Mês de referência · '+esc(rotuloRecorte())+'</span>'
      +'<div class="fb-pills">';
+    /* Todos os meses ficam clicáveis: com "ano" o anterior é acumulado, o
+       escolhido é a referência e os seguintes ainda não têm leitura — mas
+       nada fica travado, senão não havia como avançar o mês de referência. */
     var per=SES.periodo||'ano';
     MESES.forEach(function(mm,m){
-      var fut=(per==='ano'&&m>SES.mes)||(per==='mes'&&m!==SES.mes);
       var cls='fbp fbp-m';
       if(SES.mes===m)cls+=' on';
       else if(per==='ano'&&m<SES.mes)cls+=' acu';
-      h+='<button class="'+cls+'" data-mes="'+m+'"'+(fut&&SES.mes!==m?' disabled':'')+'>'+mm+'</button>';
+      h+='<button class="'+cls+'" data-mes="'+m+'">'+mm+'</button>';
     });
     h+='</div></div>';
   } else {
@@ -2677,6 +2679,15 @@ function mapaFCA(){
   });
   return mp;
 }
+function rotuloTotalMatriz(){
+  var p=FIL.periodo||'ano';
+  if(p==='mes')return 'Período';
+  if(p==='anoInt')return 'Ano';
+  if(p==='ano')return 'Ano até '+MESES[FIL.mes==null?0:FIL.mes];
+  if(p==='t1'||p==='t2'||p==='t3'||p==='t4')return p.replace('t','')+'º tri';
+  if(p==='s1'||p==='s2')return p.replace('s','')+'º sem';
+  return 'Período';
+}
 function matrizMeses(lista,meses){
   /* A matriz mês a mês: uma coluna por mês, o farol de cada célula pela
      REGRA ÚNICA de status (verde/azul/laranja/vermelho) e o cartão de
@@ -2684,7 +2695,7 @@ function matrizMeses(lista,meses){
      O recorte vem da tela (lista já filtrada + meses do período). */
   var a=lista||indsFiltrados();
   var ms=meses||mesesDoFiltro();
-  var M=FIL.mes;
+  var M=(FIL.mes==null?(new Date()).getMonth():FIL.mes);
   var fcas=mapaFCA();
 
   /* resumo do período: quantas medições estão na meta por faixa */
@@ -2707,7 +2718,7 @@ function matrizMeses(lista,meses){
     h+='<th class="mx-m'+(m===M?' sel':'')+'">'+MESES[m]+'</th>';
   });
   h+='<th class="mx-t" title="realizado do período ÷ meta do período">'
-   +(SES.periodo==='ano'?'Ano até '+MESES[FIL.mes]:SES.periodo==='anoInt'?'Ano':'Período')+'</th></tr></thead><tbody>';
+   +rotuloTotalMatriz()+'</th></tr></thead><tbody>';
 
   a.forEach(function(i){
     var e=empDe(i.div);
@@ -2997,6 +3008,18 @@ var FIL={
   agrupar:'empresa'     /* empresa | pilar */
 };
 var IND_TAB='painel';
+
+/* O ESTADO DA TELA DE INDICADORES É UM SÓ.
+   A barra de filtros do topo grava em SES (é o padrão de todas as telas);
+   a lista e a matriz leem FIL. Sem esta ponte, mudar "Período" ou "Mês de
+   referência" na barra não mudava nada na tela — foi o defeito que o dono
+   apontou em 16/12. Agora a barra passa por aqui e grava nos dois. */
+function espelharFiltroNaTela(){
+  /* período e mês de referência: a barra grava em SES e a tela lê FIL.
+     Empresa continua vindo de SES (indOk lê SES.empresa). */
+  FIL.periodo=SES.periodo||'ano';
+  FIL.mes=(SES.mes==null?(new Date()).getMonth():SES.mes);
+}
 var VISTA_IND='l';      /* l = lista agrupada · m = mês a mês (matriz) */
 var CHEIA=0;
 var IND_ABERTO={};      /* blocos abertos/fechados na lista agrupada */
@@ -3016,11 +3039,22 @@ function blocosEmpresa(){
 
 /* mês de referência efetivo e os meses que o período cobre */
 function mesesDoFiltro(){
-  var ms=[];
-  if(FIL.periodo==='mes')return [FIL.mes];
-  if(FIL.periodo==='anoInt'){for(var m=0;m<12;m++)ms.push(m);return ms}
-  /* ano até o mês: do começo do ano até o mês de referência */
-  for(var k=0;k<=FIL.mes;k++)ms.push(k);
+  /* os meses que o recorte da tela cobre. Trimestre e semestre NÃO eram
+     tratados: a matriz recebia 12 meses mesmo com "3º tri" escolhido. */
+  var M=(FIL.mes==null?(new Date()).getMonth():FIL.mes);
+  if(FIL.tri)return [ (FIL.tri-1)*3, (FIL.tri-1)*3+1, (FIL.tri-1)*3+2 ];
+  if(FIL.sem)return FIL.sem===1?[0,1,2,3,4,5]:[6,7,8,9,10,11];
+  var p=FIL.periodo||'ano';
+  if(p==='mes')return [M];
+  if(p==='anoInt'){var t=[];for(var m=0;m<12;m++)t.push(m);return t}
+  if(p==='t1')return [0,1,2];
+  if(p==='t2')return [3,4,5];
+  if(p==='t3')return [6,7,8];
+  if(p==='t4')return [9,10,11];
+  if(p==='s1')return [0,1,2,3,4,5];
+  if(p==='s2')return [6,7,8,9,10,11];
+  /* ano até o mês de referência */
+  var ms=[];for(var k=0;k<=M;k++)ms.push(k);
   return ms;
 }
 function rotuloPeriodo(){
@@ -7309,7 +7343,7 @@ document.addEventListener('click',function(e){
   var smt=t.closest('[data-salvarmt]');if(smt){salvarTextoMandala(smt.dataset.salvarmt);return}
   var eq=t.closest('[data-quadedit]');if(eq){editarQuadranteMandala(eq.dataset.quadedit);return}
   var sq=t.closest('[data-salvarq]');if(sq){salvarQuadrante(sq.dataset.salvarq);return}
-  var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
+  var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);espelharFiltroNaTela();sav();render();return}
   if(t.closest('#usrbox')){trocarUser();return}
 
   var tg=t.closest('[data-tg]');
@@ -7317,7 +7351,7 @@ document.addEventListener('click',function(e){
 
   var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
   var per=t.closest('[data-per]');if(per){SES.periodo=per.dataset.per;FIL.periodo=per.dataset.per;sav();render();return}
-  var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
+  var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);espelharFiltroNaTela();sav();render();return}
   var im=t.closest('[data-indmes]');
   if(im){IND_MES=parseInt(im.dataset.indmes,10);IND_MANTER=true;abrirInd(IND_COD);return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
@@ -7658,11 +7692,12 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('change',function(e){
   var tri=e.target.closest&&e.target.closest('[data-ftri]');
-  if(tri){FIL.tri=parseInt(tri.value,10)||0;if(FIL.tri){FIL.sem=0;FIL.periodo='ano'}render();return}
+  if(tri){FIL.tri=parseInt(tri.value,10)||0;
+    if(FIL.tri){FIL.sem=0;FIL.periodo='ano'}render();return}
   var sem=e.target.closest&&e.target.closest('[data-fsem]');
   if(sem){FIL.sem=parseInt(sem.value,10)||0;if(FIL.sem){FIL.tri=0;FIL.periodo='ano'}render();return}
   var pers=e.target.closest&&e.target.closest('[data-persel]');
-  if(pers){SES.periodo=pers.value;sav();render();return}
+  if(pers){SES.periodo=pers.value;espelharFiltroNaTela();sav();render();return}
   /* ---- status do plano pela lista (não abre o item) ---- */
   var stp=e.target.closest&&e.target.closest('[data-stplano]');
   if(stp){
