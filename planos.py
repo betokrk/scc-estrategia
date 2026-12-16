@@ -290,6 +290,31 @@ def ligar(app, ctx):
         aud(u, 'editar', 'plano:' + iid, antes, {k: upd.get(k) for k in CAMPOS})
         return jsonify(upd)
 
+
+    @app.route('/api/planos/<iid>/restaurar', methods=['POST'])
+    def planos_restaura(iid):
+        """Desfaz a marcação lógica (ativo=1). Serve para trazer de volta um
+        item apagado por engano, com o histórico intacto."""
+        u, err = exigir()
+        if err:
+            return err
+        if u.get('nivel') != 'admin':
+            return erro('só a administração restaura um plano', 403)
+        d = semear()
+        alvo = [i for i in d['itens'] if i.get('id') == iid]
+        if not alvo:
+            return erro('plano não encontrado', 404)
+        a = alvo[0]
+        a['ativo'] = 1
+        a.pop('apagado', None)
+        a.pop('apagado_por', None)
+        a['restaurado'] = agora()
+        a['restaurado_por'] = u.get('nome')
+        d['itens'] = [a if i.get('id') == iid else i for i in d['itens']]
+        gravar(d)
+        aud(u, 'restaurar', 'plano:' + iid, None, {'nome': a.get('nome')})
+        return jsonify(a)
+
     # ------------------------------------------------------- status só
     @app.route('/api/planos/<iid>/status', methods=['POST'])
     def planos_status(iid):
