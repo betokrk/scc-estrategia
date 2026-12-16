@@ -701,6 +701,23 @@ h3{font-size:14px;font-weight:700;margin:0}
 .anobox .anotag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.06em;
   text-transform:uppercase;color:var(--brand-d);background:var(--brand-l);
   padding:3px 8px;border-radius:20px}
+/* recorte do painel do indicador */
+.perbox{display:flex;align-items:center;gap:10px;margin-bottom:8px;
+  padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fafcfb}
+.perbox-l{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.perbox-l span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.perbox-l b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perbox .fw{position:relative;width:142px;flex:none}
+.perbox .fw select{width:100%;height:32px;appearance:none;border:1px solid var(--line);
+  background:#fff;border-radius:7px;padding:0 24px 0 9px;font-family:var(--f);font-size:11.5px;
+  color:var(--ink);outline:0}
+.perbox .fw .ano-car{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:11px;height:11px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.permes{display:flex;flex-wrap:wrap;gap:0;margin:0 0 12px}
+.permes .fbp{height:28px;font-size:10.5px;padding:0 7px;min-width:0}
+.permes .fbp.fbp-m{min-width:34px}
+tr.totrec td{background:#eef5f0!important;font-weight:750;border-top:2px solid #cfe0d5}
+
 
 /* ================= FOLHA DO PLANEJAMENTO ================= */
 .folha{
@@ -1467,6 +1484,50 @@ function rotuloRecorte(){
   if(per==='s1')return '1º semestre';
   if(per==='s2')return '2º semestre';
   return 'acumulado jan–'+MESES[SES.mes||0];
+}
+
+/* o painel do indicador tem o SEU recorte: abrir um indicador com o filtro
+   em "3º tri" mostra o trimestre, e mexer no painel não muda a tela de trás. */
+var IND_PER=null, IND_MES=null, IND_COD=null, IND_MANTER=false;
+
+function mesesDoPer(per,mes){
+  per=per||'ano';
+  if(per==='t1')return [0,1,2];
+  if(per==='t2')return [3,4,5];
+  if(per==='t3')return [6,7,8];
+  if(per==='t4')return [9,10,11];
+  if(per==='s1')return [0,1,2,3,4,5];
+  if(per==='s2')return [6,7,8,9,10,11];
+  if(per==='mes')return [mes==null?0:mes];
+  if(per==='anoInt')return [0,1,2,3,4,5,6,7,8,9,10,11];
+  var a=[];for(var m=0;m<=(mes==null?0:mes);m++)a.push(m);
+  return a;
+}
+function rotuloDoPer(per,mes){
+  per=per||'ano';
+  if(per==='ano')return (mes===0||mes==null)?'acumulado jan':'acumulado jan–'+MESES[mes];
+  if(per==='mes')return MESL[mes||0];
+  if(per==='anoInt')return 'ano inteiro';
+  if(per==='t1')return '1º trimestre (jan–mar)';
+  if(per==='t2')return '2º trimestre (abr–jun)';
+  if(per==='t3')return '3º trimestre (jul–set)';
+  if(per==='t4')return '4º trimestre (out–dez)';
+  if(per==='s1')return '1º semestre (jan–jun)';
+  if(per==='s2')return '2º semestre (jul–dez)';
+  return 'período';
+}
+/* o % do recorte: realizado somado ÷ meta somada, respeitando a direção */
+function pctDoRecorte(i,meses){
+  var temR=false,temM=false,sR=0,sM=0,uR=null,uM=null;
+  meses.forEach(function(m){
+    if(i.r[m]!=null){temR=true;sR+=i.r[m];uR=i.r[m]}
+    if(i.m[m]!=null){temM=true;sM+=i.m[m];uM=i.m[m]}
+  });
+  if(!temR||!temM)return {pct:null,r:temR?sR:null,m:temM?sM:null,meses:meses.length};
+  var r=(i.modo==='acum')?uR:sR, s=(i.modo==='acum')?uM:sM;
+  if(!s||!r)return {pct:null,r:r,m:s,meses:meses.length};
+  var v=i.pol==='down'?s/r*100:r/s*100;
+  return {pct:isFinite(v)?Math.round(v):null,r:r,m:s,meses:meses.length};
 }
 
 function nomePeriodo(p){
@@ -2815,28 +2876,32 @@ function abre(h){
   /* o bloco de distribuição da meta depende do que já está na tela:
      periodicidade, ano e a série do exercício */
   if($('#blMeta'))desenharMeta();}
-function fecha(){$('#side').classList.remove('on');$('#veil').classList.remove('on')}
+function fecha(){
+  $('#side').classList.remove('on');$('#veil').classList.remove('on');
+  /* o recorte do painel morre com ele: o próximo indicador abre no filtro da tela */
+  IND_MANTER=false;IND_COD=null;
+}
 
 function abrirInd(cod){
   var i=DB.inds.filter(function(x){return x.cod===cod})[0];if(!i)return;
-  var M=SES.mes,st=statusDe(i,M),p=calcPct(i,M),e=empDe(i.div);
-  /* acumulado do ano = soma do realizado / soma da meta (até o mês),
-     respeitando a direção do indicador. Antes eu contava meses na meta
-     e isso aparecia como "10% acumulado" — número sem sentido. */
-  var ultR=null,ultM=null,somaR=0,somaM=0,meses=0;
-  for(var m=0;m<=M;m++){
-    if(i.r[m]==null||i.m[m]==null)continue;
-    somaR+=i.r[m];somaM+=i.m[m];meses++;
-    ultR=i.r[m];ultM=i.m[m];
+
+  /* o recorte vem do FILTRO da tela; ao abrir, trocar período/mês aqui não
+     mexe na tela de trás (IND_MANTER guarda o que ele escolheu no painel) */
+  if(!IND_MANTER||IND_COD!==cod){
+    /* o filtro da tela grava em SES (período e mês de referência). O FIL da
+       listagem é outro recorte — e ficava velho, abrindo sempre "ano". */
+    IND_PER=SES.periodo||'ano';
+    IND_MES=(SES.mes!=null?SES.mes:0);
   }
-  var acPct=null;
-  var baseR=(i.modo==='acum')?ultR:somaR;
-  var baseM=(i.modo==='acum')?ultM:somaM;
-  if(meses&&baseM!==0&&baseR!==0){
-    acPct=Math.round((i.pol==='down'?baseM/baseR:baseR/baseM)*100);
-    if(!isFinite(acPct))acPct=null;
-  }
-  var acT=meses,ac=acT;
+  IND_COD=cod;
+  var MS=mesesDoPer(IND_PER,IND_MES);
+  var MREF=MS[MS.length-1];              /* o mês que fecha o recorte */
+  var MULT=MS.length>1;
+
+  var rec=pctDoRecorte(i,MS);
+  var p=rec.pct;
+  var st=(p==null)?'stale':(p>=100?'ok':p>=99?'risk':'off');
+  var e=empDe(i.div);
 
   var h='<div class="sh"><button class="x" data-x>✕</button>'
    +'<div class="eyebrow" style="color:'+e.cor+'">'+esc(e.nome)+'</div>'
@@ -2845,50 +2910,86 @@ function abrirInd(cod){
 
   h+='<div class="sb">';
 
-  /* atualização rápida — 3 campos */
-  h+='<div class="upd"><div class="h">Lançar '+MESES[M]+' · '+esc(i.un||'R$')+'</div>'
+  /* faixa do recorte: diz de onde vêm os números e deixa trocar */
+  h+='<div class="perbox">'
+   +'<div class="perbox-l"><span>Recorte</span><b>'+esc(rotuloDoPer(IND_PER,IND_MES))
+   +' · '+esc(String(SES.ano||2027))+'</b></div>'
+   +'<div class="fw"><select id="ind_per" aria-label="Período">'
+   +PERIODOS.map(function(x){return '<option value="'+x.id+'"'+(x.id===IND_PER?' selected':'')+'>'+x.t+'</option>'}).join('')
+   +'</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div>'
+   +'</div>';
+
+  /* o mês só aparece quando o recorte depende dele */
+  if(IND_PER==='ano'||IND_PER==='mes'){
+    h+='<div class="permes">';
+    MESES.forEach(function(mm,m){
+      var fut=(IND_PER==='ano'&&m>(SES.mes==null?0:SES.mes))||(IND_PER==='mes'&&m!==IND_MES);
+      var cls='fbp fbp-m'+(IND_MES===m?' on':'');
+      h+='<button class="'+cls+'" data-indmes="'+m+'"'+(fut?' disabled':'')+'>'+mm+'</button>';
+    });
+    h+='</div>';
+  }
+
+  /* atualização rápida — no mês escolhido do recorte */
+  h+='<div class="upd"><div class="h">Lançar '+MESES[MREF]+' · '+esc(i.un||'R$')+'</div>'
    +'<div class="row">'
-   +'<div><label>Realizado</label><input id="uv" inputmode="decimal" value="'+(i.r[M]!=null?i.r[M]:'')+'" placeholder="'+(i.r[M]!=null?fmtFull(i.r[M],i.un):'valor do mês')+'"></div>'
-   +'<div><label>Meta do mês</label><input id="um" inputmode="decimal" value="'+(i.m[M]!=null?i.m[M]:'')+'" placeholder="'+(i.m[M]!=null?fmtFull(i.m[M],i.un):'meta do mês')+'"></div></div>'
+   +'<div><label>Realizado</label><input id="uv" inputmode="decimal" value="'+(i.r[MREF]!=null?i.r[MREF]:'')+'" placeholder="'+(i.r[MREF]!=null?fmtFull(i.r[MREF],i.un):'valor do mês')+'"></div>'
+   +'<div><label>Meta do mês</label><input id="um" inputmode="decimal" value="'+(i.m[MREF]!=null?i.m[MREF]:'')+'" placeholder="'+(i.m[MREF]!=null?fmtFull(i.m[MREF],i.un):'meta do mês')+'"></div></div>'
    +'<label>Como está?</label><div class="stpick" id="upick">'
    +'<button data-st="ok">No trilho</button><button data-st="risk" class="sel">Em risco</button><button data-st="off">Fora</button></div>'
    +'<label>Comentário curto</label><textarea id="uc" placeholder="O que muda e por quê"></textarea>'
    +'<button class="go" id="ugo" style="margin-top:9px">Salvar atualização</button>'
-   +'<div class="hint">'+esc(i.resp.split(',')[0])+' · prazo dia '+esc(i.coord||'—')+'</div></div>';
+   +'<div class="hint">'+esc((i.resp||'').split(',')[0])+' · prazo dia '+esc(i.coord||'—')+'</div></div>';
 
-  /* cabeçalho de números */
+  /* cabeçalho de números: o recorte em primeiro lugar */
   h+='<div style="display:flex;gap:20px;align-items:flex-end;margin-bottom:14px">'
    +'<div><div style="font-size:32px;font-weight:750;letter-spacing:-.03em;line-height:1;color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</div>'
-   +'<div class="eyebrow" style="margin-top:4px">'+MESES[M]+'</div></div>'
-   +'<div><div style="font-size:23px;font-weight:700;color:'+corSt(acPct==null?'stale':acPct>=100?'ok':acPct>=70?'risk':'off')+'">'+(acPct==null?'—':acPct+'%')+'</div>'
-   +'<div class="eyebrow" style="margin-top:4px">'+(i.modo==='acum'?'ano até '+MESES[M]:'ano até '+MESES[M])+'</div></div>'
-   +'<div style="margin-left:auto">'+badge(st,p==null?'sem dado':null)+'</div></div>';
+   +'<div class="eyebrow" style="margin-top:4px">'+esc(rotuloDoPer(IND_PER,IND_MES))+'</div></div>';
+  /* a segunda coluna só faz sentido quando há mês isolado para comparar */
+  if(MULT){
+    var um=pctDoRecorte(i,[MREF]);
+    var pu=um.pct;
+    h+='<div><div style="font-size:23px;font-weight:700;color:'+corSt(pu==null?'stale':pu>=100?'ok':pu>=70?'risk':'off')+'">'+(pu==null?'—':pu+'%')+'</div>'
+     +'<div class="eyebrow" style="margin-top:4px">mês de '+MESES[MREF]+'</div></div>';
+  }
+  h+='<div style="margin-left:auto">'+badge(st,p==null?'sem dado':null)+'</div></div>';
 
-  /* a conta do ano, aberta: de onde vem o % */
+  /* a conta do recorte, aberta: de onde vem o % */
   h+='<div class="anobox">'
-   +'<div><span>Realizado até '+MESES[M]+'</span><b>'+fmtFull(baseR,i.un)+'</b></div>'
-   +'<div><span>'+(i.modo==='acum'?'Meta acumulada':'Meta até '+MESES[M])+'</span><b>'+fmtFull(baseM,i.un)+'</b></div>'
-   +'<div><span>Atingido</span><b style="color:'+corSt(acPct==null?'stale':acPct>=100?'ok':acPct>=70?'risk':'off')+'">'+(acPct==null?'—':acPct+'%')+'</b></div>'
-   +'<div class="anotag">'+(i.modo==='acum'?'acumulado':'soma dos meses')+'</div>'
+   +'<div><span>Realizado · '+esc(rotuloDoPer(IND_PER,IND_MES))+'</span><b>'+fmtFull(rec.r,i.un)+'</b></div>'
+   +'<div><span>'+(i.modo==='acum'?'Meta acumulada':'Meta do recorte')+'</span><b>'+fmtFull(rec.m,i.un)+'</b></div>'
+   +'<div><span>Atingido</span><b style="color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</b></div>'
+   +'<div class="anotag">'+(MULT?(i.modo==='acum'?'acumulado':'soma de '+rec.meses+' meses'):'mês isolado')+'</div>'
    +'</div>';
 
-  h+='<div class="sect" style="margin:14px 0 8px"><h2 style="font-size:12px">Série do ano</h2><div class="rule"></div></div>';
-  h+=spark(i,M);
+  /* série do ano: o recorte fica destacado, o resto em segundo plano */
+  h+='<div class="sect" style="margin:14px 0 8px"><h2 style="font-size:12px">Série do ano</h2>'
+   +'<div class="rule"></div><span class="cnt">destaque = '+esc(rotuloDoPer(IND_PER,IND_MES))+'</span></div>';
+  h+=sparkComRecorte(i,MS);
 
-  h+='<table class="tbl" style="font-size:11px;margin-top:8px"><thead><tr><th>Mês</th><th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th></th></tr></thead><tbody>';
+  h+='<table class="tbl" style="font-size:11px;margin-top:8px"><thead><tr>'
+   +'<th>Mês</th><th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th></th></tr></thead><tbody>';
   i.r.forEach(function(v,m){
+    var dentro=MS.indexOf(m)>=0;
     var pp=calcPct(i,m),s=statusDe(i,m);
-    h+='<tr style="cursor:default;'+(m===M?'background:var(--brand-l)':'')+'">'
-     +'<td style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:650">'+MESES[m]+'</td>'
+    h+='<tr style="cursor:default;'+(dentro?'background:var(--brand-l)':'')+(dentro?'':';opacity:.5')+'">'
+     +'<td style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:650">'+MESES[m]
+     +(m===MREF&&MULT?' <span style="font-size:8px;color:var(--muted)">fecha</span>':'')+'</td>'
      +'<td class="num">'+fmtFull(i.modo==='acum'?valorDoMes(i,m):v,i.un)
      +(i.modo==='acum'?'<span style="font-size:8.5px;color:var(--muted)"> acum.</span>':'')+'</td>'
      +'<td class="num mut">'+fmtFull(i.m[m],i.un)+'</td>'
-     +'<td class="num" style="color:'+corSt(s)+'">'+(pp==null?'—':pp+'%')+'</td>'
-     +'<td>'+badge(s,'')+'</td></tr>';
+     +'<td class="num" style="color:'+(dentro?corSt(s):'var(--muted2)')+'">'+(pp==null?'—':pp+'%')+'</td>'
+     +'<td>'+(dentro?badge(s,''):'')+'</td></tr>';
   });
+  /* linha do recorte, para fechar a conta na frente dele */
+  h+='<tr class="totrec"><td>'+esc(rotuloDoPer(IND_PER,IND_MES))+'</td>'
+   +'<td class="num">'+fmtFull(rec.r,i.un)+'</td>'
+   +'<td class="num">'+fmtFull(rec.m,i.un)+'</td>'
+   +'<td class="num" style="color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</td>'
+   +'<td>'+badge(st,'')+'</td></tr>';
   h+='</tbody></table>';
 
-  /* FCAs: pode haver mais de um por indicador (um por causa raiz) */
+  /* FCAs */
   h+='<div class="sect" style="margin:16px 0 8px"><h2 style="font-size:12px">FCA — fato, causa e ação</h2>'
    +'<div class="rule"></div><span class="cnt" id="fcaCnt"></span></div>';
   h+='<div id="fcaBox"><div class="empty" style="margin:0">Carregando…</div></div>';
@@ -2898,9 +2999,7 @@ function abrirInd(cod){
   h+='<div class="drow"><span>Coordenador</span><b>'+esc(i.coord||'—')+'</b></div>';
   h+='<div class="drow"><span>Direção</span><b>'+(i.pol==='down'?'menor é melhor':'maior é melhor')+'</b></div>';
   h+='<div class="drow"><span>Última atualização</span><b>'
-   +(i.r[M]!=null?MESES[M]+' de '+esc(String(SES.ano||2027)):'— desatualizado')+'</b></div>';
-  /* daqui se vai ao cadastro completo (nome, descrição, pilar, unidade,
-     responsável, medida, polaridade e o exercício com a renovação) */
+   +(i.r[MREF]!=null?MESES[MREF]+' de '+esc(String(SES.ano||2027)):'— desatualizado')+'</b></div>';
   if(podeCadastrar()){
     h+='<button class="btn pri" data-editarcad="'+esc(i.cod)+'" '
      +'style="width:100%;justify-content:center;margin-top:14px">Editar cadastro</button>';
@@ -2908,6 +3007,43 @@ function abrirInd(cod){
   h+='</div>';
   abre(h);
   carregarFCA(cod);
+}
+
+/* a série do ano com o recorte destacado e o resto apagado */
+function sparkComRecorte(i,MS){
+  var W=420,H=90,PL=4,PR=4,PT=8,PB=15;
+  var all=i.r.filter(function(v){return v!=null}).concat(i.m.filter(function(v){return v!=null}));
+  var max=Math.max.apply(null,all.concat([1]));
+  var x=function(m){return PL+(W-PL-PR)*(m/11)};
+  var y=function(v){return v==null?0:PT+(H-PT-PB)*(1-v/max)};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">';
+  var pts=[];
+  i.m.forEach(function(v,m){if(v!=null)pts.push(x(m)+','+y(v))});
+  if(pts.length)s+='<polyline fill="none" stroke="#c8d4cd" stroke-width="1.5" points="'+pts.join(' ')+'"/>';
+  i.m.forEach(function(v,m){
+    if(v==null)return;
+    var dentro=MS.indexOf(m)>=0;
+    s+='<circle cx="'+x(m)+'" cy="'+y(v)+'" r="'+(dentro?3.2:2.2)+'" fill="'+(dentro?'#377d47':'#cfdad4')+'"/>';
+  });
+  i.r.forEach(function(v,m){
+    if(v==null)return;
+    var dentro=MS.indexOf(m)>=0;
+    s+='<circle cx="'+x(m)+'" cy="'+y(i.modo==='acum'?valorDoMes(i,m):v)+'" r="'+(dentro?3.6:2.2)+'" '
+     +'fill="'+(dentro?'#1f4e8c':'#d8e0e6')+'"/>';
+  });
+  /* faixa do recorte */
+  if(MS.length){
+    var x1=x(MS[0]),x2=x(MS[MS.length-1]);
+    if(x2-x1<3)x2=x1+3;
+    s+='<rect x="'+x1+'" y="'+PT+'" width="'+(x2-x1)+'" height="'+(H-PT-PB)+'" fill="#377d47" opacity=".07"/>';
+  }
+  s+='<line x1="'+PL+'" y1="'+(H-PB)+'" x2="'+(W-PR)+'" y2="'+(H-PB)+'" stroke="#e6ece8"/>';
+  MESES.forEach(function(mm,m){
+    s+='<text x="'+x(m)+'" y="'+(H-4)+'" font-size="7.5" text-anchor="middle" fill="'
+     +(MS.indexOf(m)>=0?'#377d47':'#9aaba3')+'" font-family="inherit">'+mm.slice(0,1)+'</text>';
+  });
+  s+='</svg>';
+  return s;
 }
 
 /* ---------- FCA múltiplo ---------- */
@@ -3885,14 +4021,17 @@ function gravarAtualizacao(){
   var v=vnum($('#uv').value);
   if(v==null){aviso('informe o valor do mês');return}
   var st=$('#upick .sel'); st=st?st.dataset.st:'risk';
-  var corpo={mes:SES.mes,ano:(SES.ano||2026),valor:v,status:st,comentario:($('#uc')||{}).value||''};
+  /* grava no MÊS DO RECORTE que está aberto no painel: quem está vendo o
+     3º tri lança dentro do trimestre, não em setembro por acaso */
+  var mAlvo=(IND_MES!=null?IND_MES:SES.mes);
+  var corpo={mes:mAlvo,ano:(SES.ano||2026),valor:v,status:st,comentario:($('#uc')||{}).value||''};
   var mt=($('#um')||{}).value; if(mt!==''&&mt!=null)corpo.meta=vnum(mt);
   var botao=$('#ugo');
   if(botao){botao.disabled=true;botao.textContent='Salvando…'}
   api('POST','/api/indicador/'+encodeURIComponent(alvoId)+'/valor',corpo,function(ok,j){
     if(botao){botao.disabled=false;botao.textContent='Salvar atualização'}
     if(!ok){aviso((j&&j.erro)||'não gravou');return}
-    aviso('Atualização salva em '+MESES[SES.mes]);
+    aviso('Atualização salva em '+MESES[mAlvo]);
     apiCarregar(function(){
       if(CAD)aplicarCadastro(CAD);
       render();
@@ -5036,6 +5175,8 @@ document.addEventListener('click',function(e){
   var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
   var per=t.closest('[data-per]');if(per){SES.periodo=per.dataset.per;FIL.periodo=per.dataset.per;sav();render();return}
   var me=t.closest('[data-mes]');if(me){SES.mes=parseInt(me.dataset.mes,10);sav();render();return}
+  var im=t.closest('[data-indmes]');
+  if(im){IND_MES=parseInt(im.dataset.indmes,10);IND_MANTER=true;abrirInd(IND_COD);return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
   var ob=t.closest('[data-obj]');if(ob){abrirObj(ob.dataset.obj);return}
   var pr=t.closest('[data-proj]');if(pr){abrirProj(pr.dataset.proj);return}
@@ -5282,6 +5423,10 @@ document.addEventListener('change',function(e){
   if(sem){FIL.sem=parseInt(sem.value,10)||0;if(FIL.sem){FIL.tri=0;FIL.periodo='ano'}render();return}
   var pers=e.target.closest&&e.target.closest('[data-persel]');
   if(pers){SES.periodo=pers.value;sav();render();return}
+  /* ---- painel do indicador: o recorte é dele, não da tela de trás ---- */
+  if(e.target.id==='ind_per'){
+    IND_PER=e.target.value;IND_MANTER=true;abrirInd(IND_COD);return;
+  }
   /* ---- cadastro de indicador: periodicidade e ano mudam a distribuição ---- */
   if(e.target.id==='ci_freq'||e.target.id==='ci_ano'){desenharMeta();return}
   if(e.target.closest&&e.target.closest('#blMeta')){
