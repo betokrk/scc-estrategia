@@ -1359,6 +1359,22 @@ body.cheia .cheia-sair{display:inline-flex}
 .mof-rod{margin-top:7px;min-height:15px}
 .mof-meta{font-size:9.5px;color:var(--muted2);line-height:1.4;word-break:break-word}
 .mof-acts{display:flex;gap:6px;margin-top:9px}
+/* Personalização do Login: a prévia mostra a imagem COMO ela aparece no
+   login (fundo + véu + o cartão de campos em miniatura), para o dono ver
+   antes de sair do sistema que os campos continuam legíveis. */
+.lgp-prev{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+ background:#070C0D;aspect-ratio:16/9;display:grid;place-items:center;cursor:zoom-in}
+.lgp-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.lgp-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,13,.45),rgba(7,12,13,.86));
+ display:grid;place-items:center}
+.lgp-mini{width:min(190px,42%);background:rgba(8,14,16,.78);
+ border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 11px;backdrop-filter:blur(6px)}
+.lgp-mini b{display:block;font-size:10.5px;color:#fff;margin-bottom:6px}
+.lgp-mini span{display:block;height:12px;border-radius:3px;background:rgba(4,9,10,.9);
+ border:1px solid rgba(255,255,255,.18);margin-bottom:5px}
+.lgp-mini span:last-child{height:13px;background:rgba(55,214,122,.72);border-color:transparent;margin-bottom:0}
+.lgp-vazio{color:var(--muted);font-size:12px;text-align:center;padding:28px 14px}
+@media(max-width:700px){.lgp-prev{aspect-ratio:4/3}.mof-acts{flex-wrap:wrap}}
 .mof-up{margin:0;cursor:pointer;font-size:11px;justify-content:center;flex:1}
 .mof-del{font-size:11px;color:#c62828;border-color:#f0d6d6}
 .mof-del:hover{background:#fdf2f2}
@@ -6677,15 +6693,109 @@ function render(){
 /* ================= CONFIGURAÇÕES ================= */
 var CFG_TAB='mandalas';
 var MOF=null, MOF_ERRO=null;
+/* Personalização do Login: o que está anexado como fundo da tela de entrada */
+var LG=null, LG_ERRO=null;
 
 function viewCfg(){
   var h='';
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">';
   h+='<button class="chip '+(CFG_TAB==='mandalas'?'on':'')+'" data-cfgtab="mandalas">Mandalas Estratégicas</button>';
+  h+='<button class="chip '+(CFG_TAB==='login'?'on':'')+'" data-cfgtab="login">Personalização do Login</button>';
   h+='</div>';
+  if(CFG_TAB==='login'){ h+=cfgLogin(); return h; }
   if(!CFG_OK_ERRO()){ h+=cfgMandalas(); }
   return h;
 }
+/* ================= Personalização do Login =================
+   A imagem anexada aqui é o fundo da tela de entrada de TODOS os usuários.
+   Só o administrador troca (o servidor confere de novo). Sem imagem, o
+   login fica exatamente como o padrão — remover volta ao padrão. */
+function cfgLogin(){
+  if(!LG){
+    if(LG_ERRO)return '<div class="card pad"><div class="empty">'+esc(LG_ERRO)+'</div></div>';
+    lgCarregar(function(){if(V==='cfg')render()});
+    return '<div class="card pad"><div class="empty">Carregando a personalização do login…</div></div>';
+  }
+  var podeEdit=!!LG.pode_editar;
+  var h='<div class="card pad" style="margin-bottom:12px">'
+   +'<div style="font-size:12.5px;line-height:1.6;color:var(--ink2)">'
+   +'A imagem anexada aqui vira o <b>fundo da tela de login</b> do SCC Estratégia '
+   +'para todos os usuários, ajustando-se ao tamanho da tela. Os campos de usuário '
+   +'e senha continuam em destaque sobre um cartão com véu. Sem imagem, o login '
+   +'usa o fundo padrão.<br><span style="color:var(--muted);font-size:11.5px">'
+   +'Formatos aceitos: '+esc(LG.formatos||'imagem')+' · até '+LG.limite_mb+' MB · '
+   +'prefira uma foto larga (paisagem) com pelo menos 1600 px de largura</span></div>'
+   +(podeEdit?'':'<div class="st st-stale" style="margin-top:9px;display:inline-flex"><span class="d"></span>só o administrador troca a imagem do login</div>')
+   +'</div>';
+
+  h+='<div class="card pad">';
+  h+='<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">'
+   +'<b style="font-size:13.5px">Imagem de fundo do login</b>'
+   +(LG.tem?'<span class="mof-ok">anexada</span>':'<span class="mof-falta">usando o fundo padrão</span>')
+   +'</div>';
+
+  /* prévia: mostra a imagem como ela vai aparecer na tela de entrada */
+  h+='<div class="lgp-prev" data-lgzoom="'+(LG.tem&&LG.url?esc(LG.url):'')+'">';
+  if(LG.tem&&LG.url){
+    h+='<img src="'+esc(LG.url)+'" alt="Fundo atual do login" loading="lazy">';
+    h+='<div class="lgp-veu"><div class="lgp-mini"><b>SCC Estratégia</b><span>Usuário</span><span>Senha</span></div></div>';
+  } else {
+    h+='<div class="lgp-vazio">Nenhuma imagem anexada<div style="font-size:11px;color:var(--muted2);margin-top:4px">'
+     +'a tela de login usa o fundo escuro padrão</div></div>';
+  }
+  h+='</div>';
+
+  h+='<div class="mof-meta" style="margin-top:9px">'
+   +(LG.tem?esc(LG.nome||'')+' · '+fmtBytes(LG.bytes)
+     +(LG.quando?' · '+esc(LG.quando):'')+(LG.por?' · '+esc(LG.por):'')
+     :'—')
+   +'</div>';
+
+  if(podeEdit){
+    h+='<div class="mof-acts" style="margin-top:11px">'
+     +'<label class="btn pri mof-up">'+(LG.tem?'Substituir imagem':'Anexar imagem')
+     +'<input type="file" hidden accept=".png,.jpg,.jpeg,.webp,.gif" data-lgup></label>'
+     +(LG.tem?'<a class="btn" href="'+esc(LG.url)+'" target="_blank" rel="noopener">Visualizar</a>':'')
+     +'<a class="btn" href="/entrar" target="_blank" rel="noopener">Ver o login</a>'
+     +(LG.tem?'<button class="btn mof-del" data-lgdel>Remover</button>':'')
+     +'</div>'
+     +'<div id="lgp_msg" style="font-size:11.5px;color:var(--muted);margin-top:8px">'
+     +'A troca vale na hora para quem abrir o login — não precisa reiniciar o sistema.</div>';
+  }
+  return h+'</div>';
+}
+function lgCarregar(cb){
+  fetch('/api/login-personalizacao',{headers:{'Accept':'application/json'},credentials:'same-origin'})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+      if(x.ok){LG=x.j;LG_ERRO=null}
+      else{LG=null;LG_ERRO=(x.j&&x.j.erro)||'falha ao ler a personalização do login'}
+      cb&&cb();
+    })
+    .catch(function(){LG=null;LG_ERRO='sem conexão com o servidor';cb&&cb()});
+}
+function lgEnviar(file){
+  if(!file)return;
+  var fd=new FormData();
+  fd.append('arquivo',file);
+  var pv=document.querySelector('.lgp-prev');
+  if(pv)pv.innerHTML='<div class="lgp-vazio">Enviando '+esc(file.name)+'…</div>';
+  fetch('/api/login-personalizacao',{method:'POST',body:fd,credentials:'same-origin'})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok)alert('Não foi possível salvar: '+((x.j&&x.j.erro)||'erro'));
+      lgCarregar(function(){render()});
+    })
+    .catch(function(e){alert('Falha no envio: '+e);lgCarregar(function(){render()})});
+}
+function lgApagar(){
+  if(!confirm('Remover a imagem de fundo do login?\nA tela de entrada volta ao fundo padrão para todos os usuários.'))return;
+  fetch('/api/login-personalizacao',{method:'DELETE',credentials:'same-origin'})
+    .then(function(r){return r.json()})
+    .then(function(){lgCarregar(function(){render()})})
+    .catch(function(){lgCarregar(function(){render()})});
+}
+
 function CFG_OK_ERRO(){return false}
 
 function mofCarregar(cb){
@@ -6811,6 +6921,8 @@ function viewAtual(){
 document.addEventListener('change',function(e){
   var up=e.target.closest?e.target.closest('[data-mofup]'):null;
   if(up&&e.target.files&&e.target.files[0]){mofEnviar(up.dataset.mofup,e.target.files[0])}
+  var lu=e.target.closest?e.target.closest('[data-lgup]'):null;
+  if(lu&&e.target.files&&e.target.files[0]){lgEnviar(e.target.files[0])}
 });
 
 /* imagem da mandala em tamanho grande */
@@ -6908,7 +7020,11 @@ document.addEventListener('click',function(e){
     render();return}
   var cf=t.closest('[data-cfgtab]');if(cf){CFG_TAB=cf.dataset.cfgtab;
     if(CFG_TAB==='mandalas'&&!MOF)mofCarregar(function(){if(V==='cfg')render()});
+    if(CFG_TAB==='login'&&!LG)lgCarregar(function(){if(V==='cfg')render()});
     render();return}
+  var lgdel=t.closest('[data-lgdel]');if(lgdel){lgApagar();return}
+  var lgz=t.closest('[data-lgzoom]');
+  if(lgz&&lgz.dataset.lgzoom){abrirZoom(lgz.dataset.lgzoom);return}
   var md=t.closest('[data-mofdel]');if(md){
     var sl=(MOF&&MOF.slots||[]).filter(function(x){return x.slot===md.dataset.mofdel})[0];
     mofApagar(md.dataset.mofdel,sl?sl.nome:md.dataset.mofdel);return}
