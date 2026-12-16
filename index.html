@@ -191,6 +191,10 @@ h3{font-size:14px;font-weight:700;margin:0}
 .stpick2 button:hover{border-color:var(--c);color:var(--c)}
 .stpick2 button.on{background:var(--c);border-color:var(--c);color:#fff}
 
+
+/* o campo de indicador diz de que unidade é a lista */
+.indc{font-size:10px;color:var(--muted);margin-top:3px}
+
 /* ===== plano: status selecionável, previsão, + e cadastro ===== */
 .subs-h{display:grid;grid-template-columns:24px minmax(0,1fr) 132px 78px 128px;gap:8px;
   padding:5px 11px 4px;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
@@ -3062,8 +3066,20 @@ function formPlano(id,mestreId){
   /* a subação herda a unidade e o pilar do projeto mestre: é o que a deixa
      dentro dele (o servidor recusa unidade diferente) */
   var uniPadrao=ed?ed.unidade:(p?p.div:(mestre?mestre.div:(unid[0]?unid[0].id:'')));
-  h+=selRot('pl_unidade','Unidade',unid.map(function(e){return {id:e.id,nome:e.curto+' · '+e.id}}),
-    uniPadrao);
+  if(ehSub){
+    /* subação herda a unidade do projeto: mostra, não deixa trocar */
+    var em=empDe(uniPadrao);
+    h+='<div style="margin-bottom:10px"><label class="cl">Unidade</label>'
+     +'<div class="fbc" style="height:36px">'
+     +'<span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px">'
+     +'<i style="width:6px;height:6px;border-radius:50%;background:'+em.cor+';display:inline-block"></i>'
+     +esc(em.curto+' · '+uniPadrao)+'</span></div>'
+     +'<div class="hint2" style="margin:3px 0 0">Vem do projeto: a ação pertence à mesma unidade dele.</div>'
+     +'<input type="hidden" id="pl_unidade" value="'+esc(uniPadrao)+'"></div>';
+  } else {
+    h+=selRot('pl_unidade','Unidade',unid.map(function(e){return {id:e.id,nome:e.curto+' · '+e.id}}),
+      uniPadrao);
+  }
   var qs=quadrantesDaMandala();
   var qPadrao=ed?ed.pilar:(p?p.q:(mestre?mestre.q:1));
   h+=selRot('pl_pilar','Pilar (quadrante da mandala)',qs.map(function(q){
@@ -3099,14 +3115,10 @@ function formPlano(id,mestreId){
 
   /* ---------------- vínculo com indicador ---------------- */
   h+=bloco('Vínculo com indicador');
-  /* a lista de indicadores respeita a empresa escolhida na tela */
-  var indsUn=DB.inds.filter(function(i){
-    return perm().some(function(e){return mesmaEmpresa(i.div,e)})});
-  indsUn.sort(function(a,b){return String(a.n).localeCompare(String(b.n))});
-  h+=selRot('pl_ind','Indicador medido por esta ação',
-    [{id:'',nome:'— nenhum —'}].concat(indsUn.map(function(i){
-      return {id:i.idCad||i.cod,nome:empDe(i.div).curto+' · '+i.n}})),
-    ed?ed.indicador_id:'');
+  /* SÓ os indicadores da MESMA unidade escolhida acima: vincular ação de uma
+     empresa a indicador de outra não mede nada. A lista é refeita quando a
+     unidade muda. */
+  h+='<div id="pl_ind_box"></div>';
   h+='<div class="hint2">Serve para a ação aparecer junto do indicador que ela ajuda a mover. '
    +'Não altera o resultado do indicador.</div>';
 
@@ -3180,6 +3192,44 @@ function formPlano(id,mestreId){
   }
   h+='</div>';
   abre(h);
+  /* a lista de indicadores nasce da unidade do plano */
+  pintarSelIndicador(ed?ed.indicador_id:'');
+}
+
+
+/* indicadores da UNIDADE do plano: o vínculo só vale dentro da empresa */
+function indsDaUnidade(uni){
+  if(!uni)return [];
+  return DB.inds.filter(function(i){
+    if(!mesmaEmpresa(i.div,uni))return false;
+    /* respeita também o acesso: ninguém vincula a indicador que não vê */
+    return perm().some(function(e){return mesmaEmpresa(i.div,e)});
+  }).sort(function(a,b){return String(a.n).localeCompare(String(b.n))});
+}
+/* redesenha só o campo de indicador, mantendo o valor já escolhido */
+function pintarSelIndicador(atual){
+  var box=document.getElementById('pl_ind_box');
+  if(!box)return;
+  var uni=val('pl_unidade');
+  var lista=indsDaUnidade(uni);
+  var sel=atual||(document.getElementById('pl_ind')?val('pl_ind'):'');
+  /* se o indicador escolhido não é da unidade, ele sai da lista */
+  var ainda=lista.some(function(i){return String(i.idCad||i.cod)===String(sel)});
+  if(!ainda)sel='';
+  var e=empDe(uni);
+  var h='<div style="margin-bottom:6px"><label class="cl">Indicador medido por esta ação</label>'
+   +'<div class="anos"><select id="pl_ind">'
+   +'<option value="">— nenhum —</option>';
+  lista.forEach(function(i){
+    var on=String(sel)===String(i.idCad||i.cod);
+    h+='<option value="'+esc(i.idCad||i.cod)+'"'+(on?' selected':'')+'>'+esc(i.n)+'</option>';
+  });
+  h+='</select><svg viewBox="0 0 24 24" class="ano-car"><path d="M6 9l6 6 6-6"/></svg></div>'
+   +'<div class="indc">'+(lista.length
+      ? '<b style="color:'+e.cor+'">'+esc(e.curto)+'</b> · '+lista.length+' indicador'
+        +(lista.length===1?'':'es')+' desta unidade'
+      : '<b style="color:var(--off)">nenhum indicador</b> nesta unidade')+'</div></div>';
+  box.innerHTML=h;
 }
 
 /* formata o que o usuário digita na data: vira dd/mm/aaaa enquanto digita */
@@ -6121,6 +6171,8 @@ document.addEventListener('change',function(e){
     e.target.closest('.fin-tg').classList.toggle('on',e.target.checked);return}
   if(e.target.id==='pl_desp'){$('#pl_vdesp').disabled=!e.target.checked;
     e.target.closest('.fin-tg').classList.toggle('on',e.target.checked);return}
+  /* ---- plano: trocar a unidade refaz a lista de indicadores dela ---- */
+  if(e.target.id==='pl_unidade'){pintarSelIndicador('');return}
   /* ---- anexo do plano ---- */
   var an=e.target.closest&&e.target.closest('[data-anexoplano]');
   if(an&&e.target.files&&e.target.files[0]){anexarPlano(an.dataset.anexoplano,e.target.files[0]);return}

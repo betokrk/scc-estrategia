@@ -266,8 +266,15 @@ def ligar(app, ctx):
         a = alvo[0]
         if not unidade_ok(u, a.get('unidade')):
             return erro('este plano não é da sua unidade', 403)
-        if 'unidade' in c and not unidade_ok(u, str(c.get('unidade')).strip()):
-            return erro('não pode mover para uma unidade fora do seu acesso', 403)
+        # a unidade do item é a do plano: uma subação pertence ao projeto do
+        # seu FCS, e mover de unidade quebraria o vínculo com os indicadores
+        if 'unidade' in c:
+            nova = str(c.get('unidade') or '').strip()
+            if nova and nova != a.get('unidade'):
+                if a.get('mestre'):
+                    return erro('a ação pertence à unidade do projeto e não pode mudar', 400)
+                if not unidade_ok(u, nova):
+                    return erro('não pode mover para uma unidade fora do seu acesso', 403)
         antes = {k: a.get(k) for k in CAMPOS}
         upd = limpa(c, a)
         upd['id'] = a['id']
