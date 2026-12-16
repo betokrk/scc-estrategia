@@ -3161,6 +3161,11 @@ function formPlano(id,mestreId){
     h+='<div class="hint2">PDF, planilha, imagem ou documento. Até 25 MB por arquivo.</div>';
   }
 
+  /* atalho para o fator crítico de onde o item nasceu */
+  if(!novo&&p&&p.fcs_id){
+    h+='<button class="discreto" data-vai="mand" style="margin-top:10px">Ver na mandala</button>';
+  }
+
   /* ---------------- salvar ---------------- */
   if(podeCadastrar()){
     h+='<button class="btn pri" data-salvarplano="'+(p?esc(p.id):'')+'" data-mestre="'
@@ -3752,80 +3757,12 @@ function abrirObj(nome){
 }
 
 function abrirProj(id){
-  var p=DB.projs.filter(function(x){return x._id===id})[0];if(!p)return;
-  var e=empDe(p.div);
-  var q=parseInt(p.q,10)||0;
-  var pl=PILARES.filter(function(x){return x.num===q})[0]||{nome:'',cor:e.cor};
-  var ehMestre=p.tipo==='projeto';
-  var subs=ehMestre?subsDe(p):[];
-  var mestre=p.mestre?DB.projs.filter(function(x){return x.id===p.mestre})[0]:null;
-
-  var h='<div class="sh"><button class="x" data-x>✕</button>'
-   +'<div class="eyebrow" style="color:'+e.cor+'">'+esc(e.nome)+(ehMestre?' · projeto':' · subação')+'</div>'
-   +'<h2>'+esc(p.n)+'</h2>'
-   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'
-   +esc(p.obj_raw||p.obj||'')+'</div></div>';
-
-  h+='<div class="sb">';
-
-  /* onde ele está na árvore: pilar › fcs › objetivo */
-  h+='<div class="arv">'
-   +'<div class="arv-l"><i style="background:'+pl.cor+'"></i><span>Pilar</span><b>'+esc((pl.nome||'').replace(/^\d+\.\s*/,''))+'</b></div>'
-   +'<div class="arv-l"><i style="background:'+pl.cor+'"></i><span>FCS</span><b>'+esc(p.obj_raw||p.obj||'—')+'</b></div>'
-   +'<div class="arv-l"><i style="background:#95a69c"></i><span>Objetivo</span><b>'+esc(p.obj_estr||'—')+'</b></div>'
-   +'</div>';
-
-  if(mestre){
-    h+='<div class="dequem">Subação do projeto: <b data-proj="'+mestre._id+'" style="cursor:pointer;text-decoration:underline">'
-     +esc(mestre.n)+'</b></div>';
-  }
-
-  h+='<div style="display:flex;gap:10px;margin:10px 0 14px">'+badge('stale',p.pg)+badge('ok',ehMestre?'Projeto (nível 1)':'Ação (nível 2)')+'</div>';
-  h+='<div class="drow"><span>Responsável</span><b>'+esc(p.coord||'—')+'</b></div>';
-  h+='<div class="drow"><span>Início</span><b>'+esc(p.pi||'—')+'</b></div>';
-  h+='<div class="drow"><span>Término</span><b>'+esc(p.pf||'—')+'</b></div>';
-  if(p.dur)h+='<div class="drow"><span>Duração</span><b>'+esc(p.dur)+' dias</b></div>';
-  if(p.fonte)h+='<div class="drow"><span>Origem</span><b style="font-size:10px;color:var(--muted)">'
-   +esc(p.fonte)+' · linha '+esc(p.linha||'—')+'</b></div>';
-  if(p.desc)h+='<div style="margin-top:14px;font-size:11.5px;color:var(--ink2);line-height:1.55">'+esc(p.desc)+'</div>';
-
-  /* as subações, aqui mesmo */
-  if(ehMestre){
-    h+='<div class="sect" style="margin:16px 0 8px"><h2 style="font-size:12px">Subações</h2>'
-     +'<div class="rule"></div><span class="cnt">'+subs.length+'</span></div>';
-    if(subs.length){
-      h+='<div class="subs">';
-      subs.forEach(function(s,ix){
-        h+='<div class="subacao" data-proj="'+s._id+'">'
-         +'<span class="sub-n">'+String(ix+1).padStart(2,'0')+'</span>'
-         +'<span class="sub-t">'+esc(s.n)+'</span>'
-         +'<span class="sub-d">'+esc((s.coord||'—').split(',')[0])+'</span>'
-         +'<span class="sub-p">'+esc(s.pi||'—')+'</span></div>';
-      });
-      h+='</div>';
-    } else {
-      h+='<div class="empty" style="margin:0">Este projeto não tem subações na planilha.</div>';
-    }
-  }
-
-  /* o detalhamento completo fica a um clique: cadastro, previsão, status,
-     vínculo com indicador, receita/despesa, comentários e anexos */
-  if(podeCadastrar()){
-    h+='<button class="btn pri" data-formplano="'+esc(p.id)+'" '
-     +'style="width:100%;justify-content:center;margin-top:14px">Abrir cadastro completo</button>';
-  }
-  /* o andamento também se muda por aqui */
-  h+='<div class="sect" style="margin:16px 0 8px"><h2 style="font-size:12px">Andamento</h2><div class="rule"></div></div>';
-  h+='<div class="stpick2">';
-  PLANOS_ST.forEach(function(k){
-    var o=stPlano(k);
-    h+='<button class="'+(p.statusEd===k?'on':'')+'" data-stpainel="'+esc(p.id)+'" data-st="'+k+'" '
-     +'style="--c:'+o.cor+'">'+o.t+'</button>';
-  });
-  h+='</div>';
-  if(p.fcs_id)h+='<button class="discreto" style="margin-top:16px" data-vai="mand">Ver na mandala</button>';
-  h+='</div>';
-  abre(h);
+  /* Clicar na ação (ou no projeto) abre direto o cadastro completo: previsão,
+     status, responsável, vínculo com indicador, receita/despesa, comentários
+     e anexos. Não existe mais tela intermediária com botão "abrir cadastro". */
+  var p=DB.projs.filter(function(x){return x._id===id||x.id===id})[0];
+  if(!p)return;
+  formPlano(p.id);
 }
 
 function abrirUsuario(id){
@@ -5882,6 +5819,9 @@ document.addEventListener('click',function(e){
   if(im){IND_MES=parseInt(im.dataset.indmes,10);IND_MANTER=true;abrirInd(IND_COD);return}
   var ind=t.closest('[data-ind]');if(ind){abrirInd(ind.dataset.ind);return}
   var ob=t.closest('[data-obj]');if(ob){abrirObj(ob.dataset.obj);return}
+  /* o seletor de status vive dentro da linha clicável: mexer nele não abre
+     o cadastro */
+  if(t.closest('[data-stplano]'))return;
   var pr=t.closest('[data-proj]');if(pr){abrirProj(pr.dataset.proj);return}
   var us=t.closest('[data-user]');if(us){abrirUsuario(us.dataset.user);return}
 
