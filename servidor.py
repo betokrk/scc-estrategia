@@ -433,6 +433,7 @@ def saude():
         'ok': True, 'quando': agora(), 'registros': len(d), 'anexos': n,
         'usuarios': len(usuarios()['usuarios']),
         'indicadores': len((DADOS or carregar_dados()).get('inds', [])),
+        'planos': len((ler_json(os.path.join(PASTA, 'planos.json'), {}) or {}).get('itens', [])),
         'disco_livre_mb': round(disco.free / 1048576),
         'protegido': True, 'login': True,
     })
@@ -660,6 +661,29 @@ def anexos_envia(cod):
     return jsonify(item), 201
 
 
+@app.route('/arquivo-plano/<iid>/<aid>')
+def arquivo_plano(iid, aid):
+    """Baixa o anexo de um plano. Confere a unidade do plano no servidor:
+    o arquivo não é público nem adivinhável."""
+    u, err = exigir()
+    if err:
+        return err
+    d = ler_json(os.path.join(PASTA, 'planos.json'), {}) or {}
+    a = next((i for i in (d.get('itens') or []) if i.get('id') == iid), None)
+    if not a:
+        abort(404)
+    if u.get('nivel') != 'admin' and a.get('unidade') not in (u.get('emp') or []):
+        abort(403)
+    item = next((x for x in (a.get('anexos') or []) if x.get('id') == aid), None)
+    if not item:
+        abort(404)
+    p = os.path.join(PASTA, 'anexos', item.get('arquivo', ''))
+    if not os.path.isfile(p):
+        abort(404)
+    return send_file(p, mimetype=item.get('mime'), as_attachment=False,
+                     download_name=item.get('nome'), conditional=True)
+
+
 @app.route('/arquivo/<aid>')
 def arquivo(aid):
     u, err = exigir()
@@ -779,6 +803,14 @@ CAD = _cad.ligar(app, {
     'exigir': exigir, 'usuario_do_pedido': usuario_do_pedido,
     'PASTA': PASTA, 'RAIZ': RAIZ, 'EMPRESAS': EMPRESAS, 'TELAS': TELAS,
     'carregar_dados': carregar_dados,
+})
+
+# Planos de Ação: a árvore pilar › FCS › objetivo › projeto › subação, com
+# status, previsão, comentários, anexos, vínculo com indicador e receita/despesa.
+import planos as _pl
+PL = _pl.ligar(app, {
+    'ler_json': ler_json, 'gravar_json': gravar_json, 'agora': agora,
+    'exigir': exigir, 'PASTA': PASTA, 'RAIZ': RAIZ,
 })
 
 # Mandalas oficiais: o cliente anexa a imagem em Configurações e a tela mostra

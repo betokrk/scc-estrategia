@@ -183,6 +183,78 @@ h3{font-size:14px;font-weight:700;margin:0}
 .arv-l b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
 .dequem{font-size:11px;color:var(--muted);margin:2px 0 4px}
 
+
+
+.stpick2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.stpick2 button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 8px;
+  font-family:var(--f);font-size:11px;font-weight:650;color:var(--ink2);cursor:pointer}
+.stpick2 button:hover{border-color:var(--c);color:var(--c)}
+.stpick2 button.on{background:var(--c);border-color:var(--c);color:#fff}
+
+/* ===== plano: status selecionável, previsão, + e cadastro ===== */
+.subs-h{display:grid;grid-template-columns:24px minmax(0,1fr) 132px 78px 128px;gap:8px;
+  padding:5px 11px 4px;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:800;color:var(--muted);width:100%}
+.subs{width:100%}
+.subacao{grid-template-columns:24px minmax(0,1fr) 132px 78px 128px}
+.subs-h{grid-template-columns:24px minmax(0,1fr) 132px 78px 128px}
+.sub-p i{font-style:normal;font-size:8.5px;color:var(--muted2);margin-right:3px;text-transform:uppercase;letter-spacing:.05em}
+.selst{width:100%;height:26px;border:1px solid var(--line);border-radius:6px;padding:0 20px 0 7px;
+  font-family:var(--f);font-size:10.5px;font-weight:700;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:right 5px center;background-size:9px}
+.selst:hover{filter:brightness(.97)}
+.sub-st{display:block;min-width:0}
+.addsub{display:inline-flex;align-items:center;gap:6px;margin:7px 0 2px;
+  background:transparent;border:1px dashed #c9d8cf;border-radius:7px;padding:5px 11px;
+  font-family:var(--f);font-size:11px;font-weight:650;color:var(--brand);cursor:pointer}
+.addsub svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.addsub:hover{background:var(--brand-l);border-color:var(--brand);border-style:solid}
+/* formulário do plano */
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.pr2 input{width:100%;border:1px solid var(--line);background:#fff;border-radius:7px;
+  padding:8px 10px;font-family:var(--f);font-size:13px;outline:0;height:36px}
+.pr2 input:focus{border-color:#9dbfae}
+.hint2{font-size:10.5px;color:var(--muted);line-height:1.5;margin:-4px 0 10px}
+.finbox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fin-l{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fafcfb}
+.fin-tg{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;cursor:pointer;margin-bottom:7px}
+.fin-tg input{width:15px;height:15px;accent-color:var(--brand);cursor:pointer}
+.fin-tg.on span{color:var(--brand)}
+.fin-v{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;
+  background:#fff;padding:0 9px;height:34px}
+.fin-v i{font-style:normal;font-size:10px;font-weight:800;color:var(--muted)}
+.fin-v input{border:0;outline:0;background:transparent;font-family:var(--f);font-size:12.5px;
+  width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.fin-v input:disabled{color:var(--muted2)}
+/* comentários e anexos */
+.cmt{border-left:2px solid #dbe6e0;padding:2px 0 2px 9px;margin-bottom:9px}
+.cmt-h{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted)}
+.cmt-h b{color:var(--ink2);font-weight:700}
+.cmt-t{font-size:11.5px;line-height:1.5;margin-top:2px;white-space:pre-wrap}
+.anx{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eff3f0;font-size:11.5px}
+.anx-t{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;
+  color:var(--muted);background:#eef2f0;padding:2px 5px;border-radius:4px;flex:none}
+.anx-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--brand);text-decoration:none;font-weight:600}
+.anx-n:hover{text-decoration:underline}
+.anx-b{font-size:10px;color:var(--muted2);flex:none}
+.upx{display:block;margin-top:8px}
+.upx span{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  border:1px dashed #c9d8cf;border-radius:7px;padding:8px;font-size:11.5px;font-weight:650;
+  color:var(--brand);cursor:pointer}
+.upx span:hover{background:var(--brand-l);border-style:solid}
+@media(max-width:900px){
+  .subs-h{display:none}
+  /* no celular: o número sai e o nome ganha a linha; o status fica à direita */
+  .subacao{grid-template-columns:minmax(0,1fr) 104px;gap:7px;padding:8px 9px}
+  .subacao .sub-n{display:none}
+  .sub-d,.sub-p{display:none}
+  .selst{font-size:10px;padding:0 16px 0 6px;height:28px}
+  .subs-h{display:none}
+  .pr2,.finbox{grid-template-columns:1fr}
+}
+
 /* ===== árvore dos planos de ação: projeto mestre e subações ===== */
 .prj{background:#fff}
 .prj-h{display:flex;align-items:center;gap:9px;padding:9px 14px 9px 48px;cursor:pointer;transition:.11s}
@@ -199,11 +271,11 @@ h3{font-size:14px;font-weight:700;margin:0}
 .prj-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:10.5px;color:var(--ink2);margin-bottom:9px}
 .prj-meta i.k{font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);font-weight:800;margin-right:5px}
-.subs{border:1px solid #e6ece8;border-radius:8px;overflow:hidden;max-width:980px}
-.sub{display:grid;grid-template-columns:28px 1fr 150px 82px;align-items:center;gap:8px;
-  padding:7px 10px;border-top:1px solid #f0f4f1;cursor:pointer;transition:.1s}
-.sub:first-child{border-top:0}
-.sub:hover{background:#f4f8f5}
+.subs{border:1px solid #e6ece8;border-radius:8px;overflow:hidden}
+.subacao{display:grid;align-items:center;padding:7px 10px;border-top:1px solid #f0f4f1;
+  cursor:pointer;transition:.1s;gap:8px}
+.subacao:first-child{border-top:0}
+.subacao:hover{background:#f4f8f5}
 .sub-n{font-size:9.5px;font-weight:800;color:var(--muted2);font-variant-numeric:tabular-nums}
 .sub-t{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sub-d{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -211,8 +283,6 @@ h3{font-size:14px;font-weight:700;margin:0}
 @media(max-width:900px){
   .prj-h{padding-left:26px}
   .prj-b2{padding-left:26px}
-  .sub{grid-template-columns:24px 1fr;gap:6px}
-  .sub-d,.sub-p{display:none}
 }
 
 /* ============ kanban ============ */
@@ -2790,7 +2860,7 @@ function viewProj(){
    +'</div><div class="spacer"></div>'
    +'<button class="discreto" data-abrirTodos="1">Abrir tudo</button>'
    +'<button class="discreto" data-fecharTodos="1">Fechar tudo</button>'
-   +(podeCadastrar()?'<button class="discreto" data-projtab="cad">Cadastrar plano</button>':'')
+   +(podeCadastrar()?'<button class="discreto pri" data-novoplano="1">+ Cadastrar plano</button>':'')
    +'</div>';
 
   if(VISTA==='timeline'){
@@ -2916,6 +2986,302 @@ function viewProj(){
   return h;
 }
 
+
+/* ===== rótulos de status e de previsão ===== */
+var ST_PLANO={
+  nao_iniciada:{t:'Não iniciada',cor:'#7b8a82',bg:'#eef2f0'},
+  iniciada:{t:'Iniciada',cor:'#1f6fd0',bg:'#e8f1fb'},
+  em_andamento:{t:'Em andamento',cor:'#b8790a',bg:'#fdf3e2'},
+  finalizada:{t:'Finalizada',cor:'#1f9254',bg:'#e8f5ec'}
+};
+function stPlano(s){return ST_PLANO[s]||ST_PLANO.nao_iniciada}
+/* "01/2027" a partir de dd/mm/aaaa — a lista mostra o mês, não 10 caracteres */
+function mesAno(d){
+  var p=String(d||'').split('/');
+  if(p.length!==3)return '—';
+  return p[1]+'/'+p[2];
+}
+
+/* uma linha de subação: nome, responsável, PREVISÃO e STATUS selecionável */
+function linhaSub(s,ix){
+  var nx=s._ed&&s._ed.numero!=null?s._ed.numero:(ix+1);
+  var st=stPlano(s.statusEd);
+  var ini=s.iniPrev||s.pi||'';
+  var fim=s.fimPrev||s.pf||'';
+  var h='<div class="subacao" data-proj="'+s._id+'">'
+   +'<span class="sub-n">'+esc(String(nx).padStart(2,'0'))+'</span>'
+   +'<span class="sub-t" title="'+esc(s.n)+'">'+esc(s.n)+'</span>'
+   +'<span class="sub-d">'+esc((s.coord||'—').split(',')[0])+'</span>'
+   /* previsão: início e término com o rótulo dizendo que é previsão */
+   +'<span class="sub-p" title="Previsão: '+esc(ini||'—')+' → '+esc(fim||'—')+'">'
+   +(ini?'<i>prev.</i>'+esc(mesAno(ini)):'<i>prev.</i>—')+'</span>';
+  /* o status é um seletor: clicar não abre o item, muda a situação */
+  h+='<span class="sub-st">'
+   +'<select class="selst" data-stplano="'+esc(s.id)+'" data-u="'+esc(s._id)+'" '
+   +'style="color:'+st.cor+';background:'+st.bg+';border-color:'+st.cor+'33" aria-label="Status da ação">'
+   +PLANOS_ST.map(function(k){
+      var o=stPlano(k);
+      return '<option value="'+k+'"'+(k===s.statusEd?' selected':'')+'>'+o.t+'</option>'
+    }).join('')
+   +'</select></span>';
+  h+='</div>';
+  return h;
+}
+
+/* o cadastro completo do plano/ação: é a mesma tela para criar e editar */
+function formPlano(id,mestreId){
+  var p=null;
+  if(id)p=DB.projs.filter(function(x){return x._id===id||x.id===id})[0];
+  var ed=(p&&p._ed)||null;
+  var novo=!p;
+  var ehSub=!!(p?p.mestre:mestreId);
+  var mestreId2=p&&p.mestre?p.mestre:(mestreId||'');
+  var mestre=mestreId2?DB.projs.filter(function(x){return x.id===mestreId2})[0]:null;
+  var unid=DB.empresas.filter(function(e){return perm().indexOf(e.id)>=0});
+
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow">'+(novo?(ehSub?'Nova ação':'Novo projeto'):(ehSub?'Ação do projeto':'Projeto'))
+   +'</div>'
+   +'<h2>'+(novo?'Cadastrar '+(ehSub?'ação':'plano de ação'):esc(p.n))+'</h2>'
+   +(mestre?'<div style="font-size:11px;color:var(--muted);margin-top:3px">dentro de '+esc(mestre.n)+'</div>':'')
+   +'</div>';
+  h+='<div class="sb">';
+
+  /* ---------------- identificação ---------------- */
+  h+=bloco('Identificação');
+  h+=inp('pl_nome','Nome '+(ehSub?'da ação':'do projeto'),ed?ed.nome:(p?p.n:''),
+    ehSub?'ex: Treinamento interno Ditec — 2º trimestre':'ex: Programa contínuo de capacitação');
+  h+='<div style="margin-bottom:10px"><label class="cl">Descrição</label>'
+   +'<textarea id="pl_desc" placeholder="o que será feito, como e com que recurso" '
+   +'style="width:100%;min-height:64px;border:1px solid var(--line);background:#fff;border-radius:7px;'
+   +'padding:8px 10px;font-family:var(--f);font-size:12.5px;outline:0;line-height:1.5">'
+   +esc(ed?ed.descricao:(p?p.desc:''))+'</textarea></div>';
+
+  /* ---------------- vinculação estratégica ---------------- */
+  h+=bloco('Vinculação estratégica');
+  /* a subação herda a unidade e o pilar do projeto mestre: é o que a deixa
+     dentro dele (o servidor recusa unidade diferente) */
+  var uniPadrao=ed?ed.unidade:(p?p.div:(mestre?mestre.div:(unid[0]?unid[0].id:'')));
+  h+=selRot('pl_unidade','Unidade',unid.map(function(e){return {id:e.id,nome:e.curto+' · '+e.id}}),
+    uniPadrao);
+  var qs=quadrantesDaMandala();
+  var qPadrao=ed?ed.pilar:(p?p.q:(mestre?mestre.q:1));
+  h+=selRot('pl_pilar','Pilar (quadrante da mandala)',qs.map(function(q){
+    return {id:String(q.num),nome:q.num+'. '+(q.nome||'')}}),String(qPadrao||1));
+  h+=inp('pl_fcs','FCS — fator crítico de sucesso',
+    ed?ed.fcs:(p?(p.obj_raw||p.obj):(mestre?(mestre.obj_raw||mestre.obj):'')),
+    'ex: 1.1 Crescer o faturamento anual');
+  h+=inp('pl_obj','Objetivo estratégico',
+    ed?ed.objetivo_estrategico:(p?p.obj_estr:(mestre?mestre.obj_estr:'')),
+    'ex: Ter plano consistente de atuação da equipe comercial');
+
+  /* ---------------- responsável e previsão ---------------- */
+  h+=bloco('Responsável e previsão');
+  var pessoas={};
+  (CAD&&CAD.pessoas||[]).forEach(function(x){if(x.nome)pessoas[x.nome]=1});
+  DB.inds.forEach(function(x){if(x.resp)String(x.resp).split(',').forEach(function(n){
+    n=n.trim();if(n)pessoas[n]=1})});
+  DB.projs.forEach(function(x){if(x.coord)String(x.coord).split(',').forEach(function(n){
+    n=n.trim();if(n)pessoas[n]=1})});
+  h+=selRot('pl_resp','Responsável',
+    Object.keys(pessoas).sort().map(function(n){return {id:n,nome:n}}),
+    ed?ed.responsavel:(p?p.coord:''));
+  h+='<div class="pr2">'
+   +'<div><label class="cl">Previsão de início</label>'
+   +'<input id="pl_ini" data-maskdata="1" inputmode="numeric" maxlength="10" '
+   +'placeholder="dd/mm/aaaa" value="'+esc(ed?ed.inicio_previsto:(p?p.pi:''))+'"></div>'
+   +'<div><label class="cl">Previsão de término</label>'
+   +'<input id="pl_fim" data-maskdata="1" inputmode="numeric" maxlength="10" '
+   +'placeholder="dd/mm/aaaa" value="'+esc(ed?ed.fim_previsto:(p?p.pf:''))+'"></div>'
+   +'</div>';
+  h+=selRot('pl_status','Status',PLANOS_ST.map(function(k){
+    return {id:k,nome:stPlano(k).t}}),ed?ed.status:(p?p.statusEd:'nao_iniciada'));
+
+  /* ---------------- vínculo com indicador ---------------- */
+  h+=bloco('Vínculo com indicador');
+  /* a lista de indicadores respeita a empresa escolhida na tela */
+  var indsUn=DB.inds.filter(function(i){
+    return perm().some(function(e){return mesmaEmpresa(i.div,e)})});
+  indsUn.sort(function(a,b){return String(a.n).localeCompare(String(b.n))});
+  h+=selRot('pl_ind','Indicador medido por esta ação',
+    [{id:'',nome:'— nenhum —'}].concat(indsUn.map(function(i){
+      return {id:i.idCad||i.cod,nome:empDe(i.div).curto+' · '+i.n}})),
+    ed?ed.indicador_id:'');
+  h+='<div class="hint2">Serve para a ação aparecer junto do indicador que ela ajuda a mover. '
+   +'Não altera o resultado do indicador.</div>';
+
+  /* ---------------- efeito financeiro ---------------- */
+  h+=bloco('Efeito financeiro');
+  h+='<div class="finbox">'
+   +'<div class="fin-l">'
+   +'<label class="fin-tg '+(ed&&ed.gera_receita?'on':'')+'">'
+   +'<input type="checkbox" id="pl_rec" '+(ed&&ed.gera_receita?'checked':'')+'>'
+   +'<span>Gera receita?</span></label>'
+   +'<div class="fin-v"><i>R$</i><input id="pl_vrec" inputmode="decimal" placeholder="0,00" '
+   +'value="'+(ed&&ed.gera_receita?fmtNum(ed.valor_receita):'')+'" '+(ed&&ed.gera_receita?'':'disabled')+'></div>'
+   +'</div>'
+   +'<div class="fin-l">'
+   +'<label class="fin-tg '+(ed&&ed.gera_despesa?'on':'')+'">'
+   +'<input type="checkbox" id="pl_desp" '+(ed&&ed.gera_despesa?'checked':'')+'>'
+   +'<span>Gera despesa?</span></label>'
+   +'<div class="fin-v"><i>R$</i><input id="pl_vdesp" inputmode="decimal" placeholder="0,00" '
+   +'value="'+(ed&&ed.gera_despesa?fmtNum(ed.valor_despesa):'')+'" '+(ed&&ed.gera_despesa?'':'disabled')+'></div>'
+   +'</div></div>';
+
+  /* ---------------- comentários e anexos (só ao editar) ---------------- */
+  if(!novo){
+    h+=bloco('Comentários');
+    h+='<div class="cmts" id="pl_cmts">';
+    var cs=(ed&&ed.comentarios)||[];
+    if(!cs.length)h+='<div class="empty" style="margin:0 0 8px">Nenhum comentário ainda.</div>';
+    cs.slice().reverse().forEach(function(c){
+      h+='<div class="cmt"><div class="cmt-h"><b>'+esc(c.por||'—')+'</b>'
+       +'<span>'+esc(c.quando||'')+'</span></div>'
+       +'<div class="cmt-t">'+esc(c.texto||'')+'</div></div>';
+    });
+    h+='</div>';
+    h+='<textarea id="pl_cmt" placeholder="escreva um comentário sobre o andamento" '
+     +'style="width:100%;min-height:54px;border:1px solid var(--line);background:#fff;border-radius:7px;'
+     +'padding:8px 10px;font-family:var(--f);font-size:12.5px;outline:0;line-height:1.5;margin-bottom:7px"></textarea>';
+    h+='<button class="btn" data-comentar="'+esc(p.id)+'" style="width:100%;justify-content:center">'
+     +'Adicionar comentário</button>';
+
+    h+=bloco('Documentos anexos');
+    h+='<div id="pl_anexos">';
+    var ans=(ed&&ed.anexos)||[];
+    if(!ans.length)h+='<div class="empty" style="margin:0 0 8px">Nenhum documento anexado.</div>';
+    ans.forEach(function(a){
+      h+='<div class="anx"><span class="anx-t">'+esc(a.tipo||'arquivo')+'</span>'
+       +'<a href="/arquivo-plano/'+esc(p.id)+'/'+esc(a.id)+'" target="_blank" rel="noopener" class="anx-n">'+esc(a.nome)+'</a>'
+       +'<span class="anx-b">'+Math.round((a.bytes||0)/1024)+' KB</span></div>';
+    });
+    h+='</div>';
+    h+='<label class="upx"><input type="file" id="pl_arq" data-anexoplano="'+esc(p.id)+'" style="display:none">'
+     +'<span>+ Anexar documento</span></label>';
+    h+='<div class="hint2">PDF, planilha, imagem ou documento. Até 25 MB por arquivo.</div>';
+  }
+
+  /* ---------------- salvar ---------------- */
+  if(podeCadastrar()){
+    h+='<button class="btn pri" data-salvarplano="'+(p?esc(p.id):'')+'" data-mestre="'
+     +esc(mestreId2||'')+'" style="width:100%;justify-content:center;margin-top:12px">'
+     +(novo?'Cadastrar':'Salvar alterações')+'</button>';
+    if(!novo&&SES.usuario.nivel==='admin'){
+      h+='<button class="btn" data-apagarplano="'+esc(p.id)+'" style="width:100%;justify-content:center;'
+       +'margin-top:6px;color:var(--off);border-color:#f0cfcd">Apagar este '+(ehSub?'item':'projeto')+'</button>';
+    }
+  } else {
+    h+='<div class="empty">Seu acesso permite acompanhar e comentar, não alterar o cadastro.</div>';
+  }
+  h+='</div>';
+  abre(h);
+}
+
+/* formata o que o usuário digita na data: vira dd/mm/aaaa enquanto digita */
+function mascaraData(el){
+  var v=String(el.value||'').replace(/\D/g,'').slice(0,8);
+  var out=v;
+  if(v.length>4)out=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);
+  else if(v.length>2)out=v.slice(0,2)+'/'+v.slice(2);
+  el.value=out;
+}
+
+
+/* ===== gravar plano: vale para o projeto e para a ação ---- */
+function salvarPlano(id,mestreId){
+  var nome=val('pl_nome').trim();
+  if(nome.length<2){aviso('Informe o nome');return}
+  var unidade=val('pl_unidade');
+  if(!unidade){aviso('Escolha a unidade');return}
+  var ini=val('pl_ini'),fim=val('pl_fim');
+  if(ini&&ini.length<10){aviso('A previsão de início precisa ser dd/mm/aaaa');return}
+  if(fim&&fim.length<10){aviso('A previsão de término precisa ser dd/mm/aaaa');return}
+  var corpo={
+    nome:nome, descricao:val('pl_desc'), unidade:unidade,
+    pilar:numDe(val('pl_pilar'))||1, fcs:val('pl_fcs'),
+    objetivo_estrategico:val('pl_obj'), responsavel:val('pl_resp'),
+    inicio_previsto:ini, fim_previsto:fim, status:val('pl_status'),
+    indicador_id:val('pl_ind')||'',
+    nivel:mestreId?'acao':'projeto',
+    mestre:mestreId||'',
+    gera_receita:$('#pl_rec')?($('#pl_rec').checked?1:0):0,
+    valor_receita:$('#pl_vrec')?$('#pl_vrec').value:'',
+    gera_despesa:$('#pl_desp')?($('#pl_desp').checked?1:0):0,
+    valor_despesa:$('#pl_vdesp')?$('#pl_vdesp').value:''
+  };
+  /* quem já é subação continua subação ao salvar */
+  if(id){
+    var p=DB.projs.filter(function(x){return x.id===id})[0];
+    if(p){
+      if(p.mestre){corpo.nivel='acao';corpo.mestre=p.mestre}
+      else corpo.nivel='projeto';
+    }
+  }
+  /* criar subação: o mestre vem do botão "+" e manda no nível */
+  if(!id&&mestreId){corpo.nivel='acao';corpo.mestre=mestreId}
+  var url=id?'/api/planos/'+encodeURIComponent(id):'/api/planos';
+  fetch(url,{method:id?'PUT':'POST',
+    headers:{'Content-Type':'application/json'},credentials:'same-origin',
+    body:JSON.stringify(corpo)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não foi possível salvar');return}
+    aviso(id?'Plano salvo':'Plano cadastrado');
+    fecha();
+    planosCarregar(function(){render()});
+  })
+  .catch(function(){aviso('não foi possível salvar')});
+}
+
+function comentarPlano(id){
+  var t=val('pl_cmt').trim();
+  if(t.length<2){aviso('Escreva o comentário');return}
+  fetch('/api/planos/'+encodeURIComponent(id)+'/comentario',{
+    method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',
+    body:JSON.stringify({texto:t})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não gravou');return}
+    aviso('Comentário adicionado');
+    planosCarregar(function(){
+      var p=DB.projs.filter(function(y){return y.id===id})[0];
+      formPlano(p?p._id:id);
+    });
+  })
+  .catch(function(){aviso('não gravou o comentário')});
+}
+
+function anexarPlano(id,arq){
+  var fd=new FormData();
+  fd.append('arquivo',arq);
+  aviso('Enviando '+arq.name+'…');
+  /* rota própria do plano: o servidor confere a unidade antes de gravar */
+  fetch('/api/planos/'+encodeURIComponent(id)+'/anexo',{method:'POST',body:fd,credentials:'same-origin'})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não anexou');return}
+    aviso('Documento anexado');
+    planosCarregar(function(){
+      var p=DB.projs.filter(function(y){return y.id===id})[0];
+      formPlano(p?p._id:id);
+    });
+  })
+  .catch(function(){aviso('não anexou o documento')});
+}
+
+function apagarPlano(id){
+  if(!confirm('Apagar este item do plano?\n\nO histórico de comentários e o vínculo com o indicador ficam registrados na auditoria.'))return;
+  fetch('/api/planos/'+encodeURIComponent(id),{method:'DELETE',credentials:'same-origin'})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok){aviso((x.j&&x.j.erro)||'não apagou');return}
+    aviso('Apagado');
+    fecha();
+    planosCarregar(function(){render()});
+  })
+  .catch(function(){aviso('não apagou')});
+}
+
 /* um projeto (mestre) com as suas subações */
 function blocoProjeto(pr,pl){
   var subs=subsDe(pr);
@@ -2934,24 +3300,28 @@ function blocoProjeto(pr,pl){
   if(pr.desc)h+='<div class="prj-d">'+esc(pr.desc)+'</div>';
   h+='<div class="prj-meta">'
    +'<span><i class="k">Responsável</i>'+esc((pr.coord||'—').split(',')[0])+'</span>'
-   +'<span><i class="k">Início</i>'+esc(pr.pi||'—')+'</span>'
-   +'<span><i class="k">Término</i>'+esc(pr.pf||'—')+'</span>'
+   +'<span><i class="k">Previsão de início</i>'+esc(pr.iniPrev||pr.pi||'—')+'</span>'
+   +'<span><i class="k">Previsão de término</i>'+esc(pr.fimPrev||pr.pf||'—')+'</span>'
    +(pr.dur?'<span><i class="k">Duração</i>'+esc(pr.dur)+' dias</span>':'')
    +'</div>';
   if(subs.length){
-    h+='<div class="subs">';
-    subs.forEach(function(s,ix){
-      h+='<div class="sub" data-proj="'+s._id+'">'
-       +'<span class="sub-n">'+String(ix+1).padStart(2,'0')+'</span>'
-       +'<span class="sub-t">'+esc(s.n)+'</span>'
-       +'<span class="sub-d">'+esc((s.coord||'—').split(',')[0])+'</span>'
-       +'<span class="sub-p">'+esc(s.pi||'—')+'</span>'
-       +'</div>';
-    });
-    h+='</div>';
-  } else {
-    h+='<div style="padding:8px 14px 12px 40px;font-size:11px;color:var(--muted)">'
-     +'Projeto sem subações na planilha.</div>';
+    h+='<div class="subs-h"><span></span><span>Ação</span><span>Responsável</span>'
+     +'<span style="text-align:right">Previsão</span><span>Status</span></div>';
+  }
+  h+='<div class="subs">';
+  subs.forEach(function(s,ix){
+    h+=linhaSub(s,ix);
+  });
+  h+='</div>';
+  /* o + inclui mais uma ação neste projeto, logo abaixo da última */
+  if(podeCadastrar()){
+    h+='<button class="addsub" data-novasub="'+pr.id+'">'
+     +'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
+     +'Incluir ação neste projeto</button>';
+  }
+  if(!subs.length){
+    h+='<div style="padding:2px 0 8px;font-size:11px;color:var(--muted)">'
+     +'Este projeto ainda não tem ações.</div>';
   }
   h+='</div></div>';
   return h;
@@ -2965,10 +3335,7 @@ function blocoSoltas(arr,pl){
    +'<span class="prj-n">'+arr.length+' ação'+(arr.length===1?'':'ões')+' solta'+(arr.length===1?'':'s')+' neste objetivo</span>'
    +'</div><div class="prj-b2 open">';
   arr.forEach(function(s){
-    h+='<div class="sub" data-proj="'+s._id+'">'
-     +'<span class="sub-n">—</span><span class="sub-t">'+esc(s.n)+'</span>'
-     +'<span class="sub-d">'+esc((s.coord||'—').split(',')[0])+'</span>'
-     +'<span class="sub-p">'+esc(s.pi||'—')+'</span></div>';
+    h+=linhaSub(s,0);
   });
   h+='</div></div>';
   return h;
@@ -2980,7 +3347,7 @@ function cadProjetos(){
   h+='<div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap">';
   h+='<input id="pbusca" placeholder="Buscar plano, objetivo ou responsável" value="'+esc(PROJ_BUSCA||'')+'" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-family:var(--f);font-size:12px;min-width:260px;outline:0">';
   h+='<div class="spacer"></div>';
-  if(podeCadastrar())h+='<button class="discreto pri" data-novoplano="1">+ Nova ação num fator crítico</button>';
+  if(podeCadastrar())h+='<button class="discreto pri" data-novoplano="1">+ Novo plano de ação</button>';
   h+='</div>';
   var lista=ps.slice();
   if(PROJ_BUSCA)lista=lista.filter(function(p){
@@ -3429,7 +3796,7 @@ function abrirProj(id){
     if(subs.length){
       h+='<div class="subs">';
       subs.forEach(function(s,ix){
-        h+='<div class="sub" data-proj="'+s._id+'">'
+        h+='<div class="subacao" data-proj="'+s._id+'">'
          +'<span class="sub-n">'+String(ix+1).padStart(2,'0')+'</span>'
          +'<span class="sub-t">'+esc(s.n)+'</span>'
          +'<span class="sub-d">'+esc((s.coord||'—').split(',')[0])+'</span>'
@@ -3441,6 +3808,21 @@ function abrirProj(id){
     }
   }
 
+  /* o detalhamento completo fica a um clique: cadastro, previsão, status,
+     vínculo com indicador, receita/despesa, comentários e anexos */
+  if(podeCadastrar()){
+    h+='<button class="btn pri" data-formplano="'+esc(p.id)+'" '
+     +'style="width:100%;justify-content:center;margin-top:14px">Abrir cadastro completo</button>';
+  }
+  /* o andamento também se muda por aqui */
+  h+='<div class="sect" style="margin:16px 0 8px"><h2 style="font-size:12px">Andamento</h2><div class="rule"></div></div>';
+  h+='<div class="stpick2">';
+  PLANOS_ST.forEach(function(k){
+    var o=stPlano(k);
+    h+='<button class="'+(p.statusEd===k?'on':'')+'" data-stpainel="'+esc(p.id)+'" data-st="'+k+'" '
+     +'style="--c:'+o.cor+'">'+o.t+'</button>';
+  });
+  h+='</div>';
   if(p.fcs_id)h+='<button class="discreto" style="margin-top:16px" data-vai="mand">Ver na mandala</button>';
   h+='</div>';
   abre(h);
@@ -3487,6 +3869,74 @@ function trocarUser(){
 /* ================= CADASTROS ================= */
 var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up', CAD_TIPO='bruto', CAD_MODO='mes', FCA_ST='aberto';
 var API_BASE='';
+
+/* os planos editáveis (planos.json no servidor) têm precedência sobre a
+   planilha embutida: é neles que ficam status, previsão, comentário, anexo,
+   vínculo com indicador e receita/despesa. */
+function planosCarregar(cb){
+  fetch('/api/planos',{headers:{'Accept':'application/json'},credentials:'same-origin'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(d&&d.itens&&d.itens.length){
+        PLANOS_EDIT=d.itens;
+        PLANOS_ST=d.status||['nao_iniciada','iniciada','em_andamento','finalizada'];
+        aplicarPlanos();
+      }
+      cb&&cb();
+    })
+    .catch(function(){cb&&cb()});
+}
+var PLANOS_EDIT=null, PLANOS_ST=['nao_iniciada','iniciada','em_andamento','finalizada'];
+/* funde o editado sobre o da planilha, por id */
+function aplicarPlanos(){
+  if(!PLANOS_EDIT)return;
+  var porId={};
+  PLANOS_EDIT.forEach(function(x){porId[x.id]=x});
+  var usados={};
+  DB.projs.forEach(function(p){
+    var e=porId[p.id];
+    if(!e)return;
+    usados[p.id]=1;
+    p.nomeEd=e.nome;
+    p.descricaoEd=e.descricao;
+    p.statusEd=e.status||'nao_iniciada';
+    p.iniPrev=e.inicio_previsto||'';
+    p.fimPrev=e.fim_previsto||'';
+    p.indicadorEd=e.indicador_id||'';
+    p.recEd=e.gera_receita?e.valor_receita:null;
+    p.despEd=e.gera_despesa?e.valor_despesa:null;
+    p.temRec=!!e.gera_receita;
+    p.temDesp=!!e.gera_despesa;
+    p.coments=e.comentarios||[];
+    p.anexosN=e.anexos||[];
+    p._ed=e;
+    if(e.nome)p.n=e.nome;
+    if(e.descricao)p.desc=e.descricao;
+  });
+  /* itens criados pela tela entram como itens novos */
+  PLANOS_EDIT.forEach(function(x){
+    if(usados[x.id])return;
+    DB.projs.push({
+      id:x.id,_id:'E'+x.id,n:x.nome,desc:x.descricao||'',obj:x.fcs||'',
+      obj_raw:x.fcs||'',obj_estr:x.objetivo_estrategico||'',q:x.pilar||0,
+      fcs_id:x.fcs_id||'',div:x.unidade||'',nivel:x.nivel==='projeto'?'1 – Projeto':'2 – Ação',
+      tipo:x.nivel==='projeto'?'projeto':'acao',coord:x.responsavel||'',
+      pi:x.inicio_previsto||'',pf:x.fim_previsto||'',dur:'',
+      st:'Não iniciado',pg:'0%',ac:'0',
+      mestre:x.mestre||null,subs:null,nsub:0,
+      statusEd:x.status||'nao_iniciada',iniPrev:x.inicio_previsto||'',
+      fimPrev:x.fim_previsto||'',indicadorEd:x.indicador_id||'',
+      recEd:x.gera_receita?x.valor_receita:null,despEd:x.gera_despesa?x.valor_despesa:null,
+      temRec:!!x.gera_receita,temDesp:!!x.gera_despesa,
+      coments:x.comentarios||[],anexosN:x.anexos||[],_ed:x,novoEd:1
+    });
+  });
+  /* recalcula as subações de cada mestre */
+  DB.projs.forEach(function(p){
+    if(p.tipo!=='projeto')return;
+    p.nsub=DB.projs.filter(function(x){return x.mestre===p.id}).length;
+  });
+}
 
 function apiCarregar(cb){
   /* o ano é uma FLAG: a mesma base, lida na série daquele ano */
@@ -5469,7 +5919,7 @@ document.addEventListener('click',function(e){
     if(V==='proj')PROJ_TAB='painel';
     render();return;
   }
-  if(t.closest('[data-novoplano]')){ir('mand');return}
+  if(t.closest('[data-novoplano]')){formPlano(null,null);return}
   var vai=t.closest('[data-vai]');
   if(vai){
     if(vai.dataset.indtab)IND_TAB=vai.dataset.indtab;
@@ -5593,6 +6043,34 @@ document.addEventListener('click',function(e){
     status:'',busca:'',agrupar:'empresa'};render();return}
   var pf=t.closest('[data-pf]');if(pf){FIL.pilar=pf.dataset.pf;render();return}
   var vs=t.closest('[data-vista]');if(vs){VISTA=vs.dataset.vista;render();return}
+  /* ---- planos de ação: cadastro, status, comentário, anexo ---- */
+  var ns=t.closest('[data-novasub]');
+  if(ns){formPlano(null,ns.dataset.novasub);return}
+  var fp=t.closest('[data-formplano]');
+  if(fp){formPlano(fp.dataset.formplano);return}
+  var sp=t.closest('[data-salvarplano]');
+  if(sp){salvarPlano(sp.dataset.salvarplano,sp.dataset.mestre);return}
+  var cp=t.closest('[data-comentar]');
+  if(cp){comentarPlano(cp.dataset.comentar);return}
+  var spn=t.closest('[data-stpainel]');
+  if(spn){
+    fetch('/api/planos/'+encodeURIComponent(spn.dataset.stpainel)+'/status',{
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',
+      body:JSON.stringify({status:spn.dataset.st})
+    }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok){aviso((x.j&&x.j.erro)||'não gravou');return}
+      aviso('Status: '+stPlano(spn.dataset.st).t);
+      planosCarregar(function(){abrirProj(spn.closest('#side')?'P0':'P0')});
+      var p2=DB.projs.filter(function(y){return y.id===spn.dataset.stpainel})[0];
+      if(p2)abrirProj(p2._id);else render();
+    }).catch(function(){aviso('não gravou')});
+    return;
+  }
+  var ap=t.closest('[data-apagarplano]');
+  if(ap){apagarPlano(ap.dataset.apagarplano);return}
+  var fest=t.closest('[data-fecharplano]');
+  if(fest){fecha();planosCarregar(function(){render()});return}
   /* abrir/fechar a árvore dos planos de ação */
   var abT=t.closest('[data-abrirTodos]');
   if(abT){P_Aberto={};DB.projs.forEach(function(p){P_Aberto['p'+p.id]=true});
@@ -5684,6 +6162,28 @@ document.addEventListener('change',function(e){
   if(sem){FIL.sem=parseInt(sem.value,10)||0;if(FIL.sem){FIL.tri=0;FIL.periodo='ano'}render();return}
   var pers=e.target.closest&&e.target.closest('[data-persel]');
   if(pers){SES.periodo=pers.value;sav();render();return}
+  /* ---- status do plano pela lista (não abre o item) ---- */
+  var stp=e.target.closest&&e.target.closest('[data-stplano]');
+  if(stp){
+    var alvo=stp.dataset.stplano, novo=e.target.value;
+    fetch('/api/planos/'+encodeURIComponent(alvo)+'/status',{
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',
+      body:JSON.stringify({status:novo})
+    }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok){aviso((x.j&&x.j.erro)||'não gravou o status');planosCarregar(function(){render()});return}
+      planosCarregar(function(){render()});
+    }).catch(function(){aviso('não gravou o status');planosCarregar(function(){render()})});
+    return;
+  }
+  /* ---- campos financeiros do plano: habilitar o valor junto do "gera" ---- */
+  if(e.target.id==='pl_rec'){$('#pl_vrec').disabled=!e.target.checked;
+    e.target.closest('.fin-tg').classList.toggle('on',e.target.checked);return}
+  if(e.target.id==='pl_desp'){$('#pl_vdesp').disabled=!e.target.checked;
+    e.target.closest('.fin-tg').classList.toggle('on',e.target.checked);return}
+  /* ---- anexo do plano ---- */
+  var an=e.target.closest&&e.target.closest('[data-anexoplano]');
+  if(an&&e.target.files&&e.target.files[0]){anexarPlano(an.dataset.anexoplano,e.target.files[0]);return}
   /* ---- painel do indicador: o recorte é dele, não da tela de trás ---- */
   if(e.target.id==='ind_per'){
     IND_PER=e.target.value;IND_MANTER=true;abrirInd(IND_COD);return;
@@ -5708,6 +6208,7 @@ document.addEventListener('change',function(e){
   }
 });
 document.addEventListener('input',function(e){
+  if(e.target.dataset&&e.target.dataset.maskdata){mascaraData(e.target);return}
   if(e.target.closest&&e.target.closest('#blMeta')){DM_DIRTY=true;atualizarSomaMeta();return}
   if(e.target.id==='pbusca'){PROJ_BUSCA=e.target.value;var pp=e.target.selectionStart;render();
     var bp=$('#pbusca');if(bp){bp.focus();bp.setSelectionRange(pp,pp)}return}
@@ -5751,10 +6252,13 @@ manCarregar(function(){
 });
 apiCarregar(function(){
   if(CAD){try{aplicarCadastro(CAD)}catch(e){window.__CAD_ERRO=String(e)}}
-  var t=$('#view');
-  var h2=null;
-  try{h2=viewAtual()}catch(e){window.__CAD_ERRO='view: '+e}
-  if(h2!=null){t.innerHTML='<div class="fade">'+h2+'</div>';nav();empBox();}
+  /* os planos editáveis vêm depois do cadastro: eles precisam de DB.projs */
+  planosCarregar(function(){
+    var t=$('#view');
+    var h2=null;
+    try{h2=viewAtual()}catch(e){window.__CAD_ERRO='view: '+e}
+    if(h2!=null){t.innerHTML='<div class="fade">'+h2+'</div>';nav();empBox();}
+  });
 });
 /* ================= CARTÃO DE HOVER (matriz) ================= */
 /* Passar o mouse na célula mostra o indicador inteiro; clicar abre o painel,
