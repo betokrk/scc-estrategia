@@ -483,6 +483,25 @@ h3{font-size:14px;font-weight:700;margin:0}
 .fb-toggle:hover{color:var(--brand)}
 .fb-toggle .cv{transition:.16s;width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2}
 .fbar.aberto .fb-toggle .cv{transform:rotate(180deg)}
+
+/* barra em UMA linha: os grupos correm na horizontal, o ano encosta à direita.
+   É a barra da Mandala e de toda tela que tem poucos filtros de escolha. */
+.fbar-linha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
+  padding:10px 14px}
+.fbar-linha .fb-g{display:flex;align-items:center;gap:9px;min-width:0}
+.fbar-linha .fb-l{margin:0}
+.fbar-linha .fb-pills{min-height:34px}
+.fbar-linha>div:last-of-type{margin-right:0}
+.fbar-linha .fb-info{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.fbar-linha .ano-sel{width:104px}
+/* o ano fica junto do resto, sem quebrar para outra linha quando cabe */
+@media(min-width:1180px){
+  .fbar-linha{flex-wrap:nowrap}
+  .fbar-linha .fb-g{flex:0 1 auto}
+  .fbar-linha .fb-pills{flex-wrap:nowrap}
+  .fbar-linha .fb-info{flex:none}
+}
+
 /* telas menores: tudo empilha sem perder o alinhamento */
 @media(max-width:1240px){
   .fbf.c3,.fbf.c4,.fbf.c5{grid-column:span 6}
@@ -3991,8 +4010,8 @@ function viewMandala(){
   var ehRadios=(m.empresas||[]).length>1;
   var h='';
 
-  /* ---- barra única: qual mandala, qual rádio ---- */
-  h+='<div class="fbar" style="gap:14px">';
+  /* ---- barra única, numa linha: mandala · plano de · ano ---- */
+  h+='<div class="fbar fbar-linha">';
   if(disp.length>1){
     h+='<div class="fb-g"><span class="fb-l">Mandala</span><div class="fb-pills">';
     disp.forEach(function(mm){
@@ -4016,9 +4035,13 @@ function viewMandala(){
     });
     h+='</div></div>';
   }
-  /* ano: o mesmo seletor das outras telas */
   h+=seletorAno();
-  h+='<span class="fb-info">'+esc(nomePeriodo())+'</span></div>';
+  var nObjA=0,nFcs=0;
+  (m.quadrantes||[]).forEach(function(q){
+    nObjA+=(q.objetivos||[]).length;
+    (q.objetivos||[]).forEach(function(o){nFcs+=(o.fcs||[]).length});
+  });
+  h+='<span class="fb-info">'+nObjA+' objetivos · '+nFcs+' fatores críticos</span></div>';
 
   /* ================= FOLHA DO PLANEJAMENTO ================= */
   h+='<div class="folha">';
@@ -4312,7 +4335,7 @@ function viewPlano2027(){
   var h='';
 
   /* ---- barra ---- */
-  h+='<div class="fbar" style="gap:14px">';
+  h+='<div class="fbar fbar-linha">';
   h+='<div class="fb-g"><span class="fb-l">Unidade</span><div class="fb-pills">';
   h+='<button class="fbp '+(P27_U==='todas'?'on':'')+'" data-p27u="todas">Consolidado</button>';
   uns.forEach(function(u){
