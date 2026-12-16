@@ -15,6 +15,7 @@
   --risk:#b8790a; --riskbg:#fdf3e0;
   --off:#c62828; --offbg:#fdeceb;
   --stale:#7b8a82; --stalebg:#f0f2f1;
+  --acima:#1f6fd0; --acimabg:#e8f1fb;
   --r:10px; --r2:14px;
   --pad:clamp(14px,2vw,28px);
   --f:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -95,8 +96,13 @@ h3{font-size:14px;font-weight:700;margin:0}
 .st{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:650;padding:2px 7px;border-radius:5px;white-space:nowrap}
 .st .d{width:5px;height:5px;border-radius:50%;flex:none}
 .st-ok{background:var(--okbg);color:var(--ok)}.st-ok .d{background:var(--ok)}
+.st-acima{background:var(--acimabg);color:var(--acima)}.st-acima .d{background:var(--acima)}
+.st-atencao{background:var(--riskbg);color:var(--risk)}.st-atencao .d{background:var(--risk)}
 .st-risk{background:var(--riskbg);color:var(--risk)}.st-risk .d{background:var(--risk)}
 .st-off{background:var(--offbg);color:var(--off)}.st-off .d{background:var(--off)}
+.bar.acima i{background:var(--acima)}
+.stp.st-acima{background:#e8f1fb;color:#1f6fd0}
+.stp.st-atencao{background:#fdf3e0;color:#b8790a}
 .st-stale{background:var(--stalebg);color:var(--stale)}.st-stale .d{background:var(--stale)}
 
 .bar{height:5px;border-radius:4px;background:#eef1ef;overflow:hidden;min-width:40px}
@@ -241,6 +247,35 @@ h3{font-size:14px;font-weight:700;margin:0}
   padding:5px 8px;font-family:var(--f);font-size:11.5px;outline:0;color:var(--ink)}
 .edcmt:focus{border-color:var(--brand)}
 .acumtag{font-size:8.5px;color:var(--muted)}
+
+
+
+.stfca{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;padding:2px 6px;border-radius:4px}
+/* ---- cobrança de FCA ---- */
+.nb .cnt.alerta{background:#fdeceb;border-color:#f2c4c0;color:#c62828;font-weight:800}
+.pendfaixa{display:flex;align-items:center;gap:12px;margin:12px 0;padding:11px 14px;
+  border:1px solid #f2c4c0;background:#fdf4f3;border-radius:9px}
+.pendfaixa .pi{width:26px;height:26px;border-radius:50%;background:#c62828;color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
+.pendfaixa .pt{flex:1;min-width:0;line-height:1.4}
+.pendfaixa .pt b{display:block;font-size:12.5px;color:#8f1f1a}
+.pendfaixa .pt span{font-size:11px;color:#a8554f}
+.pendfaixa .btn{flex:none}
+.pcount{display:inline-block;margin-left:6px;background:rgba(255,255,255,.28);
+  padding:0 6px;border-radius:9px;font-size:10.5px}
+.respgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.respline{display:flex;align-items:baseline;gap:6px;padding:6px 9px;border:1px solid var(--line);
+  border-radius:7px;background:var(--surface2);font-size:11.5px}
+.respline span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.respline b{color:#c62828;font-size:13px}
+.respline i{font-style:normal;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pendt td{padding:8px 9px}
+.pendt .cod{display:block;font-size:9px;color:var(--muted2);letter-spacing:.05em;margin-top:1px}
+.empdot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px}
+.fcactx{padding:9px 11px;border:1px solid #f2c4c0;background:#fdf4f3;border-radius:8px;margin-bottom:12px}
+.fcactx b{display:block;font-size:12px;color:var(--ink)}
+.fcactx span{font-size:10.5px;display:block;margin-top:2px}
 
 /* ================= REUNIÃO MENSAL ================= */
 .reu-barra{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
@@ -956,6 +991,7 @@ h3{font-size:14px;font-weight:700;margin:0}
 .fca-b.ab{background:#eaf3ec;color:#2c6339}
 .fca-b.ok{background:#e8eef7;color:#1f6fd0}
 .fca-b.no{background:#f4f6f4;color:#c0cbc4}
+
 /* ================= MATRIZ MÊS A MÊS ================= */
 .mtx{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
 .mtx thead th{
@@ -1359,22 +1395,6 @@ body.cheia .cheia-sair{display:inline-flex}
 .mof-rod{margin-top:7px;min-height:15px}
 .mof-meta{font-size:9.5px;color:var(--muted2);line-height:1.4;word-break:break-word}
 .mof-acts{display:flex;gap:6px;margin-top:9px}
-/* Personalização do Login: a prévia mostra a imagem COMO ela aparece no
-   login (fundo + véu + o cartão de campos em miniatura), para o dono ver
-   antes de sair do sistema que os campos continuam legíveis. */
-.lgp-prev{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
- background:#070C0D;aspect-ratio:16/9;display:grid;place-items:center;cursor:zoom-in}
-.lgp-prev img{width:100%;height:100%;object-fit:cover;display:block}
-.lgp-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,13,.45),rgba(7,12,13,.86));
- display:grid;place-items:center}
-.lgp-mini{width:min(190px,42%);background:rgba(8,14,16,.78);
- border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 11px;backdrop-filter:blur(6px)}
-.lgp-mini b{display:block;font-size:10.5px;color:#fff;margin-bottom:6px}
-.lgp-mini span{display:block;height:12px;border-radius:3px;background:rgba(4,9,10,.9);
- border:1px solid rgba(255,255,255,.18);margin-bottom:5px}
-.lgp-mini span:last-child{height:13px;background:rgba(55,214,122,.72);border-color:transparent;margin-bottom:0}
-.lgp-vazio{color:var(--muted);font-size:12px;text-align:center;padding:28px 14px}
-@media(max-width:700px){.lgp-prev{aspect-ratio:4/3}.mof-acts{flex-wrap:wrap}}
 .mof-up{margin:0;cursor:pointer;font-size:11px;justify-content:center;flex:1}
 .mof-del{font-size:11px;color:#c62828;border-color:#f0d6d6}
 .mof-del:hover{background:#fdf2f2}
@@ -1604,13 +1624,49 @@ function empNomeGrupo(e){
 }
 
 /* ================= status ================= */
-var ST={ok:['ok','Meta atingida'],risk:['risk','Faixa verde'],off:['off','Abaixo da meta'],stale:['stale','Sem dado']};
+/* Regra do dono (16/12) — vale para TODO indicador:
+     dentro da meta de 0 a +5%    → VERDE   (ok)
+     acima de +5% da meta          → AZUL    (acima)
+     até 5% abaixo da meta         → LARANJA (atencao)
+     mais de 5% abaixo da meta     → VERMELHO (off) → FCA OBRIGATÓRIO
+   "Acima da meta" era um estado que não existia: calcPct trava em 100. */
+var ST={
+  ok:['ok','Dentro da meta'],
+  acima:['acima','Acima da meta'],
+  atencao:['atencao','Até 5% abaixo'],
+  off:['off','Mais de 5% abaixo'],
+  stale:['stale','Sem dado']
+};
+/* percentual do mês: realizado ÷ meta, SEM travar em 100.
+   Travar escondia o "acima da meta" — 106% aparecia como 100%. */
 function calcPct(i,m){
   var r=i.r[m],mt=i.m[m];
-  if(r==null||mt==null||mt===0||r===0)return null;
+  if(r==null||mt==null||mt===0)return null;
   var v=i.pol==='down'?mt/r*100:r/mt*100;
   if(!isFinite(v))return null;
   return Math.round(v);
+}
+
+/* ================= REGRA DE STATUS (fonte única) =================
+   Vale para indicador, objetivo, pilar, gráfico e tabela: tudo que mostra
+   estado passa por aqui. Mudar a regra é mudar ESTA função.
+     >= 105%  → acima (azul)
+     100–105% → ok (verde)      · "dentro da meta"
+     95–100%  → atencao (laranja)
+     < 95%    → off (vermelho)  · FCA obrigatório
+   A faixa é por PERCENTUAL sobre a meta, não ponto fixo. */
+var FAIXA_ACIMA=105, FAIXA_ATENCAO=95;
+function statusPorPct(p){
+  if(p==null||!isFinite(p))return 'stale';
+  if(p>=FAIXA_ACIMA)return 'acima';
+  if(p>=100)return 'ok';
+  if(p>=FAIXA_ATENCAO)return 'atencao';
+  return 'off';
+}
+/* estado que exige FCA do responsável */
+function exigeFCA(i,m){
+  if(!i)return false;
+  return statusDe(i,m)==='off';
 }
 /* faixas do indicador (configuráveis no cadastro): 0–90 vermelho,
    90–99 verde, 100+ azul. O padrão vale para quem não configurou. */
@@ -1631,11 +1687,8 @@ function nivelDe(i,m){
   if(p>=f.verde)return 'verde';
   return 'vermelho';
 }
-function statusDe(i,m){
-  var n=nivelDe(i,m);
-  if(n==null)return 'stale';
-  return n==='azul'?'ok':n==='verde'?'risk':'off';
-}
+/* status do indicador no mês — agora pela regra única */
+function statusDe(i,m){return statusPorPct(calcPct(i,m))}
 function corNivel(i,m){
   var n=nivelDe(i,m);
   return n==='azul'?'#1f6fd0':n==='verde'?'#1f9254':'#c62828';
@@ -1644,9 +1697,10 @@ function badge(st,label){
   var d=ST[st];
   return '<span class="st st-'+d[0]+'"><span class="d"></span>'+(label||d[1])+'</span>';
 }
-function barClass(st){return st==='ok'?'ok':st==='off'?'off':st==='risk'?'risk':'stale'}
+function barClass(st){return st==='ok'?'ok':st==='off'?'off':st==='atencao'?'risk':st==='acima'?'acima':'stale'}
 function corSt(st){
-  return st==='ok'?'#1f6fd0':st==='risk'?'#1f9254':st==='off'?'#c62828':'var(--stale)';
+  return st==='acima'?'#1f6fd0':st==='ok'?'#1f9254':st==='atencao'?'#b8790a'
+    :st==='off'?'#c62828':'var(--stale)';
 }
 
 /* ================= pilares ================= */
@@ -1918,6 +1972,11 @@ function pode(m){
   /* a mandala e o planejamento 2027 valem para todo mundo que ja ve o plano */
   if((m==='p2027'||m==='mand')&&SES.usuario.mod.indexOf('plano')>=0
      &&SES.usuario.mod.indexOf(m)<0)SES.usuario.mod.push(m);
+  /* Pendências de FCA é tela de quem vê indicadores: não se cria módulo
+     novo por causa dela (a lista de módulos é a do servidor). */
+  if((m==='fca'||m==='pend')
+     &&(SES.usuario.mod.indexOf('ind')>=0||SES.usuario.mod.indexOf('dash')>=0)
+     &&SES.usuario.mod.indexOf(m)<0)SES.usuario.mod.push(m);
   return SES.usuario.mod.indexOf(m)>=0;
 }
 function perm(){return SES.usuario.emp}
@@ -1962,7 +2021,7 @@ function statsPilar(pid,m){
   a.forEach(function(i){var p=calcPct(i,m);if(p==null)return;tot++;if(p>=100)ok++});
   return {ok:ok,tot:tot,all:a.length,pct:tot?Math.round(ok/tot*100):null};
 }
-function stPilar(pid,m){var s=statsPilar(pid,m);if(s.pct==null)return 'stale';if(s.pct>=80)return 'ok';if(s.pct>=50)return 'risk';return 'off'}
+function stPilar(pid,m){return statusPorPct(statsPilar(pid,m).pct)}
 
 /* ================= nav ================= */
 var IC={
@@ -1970,6 +2029,7 @@ var IC={
  plano:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="2" cy="6" r=".8"/><circle cx="2" cy="12" r=".8"/><circle cx="2" cy="18" r=".8"/>',
  mapa:'<circle cx="12" cy="4" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 6v5M12 11H6v6M12 11h6v6"/>',
  ind:'<path d="M3 20h18M6.5 20v-8M12 20V5M17.5 20v-5"/>',
+ fca:'<path d="M12 3l9.2 16H2.8L12 3z"/><path d="M12 9v4.5M12 16.6v.1"/>',
  proj:'<rect x="3" y="4" width="4.5" height="16" rx="1.5"/><rect x="9.8" y="4" width="4.5" height="10" rx="1.5"/><rect x="16.5" y="4" width="4.5" height="6" rx="1.5"/>',
  reuniao:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
  acessos:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M17 8h4M19 6v4"/>',
@@ -1984,6 +2044,7 @@ var TABS=[
  {id:'mand',t:'Mandala'},
  {id:'dash',t:'Painel executivo'},
  {id:'ind',t:'Indicadores'},
+ {id:'fca',t:'Pendências de FCA'},
  {id:'proj',t:'Planos de Ação'},
  {id:'reuniao',t:'Reunião mensal'},
  {id:'cfg',t:'Configurações'},
@@ -1991,11 +2052,252 @@ var TABS=[
 ];
 var V='dash';
 
+/* ================= PENDÊNCIA DE FCA =================
+   Regra do dono: mais de 5% abaixo da meta → o RESPONSÁVEL tem de registrar
+   um FCA (fato, causa, ação). Enquanto não registrar, o mês fica pendente.
+   Um FCA já registrado para o indicador, com o mês, quita a pendência —
+   concluído ou não: o que se cobra é o registro, não a solução. */
+function mesDoFCA(x){
+  /* o mês do FCA sai do campo mes, ou do texto do prazo/criado */
+  if(x.mes!=null&&x.mes!=='')return Number(x.mes);
+  var src=String(x.criado||x.prazo||'');
+  var m=src.match(/^(\d{4})-(\d{2})/);
+  if(m)return Number(m[2])-1;
+  var b=src.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if(b)return Number(b[2])-1;
+  return null;
+}
+/* FCAs daquele indicador no mês pedido */
+function fcaDoMes(cod,m){
+  var it=((FCA_DADOS||{})[cod]||{}).itens||[];
+  return it.filter(function(x){return mesDoFCA(x)===m});
+}
+
+/* Lista de PENDÊNCIAS de FCA para o recorte da tela.
+   Cada item: {i, m, pct, meses:[...]} — um por indicador/mês fora da faixa. */
+function pendenciasFCA(opts){
+  opts=opts||{};
+  var ms=opts.meses||mesesDoFiltro();
+  var a=opts.inds||indsFiltrados();
+  var out=[];
+  a.forEach(function(i){
+    if(i.pol==='down')return;   /* "menor é melhor" tem outra leitura; fica fora */
+    ms.forEach(function(m){
+      var p=calcPct(i,m);
+      if(p==null)return;
+      if(statusPorPct(p)!=='off')return;         /* só o vermelho cobra */
+      if(fcaDoMes(i.cod,m).length)return;        /* já registrou: quita */
+      out.push({i:i,m:m,pct:p});
+    });
+  });
+  return out;
+}
+/* quantos indicadores (não meses) estão pendentes */
+function resumoPendencias(){
+  var p=pendenciasFCA();
+  var porInd={};
+  p.forEach(function(x){porInd[x.i.cod]=1});
+  return {meses:p.length,indicadores:Object.keys(porInd).length,itens:p};
+}
+
+
+/* ================= TELA: PENDÊNCIAS DE FCA ================= */
+function viewPend(){
+  if(!FCA_DADOS){carregarTodosFCA(function(){if(V==='pend')render()});
+    return '<div class="card pad"><div class="empty">Carregando…</div></div>';}
+  var it=pendenciasFCA();
+  var h=filtroBarra({mes:true,tela:'pend'});
+  h+=voltaBarra('Painel executivo');
+
+  /* resumo */
+  var porInd={},porResp={};
+  it.forEach(function(x){
+    porInd[x.i.cod]=1;
+    var r=(x.i.resp||'sem responsável').split(',')[0].trim();
+    porResp[r]=(porResp[r]||0)+1;
+  });
+  h+='<div class="dash" style="grid-template-columns:repeat(3,1fr)">'
+   +kpiCard(it.length,'Meses a explicar','mais de 5% abaixo','#c62828')
+   +kpiCard(Object.keys(porInd).length,'Indicadores','com pendência','#b8790a')
+   +kpiCard(Object.keys(porResp).length,'Responsáveis','a cobrar','#1f6fd0')
+   +'</div>';
+
+  if(!it.length){
+    h+='<div class="card pad" style="margin-top:12px"><div class="empty">'
+     +'Nenhuma pendência no recorte: todo mês mais de 5% abaixo da meta já tem FCA registrado.'
+     +'</div></div>';
+    return h;
+  }
+
+  /* quem cobra o quê */
+  h+='<div class="card pad" style="margin-top:12px"><h2 style="font-size:13px;margin-bottom:9px">'
+   +'Pendência por responsável</h2><div class="respgrid">';
+  Object.keys(porResp).sort(function(a,b){return porResp[b]-porResp[a]}).forEach(function(r){
+    h+='<div class="respline"><span>'+esc(r)+'</span>'
+     +'<b>'+porResp[r]+'</b><i>mês'+(porResp[r]>1?'es':'')+'</i></div>';
+  });
+  h+='</div></div>';
+
+  /* a lista: um item por indicador e mês, com o botão de registrar */
+  h+='<div class="card" style="margin-top:12px;overflow:auto"><table class="tbl pendt">'
+   +'<thead><tr><th>Indicador</th><th class="hideM">Empresa</th><th>Mês</th>'
+   +'<th class="num">Realizado</th><th class="num">Meta</th><th class="num">%</th>'
+   +'<th>Responsável</th><th></th></tr></thead><tbody>';
+  it.sort(function(x,y){
+    if(x.pct!==y.pct)return x.pct-y.pct;
+    return String(x.i.n).localeCompare(String(y.i.n));
+  }).forEach(function(x,i,m){
+    var e=empDe(x.i.div);
+    var resp=(x.i.resp||'').split(',')[0].trim();
+    h+='<tr>'
+     +'<td style="max-width:250px"><b style="font-size:11.5px">'+esc(x.i.n)+'</b>'
+     +'<span class="cod">'+esc(x.i.cod)+'</span></td>'
+     +'<td class="hideM"><span class="empdot" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</td>'
+     +'<td style="text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.05em">'+MESES[x.m]+'</td>'
+     +'<td class="num">'+fmtFull(x.i.r[x.m],x.i.un)+'</td>'
+     +'<td class="num mut">'+fmtFull(x.i.m[x.m],x.i.un)+'</td>'
+     +'<td class="num" style="color:#c62828;font-weight:750">'+x.pct+'%</td>'
+     +'<td style="font-size:11px">'+(resp?esc(resp):'<span style="color:#c62828">sem responsável</span>')+'</td>'
+     +'<td style="text-align:right;white-space:nowrap">'
+     +'<button class="btn pri" style="padding:4px 9px;font-size:10.5px" '
+     +'data-fcames="'+esc(x.i.cod)+'" data-mes="'+x.m+'">Registrar FCA</button>'
+     +'<button class="btn" style="padding:4px 8px;font-size:10.5px" '
+     +'data-abrirind="'+esc(x.i.cod)+'">Ver</button>'
+     +'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="hint2" style="margin-top:8px">O mês sai da lista quando o FCA é registrado. '
+   +'O FCA não precisa estar concluído — precisa existir.</div>';
+  return h;
+}
+
+/* ================= TELA: PENDÊNCIAS DE FCA =================
+   Uma tela só, duas listas: o que está PENDENTE (cobra) e o que já foi
+   REGISTRADO (histórico). Abre sempre nas pendências. */
+var FCA_ABA='pend';
+function viewFCA(){
+  if(!FCA_DADOS){carregarTodosFCA(function(){if(V==='fca')render()});
+    return '<div class="card pad"><div class="empty">Carregando…</div></div>';}
+  var pend=pendenciasFCA();
+  var todos=[];
+  Object.keys(FCA_DADOS||{}).forEach(function(cod){
+    var i=DB.inds.filter(function(x){return x.cod===cod})[0];
+    if(!i||!indOk(i))return;
+    ((FCA_DADOS[cod]||{}).itens||[]).forEach(function(x){
+      todos.push({i:i,x:x,m:mesDoFCA(x)});
+    });
+  });
+  todos.sort(function(a,b){return String(b.x.criado||'').localeCompare(String(a.x.criado||''))});
+  var abertos=todos.filter(function(l){return !fcaResolvido(l.x)}).length;
+
+  var h=filtroBarra({mes:true,tela:'fca'});
+  h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">'
+   +kpiCard(pend.length,'Meses a explicar','mais de 5% abaixo','#c62828')
+   +kpiCard(todos.length,'FCAs registrados','total','')
+   +kpiCard(abertos,'Em aberto','sem concluir','#1f6fd0')
+   +kpiCard(todos.length-abertos,'Concluídos','resolvidos','#1f9254')
+   +'</div>';
+
+  h+='<div class="seg seg-r" style="margin:14px 0 12px">'
+   +'<button class="'+(FCA_ABA==='pend'?'on':'')+'" data-fcaaba="pend">'
+   +'Pendentes'+(pend.length?' ('+pend.length+')':'')+'</button>'
+   +'<button class="'+(FCA_ABA==='todos'?'on':'')+'" data-fcaaba="todos">'
+   +'Registrados'+(todos.length?' ('+todos.length+')':'')+'</button></div>';
+
+  h+= FCA_ABA==='pend'?listaPendencias(pend):listaRegistrados(todos);
+  return h;
+}
+
+function listaPendencias(it){
+  if(!it.length){
+    return '<div class="card pad"><div class="empty">'
+     +'Nenhuma pendência no recorte: todo mês mais de 5% abaixo da meta já tem FCA registrado.'
+     +'</div></div>';
+  }
+  var porResp={};
+  it.forEach(function(x){
+    var r=(x.i.resp||'sem responsável').split(',')[0].trim();
+    porResp[r]=(porResp[r]||0)+1;
+  });
+  var h='<div class="card pad" style="margin-bottom:12px"><h2 style="font-size:13px;margin-bottom:9px">'
+   +'Pendência por responsável</h2><div class="respgrid">';
+  Object.keys(porResp).sort(function(a,b){return porResp[b]-porResp[a]}).forEach(function(r){
+    h+='<div class="respline"><span>'+esc(r)+'</span>'
+     +'<b>'+porResp[r]+'</b><i>mês'+(porResp[r]>1?'es':'')+'</i></div>';
+  });
+  h+='</div></div>';
+
+  h+='<div class="card" style="overflow:auto"><table class="tbl pendt">'
+   +'<thead><tr><th>Indicador</th><th class="hideM">Empresa</th><th>Mês</th>'
+   +'<th class="num">Realizado</th><th class="num">Orçado</th><th class="num">%</th>'
+   +'<th>Responsável</th><th></th></tr></thead><tbody>';
+  it.sort(function(x,y){
+    if(x.pct!==y.pct)return x.pct-y.pct;
+    return String(x.i.n).localeCompare(String(y.i.n));
+  }).forEach(function(x){
+    var e=empDe(x.i.div);
+    var resp=(x.i.resp||'').split(',')[0].trim();
+    h+='<tr>'
+     +'<td style="max-width:250px"><b style="font-size:11.5px">'+esc(x.i.n)+'</b>'
+     +'<span class="cod">'+esc(x.i.cod)+'</span></td>'
+     +'<td class="hideM"><span class="empdot" style="background:'+e.cor+'"></span>'+esc(e.curto)+'</td>'
+     +'<td style="text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.05em">'+MESES[x.m]+'</td>'
+     +'<td class="num">'+fmtFull(x.i.r[x.m],x.i.un)+'</td>'
+     +'<td class="num mut">'+fmtFull(x.i.m[x.m],x.i.un)+'</td>'
+     +'<td class="num" style="color:#c62828;font-weight:750">'+x.pct+'%</td>'
+     +'<td style="font-size:11px">'+(resp?esc(resp):'<span style="color:#c62828">sem responsável</span>')+'</td>'
+     +'<td style="text-align:right;white-space:nowrap">'
+     +'<button class="btn pri" style="padding:4px 9px;font-size:10.5px" '
+     +'data-fcames="'+esc(x.i.cod)+'" data-mes="'+x.m+'">Registrar FCA</button>'
+     +'<button class="btn" style="padding:4px 8px;font-size:10.5px" '
+     +'data-abrirind="'+esc(x.i.cod)+'">Ver</button>'
+     +'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="hint2" style="margin-top:8px">O mês sai da lista quando o FCA é registrado. '
+   +'O FCA não precisa estar concluído — precisa existir.</div>';
+  return h;
+}
+
+function listaRegistrados(linhas){
+  var h='<div class="card" style="overflow:auto"><table class="tbl"><thead><tr>'
+   +'<th>Indicador</th><th>Mês</th><th>Fato</th><th class="hideM">Responsável</th>'
+   +'<th>Status</th><th></th></tr></thead><tbody>';
+  if(!linhas.length)h+='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">'
+   +'Nenhum FCA registrado ainda.</td></tr>';
+  linhas.forEach(function(l){
+    var st=stFCA(l.x.status);
+    var d=FCA_STS[st];
+    var tag='<span class="stfca" style="color:'+d.cor+';background:'+d.bg+'">'+d.t+'</span>';
+    h+='<tr>'
+     +'<td style="max-width:230px"><b style="font-size:11.5px">'+esc(l.i.n)+'</b>'
+     +'<span class="cod">'+esc(l.i.cod)+'</span></td>'
+     +'<td style="font-size:10px;text-transform:uppercase;font-weight:700">'
+     +(l.m!=null?MESES[l.m]:'—')+'</td>'
+     +'<td style="max-width:320px;font-size:11px;color:var(--ink2)">'+esc(l.x.fato||'—')+'</td>'
+     +'<td class="hideM" style="font-size:11px">'+esc(l.x.resp||'—')+'</td>'
+     +'<td>'+tag+'</td>'
+     +'<td style="text-align:right"><button class="btn" style="padding:3px 8px;font-size:10.5px" '
+     +'data-abrirind="'+esc(l.i.cod)+'">Abrir</button></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  return h;
+}
+
 function nav(){
   $('#nav').innerHTML=TABS.map(function(t){
     var cnt='';
     if(t.id==='ind')cnt=inds().length;
     if(t.id==='proj')cnt=projs().length;
+    /* no FCA o número do menu é a COBRANÇA, não o total: quantos meses
+       estão mais de 5% abaixo da meta sem explicação */
+    if(t.id==='fca'){
+      var _p=resumoPendencias();
+      cnt=_p.meses||'';
+      if(_p.meses)return '<button class="nb'+(pode(t.id)?'':' hide')+'" data-go="'+t.id+'">'
+        +'<svg viewBox="0 0 24 24">'+IC[t.id]+'</svg><span>'+t.t+'</span>'
+        +'<span class="cnt alerta">'+cnt+'</span></button>';
+    }
     return '<button class="nb'+(pode(t.id)?'':' hide')+'" data-go="'+t.id+'"><svg viewBox="0 0 24 24">'+IC[t.id]+'</svg><span>'+t.t+'</span>'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'</button>';
   }).join('');
   $$('.nb').forEach(function(b){b.classList.toggle('on',b.dataset.go===V)});
@@ -2250,11 +2552,25 @@ function viewDash(){
     h+='</div>';
   } else {
     h+='<div class="dash" style="grid-template-columns:repeat(4,1fr)">';
+    var pend=resumoPendencias();
     h+=kpiCard(tot,'Indicadores',nomePeriodo(),'',null);
     h+=kpiCard((acTot?Math.round(acOk/acTot*100):0)+'%','Na meta',acOk+' de '+acTot+' medições','#1f6fd0',acTot?Math.round(acOk/acTot*100):0);
-    h+=kpiCard(off,'Abaixo da meta','vermelho no período','#c62828','off');
+    h+=kpiCard(off,'Mais de 5% abaixo',pend.meses?'cobra FCA':'vermelho no período',
+      '#c62828',pend.meses?'fca':'off');
     h+=kpiCard(stale,'Sem dado','sem medição','var(--stale)','stale');
     h+='</div>';
+  }
+
+  /* cobrança do FCA em primeiro lugar: é o que trava a gestão */
+  var pendA=(function(){var p=resumoPendencias();return p})(),
+      temPend=false;
+  if(!anoSoMeta()&&pendA.meses){
+    h+='<div class="pendfaixa"><div class="pi">!</div><div class="pt">'
+     +'<b>'+pendA.meses+' mês'+(pendA.meses>1?'es':'')+' mais de 5% abaixo da meta sem FCA</b>'
+     +'<span>'+pendA.indicadores+' indicador'+(pendA.indicadores>1?'es':'')
+     +' — o responsável precisa registrar fato, causa e ação.</span></div>'
+     +'<button class="btn pri" data-verpend="1">Ver as pendências'
+     +'<span class="pcount">'+pendA.meses+'</span></button></div>';
   }
 
   /* fora do trilho — prioridade */
@@ -2347,7 +2663,7 @@ function mapaFCA(){
   Object.keys(FCA_DADOS||{}).forEach(function(cod){
     var it=(FCA_DADOS[cod]||{}).itens||[];
     if(!it.length)return;
-    var abertos=it.filter(function(x){return x.status!=='concluido'}).length;
+    var abertos=it.filter(function(x){return !fcaResolvido(x)}).length;
     mp[cod]={total:it.length,abertos:abertos};
   });
   return mp;
@@ -2461,7 +2777,7 @@ function viewPlano(){
   return h;
 }
 function bar(p,w){
-  var st=p==null?'stale':p>=100?'ok':p>=70?'risk':'off';
+  var st=statusPorPct(p);
   return '<div class="bar '+barClass(st)+'" style="width:'+(w||60)+'px;flex:none"><i style="width:'+Math.min(100,p||0)+'%"></i></div>';
 }
 
@@ -3731,7 +4047,7 @@ function abrirMesesInd(){
   h+='<th class="num">Período</th></tr></thead><tbody>';
   a.sort(function(x,y){return String(x.n).localeCompare(String(y.n))}).forEach(function(i){
     var per=pctDoRecorte(i,MS);
-    var sP=(per.pct==null)?'stale':(per.pct>=100?'ok':per.pct>=99?'risk':'off');
+    var sP=statusPorPct(per.pct);
     h+='<tr data-ind="'+i.cod+'">'
      +'<td style="max-width:260px"><b style="font-size:11.5px">'+esc(i.n)+'</b>'
      +'<span style="display:block;font-size:9.5px;color:var(--muted)">'+esc(empDe(i.div).curto)+'</span></td>';
@@ -4514,7 +4830,7 @@ function abrirInd(cod){
 
   var rec=pctDoRecorte(i,MS);
   var p=rec.pct;
-  var st=(p==null)?'stale':(p>=100?'ok':p>=99?'risk':'off');
+  var st=statusPorPct(p);
   var e=empDe(i.div);
 
   var h='<div class="sh"><button class="x" data-x>✕</button>'
@@ -4552,7 +4868,7 @@ function abrirInd(cod){
   if(MULT){
     var um=pctDoRecorte(i,[MREF]);
     var pu=um.pct;
-    h+='<div><div style="font-size:23px;font-weight:700;color:'+corSt(pu==null?'stale':pu>=100?'ok':pu>=70?'risk':'off')+'">'+(pu==null?'—':pu+'%')+'</div>'
+    h+='<div><div style="font-size:23px;font-weight:700;color:'+corSt(statusPorPct(pu))+'">'+(pu==null?'—':pu+'%')+'</div>'
      +'<div class="eyebrow" style="margin-top:4px">mês de '+MESES[MREF]+'</div></div>';
   }
   h+='<div style="margin-left:auto">'+badge(st,p==null?'sem dado':null)+'</div></div>';
@@ -4587,12 +4903,12 @@ function abrirInd(cod){
        +'<td class="num" style="color:var(--muted2)">—</td>'
        +'<td class="edbt"><button class="mb pri" data-salvarmes="'+m+'">Salvar</button>'
        +'<button class="mb" data-cancelarmes="1">Cancelar</button></td></tr>';
+      /* a cor do mês sai da REGRA, não de uma escolha: aqui só se explica */
       h+='<tr class="edrow2"><td colspan="5"><div class="edline">'
        +'<span class="edlb">Como está?</span>'
-       +'<div class="stpick3" id="upick">'
-       +'<button data-st="ok"'+(sm==='ok'?' class="sel"':'')+'>No trilho</button>'
-       +'<button data-st="risk"'+(sm==='risk'?' class="sel"':'')+'>Em risco</button>'
-       +'<button data-st="off"'+(sm==='off'?' class="sel"':'')+'>Fora</button></div>'
+       +'<span class="edauto" style="color:'+corSt(statusPorPct(calcPct(i,m)!=null?calcPct(i,m):0))
+       +'">'+(calcPct(i,m)==null?'preencha para ver o status'
+         :stAuto(i,m))+'</span>'
        +'<input id="em_cmt" class="edcmt" placeholder="comentário (opcional)">'
        +'</div></td></tr>';
       return;
@@ -4690,6 +5006,8 @@ function carregarTodosFCA(cb){
     .catch(function(){FCA_DADOS={};cb&&cb()});
 }
 var FCA_DADOS=null;
+var FCA_MES=null;   /* mês do FCA aberto (quita a pendência daquele mês) */
+var FCA_FILTRO_MES=null;
 function carregarFCA(cod){
   fetch('/api/fca',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{}})
     .then(function(d){FCA_DADOS=d||{};pintarFCA(cod)})
@@ -4720,21 +5038,40 @@ function pintarFCA(cod){
   box.innerHTML=h;
 }
 
-function formFCA(cod){
-  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">Novo FCA</div>'
-   +'<h2>Fato, causa e ação</h2><div style="font-size:11px;color:var(--muted);margin-top:3px">Um indicador pode ter vários FCAs</div></div>';
-  h+='<div class="sb">';
+function formFCA(cod,mes){
+  /* mes != null → é a cobrança daquele mês: o FCA quita a pendência */
+  FCA_MES=(mes===undefined||mes===null)?null:Number(mes);
+  var i=DB.inds.filter(function(x){return x.cod===cod})[0]||{};
+  var ctx='';
+  if(FCA_MES!=null){
+    var p=calcPct(i,FCA_MES);
+    ctx='<div class="fcactx"><b>'+MESES[FCA_MES]+' de '+esc(String(SES.ano||2027))
+     +' · '+esc(fmtFull(i.r?i.r[FCA_MES]:null,i.un))+' de '
+     +esc(fmtFull(i.m?i.m[FCA_MES]:null,i.un))+'</b>'
+     +'<span style="color:#c62828;font-weight:700">'+(p==null?'sem medição':p+'% da meta')
+     +' — mais de 5% abaixo, FCA obrigatório</span></div>';
+  }
+  var h='<div class="sh"><button class="x" data-x>✕</button><div class="eyebrow">'
+   +(FCA_MES!=null?'FCA obrigatório':'Novo FCA')+'</div>'
+   +'<h2>Fato, causa e ação</h2>'
+   +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'
+   +esc(i.n||'um indicador pode ter vários FCAs')+'</div></div>';
+  h+='<div class="sb">'+ctx;
   h+=inp('fa_fato','Fato (o que aconteceu)','','o número ficou abaixo da meta porque…');
   h+=inp('fa_causa','Causa raiz','','por que aconteceu');
   h+=inp('fa_acao','Ação corretiva','','o que será feito');
-  h+=inp('fa_resp','Responsável','','quem executa');
+  h+=inp('fa_resp','Responsável',(i.resp?String(i.resp).split(',')[0].trim():''),'quem executa');
   h+=inp('fa_prazo','Prazo','','ex: 31/03/2027');
-  h+='<label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px">Situação</label>'
+  h+='<label class="cl">Situação</label>'
    +'<div id="fa_st" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px">'
-   +'<button class="btn pri" data-fast="aberto" style="justify-content:center;font-size:11px">Aberto</button>'
-   +'<button class="btn" data-fast="andamento" style="justify-content:center;font-size:11px">Em andamento</button>'
-   +'<button class="btn" data-fast="concluido" style="justify-content:center;font-size:11px">Concluído</button></div>';
-  h+='<button class="btn pri" data-salvarfca="'+esc(cod)+'" style="width:100%;justify-content:center">Registrar FCA</button>';
+   +Object.keys(FCA_STS).map(function(k){
+      return '<button class="btn'+(FCA_ST===k?' pri':'')+'" data-fast="'+k+'" '
+       +'style="justify-content:center;font-size:11px">'+FCA_STS[k].t+'</button>';
+    }).join('')+'</div>';
+  h+='<button class="btn pri" data-salvarfca="'+esc(cod)+'" style="width:100%;justify-content:center">'
+   +'Registrar FCA</button>';
+  if(FCA_MES!=null)
+    h+='<div class="hint2" style="margin-top:8px">Registrar o FCA tira este mês da lista de pendências.</div>';
   h+='</div>';
   abre(h);
 }
@@ -4742,13 +5079,15 @@ function formFCA(cod){
 function salvarFCA(cod){
   var corpo={cod:cod,fato:val('fa_fato'),causa:val('fa_causa'),acao:val('fa_acao'),
              resp:val('fa_resp'),prazo:val('fa_prazo'),status:FCA_ST};
+  if(FCA_MES!=null)corpo.mes=FCA_MES;
+  if(!corpo.resp){var ri=DB.inds.filter(function(x){return x.cod===cod})[0];
+    if(ri&&ri.resp)corpo.resp=String(ri.resp).split(',')[0].trim()}
   if(!corpo.fato&&!corpo.causa&&!corpo.acao){aviso('Preencha ao menos o fato');return}
   api('POST','/api/fca',corpo,function(ok,j){
     if(!ok){aviso((j&&j.erro)||'não gravou');return}
-    aviso('FCA registrado');
-    FCA_DADOS=null;
-    carregarFCA(cod);
-    abrirInd(cod);
+    aviso('FCA registrado'+(FCA_MES!=null?' · pendência de '+MESES[FCA_MES]+' quitada':''));
+    FCA_DADOS=null;FCA_MES=null;
+    carregarTodosFCA(function(){render()});
   });
 }
 
@@ -4773,7 +5112,7 @@ function abrirObj(nome){
   var M=SES.mes,a=DB.inds.filter(function(i){return i.obj===nome&&indOk(i)});
   var s=statsObj(nome,M);
   var pil=PILAR_DE[nome];
-  var st=s.pct==null?'stale':s.pct>=80?'ok':s.pct>=50?'risk':'off';
+  var st=statusPorPct(s.pct);
   var h='<div class="sh"><button class="x" data-x>✕</button>'
    +'<div class="eyebrow" style="color:'+(pil?pil.cor:'var(--muted)')+'">'+(pil?esc(pil.nome):'Objetivo')+'</div>'
    +'<h2>'+esc(nome)+'</h2></div>';
@@ -4854,7 +5193,24 @@ function trocarUser(){
 
 
 /* ================= CADASTROS ================= */
-var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up', CAD_TIPO='bruto', CAD_MODO='mes', FCA_ST='aberto';
+var CAD=null, CAD_TAB='ind', CAD_ED=null, CAD_NOVO=null, CAD_BUSCA='', CAD_DIR='up', CAD_TIPO='bruto', CAD_MODO='mes';
+/* status do FCA: os três do dono. O antigo 'aberto'/'concluido' é migrado
+   na leitura, para FCA já gravado não ficar sem rótulo. */
+var FCA_STS={
+  nao_iniciada:{t:'Não iniciada',cor:'#7b8a82',bg:'#f0f2f1'},
+  andamento:{t:'Em andamento',cor:'#b8790a',bg:'#fdf3e0'},
+  concluida:{t:'Concluída',cor:'#1f9254',bg:'#e8f6ed'}
+};
+var FCA_ST='nao_iniciada';
+function stFCA(v){
+  v=String(v||'').trim();
+  if(v==='aberto'||v==='nao_iniciado'||!v)return 'nao_iniciada';
+  if(v==='concluido')return 'concluida';
+  if(v==='em_andamento')return 'andamento';
+  return FCA_STS[v]?v:'nao_iniciada';
+}
+/* um FCA está resolvido só quando CONCLUÍDA */
+function fcaResolvido(x){return stFCA(x&&x.status)==='concluida'}
 var API_BASE='';
 
 /* os planos editáveis (planos.json no servidor) têm precedência sobre a
@@ -5700,6 +6056,18 @@ function apagarCad(par){
 
 
 /* grava orçado e realizado de UM mês, direto da linha do lápis */
+
+/* texto curto do estado que a REGRA dá ao mês (o lápis não escolhe a cor) */
+function stAuto(i,m){
+  var p=calcPct(i,m);
+  if(p==null)return 'sem dado';
+  var st=statusPorPct(p);
+  if(st==='acima')return p+'% · acima da meta';
+  if(st==='ok')return p+'% · dentro da meta';
+  if(st==='atencao')return p+'% · até 5% abaixo — atenção';
+  return p+'% · mais de 5% abaixo — FCA obrigatório';
+}
+
 function salvarMesDoAno(m){
   var i=DB.inds.filter(function(x){return x.cod===IND_COD})[0]||
         DB.inds.filter(function(x){return x.id===IND_COD})[0];
@@ -5708,11 +6076,9 @@ function salvarMesDoAno(m){
   var er=$('#em_real'), em=$('#em_meta');
   var real=er?vnum(er.value):null, meta=em?vnum(em.value):null;
   if(real==null&&meta==null){aviso('informe o realizado ou o orçado');return}
-  var st=$('#upick .sel'); st=st?st.dataset.st:null;
   var corpo={mes:m,ano:(SES.ano||2027)};
   if(real!=null)corpo.valor=real;
   if(meta!=null)corpo.meta=meta;
-  if(st)corpo.status=st;
   var cmt=document.getElementById('em_cmt');
   if(cmt&&cmt.value)corpo.comentario=cmt.value;
   api('POST','/api/indicador/'+encodeURIComponent(alvoId)+'/valor',corpo,function(ok,j){
@@ -6420,10 +6786,10 @@ function polar(cx,cy,r,graus){
 
 function cardObjetivo(m,q,o){
   var d=objDesempenho(m,o);
-  var cor=d.estado==='ok'?'var(--ok)':d.estado==='risco'?'var(--risk)':
-          d.estado==='fora'?'var(--off)':d.estado==='falta'?'var(--risk)':'var(--muted2)';
-  var rot=d.estado==='ok'?'Meta atingida':d.estado==='risco'?'Em evolução':
-          d.estado==='fora'?'Abaixo da meta':d.estado==='falta'?'Falta preencher':'Sem indicador';
+  /* rótulo e cor pela REGRA ÚNICA (verde / azul / laranja / vermelho) */
+  var stObj=(d.estado==='falta'||d.estado==='vazio')?'stale'
+    :(d.estado==='ok'?'ok':d.estado==='risco'?'atencao':'off');
+  var cor=corSt(stObj), rot=ST[stObj][1];
   var h='<div class="card" style="padding:12px 14px;border-left:3px solid '+q.cor+';cursor:pointer" data-objm="'+esc(o.id)+'">';
   h+='<div style="display:flex;align-items:flex-start;gap:8px">'
    +'<span style="font-size:10.5px;font-weight:800;color:'+q.cor+';flex:none;padding-top:2px">'+o.num+'</span>'
@@ -6449,11 +6815,13 @@ function abrirObjetivoMandala(oid){
   if(!o)return;
   MAN_ED={obj:oid,fcs:null,mid:m.id};
   var d=objDesempenho(m,o);
+  /* mesma regra do indicador: verde / azul / laranja / vermelho */
+  var stO=(d.estado==='falta'||d.estado==='vazio')?'stale'
+    :(d.estado==='ok'?'ok':d.estado==='risco'?'atencao':'off');
   var h='<div class="sh"><button class="x" data-x>✕</button>'
    +'<div class="eyebrow" style="color:'+q.cor+'">Quadrante '+q.num+' · '+esc(q.nome)+'</div>'
    +'<h2>'+o.num+' — '+esc(o.nome)+'</h2>'
-   +'<div style="margin-top:7px">'+badge(d.estado==='ok'?'ok':d.estado==='risco'?'risk':d.estado==='fora'?'off':'stale',
-      d.estado==='ok'?'Meta atingida':d.estado==='risco'?'Em evolução':d.estado==='fora'?'Abaixo da meta':d.estado==='falta'?'Falta preencher':'Sem indicador')+'</div></div>';
+   +'<div style="margin-top:7px">'+badge(stO)+'</div></div>';
   h+='<div class="sb">';
 
   h+='<div class="sect" style="margin:0 0 8px"><h2 style="font-size:12px">Fatores críticos de sucesso</h2><div class="rule"></div></div>';
@@ -6680,6 +7048,7 @@ function render(){
     h=viewInd()}
   else if(V==='proj'){titulo='Planos de Ação';sub='o que a empresa executa em 2027';h=viewProj();}
   else if(V==='reuniao'){titulo='Reunião mensal';sub='agenda, atas e encaminhamentos';h=viewReuniao()}
+  else if(V==='fca'||V==='pend'){titulo='Pendências de FCA';sub='quem precisa explicar, e o quê';h=viewFCA()}
   else if(V==='cad'){titulo='Cadastros';sub='tudo que o sistema usa';h=viewCad();
     if(!CAD)apiCarregar(function(){if(V==='cad')render()})}
   else if(V==='cfg'){titulo='Configurações';sub='o que o sistema usa';h=viewCfg()}
@@ -6693,109 +7062,15 @@ function render(){
 /* ================= CONFIGURAÇÕES ================= */
 var CFG_TAB='mandalas';
 var MOF=null, MOF_ERRO=null;
-/* Personalização do Login: o que está anexado como fundo da tela de entrada */
-var LG=null, LG_ERRO=null;
 
 function viewCfg(){
   var h='';
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">';
   h+='<button class="chip '+(CFG_TAB==='mandalas'?'on':'')+'" data-cfgtab="mandalas">Mandalas Estratégicas</button>';
-  h+='<button class="chip '+(CFG_TAB==='login'?'on':'')+'" data-cfgtab="login">Personalização do Login</button>';
   h+='</div>';
-  if(CFG_TAB==='login'){ h+=cfgLogin(); return h; }
   if(!CFG_OK_ERRO()){ h+=cfgMandalas(); }
   return h;
 }
-/* ================= Personalização do Login =================
-   A imagem anexada aqui é o fundo da tela de entrada de TODOS os usuários.
-   Só o administrador troca (o servidor confere de novo). Sem imagem, o
-   login fica exatamente como o padrão — remover volta ao padrão. */
-function cfgLogin(){
-  if(!LG){
-    if(LG_ERRO)return '<div class="card pad"><div class="empty">'+esc(LG_ERRO)+'</div></div>';
-    lgCarregar(function(){if(V==='cfg')render()});
-    return '<div class="card pad"><div class="empty">Carregando a personalização do login…</div></div>';
-  }
-  var podeEdit=!!LG.pode_editar;
-  var h='<div class="card pad" style="margin-bottom:12px">'
-   +'<div style="font-size:12.5px;line-height:1.6;color:var(--ink2)">'
-   +'A imagem anexada aqui vira o <b>fundo da tela de login</b> do SCC Estratégia '
-   +'para todos os usuários, ajustando-se ao tamanho da tela. Os campos de usuário '
-   +'e senha continuam em destaque sobre um cartão com véu. Sem imagem, o login '
-   +'usa o fundo padrão.<br><span style="color:var(--muted);font-size:11.5px">'
-   +'Formatos aceitos: '+esc(LG.formatos||'imagem')+' · até '+LG.limite_mb+' MB · '
-   +'prefira uma foto larga (paisagem) com pelo menos 1600 px de largura</span></div>'
-   +(podeEdit?'':'<div class="st st-stale" style="margin-top:9px;display:inline-flex"><span class="d"></span>só o administrador troca a imagem do login</div>')
-   +'</div>';
-
-  h+='<div class="card pad">';
-  h+='<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">'
-   +'<b style="font-size:13.5px">Imagem de fundo do login</b>'
-   +(LG.tem?'<span class="mof-ok">anexada</span>':'<span class="mof-falta">usando o fundo padrão</span>')
-   +'</div>';
-
-  /* prévia: mostra a imagem como ela vai aparecer na tela de entrada */
-  h+='<div class="lgp-prev" data-lgzoom="'+(LG.tem&&LG.url?esc(LG.url):'')+'">';
-  if(LG.tem&&LG.url){
-    h+='<img src="'+esc(LG.url)+'" alt="Fundo atual do login" loading="lazy">';
-    h+='<div class="lgp-veu"><div class="lgp-mini"><b>SCC Estratégia</b><span>Usuário</span><span>Senha</span></div></div>';
-  } else {
-    h+='<div class="lgp-vazio">Nenhuma imagem anexada<div style="font-size:11px;color:var(--muted2);margin-top:4px">'
-     +'a tela de login usa o fundo escuro padrão</div></div>';
-  }
-  h+='</div>';
-
-  h+='<div class="mof-meta" style="margin-top:9px">'
-   +(LG.tem?esc(LG.nome||'')+' · '+fmtBytes(LG.bytes)
-     +(LG.quando?' · '+esc(LG.quando):'')+(LG.por?' · '+esc(LG.por):'')
-     :'—')
-   +'</div>';
-
-  if(podeEdit){
-    h+='<div class="mof-acts" style="margin-top:11px">'
-     +'<label class="btn pri mof-up">'+(LG.tem?'Substituir imagem':'Anexar imagem')
-     +'<input type="file" hidden accept=".png,.jpg,.jpeg,.webp,.gif" data-lgup></label>'
-     +(LG.tem?'<a class="btn" href="'+esc(LG.url)+'" target="_blank" rel="noopener">Visualizar</a>':'')
-     +'<a class="btn" href="/entrar" target="_blank" rel="noopener">Ver o login</a>'
-     +(LG.tem?'<button class="btn mof-del" data-lgdel>Remover</button>':'')
-     +'</div>'
-     +'<div id="lgp_msg" style="font-size:11.5px;color:var(--muted);margin-top:8px">'
-     +'A troca vale na hora para quem abrir o login — não precisa reiniciar o sistema.</div>';
-  }
-  return h+'</div>';
-}
-function lgCarregar(cb){
-  fetch('/api/login-personalizacao',{headers:{'Accept':'application/json'},credentials:'same-origin'})
-    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-    .then(function(x){
-      if(x.ok){LG=x.j;LG_ERRO=null}
-      else{LG=null;LG_ERRO=(x.j&&x.j.erro)||'falha ao ler a personalização do login'}
-      cb&&cb();
-    })
-    .catch(function(){LG=null;LG_ERRO='sem conexão com o servidor';cb&&cb()});
-}
-function lgEnviar(file){
-  if(!file)return;
-  var fd=new FormData();
-  fd.append('arquivo',file);
-  var pv=document.querySelector('.lgp-prev');
-  if(pv)pv.innerHTML='<div class="lgp-vazio">Enviando '+esc(file.name)+'…</div>';
-  fetch('/api/login-personalizacao',{method:'POST',body:fd,credentials:'same-origin'})
-    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-    .then(function(x){
-      if(!x.ok)alert('Não foi possível salvar: '+((x.j&&x.j.erro)||'erro'));
-      lgCarregar(function(){render()});
-    })
-    .catch(function(e){alert('Falha no envio: '+e);lgCarregar(function(){render()})});
-}
-function lgApagar(){
-  if(!confirm('Remover a imagem de fundo do login?\nA tela de entrada volta ao fundo padrão para todos os usuários.'))return;
-  fetch('/api/login-personalizacao',{method:'DELETE',credentials:'same-origin'})
-    .then(function(r){return r.json()})
-    .then(function(){lgCarregar(function(){render()})})
-    .catch(function(){lgCarregar(function(){render()})});
-}
-
 function CFG_OK_ERRO(){return false}
 
 function mofCarregar(cb){
@@ -6911,18 +7186,30 @@ function viewAtual(){
   if(V==='ind')return viewInd();
   if(V==='proj')return viewProj();
   if(V==='reuniao')return viewReuniao();
+  if(V==='fca'||V==='pend')return viewFCA();
   if(V==='cad')return viewCad();
   if(V==='cfg')return viewCfg();
   if(V==='acessos')return viewAcessos();
   return '';
 }
 
+
+/* ---- cobrança de FCA: listener próprio ----
+   O botão "Registrar FCA" vive numa tabela gerada a cada render e a cadeia
+   grande de cliques não chegava nele. Aqui é curto e direto: abre o FCA já
+   com o mês, que é o que quita a pendência. */
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-fcames]'):null;
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  FCA_ST='nao_iniciada';
+  formFCA(b.dataset.fcames,parseInt(b.dataset.mes,10));
+},true);
+
 /* ================= eventos ================= */
 document.addEventListener('change',function(e){
   var up=e.target.closest?e.target.closest('[data-mofup]'):null;
   if(up&&e.target.files&&e.target.files[0]){mofEnviar(up.dataset.mofup,e.target.files[0])}
-  var lu=e.target.closest?e.target.closest('[data-lgup]'):null;
-  if(lu&&e.target.files&&e.target.files[0]){lgEnviar(e.target.files[0])}
 });
 
 /* imagem da mandala em tamanho grande */
@@ -7020,11 +7307,7 @@ document.addEventListener('click',function(e){
     render();return}
   var cf=t.closest('[data-cfgtab]');if(cf){CFG_TAB=cf.dataset.cfgtab;
     if(CFG_TAB==='mandalas'&&!MOF)mofCarregar(function(){if(V==='cfg')render()});
-    if(CFG_TAB==='login'&&!LG)lgCarregar(function(){if(V==='cfg')render()});
     render();return}
-  var lgdel=t.closest('[data-lgdel]');if(lgdel){lgApagar();return}
-  var lgz=t.closest('[data-lgzoom]');
-  if(lgz&&lgz.dataset.lgzoom){abrirZoom(lgz.dataset.lgzoom);return}
   var md=t.closest('[data-mofdel]');if(md){
     var sl=(MOF&&MOF.slots||[]).filter(function(x){return x.slot===md.dataset.mofdel})[0];
     mofApagar(md.dataset.mofdel,sl?sl.nome:md.dataset.mofdel);return}
@@ -7055,7 +7338,15 @@ document.addEventListener('click',function(e){
     $$('[data-tipo]').forEach(function(b){b.classList.toggle('pri',b.dataset.tipo===CAD_TIPO)});
     var uu=$('#ci_un');if(uu&&CAD_TIPO==='percentual'&&!uu.value)uu.value='%';
     return}
-  var nf=t.closest('[data-novofca]');if(nf){FCA_ST='aberto';formFCA(nf.dataset.novofca);return}
+  var nf=t.closest('[data-novofca]');if(nf){FCA_ST='nao_iniciada';formFCA(nf.dataset.novofca,(typeof FIL!=='undefined'&&FIL.mes!=null)?FIL.mes:null);return}
+  /* cobrança: registrar o FCA do mês que está abaixo */
+  var fm=t.closest('[data-fcames]');
+  if(fm){FCA_ST='nao_iniciada';formFCA(fm.dataset.fcames,parseInt(fm.dataset.mes,10));return}
+  if(t.closest('[data-verpend]')){FCA_ABA='pend';ir('fca');return}
+  var fab=t.closest('[data-fcaaba]');
+  if(fab){FCA_ABA=fab.dataset.fcaaba;render();return}
+  var ai=t.closest('[data-abrirind]');
+  if(ai){abrirInd(ai.dataset.abrirind);return}
   var fs=t.closest('[data-fast]');
   if(fs){FCA_ST=fs.dataset.fast;$$('[data-fast]').forEach(function(b){b.classList.toggle('pri',b.dataset.fast===FCA_ST)});return}
   var sfca=t.closest('[data-salvarfca]');if(sfca){salvarFCA(sfca.dataset.salvarfca);return}
