@@ -1061,6 +1061,43 @@ h3{font-size:14px;font-weight:700;margin:0}
 tr.totrec td{background:#eef5f0!important;font-weight:750;border-top:2px solid #cfe0d5}
 
 
+
+/* ---- farol de cumprimento do FCS e a telinha que abre ao passar o mouse ---- */
+.farol{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block;
+  box-shadow:0 0 0 2px #fff inset}
+.farol.g{background:#1f9254}   /* dentro da meta */
+.farol.b{background:#1f6fd0}   /* acima da meta */
+.farol.o{background:#b8790a}   /* até 5% abaixo */
+.farol.r{background:#c62828}   /* mais de 5% abaixo → cobra FCA */
+.farol.v{background:#c8d2cb}   /* sem medição */
+
+.mpop{position:fixed;z-index:9000;width:330px;max-height:70vh;overflow:auto;
+  background:#fff;border:1px solid var(--line);border-radius:11px;
+  box-shadow:0 14px 40px rgba(20,50,35,.20);padding:0;display:none}
+.mpop.on{display:block}
+.mpop-h{padding:10px 12px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;
+  background:#fff;z-index:2;border-radius:11px 11px 0 0}
+.mpop-q{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mpop-t{font-size:12.5px;font-weight:700;line-height:1.3;margin-top:2px;color:var(--ink)}
+.mpop-l{display:flex;flex-direction:column}
+.mpop-o{display:flex;align-items:flex-start;gap:6px;padding:7px 12px 3px;
+  background:#f6faf7;border-top:1px solid #e8efe9}
+.mpop-o:first-child{border-top:0}
+.mpop-onum{font-size:9px;font-weight:800;color:#2f6b48;background:#e2f0e6;
+  padding:1px 4px;border-radius:3px;flex:none;margin-top:1px}
+.mpop-ot{font-size:10.5px;font-weight:750;color:#33513f;line-height:1.33}
+.mpop-i{display:flex;align-items:flex-start;gap:7px;padding:8px 12px;cursor:pointer;
+  border-bottom:1px solid #f2f5f3;transition:.1s}
+.mpop-i:last-child{border-bottom:0}
+.mpop-i:hover{background:#f7fbf8}
+.mpop-n{flex:1;min-width:0;font-size:11.5px;line-height:1.38;font-weight:600;color:var(--ink2)}
+.mpop-s{font-size:9.5px;color:var(--muted);font-weight:650;white-space:nowrap;flex:none;padding-top:1px}
+.mpop-f{padding:8px 12px;font-size:9.5px;color:var(--muted);background:#fbfdfc;
+  border-top:1px solid var(--line);border-radius:0 0 11px 11px;line-height:1.5}
+.mhot{position:absolute;border-radius:8px;cursor:pointer;transition:.12s;background:transparent}
+.mhot:hover,.mhot.on{background:rgba(47,107,72,.10);box-shadow:0 0 0 2px rgba(47,107,72,.35) inset}
+.mwrap{position:relative;display:inline-block;max-width:100%}
+
 /* ================= FOLHA DO PLANEJAMENTO ================= */
 .folha{
   background:#fff;border:1px solid #dfe7e2;border-radius:6px;
@@ -6439,7 +6476,7 @@ function mofNaTela(m){
        +'<span>O arquivo anexado é um PDF.</span>'
        +'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener" style="margin-top:8px">Abrir a mandala em PDF</a></div>';
     } else {
-      h+='<img class="mo-img" src="'+esc(it.url)+'" alt="'+esc(m.nome)+'" data-zoom="'+esc(it.url)+'">';
+      h+=mandalaComAreas(m,it.url);
       h+='<div class="mo-pe">'+esc(it.arquivo||'')+(it.quando?' · enviada em '+esc(it.quando):'')
        +' · <span data-go="cfg" class="mo-link">trocar</span></div>';
     }
@@ -6447,6 +6484,140 @@ function mofNaTela(m){
   return h+'</div>';
 }
 
+
+/* ---- A MANDALA VIRA UM PALCO COM ÁREAS POR OBJETIVO ----
+   A imagem NÃO é alterada: ela é o arquivo oficial. Por cima dela ficam
+   áreas invisíveis, uma por objetivo, posicionadas por porcentagem. Passar
+   o mouse numa área abre a TELINHA com os fatores críticos daquele objetivo,
+   cada um com o seu farol de cumprimento; clicar no fator leva ao FCS.
+   As posições por quadrante são medidas na grade da imagem oficial:
+     Q1 canto superior esquerdo · Q2 superior direito
+     Q3 inferior esquerdo   · Q4 inferior direito
+   Cada objetivo ocupa uma faixa horizontal dentro do seu quadrante. */
+/* ---- GEOMETRIA MEDIDA NA IMAGEM OFICIAL ----
+   O círculo ocupa x 24–76% e y 4–96% da imagem; os quatro quadrantes, medidos
+   pela cor de cada um na própria figura:
+     verde  (1.x) superior direito · roxo (2.x) inferior direito
+     laranja(4.x) superior esquerdo · azul (3.x) inferior esquerdo
+   As áreas são INVISÍVEIS: a imagem não é alterada. Cada quadrante recebe os
+   pontos por número do objetivo (1,2,3,4), então a ordem dos objetivos dentro
+   do quadrante não importa — quem manda é o prefixo do número. */
+var QUADRANTES_IMG={
+  1:{x:0.500,y:0.030,w:0.262,h:0.470},   /* verde  · superior direito  */
+  2:{x:0.500,y:0.500,w:0.262,h:0.470},   /* roxo   · inferior direito  */
+  3:{x:0.236,y:0.500,w:0.262,h:0.470},   /* azul   · inferior esquerdo */
+  4:{x:0.236,y:0.030,w:0.262,h:0.470}    /* laranja· superior esquerdo */
+};
+
+/* agrupa os objetivos pelo PREFIXO do número (1.1, 1.2, 1.3 → 1) */
+function objetivosPorNumero(m){
+  var out={1:[],2:[],3:[],4:[]};
+  (m.quadrantes||[]).forEach(function(q){
+    (q.objetivos||[]).forEach(function(o){
+      var n=parseInt(String(o.num||'').split('.')[0],10);
+      if(!out[n])out[n]=[];
+      out[n].push({o:o,q:q});
+    });
+  });
+  return out;
+}
+
+function areasDaMandala(m){
+  var por=objetivosPorNumero(m);
+  var out=[];
+  Object.keys(QUADRANTES_IMG).forEach(function(k){
+    var a=QUADRANTES_IMG[k];
+    var itens=por[k]||[];
+    out.push({num:Number(k),box:a,itens:itens,
+      nome:(itens[0]&&itens[0].q?(itens[0].q.curto||itens[0].q.nome):'Quadrante '+k)});
+  });
+  return out;
+}
+
+/* farol de cumprimento do FCS: quantos indicadores do fator estão dentro
+   da meta no mês de referência. Mesma regra de cores do indicador. */
+function farolFCS(f,emp){
+  var cods=indicadoresDoFator(f,emp)||[];
+  var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
+  var mm=(FIL.mes==null?(SES.mes==null?(new Date()).getMonth():SES.mes):FIL.mes);
+  var ok=0,tot=0,off=0,aten=0,acima=0;
+  inds.forEach(function(i){
+    var p=calcPct(i,mm);
+    if(p==null)return;
+    tot++;
+    var st=statusPorPct(p);
+    if(st==='ok')ok++;
+    else if(st==='acima'){acima++;ok++}
+    else if(st==='atencao')aten++;
+    else off++;
+  });
+  if(!tot)return {cls:'v',ok:0,tot:0,rot:'sem medição'};
+  var rot=ok+'/'+tot+' na meta';
+  if(off)return {cls:'r',ok:ok,tot:tot,rot:rot};
+  if(ok===tot)return {cls:'g',ok:ok,tot:tot,rot:rot};
+  return {cls:'o',ok:ok,tot:tot,rot:rot};
+}
+
+function mandalaComAreas(m,url){
+  var areas=areasDaMandala(m);
+  var h='<div class="mwrap" data-mpalco="1">';
+  h+='<img class="mo-img" src="'+esc(url)+'" alt="'+esc(m.nome)+'" data-zoom="'+esc(url)+'" style="display:block">';
+  areas.forEach(function(a){
+    h+='<div class="mhot" data-mquad="'+a.num+'" '
+     +'style="left:'+(a.box.x*100).toFixed(2)+'%;top:'+(a.box.y*100).toFixed(2)+'%;'
+     +'width:'+(a.box.w*100).toFixed(2)+'%;height:'+(a.box.h*100).toFixed(2)+'%" '
+     +'title="'+esc(a.nome)+'"></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* a telinha do quadrante: cada objetivo com os seus FCS e o farol de cada um.
+   Clicar no FCS abre os indicadores dele; clicar no objetivo abre o objetivo. */
+function popQuadrante(num){
+  var m=mandalaDe(MAN_EMP||null);
+  if(!m)return '<div class="mpop" id="mpop"></div>';
+  var areas=areasDaMandala(m);
+  var a=areas.filter(function(x){return x.num===num})[0];
+  if(!a)return '<div class="mpop" id="mpop"></div>';
+  var emp=empresaDoRecorte(m);
+  var mm=(FIL.mes==null?SES.mes:FIL.mes);
+
+  var h='<div class="mpop" id="mpop" data-mpop="'+num+'">';
+  h+='<div class="mpop-h"><div class="mpop-q">Quadrante '+num+' · '+esc(MESES[mm])+' '+(SES.ano||2027)+'</div>'
+   +'<div class="mpop-t">'+esc(a.nome)+'</div></div>';
+  if(!a.itens.length){
+    h+='<div class="mpop-f">Nenhum objetivo neste quadrante.</div></div>';
+    return h;
+  }
+  h+='<div class="mpop-l">';
+  a.itens.forEach(function(it){
+    var o=it.o;
+    var d=objDesempenho(m,o);
+    h+='<div class="mpop-o" data-mobj2="'+esc(o.id)+'">'
+     +'<span class="mpop-onum">'+esc(o.num)+'</span>'
+     +'<span class="mpop-ot">'+esc(o.nome)+'</span></div>';
+    (o.fcs||[]).forEach(function(f){
+      var fa=farolFCS(f,emp);
+      h+='<div class="mpop-i" data-mfcs="'+esc(f.id)+'">'
+       +'<span class="farol '+fa.cls+'" title="'+esc(fa.rot)+'"></span>'
+       +'<span class="mpop-n">'+esc(f.nome)+'</span>'
+       +'<span class="mpop-s">'+esc(fa.rot)+'</span></div>';
+    });
+  });
+  h+='</div>';
+  h+='<div class="mpop-f">Clique no fator para ver os indicadores dele. '
+   +'<span class="farol g" style="vertical-align:-1px"></span> dentro da meta · '
+   +'<span class="farol o" style="vertical-align:-1px"></span> até 5% abaixo · '
+   +'<span class="farol r" style="vertical-align:-1px"></span> acima disso · '
+   +'<span class="farol v" style="vertical-align:-1px"></span> sem medição</div>';
+  h+='</div>';
+  return h;
+}
+function mesDoRecorteLabel(){
+  var mm=(FIL.mes==null?SES.mes:FIL.mes);
+  return (MESES[mm]||'')+' '+(SES.ano||2027);
+}
 
 function cardObjetivoV2(m,q,o){
   var d=objDesempenho(m,o);
@@ -6911,6 +7082,50 @@ function cardObjetivo(m,q,o){
 }
 
 /* ---------- painel lateral do objetivo: FCS, ações, indicadores ---------- */
+/* abre UM fator crítico: o que o clique na telinha da mandala faz */
+function abrirFCSMandala(fid){
+  var m=mandalaDe(MAN_EMP||null);
+  if(!m)return;
+  var q=null,o=null,f=null;
+  (m.quadrantes||[]).forEach(function(qq){
+    (qq.objetivos||[]).forEach(function(oo){
+      (oo.fcs||[]).forEach(function(ff){if(ff.id===fid){q=qq;o=oo;f=ff}});
+    });
+  });
+  if(!f)return;
+  var emp=empresaDoRecorte(m);
+  var fa=farolFCS(f,emp);
+  var cods=indicadoresDoFator(f,emp)||[];
+  var inds=DB.inds.filter(function(i){return cods.indexOf(i.cod)>=0});
+  var mm=(FIL.mes==null?SES.mes:FIL.mes);
+  var h='<div class="sh"><button class="x" data-x>✕</button>'
+   +'<div class="eyebrow" style="color:'+q.cor+'">Objetivo '+esc(o.num)+' · '+esc(q.curto||q.nome)+'</div>'
+   +'<h2>'+esc(f.nome)+'</h2>'
+   +'<div style="margin-top:7px;display:flex;align-items:center;gap:7px">'
+   +'<span class="farol '+fa.cls+'"></span>'
+   +'<span style="font-size:11.5px;font-weight:700;color:'+corSt(fa.cls==='g'?'ok':fa.cls==='b'?'acima':fa.cls==='o'?'atencao':fa.cls==='r'?'off':'stale')+'">'
+   +esc(fa.rot)+' · '+esc(MESES[mm])+'</span></div></div>';
+  h+='<div class="sb">';
+  if(f.meta)h+='<div class="hint2" style="margin:0 0 10px">Meta do fator: <b>'+esc(f.meta)+'</b></div>';
+  h+='<div class="sect" style="margin:0 0 8px"><h2 style="font-size:12px">Indicadores deste fator</h2><div class="rule"></div></div>';
+  if(!inds.length){
+    h+='<div class="empty" style="text-align:left">Nenhum indicador vinculado a este fator ainda.</div>';
+  } else {
+    inds.forEach(function(i){
+      var p=calcPct(i,mm),st=statusPorPct(p);
+      h+='<div data-ind="'+esc(i.cod)+'" style="display:flex;align-items:center;gap:8px;'
+       +'padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;'
+       +'background:#fff;cursor:pointer">'
+       +'<span class="farol '+(st==='ok'||st==='acima'?'g':st==='atencao'?'o':st==='off'?'r':'v')+'"></span>'
+       +'<span style="flex:1;min-width:0;font-size:12px;font-weight:600">'+esc(i.n)+'</span>'
+       +'<b style="font-size:11.5px;color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</b></div>';
+    });
+  }
+  h+='<div class="hint2" style="margin-top:10px">Clique em um indicador para abrir o painel dele.</div>';
+  h+='</div>';
+  abre(h);
+}
+
 function abrirObjetivoMandala(oid){
   var m=mandalaDe(MAN_EMP||null);
   if(!m)return;
@@ -7325,8 +7540,75 @@ function abrirZoom(url){
   abre(h);
 }
 
+/* ---- a telinha dos FCS ao passar o mouse na mandala ---- */
+var MPOP=null, MPOP_T=null;
+function garantirPop(){
+  if(MPOP)return MPOP;
+  MPOP=document.createElement('div');
+  MPOP.style.position='fixed';
+  MPOP.style.zIndex='9000';
+  document.body.appendChild(MPOP);
+  return MPOP;
+}
+function abrirPopQuad(num,x,y){
+  var html=popQuadrante(num);
+  var el=garantirPop();
+  el.innerHTML=html;
+  var box=el.firstChild;
+  box.classList.add('on');
+  box.style.position='fixed';
+  box.style.left='0px';box.style.top='0px';
+  document.body.appendChild(box);
+  var r=box.getBoundingClientRect();
+  var px=x+16,py=y+16;
+  if(px+r.width>window.innerWidth-10)px=x-r.width-16;
+  if(py+r.height>window.innerHeight-10)py=Math.max(10,y-r.height-16);
+  box.style.left=px+'px';
+  box.style.top=py+'px';
+  if(MPOP&&MPOP.parentNode)MPOP.parentNode.removeChild(MPOP);
+  MPOP=box;
+}
+function fecharPopFCS(){if(MPOP){MPOP.classList.remove('on');if(MPOP.parentNode)MPOP.parentNode.removeChild(MPOP);MPOP=null}}
+
+document.addEventListener('mouseover',function(e){
+  var t=e.target;
+  if(!t.closest)return;
+  if(t.closest('.mpop')){clearTimeout(MPOP_T);return}
+  var hot=t.closest('[data-mquad]');
+  if(hot){
+    clearTimeout(MPOP_T);
+    var qd=parseInt(hot.dataset.mquad,10);
+    MPOP_T=setTimeout(function(){abrirPopQuad(qd,e.clientX,e.clientY)},220);
+    document.querySelectorAll('.mhot.on').forEach(function(x){x.classList.remove('on')});
+    hot.classList.add('on');
+    return;
+  }
+  if(!t.closest('[data-mpalco]')){
+    clearTimeout(MPOP_T);
+    MPOP_T=setTimeout(fecharPopFCS,320);
+  }
+});
+/* NÃO fechar no mouseleave: a telinha vive fora do palco (no body), então
+   sair da imagem para entrar nela disparava mouseleave e ela desaparecia
+   antes do clique. O fechamento é só por tempo, ao sair das duas áreas. */
+document.addEventListener('mouseout',function(e){
+  if(!e.target.closest)return;
+  var dentroPalco=e.target.closest('[data-mpalco]');
+  var dentroPop=e.target.closest('.mpop');
+  if(!dentroPalco&&!dentroPop)return;
+  var para=(e.relatedTarget&&e.relatedTarget.closest)?
+    (e.relatedTarget.closest('[data-mpalco]')||e.relatedTarget.closest('.mpop')):null;
+  if(!para){clearTimeout(MPOP_T);MPOP_T=setTimeout(fecharPopFCS,420)}
+});
+
 document.addEventListener('click',function(e){
   var t=e.target;
+
+  /* o fator na telinha abre os indicadores dele */
+  var mf=t.closest&&t.closest('[data-mfcs]');
+  if(mf){e.preventDefault();e.stopPropagation();fecharPopFCS();abrirFCSMandala(mf.dataset.mfcs);return}
+  var mo2=t.closest&&t.closest('[data-mobj2]');
+  if(mo2){fecharPopFCS();abrirObjetivoMandala(mo2.dataset.mobj2);return}
 
   var go=t.closest('[data-go]');if(go){ir(go.dataset.go);return}
   var em=t.closest('[data-emp]');if(em){SES.empresa=em.dataset.emp;MAN_SEL=null;sav();render();return}
