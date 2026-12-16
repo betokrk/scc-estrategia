@@ -423,7 +423,9 @@ h3{font-size:14px;font-weight:700;margin:0}
 .sh h2{padding-right:60px}
 .sh.cheio .exp{background:var(--surface2);color:var(--ink)}
 #side.cheia{width:100%;border-left:0}
-#side.cheia .sh{padding:16px 30px 14px;max-width:1560px;width:100%;margin:0 auto}
+/* o mesmo recuo do painel (comVolta), para o título nunca ficar sob o Voltar */
+#side.cheia .sh{padding:30px 30px 14px;max-width:1560px;width:100%;margin:0 auto}
+#side.cheia .sh.comVolta{padding-top:36px}
 #side.cheia .sh h2{font-size:19px}
 #side.cheia .sb{max-width:1560px;width:100%;margin:0 auto;padding:20px 30px 56px;
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 22px;align-content:start}
