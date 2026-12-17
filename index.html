@@ -1001,6 +1001,23 @@ h3{font-size:14px;font-weight:700;margin:0}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip .cnt{opacity:.75;font-weight:600;margin-left:3px}
 
+
+/* ---- matriz mês a mês dividida pelos 4 pilares ---- */
+.mxg{margin-bottom:12px}
+.mxg-h{width:100%;display:flex;align-items:center;gap:9px;padding:10px 13px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--pc);
+  border-radius:9px;font-family:var(--f);cursor:pointer;text-align:left;transition:.12s}
+.mxg-h:hover{background:#fafcfb}
+.mxg-ar{font-size:10px;color:var(--muted);flex:none;width:10px}
+.mxg-n{font-size:12.5px;font-weight:750;flex:none;max-width:290px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxg-t{display:flex;gap:8px;align-items:center;flex:1;min-width:0;margin-left:4px}
+.mxg-t i{font-style:normal;font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
+.mxg-t i.ok{color:#2c6339}
+.mxg-t i.no{color:#956109}
+.mxg-pct{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;flex:none;
+  margin-left:auto}
+
 /* ================= MATRIZ MÊS A MÊS ================= */
 .mtx{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
 .mtx thead th{
@@ -2726,65 +2743,102 @@ function rotuloTotalMatriz(){
   return 'Período';
 }
 function matrizMeses(lista,meses){
-  /* A matriz mês a mês: uma coluna por mês, o farol de cada célula pela
-     REGRA ÚNICA de status (verde/azul/laranja/vermelho) e o cartão de
-     hover com orçado e realizado — sem precisar abrir o indicador.
-     O recorte vem da tela (lista já filtrada + meses do período). */
+  /* A matriz mês a mês, agora DIVIDIDA PELOS 4 PILARES DA MANDALA.
+     Cada pilar é um bloco que abre e fecha na própria lista, com uma linha
+     de resumo (quantos indicadores, quantos na meta e o atingimento do
+     pilar no período). Dentro do bloco, a tabela mês a mês é a de antes:
+     farol por célula pela REGRA ÚNICA e cartão de hover com orçado e
+     realizado. O recorte vem da tela (lista filtrada + meses do período). */
   var a=lista||indsFiltrados();
   var ms=meses||mesesDoFiltro();
   var M=(FIL.mes==null?(new Date()).getMonth():FIL.mes);
   var fcas=mapaFCA();
 
-  /* resumo do período: quantas medições estão na meta por faixa */
-  var na=0,tt=0,fa={};
-  ['acima','ok','atencao','off'].forEach(function(k){fa[k]=0});
+  /* resumo geral do período */
+  var na=0,tt=0;
   a.forEach(function(i){
     ms.forEach(function(m){
       var p=calcPct(i,m);if(p==null)return;
       tt++;var st=statusPorPct(p);
-      if(fa[st]!=null)fa[st]++;
       if(st==='ok'||st==='acima')na++;
     });
   });
 
-  var h='<div class="card" style="overflow:auto;max-height:calc(100dvh - 320px)">';
-  h+='<table class="mtx"><thead><tr>';
-  h+='<th class="mx-n">Indicador</th><th class="mx-f" title="FCA registrado">FCA</th>';
-  if(FIL.agrupar!=='pilar')h+='<th class="mx-e">Empresa</th>';
-  ms.forEach(function(m){
-    h+='<th class="mx-m'+(m===M?' sel':'')+'">'+MESES[m]+'</th>';
+  /* agrupa pelo PILAR do indicador (o quadrante da mandala) */
+  var grupos=[];
+  var sobra=[];
+  PILARES.forEach(function(pi){
+    var itens=a.filter(function(i){return pilarDoInd(i)===pi.id});
+    if(itens.length)grupos.push({p:pi,itens:itens});
   });
-  h+='<th class="mx-t" title="realizado do período ÷ meta do período">'
-   +rotuloTotalMatriz()+'</th></tr></thead><tbody>';
-
   a.forEach(function(i){
-    var e=empDe(i.div);
-    var fc=fcas[i.cod];
-    h+='<tr data-ind="'+i.cod+'">';
-    h+='<td class="mx-n"><b>'+esc(i.n)+'</b><span>'+esc(i.obj||'')+'</span></td>';
-    h+='<td class="mx-f">'+(fc
-        ? '<span class="fca-b '+(fc.abertos?'ab':'ok')+'" title="'+fc.total+' FCA'+(fc.total>1?'s':'')+' · '+fc.abertos+' em aberto">'
-          +fc.total+'</span>'
-        : '<span class="fca-b no" title="sem FCA registrado">—</span>')+'</td>';
-    if(FIL.agrupar!=='pilar'){
+    if(!pilarDoInd(i))sobra.push(i);
+  });
+  if(sobra.length)grupos.push({p:{id:'sem',num:'·',nome:'Sem pilar definido',
+    cor:'#95a69c'},itens:sobra});
+
+  if(!grupos.length)return '<div class="card pad"><div class="empty">Nenhum indicador com esses filtros.</div></div>';
+
+  var h='';
+  grupos.forEach(function(g){
+    var aberto=MX_ABERTO[g.p.id]!==false;   /* nasce aberto */
+    var res=resumoPilarMatriz(g.itens,ms);
+
+    /* ---- cabeçalho do pilar: abre e fecha na própria lista ---- */
+    h+='<div class="mxg" style="--pc:'+g.p.cor+'">';
+    h+='<button class="mxg-h" data-mxtg="'+esc(g.p.id)+'">'
+     +'<span class="mxg-ar">'+(aberto?'▾':'▸')+'</span>'
+     +'<span class="mxg-n" style="color:'+g.p.cor+'">'+esc(g.p.nome)+'</span>'
+     +'<span class="mxg-t">'
+       +'<i>'+g.itens.length+' '+(g.itens.length===1?'indicador':'indicadores')+'</i>'
+       +(res.tt?'<i class="ok">'+res.naMeta+' de '+res.tt+' medições na meta</i>'
+              :'<i class="no">sem medição no período</i>')
+     +'</span>'
+     +'<span class="mxg-pct" style="color:'+res.cor+'">'
+       +(res.pct==null?'—':res.pct+'%')+'</span>'
+     +'</button>';
+
+    if(!aberto){h+='</div>';return;}
+
+    /* ---- a matriz deste pilar ---- */
+    h+='<div class="card" style="overflow:auto;max-height:calc(100dvh - 340px);'
+     +'border-radius:0 0 9px 9px;border-top:0">';
+    h+='<table class="mtx"><thead><tr>';
+    h+='<th class="mx-n">Indicador</th><th class="mx-f" title="FCA registrado">FCA</th>';
+    h+='<th class="mx-e">Empresa</th>';
+    ms.forEach(function(m){
+      h+='<th class="mx-m'+(m===M?' sel':'')+'">'+MESES[m]+'</th>';
+    });
+    h+='<th class="mx-t" title="realizado do período ÷ meta do período">'
+     +rotuloTotalMatriz()+'</th></tr></thead><tbody>';
+
+    g.itens.forEach(function(i){
+      var e=empDe(i.div);
+      var fc=fcas[i.cod];
+      h+='<tr data-ind="'+i.cod+'">';
+      h+='<td class="mx-n"><b>'+esc(i.n)+'</b><span>'+esc(i.obj||'')+'</span></td>';
+      h+='<td class="mx-f">'+(fc
+          ? '<span class="fca-b '+(fc.abertos?'ab':'ok')+'" title="'+fc.total+' FCA'+(fc.total>1?'s':'')+' · '+fc.abertos+' em aberto">'
+            +fc.total+'</span>'
+          : '<span class="fca-b no" title="sem FCA registrado">—</span>')+'</td>';
       h+='<td class="mx-e"><span class="mx-dot" style="background:'+e.cor+'"></span>'
        +esc(empNomeGrupo(i.div))+'</td>';
-    }
-    ms.forEach(function(m){
-      var p=calcPct(i,m),st=statusPorPct(p),cor=corSt(st);
-      var v = p==null ? '<span class="mx-x">—</span>'
-        : '<span class="mx-v" style="color:'+cor+';background:'+cor+'14">'+p+'</span>';
-      h+='<td class="mx-m'+(m===M?' sel':'')+'" data-tipind="'+esc(i.cod)+'" data-tipmes="'+m+'">'+v+'</td>';
+      ms.forEach(function(m){
+        var p=calcPct(i,m),st=statusPorPct(p),cor=corSt(st);
+        var v = p==null ? '<span class="mx-x">—</span>'
+          : '<span class="mx-v" style="color:'+cor+';background:'+cor+'14">'+p+'</span>';
+        h+='<td class="mx-m'+(m===M?' sel':'')+'" data-tipind="'+esc(i.cod)+'" data-tipmes="'+m+'">'+v+'</td>';
+      });
+      var med=pctPeriodo(i,ms);
+      var medCor=med==null?'var(--muted2)':corSt(statusPorPct(med));
+      h+='<td class="mx-t" style="color:'+medCor+'" data-tiptot="'+esc(i.cod)+'" '
+       +'data-tipms="'+esc(ms.join(','))+'" data-tipper="'+esc(FIL.periodo||'ano')+'">'
+       +(med==null?'—':med+'%')+'</td>';
+      h+='</tr>';
     });
-    /* período = realizado somado ÷ meta somada (não é média de %) */
-    var med=pctPeriodo(i,ms);
-    var medCor=med==null?'var(--muted2)':corSt(statusPorPct(med));
-    h+='<td class="mx-t" style="color:'+medCor+'" data-tiptot="'+esc(i.cod)+'" '
-     +'data-tipms="'+esc(ms.join(','))+'" data-tipper="'+esc(FIL.periodo||'ano')+'">'
-     +(med==null?'—':med+'%')+'</td>';
-    h+='</tr>';
+    h+='</tbody></table></div>';
+    h+='</div>';
   });
-  h+='</tbody></table></div>';
 
   /* legenda: as MESMAS faixas da regra, não outras */
   h+='<div class="mx-leg">'
@@ -2797,6 +2851,28 @@ function matrizMeses(lista,meses){
    +'</div>';
   return h;
 }
+
+/* resumo de um pilar no período: atingimento (realizado somado ÷ meta somada),
+   quantas medições estão na meta e a cor pela regra única */
+function resumoPilarMatriz(itens,ms){
+  var somaR=0,somaM=0,temR=false,temM=false,naMeta=0,tt=0;
+  itens.forEach(function(i){
+    ms.forEach(function(m){
+      if(i.r&&i.r[m]!=null){somaR+=i.r[m];temR=true}
+      if(i.m&&i.m[m]!=null){somaM+=i.m[m];temM=true}
+      var p=calcPct(i,m);if(p==null)return;
+      tt++;var st=statusPorPct(p);
+      if(st==='ok'||st==='acima')naMeta++;
+    });
+  });
+  var pct=null;
+  if(temR&&temM&&somaM){pct=Math.round(somaR/somaM*100)}
+  var st=statusPorPct(pct);
+  return {pct:pct,naMeta:naMeta,tt:tt,
+    cor:pct==null?'var(--muted2)':corSt(st)};
+}
+
+var MX_ABERTO={};   /* pilares abertos/fechados na matriz mês a mês */
 
 /* ================= PLANO (árvore) ================= */
 var ABERTO={};
@@ -7673,6 +7749,8 @@ document.addEventListener('click',function(e){
 
   var tg=t.closest('[data-tg]');
   if(tg){var k=tg.dataset.tg;ABERTO[k]=!(ABERTO[k]!==false);render();return}
+  var mtg=t.closest&&t.closest('[data-mxtg]');
+  if(mtg){var kp=mtg.dataset.mxtg;MX_ABERTO[kp]=!(MX_ABERTO[kp]!==false);render();return}
 
   var vind=t.closest('[data-vind]');if(vind){VISTA_IND=vind.dataset.vind;render();return}
   var per=t.closest('[data-per]');if(per){SES.periodo=per.dataset.per;FIL.periodo=per.dataset.per;sav();render();return}
