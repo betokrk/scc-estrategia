@@ -3308,6 +3308,23 @@ function cardsEmpresa(a,ms){
 }
 
 /* ================= LISTA AGRUPADA ================= */
+/* o "Realizado" do cabeçalho de cada bloco: quantos indicadores do bloco
+   têm leitura no período e quantos estão na meta. Antes era um traço fixo. */
+function rotuloRealizadoGrupo(itens,ms){
+  var comDado=0,naMeta=0;
+  itens.forEach(function(i){
+    if(!temSerieNoAno(i))return;
+    var p=pctPeriodo(i,ms);
+    if(p==null)return;
+    comDado++;
+    var st=statusPorPct(p);
+    if(st==='ok'||st==='acima')naMeta++;
+  });
+  if(!comDado)return 'Realizado <b style="color:var(--muted2)">sem leitura</b>';
+  var cor=naMeta===comDado?'#1f9254':naMeta/comDado>=0.9?'#b8790a':'#c62828';
+  return 'Na meta <b style="color:'+cor+'">'+naMeta+'/'+comDado+'</b>';
+}
+
 function listaAgrupada(a,ms){
   var porEmpresa=FIL.agrupar==='empresa';
   var grupos=[];
@@ -3351,7 +3368,7 @@ function listaAgrupada(a,ms){
        +(sm?'<i class="no">'+sm+' sem meta</i>':'')
        +(porEmpresa?PILARES.map(function(p){return q[p.id]?'<i class="pq" style="color:'+p.cor+'">P'+p.num+' '+q[p.id]+'</i>':''}).join(''):'')
      +'</span>'
-     +'<span class="grp-real">Realizado <b>—</b></span>'
+     +'<span class="grp-real">'+rotuloRealizadoGrupo(g.itens,ms)+'</span>'
      +'</button>';
 
     if(aberto){
@@ -3377,6 +3394,19 @@ function listaAgrupada(a,ms){
   return h+'</div>';
 }
 
+/* soma de realizado e de meta nos meses do recorte — a mesma conta do
+   cartão do Total, usada pela linha da Lista e pelo tooltip dela. */
+function somaDoPeriodo(i,meses){
+  var r=null,m=null;
+  (meses||[]).forEach(function(k){
+    if(i.r&&i.r[k]!=null)r=(r==null?0:r)+i.r[k];
+    if(i.m&&i.m[k]!=null)m=(m==null?0:m)+i.m[k];
+  });
+  if(r!=null)r=Math.round(r*100)/100;
+  if(m!=null)m=Math.round(m*100)/100;
+  return {real:r,meta:m};
+}
+
 function linhasDe(itens,ms,titulo,cor,tcor){
   var h='';
   if(titulo){
@@ -3386,18 +3416,29 @@ function linhasDe(itens,ms,titulo,cor,tcor){
    +'<th>Indicador</th><th class="hideM">Objetivo</th><th class="hideM">Responsável</th>'
    +'<th class="num">Real</th><th class="num">Meta</th><th class="num">%</th><th>Status</th></tr></thead><tbody>';
   itens.forEach(function(i){
-    var st=statusDe(i,FIL.mes),p=pctPeriodo(i,ms);
+    /* A LINHA INTEIRA FALA DO MESMO RECORTE.
+       Antes o Real e a Meta vinham de UM mês (FIL.mes) enquanto o % vinha do
+       período todo, e o selo usava uma terceira conta (p>=100) — três leituras
+       na mesma linha. Agora Real, Meta, %, selo e farol saem todos do período
+       escolhido no filtro, pela regra única de status. */
+    var soma=somaDoPeriodo(i,ms);
+    var p=pctPeriodo(i,ms);
     var sp=statusDoInd(i,ms);
-    var lbl=sp==='semmeta'?'sem meta':sp==='semdado'?'sem dado':(p==null?'sem dado':null);
-    var cl=sp==='semmeta'?'st-semmeta':sp==='semdado'?'st-stale':(p!=null&&p>=100?'st-ok':'st-off');
-    h+='<tr data-ind="'+i.cod+'" style="border-left:3px solid '+tcor+'">'
+    var st=sp==='semmeta'?'semmeta':sp==='semdado'?'stale':statusPorPct(p);
+    var lbl=st==='semmeta'?'sem meta':st==='stale'?'sem dado':ST[st][1];
+    var cl='st-'+(st==='stale'?'stale':st);
+    var msTxt=(ms.length===1?MESL[ms[0]]:(MESES[ms[0]]+' a '+MESES[ms[ms.length-1]]));
+    h+='<tr data-ind="'+i.cod+'" style="border-left:3px solid '+tcor+'" '
+     +'data-tipind="'+esc(i.cod)+'" data-tipmes="'+(FIL.mes==null?0:FIL.mes)+'" '
+     +'data-tipplista="'+esc(ms.join(','))+'">'
      +'<td style="font-weight:600;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(i.n)+'</td>'
      +'<td class="hideM" style="color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px">'+esc(i.obj)+'</td>'
      +'<td class="hideM"><div class="who"><div class="av">'+esc(ini(i.resp))+'</div><div class="nm">'+esc((i.resp||'').split(',')[0]||'—')+'</div></div></td>'
-     +'<td class="num">'+(i.r&&i.r[FIL.mes]!=null?fmtN(i.r[FIL.mes],i.un):'<span class="mut">—</span>')+'</td>'
-     +'<td class="num mut">'+(i.m&&i.m[FIL.mes]!=null?fmtN(i.m[FIL.mes],i.un):'<span class="mut">—</span>')+'</td>'
-     +'<td class="num" style="font-weight:700;color:'+corSt(st)+'">'+(p==null?'—':p+'%')+'</td>'
-     +'<td><span class="stp '+cl+'"><span class="d"></span>'+esc(lbl||(p>=100?'na meta':'abaixo'))+'</span></td></tr>';
+     +'<td class="num">'+(soma.real==null?'<span class="mut">—</span>':fmtN(soma.real,i.un))+'</td>'
+     +'<td class="num mut">'+(soma.meta==null?'<span class="mut">—</span>':fmtN(soma.meta,i.un))+'</td>'
+     +'<td class="num" style="font-weight:700;color:'+corSt(st)+'" title="'+esc(msTxt)+'">'
+     +(p==null?'—':p+'%')+'</td>'
+     +'<td><span class="stp '+cl+'"><span class="d"></span>'+esc(lbl)+'</span></td></tr>';
   });
   return h+'</tbody></table>';
 }
@@ -7947,6 +7988,17 @@ function aviso(msg){
 /* hover da matriz: mostra o cartão do indicador na célula */
 document.addEventListener('mouseover',function(e){
   if(!e.target.closest)return;
+  /* LISTA: a linha inteira fala do período — o cartão mostra o agregado */
+  var li=e.target.closest('[data-tipplista]');
+  if(li){
+    var i3=DB.inds.filter(function(x){return x.cod===li.dataset.tipind})[0];
+    if(!i3)return;
+    var m3=(li.dataset.tipplista||'').split(',').filter(function(x){return x!==''})
+      .map(function(x){return parseInt(x,10)});
+    if(!m3.length)m3=mesesDoFiltro();
+    mostrarTip(i3,null,e.clientX,e.clientY,m3);
+    return;
+  }
   /* coluna Total: mostra o agregado do período */
   var tot=e.target.closest('[data-tiptot]');
   if(tot){
@@ -7966,7 +8018,8 @@ document.addEventListener('mouseover',function(e){
 });
 document.addEventListener('mousemove',function(e){
   if(!e.target.closest){esconderTip();return}
-  var c=e.target.closest('[data-tipind]')||e.target.closest('[data-tiptot]');
+  var c=e.target.closest('[data-tipind]')||e.target.closest('[data-tiptot]')
+    ||e.target.closest('[data-tipplista]');
   if(!c){esconderTip();return}
   if(TIP_EL&&TIP_EL.classList.contains('on')){
     var r=TIP_EL.getBoundingClientRect();
