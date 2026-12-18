@@ -1121,12 +1121,11 @@ tr.totrec td{background:#eef5f0!important;font-weight:750;border-top:2px solid #
 
 /* no CELULAR a mandala cresce e rola de lado: com 344px de largura ela
    ficava com 194px de altura e o toque no quadrante caia no vizinho */
-.mscroll{max-width:100%;overflow-x:auto;overflow-y:hidden}
-@media(max-width:820px){
-  .mscroll{-webkit-overflow-scrolling:touch}
-  .mwrap{width:760px!important;max-width:none!important}
-  .mo-img{max-height:none!important}
-}
+/* A mandala volta a caber INTEIRA na largura da tela, como era antes: a
+   versão de 760px com rolagem lateral cortava a figura e ficava
+   desproporcional no celular. O toque continua resolvido pelo painel
+   inferior e pelo touchstart nas áreas. */
+.mscroll{max-width:100%}
 
 /* regra de CELULAR da telinha — vem DEPOIS da base para poder vencê-la */
 @media(max-width:820px){
