@@ -6662,6 +6662,85 @@ var QUADRANTES_IMG={
   4:{x:0.236,y:0.030,w:0.262,h:0.470}    /* laranja· superior esquerdo */
 };
 
+/* ---- CADA MANDALA É MAPEADA NA PRÓPRIA IMAGEM ----
+   As três mandalas NÃO têm o mesmo desenho: na SCC e nas Rádios o círculo
+   fica no centro (0,500), na DITEC ele está deslocado à direita (0,692) e o
+   texto das diretrizes ocupa a metade esquerda. Com um mapa único, o toque em
+   cada mandala caía no quadrante errado — foi o "não está clicando certo".
+   Aqui o mapa é LIDO DA IMAGEM: as quatro cores dos quadrantes (verde 1,
+   roxo 2, azul 3, laranja 4) dão o centro e o raio do círculo, e cada área é
+   o quarto do círculo. Serve para qualquer imagem que ele anexar depois. */
+var CORES_QUAD=[[24,144,72],[96,48,168],[24,120,192],[216,144,24]];
+
+function medirMandalaNaImagem(img){
+  try{
+    var NW=img.naturalWidth||0, NH=img.naturalHeight||0;
+    if(!NW||!NH)return null;
+    var W=380, H=Math.max(1,Math.round(W*NH/NW));
+    var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    var ctx=cv.getContext('2d');
+    ctx.drawImage(img,0,0,W,H);
+    var d=ctx.getImageData(0,0,W,H).data;
+    var pts=[];
+    for(var i=0;i<d.length;i+=4){
+      var r=d[i],g=d[i+1],b=d[i+2];
+      for(var k=0;k<4;k++){
+        var c=CORES_QUAD[k];
+        if(Math.abs(r-c[0])<=46&&Math.abs(g-c[1])<=46&&Math.abs(b-c[2])<=46){
+          var pi=i>>2; pts.push([pi%W,(pi/W)|0]); break;
+        }
+      }
+    }
+    if(pts.length<400)return null;                 /* não é a mandala: usa o mapa guardado */
+    var sx=0,sy=0,j;
+    for(j=0;j<pts.length;j++){sx+=pts[j][0];sy+=pts[j][1]}
+    var cx=sx/pts.length, cy=sy/pts.length;
+    var dist=[]; for(j=0;j<pts.length;j++)dist.push(Math.hypot(pts[j][0]-cx,pts[j][1]-cy));
+    dist.sort(function(a,b){return a-b});
+    var raio=dist[Math.floor(dist.length*0.985)];  /* corta texto colorido solto */
+    /* 2ª passada: refaz o centro só com o que está dentro do círculo */
+    var sx2=0,sy2=0,n2=0;
+    for(j=0;j<pts.length;j++){
+      if(Math.hypot(pts[j][0]-cx,pts[j][1]-cy)<=raio*1.03){sx2+=pts[j][0];sy2+=pts[j][1];n2++}
+    }
+    if(n2<300)return null;
+    cx=sx2/n2; cy=sy2/n2;
+    var rx=raio/W, ry=raio/H;
+    if(!(rx>0.05&&rx<0.55&&ry>0.05&&ry<0.55))return null;
+    return {cx:cx/W, cy:cy/H, rx:rx, ry:ry, lidos:pts.length};
+  }catch(e){return null}   /* canvas bloqueado: cai no mapa guardado */
+}
+
+/* aplica o mapa medido nas áreas já desenhadas */
+function mapearMandala(img){
+  var m=medirMandalaNaImagem(img);
+  if(!m)return;                    /* mantém o mapa guardado */
+  var alvo=img.parentNode;
+  if(!alvo)return;
+  var caixas={
+    1:{x:m.cx,        y:m.cy-m.ry, w:m.rx, h:m.ry},   /* verde  · superior direito  */
+    2:{x:m.cx,        y:m.cy,      w:m.rx, h:m.ry},   /* roxo   · inferior direito  */
+    3:{x:m.cx-m.rx,   y:m.cy,      w:m.rx, h:m.ry},   /* azul   · inferior esquerdo */
+    4:{x:m.cx-m.rx,   y:m.cy-m.ry, w:m.rx, h:m.ry}    /* laranja· superior esquerdo */
+  };
+  Array.prototype.forEach.call(alvo.querySelectorAll('[data-mquad]'),function(el){
+    var b=caixas[Number(el.dataset.mquad)];
+    if(!b)return;
+    el.style.left=(b.x*100).toFixed(3)+'%';
+    el.style.top=(b.y*100).toFixed(3)+'%';
+    el.style.width=(b.w*100).toFixed(3)+'%';
+    el.style.height=(b.h*100).toFixed(3)+'%';
+  });
+  alvo.setAttribute('data-mmapa', '1');
+}
+
+/* a imagem é recriada a cada render: mede de novo sempre que ela carregar */
+document.addEventListener('load',function(e){
+  var t=e.target;
+  if(!t||!t.classList||!t.classList.contains('mo-img'))return;
+  mapearMandala(t);
+},true);
+
 /* agrupa os objetivos pelo PREFIXO do número (1.1, 1.2, 1.3 → 1) */
 function objetivosPorNumero(m){
   var out={1:[],2:[],3:[],4:[]};
